@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261129114356">
+<meta name="bsr-ver" content="20261201065550">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -354,6 +354,7 @@ button.hrow[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 
 .rk.sum{background:var(--bg);border-bottom:1px solid var(--line)}
 .rk .r.plain{color:var(--fg)}
 .tabs div::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.tabs div{cursor:grab}.hs-drag,.hs-drag *{cursor:grabbing!important;user-select:none}}
 .tabs div{background:var(--tabbar);border:0;border-radius:12px;padding:4px;gap:2px;box-shadow:0 6px 18px rgba(22,38,74,.28);
   -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .tabs button{font-size:14px;font-weight:600;color:var(--tabtext);padding:11px 15px;border-radius:9px;letter-spacing:-.01em}
@@ -8550,3 +8551,18 @@ var VB_SC = {
 </script>
 
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+
+<script>
+/* 🖱️ PC: 가로로 넘기는 메뉴(탭 줄·날짜·작은 메뉴 등)를 마우스로 눌러 끌어서 옮기기 + 탭 줄은 마우스 휠로도 옆으로 */
+(function(){
+  var D=null;
+  function sc(el){ while(el && el!==document.body){ if(el.scrollWidth>el.clientWidth+4){ var o=getComputedStyle(el).overflowX; if(o==="auto"||o==="scroll") return el; } el=el.parentElement; } return null; }
+  document.addEventListener("pointerdown",function(e){ if(e.pointerType!=="mouse"||e.button!==0) return; if(e.target.closest("input,textarea,select")) return; var el=sc(e.target); if(!el) return; D={el:el,x:e.clientX,sl:el.scrollLeft,moved:false}; },true);
+  document.addEventListener("pointermove",function(e){ if(!D) return; var dx=e.clientX-D.x; if(!D.moved && Math.abs(dx)<6) return; if(!D.moved){ D.moved=true; D.el.classList.add("hs-drag"); } D.el.scrollLeft=D.sl-dx; e.preventDefault(); },true);
+  document.addEventListener("pointerup",function(){ if(!D) return; var d=D; D=null; d.el.classList.remove("hs-drag");
+    if(d.moved){ var stop=function(ev){ ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener("click",stop,true); setTimeout(function(){ document.removeEventListener("click",stop,true); },60); } },true);
+  document.addEventListener("dragstart",function(e){ if(D) e.preventDefault(); },true);
+  document.addEventListener("wheel",function(e){ if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return; var t=e.target.closest(".tabs"); if(!t) return; var el=sc(e.target); if(!el) return;
+    var max=el.scrollWidth-el.clientWidth; if((e.deltaY<0&&el.scrollLeft<=0)||(e.deltaY>0&&el.scrollLeft>=max-1)) return; el.scrollLeft+=e.deltaY; e.preventDefault(); },{passive:false});
+})();
+</script>
