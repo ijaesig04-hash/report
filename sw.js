@@ -1,4 +1,4 @@
-// 북서울 Report — 항상 최신 (v8 · 작은 버전 파일(ver.txt)로 먼저 확인 → 새 버전이면 끝까지 받아서 띄움)
+// 북서울 Report — 항상 최신 (v9 · 연결 실패 시 빈 오류 화면 대신 안내·자동 재시도 · 작은 버전 파일(ver.txt)로 먼저 확인 → 새 버전이면 끝까지 받아서 띄움)
 // 1) 열 때마다 서버의 ver.txt(몇 글자)만 먼저 확인. 저장본과 같으면 저장본을 바로 띄움(빠름)
 // 2) 다르면 새 화면을 끝까지(최대 90초) 받아서 띄우고 저장본도 교체 — 회선이 느려도 옛 화면으로 돌아가지 않음
 // 3) 인터넷이 끊겼을 때만 마지막 저장본 표시
@@ -21,6 +21,13 @@ self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(func
   return self.clients.matchAll({type:"window"}).then(function(ws){ ws.forEach(function(w){ try{ var u=new URL(w.url), n=u.pathname.split("/").pop(); if((n===""||/^index\.html$/i.test(n)) && w.navigate) w.navigate(home()+"?t="+Date.now()+u.hash).catch(function(){}); }catch(x){} }); });
 }).catch(function(){}))});
 function home(){ return new URL("./",self.registration.scope).href; }
+/* 받기도 실패하고 저장본도 없을 때: 브라우저 오류(ERR_FAILED) 대신 안내 화면 + 8초마다 자동 재시도 */
+function offline(){ return new Response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>북서울 Report</title>'+
+  '<body style="margin:0;font-family:\'Noto Sans KR\',\'Malgun Gothic\',sans-serif;text-align:center;padding:70px 22px;color:#16203a;background:#eef2f8;word-break:keep-all">'+
+  '<div style="font-size:52px">📶</div><h2 style="margin:12px 0 8px">연결이 잠깐 안 돼요</h2><p style="color:#5d6879;line-height:1.7;margin:0 0 20px">회사망이나 와이파이가 불안정하면 생길 수 있어요.<br>잠시 후 자동으로 다시 열어요.</p>'+
+  '<button onclick="location.replace(\'./?t=\'+Date.now())" style="border:0;border-radius:14px;padding:13px 26px;font-size:16px;font-weight:800;color:#fff;background:#1f4fd8;cursor:pointer">다시 시도</button>'+
+  '<script>setTimeout(function(){ location.replace("./?t="+Date.now()); },8000)<\/script></body></html>',{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}}); }
+function plain(r){ return fetch(r).then(function(res){ if(!res.ok) throw 0; return res; }); }   /* 일반 받기(브라우저 기본 캐시 허용) */
 self.addEventListener("fetch",function(e){
   var r=e.request, u=new URL(r.url);
   if(r.method!=="GET"||u.origin!==location.origin)return;
@@ -29,7 +36,8 @@ self.addEventListener("fetch",function(e){
   if(u.searchParams.has("t")){
     e.respondWith(fetch(r,{cache:"no-store"}).then(function(res){
       if(res.ok && (name===""||name==="index.html")){ var cp=res.clone(); e.waitUntil(caches.open(C).then(function(c){ return save(c,cp); })); }
-      return res; }).catch(function(){ return (name===""||name==="index.html") ? caches.match(home()) : Response.error(); }));
+      return res; }).catch(function(){ if(!(name===""||name==="index.html")) return Response.error();
+        return caches.match(home()).then(function(h){ return h || (r.mode==="navigate" ? plain(home()).catch(offline) : Response.error()); }); }));
     return;
   }
   if(r.mode==="navigate"){
@@ -41,7 +49,7 @@ self.addEventListener("fetch",function(e){
         var hit=a[0], cv=a[1], sv=a[2];
         if(hit && sv && cv===sv) return hit;                       /* 이미 최신 */
         if(hit && !sv) return hit;                                 /* 인터넷 없음·버전 확인 실패 → 저장본 (화면 쪽에서 다시 확인) */
-        return fresh(c,90000).catch(function(){ return hit || Response.error(); });   /* 새 버전 있음 또는 저장본 없음 */
+        return fresh(c,90000).catch(function(){ return hit || plain(r).catch(offline); });   /* 새 버전 있음 또는 저장본 없음 — 실패하면 저장본 → 일반 받기 → 안내 화면 */
       });
     }));
     return;
