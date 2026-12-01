@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261201103537">
+<meta name="bsr-ver" content="20261201103902">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -3806,12 +3806,35 @@ var BEVAL = {
    ["10월","박수안","가점","전월 부진 1항목 목표(100%) 달성 차량",2],
    ["10월","권재원","가점","전월 부진 1항목 목표(100%) 달성 차량",2],
    ["10월","김민수","가점","전월 부진 1항목 목표(100%) 달성 차량",2],
-   ["10월","용승우","가점","운전습관 개선상",1]]}
+   ["10월","용승우","가점","운전습관 개선상",1]]},
+ "2026-11":{rows:{"용승우":[7,10,10,"양호",27],"고혁진":[7,10,11,"양호",27],"주상덕":[1,10,18,"양호",21],"유영민":[2,10,10,"양호",22],"김민석":[1,1,0,"양호",12],"김태건":[0,0,0,"양호",10],"김지원":[1,10,10,"양호",21],"양심영":[0,10,21,"양호",20],"박수안":[7,10,21,"양호",27],"권재원":[7,11,10,"양호",27],"김민수":[5,0,0,"양호",15],"김동현":[0,10,10,"양호",20],"이명섭":[0,0,0,"양호",10],"남현준":[0,0,0,"양호",10]},   /* 11월 지사평가 (김유건은 시트에 n — 제외) */
+  log:[
+   ["11월","박수안","가점","최저 부진 1항목 목표(100%) 달성 차량",2],
+   ["11월","권재원","가점","최저 부진 1항목 목표(100%) 달성 차량",2],
+   ["11월","김민수","가점","최저 부진 1항목 목표(100%) 달성 차량",2],
+   ["11월","용승우","가점","최저 부진 1항목 목표(100%) 달성 차량",2],
+   ["11월","고혁진","가점","최저 부진 1항목 목표(100%) 달성 차량",2],
+   ["11월","박수안","가점","서비스 지표 ALL만점(5항목)",3],
+   ["11월","권재원","가점","서비스 지표 ALL만점(5항목)",3],
+   ["11월","김민수","가점","서비스 지표 ALL만점(5항목)",3],
+   ["11월","용승우","가점","서비스 지표 ALL만점(5항목)",3],
+   ["11월","고혁진","가점","서비스 지표 ALL만점(5항목)",3],
+   ["11월","김지원","가점","운전습관 개선상",1],
+   ["11월","용승우","가점","개인 지표 ALL만점(5항목)",2],
+   ["11월","고혁진","가점","개인 지표 ALL만점(5항목)",2],
+   ["11월","박수안","가점","개인 지표 ALL만점(5항목)",2],
+   ["11월","권재원","가점","개인 지표 ALL만점(5항목)",2],
+   ["11월","유영민","가점","자격증 가점",2],
+   ["11월","주상덕","가점","27호 자격증 1점 (차량연동)",1],
+   ["11월","김민석","가점","27호 자격증 1점 (차량연동)",1]]}
 };
 function bHo(n){ for(var i=0;i<BHO.length;i++) if(BHO[i][1].indexOf(n)>=0) return BHO[i][0]; return ""; }
+/* 평가 화면의 반기 = 가장 최근 평가 자료가 있는 달 기준 (12월 초에 하반기 자료가 「상반기」로 보이던 문제) */
+function evalHalf(){ var ks = Object.keys(TEVAL).concat(Object.keys(BEVAL)).sort(); return halfOf((ks.length?ks[ks.length-1]:kstDate(0).slice(0,7))+"-01"); }
+function inHalf(k,H){ return halfOf(k+"-01").from===H.from; }
 function viewEvalBranch(){
-  var H = halfOf(new Date(Date.now()+9*3600000).toISOString().slice(0,10));
-  var keys = Object.keys(BEVAL).sort();
+  var H = evalHalf();
+  var keys = Object.keys(BEVAL).sort().filter(function(k){ return inHalf(k,H); });
   var per = state.bm || "sum";
   var names = []; BHO.forEach(function(g){ names = names.concat(g[1]); });
   var tot = function(n){ return per==="sum" ? keys.reduce(function(a,k){return a+(BEVAL[k].rows[n]?BEVAL[k].rows[n][4]:0)},0) : (BEVAL[per].rows[n]||[0,0,0,"",0])[4]; };
@@ -3977,8 +4000,8 @@ function evalMonthChips(keys, per, attr, half){ return '<div class="chips" role=
 var TE_MAX = {"불필요출동률":5,"서비스출동 발보율":7,"25분 초과율":3,"고객체감 출동시간":4,"금융사 출동시간":7,"출동료 청구":2,"고객체감":20,"응답률":7,"클레임":10,"VOC 30분내 접촉률":5,"24시간 초과":0,"기한내 처리율":5,"잠재불만 VOC":2,"차량사고":15,"안전사고":10,"가감점":-1};
 function teMax(k, nm){ var m = TEVAL[k] && TEVAL[k].max && TEVAL[k].max[nm]; return m!=null ? m : TE_MAX[nm]; }
 function viewEvalTeam2(mode){
-  var H = halfOf(kstDate(0)), keys = Object.keys(TEVAL).sort().filter(function(k){ return mode!=="total" || BEVAL[k]; }), /* 종합은 지사평가가 들어온 달만 */ per = state.tm && (state.tm==="sum"||TEVAL[state.tm]) ? state.tm : (mode==="total" ? "sum" : keys[keys.length-1]);
-  var allK = Object.keys(TEVAL).sort(), bK = Object.keys(BEVAL).sort(), lastK = allK[allK.length-1];
+  var H = evalHalf(), keys = Object.keys(TEVAL).sort().filter(function(k){ return inHalf(k,H) && (mode!=="total" || BEVAL[k]); }), /* 종합은 지사평가가 들어온 달만 */ per = state.tm && (state.tm==="sum"||TEVAL[state.tm]) ? state.tm : (mode==="total" ? "sum" : keys[keys.length-1]);
+  var allK = Object.keys(TEVAL).sort().filter(function(k){ return inHalf(k,H); }), bK = Object.keys(BEVAL).sort().filter(function(k){ return inHalf(k,H); }), lastK = allK[allK.length-1];
   /* 대상: 가장 최근 사업팀 평가 명단 (퇴사·전출자 제외 — 사업팀 누계표와 동일) */
   var names = Object.keys(TEVAL[lastK].rows);
   var val = function(k,n){ return mode==="total" ? totalOf(k,n) : (TEVAL[k].rows[n]?TEVAL[k].rows[n][1]:null); };
@@ -4360,6 +4383,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-01b", date:"12/1", title:"11월 지사평가 반영", tabs:["eval"], items:["🏆 27점 공동 1위 — 용승우 · 고혁진 · 박수안 · 권재원 (가점 7점)","가점 18건 — 서비스 지표 ALL만점 · 최저 부진 1항목 달성 · 개인 지표 ALL만점 · 자격증 · 운전습관 개선상"]},
   {id:"2026-12-01a", date:"12/1", title:"11월 마감 지표 반영 (11/30)", tabs:["cmp","veh","ppl","mgt","alm"], items:["📊 북서울 차량지표 — 불필요 91% · 발보율 108% · 25분 140% · 체감 106% · 일괄 116%","🚓 차량별 · 👤 개인별 · 🛡️ 관리지표 · ⏱️ 25분초과(11.01~11.30) 11월 마감 기준으로 갱신"]},
   {id:"2026-11-28a", date:"11/28", title:"nopush:📊 AI 활용 성과 리포트 · 해결 사례집", tabs:["home"], items:["📊 관리자: AI 활용 성과 리포트 — 사용 현황 · AI 해결률 · 지표 변화 · 업무시간 절감 · 본사 보고 문구 복사","📸 AI 현장 진단: 「도움됐어요/달랐어요」를 눌러 주세요 — 실제 해결 방법을 남기면 ✅ 해결 사례집에 모여요"]},
   {id:"2026-11-27b", date:"11/27", title:"근무표 11월·12월 변경 반영", tabs:["duty"], items:["🗓️ 11월: 이재식 20일 휴가 · 박수안 29~30일 주간 · 김동현 29~30일 휴가","🗓️ 12월 새 편성 — 15명 (김지원 160호로 · 박수안·김동현 제외), 🗂️ 원본 사진도 최신으로"]},
