@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261202083227">
+<meta name="bsr-ver" content="20261202083631">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -5187,12 +5187,14 @@ function mxStarMap(){
   var map = {}; Object.keys(last).forEach(function(key){ var p = String(last[key][3]).split('|'); if(p[0] && p[0]!=="취소" && +p[2]>0) map[p[0]] = (map[p[0]]||0)+1; });
   MX_ST = {k:k, map:map}; return map;
 }
-function mxStars(n){ var c = mxStarMap()[n]||0; return c ? (c<=3 ? new Array(c+1).join('⭐') : '⭐'+c) : ''; }
+/* MVP 별은 지금 차량 근무자에게만 — 부서 이동·전출자는 별 숨김 (12/2 박수안 기술 이동) */
+function mxNow(n){ try{ return STAFF.slice(1).some(function(g){ return g[1].indexOf(n)>=0; }); }catch(e){ return true; } }
+function mxStars(n){ if(!mxNow(n)) return ''; var c = mxStarMap()[n]||0; return c ? (c<=3 ? new Array(c+1).join('⭐') : '⭐'+c) : ''; }
 var MX_SQ = false;
 function mxStarFix(){
   MX_SQ = false; try{ mxCongrats(); }catch(_){} var map = mxStarMap(), LB = {};
   if(typeof DEPT_LEAD!=="undefined") Object.keys(DEPT_LEAD).forEach(function(k){ LB[DEPT_LEAD[k]] = k; });
-  var names = Object.keys(map).concat(Object.keys(LB).filter(function(n){return !(n in map)})); if(!names.length) return;
+  var names = Object.keys(map).filter(mxNow).concat(Object.keys(LB).filter(function(n){return !(n in map)})); if(!names.length) return;
   var re = new RegExp('^(?:[👑⭐👨‍💻🏆 ]*)('+names.join('|')+')(님)?$');
   document.querySelectorAll("#view *, #xsheet *, #vlin *, #mechip").forEach(function(el){
     if(/^(OPTION|SELECT|INPUT|TEXTAREA|SCRIPT|STYLE|BUTTON)$/.test(el.tagName) && el.tagName!=="BUTTON" || el.closest("select,option,textarea,.fc-in")) return;   /* 입력칸·선택상자 안에는 별을 넣지 않음 (값이 바뀌어 오작동) */
@@ -5200,7 +5202,7 @@ function mxStarFix(){
     var t = ''; for(var c=el.firstChild;c;c=c.nextSibling){ if(c.nodeType===3) t += c.nodeValue; } t = t.trim(); if(!t) return;
     var m = t.match(re); if(!m) return;
     var sp = document.createElement('span');
-    if(LB[m[1]]){ if(el.closest('.vl-n')) return; sp.className = 'mxst ldb '+(LB[m[1]]==="영업"?'sal':'tec'); sp.textContent = (LB[m[1]]==="영업"?'💼 ':'💻 ')+LB[m[1]]+'팀장'+(map[m[1]]?' '+mxStars(m[1]):''); }
+    if(LB[m[1]]){ if(el.closest('.vl-n')) return; sp.className = 'mxst ldb '+(LB[m[1]]==="영업"?'sal':'tec'); sp.textContent = (LB[m[1]]==="영업"?'💼 ':'💻 ')+LB[m[1]]+'팀장'+(map[m[1]]&&mxStars(m[1])?' '+mxStars(m[1]):''); }
     else { sp.className = 'mxst'; sp.textContent = mxStars(m[1]); sp.title = 'MVP '+map[m[1]]+'회'; }
     var tn = null; for(var c2=el.firstChild;c2;c2=c2.nextSibling){ if(c2.nodeType===3 && c2.nodeValue.indexOf(m[1])>=0) tn = c2; }
     if(tn) el.insertBefore(sp, tn.nextSibling); else el.appendChild(sp);
