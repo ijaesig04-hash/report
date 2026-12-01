@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261202080403">
+<meta name="bsr-ver" content="20261202083227">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2195,10 +2195,12 @@ var DATE = "2026-10-15", MY = "북서울";
 /* 🏢 지사 선택 (횡전개 대비) — 고른 지사는 폰에 기억. 북서울 외 지사는 비밀번호(서버 확인, 초기 0000). 서비스 그룹장·서울CS지원은 비밀번호 없이 모든 지사, 이재식(북서울 CS파트장)은 앱 개발자라 마스터 권한 */
 var CSG = [];   /* 서울CS지원 개인 명단은 11/28 삭제 — 서비스 그룹장만 */
 function brFree(){ var n=""; try{ n=localStorage.getItem("bsr_me")||""; }catch(e){} return n==="이재식"||n==="그룹장"||CSG.indexOf(n)>=0; }
-function brCan(){ return brFree(); }
+/* 지사 바꾸기·지사 명단·지사 자료 메뉴는 공식 요청 전까지 개발자(이재식)만 — 12/2 지시 */
+function brDev(){ try{ return localStorage.getItem("bsr_me")==="이재식" && localStorage.getItem("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"; }catch(e){ return false; } }
+function brCan(){ return brDev(); }
 /* 지사 담당자 = 그 지사 명단의 「관리자」 중 서비스 팀장·파트장 (지사장 제외) — 지사 비밀번호로 자료 올리기·명단·비밀번호 관리 */
 function brMgr(){ try{ return MY!=="북서울" && localStorage.getItem("bsr_brmgr")===MY && localStorage.getItem("bsr_me")!=="지사장"; }catch(e){ return false; } }   /* 지사 선택 버튼이 보이는 사람 (지금은 이재식·그룹장·서울CS지원만) */
-try{ var _b=localStorage.getItem("bsr_br"); if(_b && (_b==="북서울" || brFree() || localStorage.getItem("bsr_brok_"+_b)==="1")) MY=_b; }catch(e){}
+try{ var _b=localStorage.getItem("bsr_br"); if(_b && (_b==="북서울" || brDev())) MY=_b;   /* 다른 지사 화면은 지금은 개발자만 */ }catch(e){}
 /* 북서울 전용 기능(영업일보 · 소개영업 앱 · 담당구역 출동차량 조회 · 해피콜 발송 현황)은 다른 지사를 고르면 숨김 — class="bso" */
 document.documentElement.classList.toggle("bso-x", MY!=="북서울");
 
@@ -7461,7 +7463,7 @@ function roSave(){ var t=document.getElementById("rotx"); if(!t) return; var pw 
     else alert(j&&j.err==="pw"?"비밀번호가 맞지 않아요.":"저장하지 못했어요."); }).catch(function(){ alert("인터넷 연결을 확인해 주세요."); }); }
 function pickView(){
   var h = '<div class="vl-hero">'+(me?'<button type="button" class="vl-x" data-vl="close" aria-label="닫기">✕</button>':'')+'<small>'+(PB==="북서울"?'BUKSEOUL':'S1 · '+esc(PB))+' REPORT</small><h2>누구신가요? 👋</h2><p>처음 한 번만 선택하면 이 폰에서 기억합니다.</p></div><div class="vl-grid">'+
-    ((brCan()||brMgr()||g("bsr_brinv")==="1")?'<div class="vl-brrow"><label for="vlbr">🏢 지사</label><select id="vlbr">'+brList().map(function(n){ var lk=n!=="북서울"&&!brFree()&&g("bsr_brok_"+n)!=="1"; return '<option value="'+esc(n)+'"'+(n===PB?' selected':'')+'>'+esc(n)+'지사'+(lk?' 🔒':'')+'</option>'; }).join('')+'</select></div><p class="vl-brtip">지사를 바꾸면 그 지사 직원 명단이 나와요 (서비스 그룹장은 그대로)</p>':'')+
+    (brCan()?'<div class="vl-brrow"><label for="vlbr">🏢 지사</label><select id="vlbr">'+brList().map(function(n){ var lk=n!=="북서울"&&!brFree()&&g("bsr_brok_"+n)!=="1"; return '<option value="'+esc(n)+'"'+(n===PB?' selected':'')+'>'+esc(n)+'지사'+(lk?' 🔒':'')+'</option>'; }).join('')+'</select></div><p class="vl-brtip">지사를 바꾸면 그 지사 직원 명단이 나와요 (서비스 그룹장은 그대로)</p>':'')+
     '<div class="vl-role"><b>선택한 이름에 따라 보이는 기능이 달라요</b>'+
     '<p><i>👑 부서장</i><span>오늘 할 일 · 공지 쓰기 · 💬 응원 코멘트</span></p>'+
     '<p><i>⭐ 서비스 관리자</i><span>관리자 기능 + 📱 해피콜 현황</span></p>'+
@@ -7724,7 +7726,7 @@ function vlPushWho(){
       '<p class="note" style="margin:8px 2px 0">못 받는 직원은 설치한 앱에서 이름 버튼 → 「알림 받기 · 업데이트 이력」 → 알림 켜기를 해야 해요. 폰을 바꾸거나 앱을 지우면 받음으로 보여도 실제로는 안 갈 수 있어요.</p>';
   }).catch(function(){ var el=document.getElementById("vlpush"); if(el) el.innerHTML='<h3>🔔 알림 받는 직원</h3><div class="vl-row">목록을 불러오지 못했어요.</div>'; });
 }
-chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MGRS.indexOf(me)>=0;   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && me!=="이재식"); }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !(brCan() || brMgr()); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
+chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MGRS.indexOf(me)>=0;   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && me!=="이재식"); }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !brCan(); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
 document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
 menu.addEventListener("click", function(e){
   var b = e.target.closest("[data-vl]"); if(!b) return; menu.hidden = true;
@@ -7774,7 +7776,7 @@ document.addEventListener("visibilitychange", function(){
 showChip();
 /* 🔗 지사 담당자 초대 링크 (…/report/#br=서서울) — 지사 비밀번호를 넣고 그 지사 명단에서 이름을 고름 */
 var INV = (function(){ var m=/[#&]br=([^&]+)/.exec(location.hash||""); if(!m) return ""; var b=""; try{ b=decodeURIComponent(m[1]); history.replaceState(null,"",location.pathname); }catch(_){} return (brList().indexOf(b)>=0 && b!=="북서울") ? b : ""; })();
-if(INV){ s("bsr_brinv","1"); pick=null; PB=MY; pickView(); setTimeout(function(){ brPickTo(INV); }, 300); }
+if(INV && brCan()){ s("bsr_brinv","1"); pick=null; PB=MY; pickView(); setTimeout(function(){ brPickTo(INV); }, 300); }
 else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cmp"]=1; }
 })();
 </script>

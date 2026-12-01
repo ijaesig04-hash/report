@@ -58,8 +58,8 @@ function toast(m){ var t=document.createElement("div"); t.className="toast"; t.t
 function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k)||""; localStorage.setItem(k,v); }catch(e){ return ""; } }
 var ME = ls("bsr_me");
 /* 들어올 수 있는 사람: 이재식(개발자) · 서비스 그룹장 → 모든 지사 / 지사 담당자(그 지사 명단의 서비스 팀장·파트장) → 자기 지사만 */
-var BRC = ls("bsr_br")||"북서울", FREE = (ME==="이재식"&&ls("bsr_dev"))||ME==="그룹장", MGR = !FREE && BRC!=="북서울" && ls("bsr_brmgr")===BRC && ME!=="지사장", OK = FREE||MGR;
-if(!OK){ $("main").innerHTML='<div class="lock">🔒<br>지사 담당자(서비스 팀장·파트장)만 쓸 수 있어요.<br><small>이름 버튼에서 지사와 이름을 먼저 골라 주세요.</small></div>'; }
+var BRC = ls("bsr_br")||"북서울", FREE = (ME==="이재식"&&ls("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"), MGR = false /* 지사 담당자 사용은 공식 요청 후 다시 켬 (12/2) */, OK = FREE;
+if(!OK){ $("main").innerHTML='<div class="lock">🔒<br>준비 중인 화면이에요.</div>'; }
 
 /* ───── 상태 ───── */
 var S={tab:"up", br:MGR?BRC:(ls("bsr_bd_br")||BRC), all:null, pv:null, one:{}};
