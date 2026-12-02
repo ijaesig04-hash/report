@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-02b">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-03a">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1376,14 +1376,16 @@ function refreshAfterEdit(){var br=S.br,M=S.month,N=dim(M.y,M.m);var fs={};field
 // ================= 엑셀 =================
 function loadScript(urls){return new Promise(function(res,rej){var i=0;(function next(){if(i>=urls.length)return rej(new Error('load'));var s=document.createElement('script');s.src=urls[i++];s.onload=res;s.onerror=next;document.head.appendChild(s);})();});}
 // ===== HR 근태 업로드용 파일 (회사 HR 시스템 업로드 양식: Sheet0 · 1행 날짜 · 2행 요일 · 사람마다 3줄) =====
-var HR_DEF={A:'A11',B:'B13',AJ:'AJ1',D:'D0',I:'I1',G:'G3',U:'U08',J:'J1',K:'K6',K2:'K2',P:'K2','/':'I1',LA:'A08'};
+// HR 업로드 화면에서 받는 코드만 씀 (HR 근태 전용 코드 목록, 2026-12-03 파트장 제공) — 휴가·공가·경조·출장은 사전 신청 코드(T*)
+var HR_ALLOWED=['A11','AJ1','A08','B13','B08','D0','H14','N0','U08','U09','U10','U11','U12','U13','U14','U15','F11','FA8','FB8','F0','FO','P08','P06','TI','TK','TF','TG','TJ'];
+var HR_DEF={A:'A11',B:'B13',AJ:'AJ1',D:'D0',I:'TI',G:'TG',U:'U08',J:'TJ',K:'TK',K2:'TK',P:'TK','/':'TI',LA:'A08'};
 function hrMap(br){var m=clone(HR_DEF),u=br.hrMap||{};Object.keys(u).forEach(function(k){if(u[k])m[k]=String(u[k]).trim().toUpperCase();});return m;}
 function hrRows(br,M,R){var N=dim(M.y,M.m),mp=hrMap(br),DOW='일월화수목금토',rows=[],miss=[],unk={};
   var r1=['차량','성명','사번'],r2=['차량','성명','사번'];for(var d=1;d<=N;d++){r1.push(d);r2.push(DOW[new Date(M.y,M.m-1,d).getDay()]);}rows.push(r1,r2);
   var list=(br.leaders||[]).map(function(l){return {name:l.name,veh:'000',sabun:l.sabun||'',lead:true};})
     .concat(activePeople(br).map(function(p){return {name:p.name,veh:'0'+String(p.veh||'').replace(/^0+/,'').padStart(3,'0'),sabun:p.sabun||'',lead:false};}));
   list.forEach(function(o){var row=R.sched[o.name];if(!row)return;if(!o.sabun)miss.push(o.name);
-    var line=[o.veh,o.name,String(o.sabun)];for(var d=0;d<N;d++){var c=row[d]||'';var h=(o.lead&&c==='A')?mp.LA:(mp[c]!=null?mp[c]:c);if(c&&mp[c]==null&&!(o.lead&&c==='A'))unk[c]=1;line.push(h);}
+    var line=[o.veh,o.name,String(o.sabun)];for(var d=0;d<N;d++){var c=row[d]||'';var h=(o.lead&&c==='A')?mp.LA:(mp[c]!=null?mp[c]:c);if(c&&(HR_ALLOWED.indexOf(h)<0))unk[c+'→'+h]=1;line.push(h);}
     rows.push(line,[],[]);});
   return {rows:rows,miss:miss,unk:Object.keys(unk),N:N};}
 async function exportHR(){var br=S.br,M=S.month,R=S.result;if(!R){toast('먼저 편성 결과가 있어야 해요');return;}
@@ -1391,7 +1393,7 @@ async function exportHR(){var br=S.br,M=S.month,R=S.result;if(!R){toast('먼저 
   if(hard.length&&!confirm('원칙 위반 '+hard.length+'건이 남아 있어요. 그래도 HR 업로드 파일을 만들까요?'))return;
   var H=hrRows(br,M,R);
   if(H.miss.length){alert('사번이 없는 사람이 있어요: '+H.miss.join(', ')+'\n1단계 지사 기본정보에서 사번을 넣고 저장한 뒤 다시 받아 주세요.');return;}
-  if(H.unk.length&&!confirm('HR 코드 대응표에 없는 근무코드가 있어요: '+H.unk.join(', ')+'\n그대로 넣을까요? (취소하면 아래 “HR 코드 대응표”에서 정한 뒤 다시 받기)'))return;
+  if(H.unk.length&&!confirm('HR 업로드에서 받지 않는 코드가 있어요: '+H.unk.join(', ')+'\n그대로 넣을까요? (취소하면 아래 “HR 코드 대응표”에서 HR 코드로 고친 뒤 다시 받기)'))return;
   toast('HR 업로드 파일 만드는 중…');
   try{if(!window.XLSX)await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']);}catch(e){toast('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');return;}
   var ws=XLSX.utils.aoa_to_sheet(H.rows);
@@ -1406,7 +1408,7 @@ function hrMapCard(br){var mp=hrMap(br),keys=[['A','주간'],['LA','파트장 �
   var tb=el('table',{},[el('thead',{},[el('tr',{},[el('th',{text:'대시보드'}),el('th',{text:'HR 코드'})])]),el('tbody',{},keys.map(function(k){return el('tr',{},[el('td',{text:(k[0]==='LA'?'A':k[0])+' · '+k[1]}),
     el('td',{},[el('input',{type:'text',value:mp[k[0]],style:'width:90px;text-transform:uppercase',onchange:function(e){br.hrMap=br.hrMap||{};br.hrMap[k[0]]=e.target.value.trim().toUpperCase();S.dirtyBranch=true;}})])]);}))]);
   return el('details',{class:'card'},[el('summary',{style:'font-weight:700;cursor:pointer',text:'HR 코드 대응표 (HR 업로드 파일에 들어갈 회사 코드)'}),
-    el('p',{class:'lead',text:'대시보드 코드를 회사 HR 근무코드로 바꿔 넣어요. 경조(J)는 종류에 따라 J1~JM 중 맞는 코드로 바꿔 주세요. 고친 뒤 1단계 “저장”을 누르면 다음부터 그대로 써요.'}),el('div',{class:'tbl-wrap'},[tb])]);}
+    el('p',{class:'lead',text:'대시보드 코드를 HR 근태 전용 코드로 바꿔 넣어요. HR 업로드에서 받는 코드: '+HR_ALLOWED.filter(function(x){return x!=='FO';}).join(' · ')+'. 연차=TI(사전 휴가), 공가·예비군=TK(사전 공가), 경조=TJ, 교육·출장=TG. 고친 뒤 1단계 “저장”을 누르면 다음부터 그대로 써요.'}),el('div',{class:'tbl-wrap'},[tb])]);}
 async function exportExcel(){
   toast('엑셀 만드는 중…');
   try{if(!window.ExcelJS)await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js']);}catch(e){toast('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');return;}
@@ -1456,7 +1458,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-02b';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-03a';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
