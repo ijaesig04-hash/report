@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-03b">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-03c">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -503,7 +503,7 @@ var ORIG_HTML=document.documentElement.outerHTML;
 var CODES_REQ=['','D','A','B','I','J','P','G','K','U'];
 var CODE_NAME={A:'주간',B:'야간',D:'휴무',AJ:'조석회',I:'연차',J:'경조',K:'공가',K2:'예비군훈련',P:'예비군(→K2)',G:'교육출장',U:'유동',N:'입사 전/OJT'};
 var HRS={A:10,B:11,AJ:11,G:8,U:8};
-var REST={D:1,I:1,J:1,K:1,P:1,'/':1};
+var REST={D:1,I:1,J:1,K:1,K2:1,P:1,'/':1};
 var AFTER_B={B:1,D:1,I:1,J:1}; // 불변: 야간(B) 다음날은 B·D·I·J만
 function badAfterB(prev,c){return prev==='B'&&!!c&&c!=='?'&&!AFTER_B[c];}
 var RANKS=[['top','프로1(차량선임)'],['mid','프로2'],['last','프로3']];
@@ -1417,7 +1417,7 @@ async function exportExcel(){
   var wb=new ExcelJS.Workbook();var ws=wb.addWorksheet(M.m+'월',{views:[{state:'frozen',xSplit:3,ySplit:8,zoomScale:85}]});
   var thin={style:'thin',color:{argb:'FF999999'}},B={top:thin,left:thin,bottom:thin,right:thin};
   var fill=function(c){return {type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}};};var ctr={horizontal:'center',vertical:'middle',wrapText:true};
-  var lg=[['A','주    간','07:00 ~ 18:00',10],['AJ','조 석 회','07:00 ~ 19:00',11],['B','야    간','18:00 ~ 07:00',11],['U','유동(평일)','09:00 ~ 18:00',8]],lg2=[['G','교육출장'],['I','연차(휴가)'],['J','경조휴가'],['K','공    가']];
+  var lg=[['A','주    간','07:00 ~ 18:00',10],['AJ','조 석 회','07:00 ~ 19:00',11],['B','야    간','18:00 ~ 07:00',11],['U','유동(평일)','09:00 ~ 18:00',8]],lg2=[['G','교육출장'],['I','연차(휴가)'],['J','경조휴가'],['K','공가·예비군']];
   ws.getCell(1,2).value='코드';ws.getCell(1,3).value='구분';ws.getCell(1,4).value='근무시간';ws.getCell(1,10).value='코드';ws.getCell(1,11).value='구분';
   lg.forEach(function(x,i){var r=i+2;ws.getCell(r,2).value=x[0];ws.getCell(r,3).value=x[1];ws.getCell(r,4).value=x[2];ws.getCell(r,9).value=x[3];ws.getCell(r,10).value=lg2[i][0];ws.getCell(r,11).value=lg2[i][1];});
   for(var r=1;r<=5;r++){ws.mergeCells(r,4,r,r>1?8:9);ws.mergeCells(r,11,r,13);for(var c=2;c<=13;c++){var cl=ws.getCell(r,c);cl.border=B;cl.alignment=ctr;cl.font={size:9};}}
@@ -1430,7 +1430,7 @@ async function exportExcel(){
   var order=(br.leaders||[]).map(function(l){return [l.name,'CS파트장'];}).concat(activePeople(br).map(function(p){return [p.name,p.shadow?'OJT':p.veh+'호'];}));
   order.forEach(function(o){var s=R.sched[o[0]];if(!s)return;if(o[1]!=='CS파트장'&&first===null)first=row;
     ws.getCell(row,1).value=o[1];ws.getCell(row,2).value=o[0];ws.getCell(row,3).value=sab[o[0]]||'';
-    for(var d=1;d<=N;d++){var cl=ws.getCell(row,DC+d-1);cl.value=s[d-1];if(hol[d-1])cl.fill=fill('FFFF00');}
+    for(var d=1;d<=N;d++){var cl=ws.getCell(row,DC+d-1);cl.value=(s[d-1]==='K2'?'K':s[d-1]);/* 우리 근무표 시트는 공가·예비군 모두 K로 표시 (HR 업로드는 별도 TK) */if(hol[d-1])cl.fill=fill('FFFF00');}
     var L1=colL(DC),L2=colL(DC+N-1),rg=L1+row+':'+L2+row;
     ws.getCell(row,DC+N).value={formula:'COUNTIF('+rg+',"A")*10+COUNTIF('+rg+',"B")*11+COUNTIF('+rg+',"AJ")*11+COUNTIF('+rg+',"G")*8+COUNTIF('+rg+',"U")*8'};row++;});
   var last=row-1;if(first===null)first=R0+2;
@@ -1459,7 +1459,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-03b';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-03c';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
