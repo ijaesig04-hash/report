@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-11-17c">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-02a">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -776,6 +776,7 @@ async function loadMonth(){
   if(pd&&pd.sched){Object.keys(pd.sched).forEach(function(n){month.tail[n]=pd.sched[n].slice(-7).map(function(c){return c==='P'?'K2':c;});});S.prevSrc=(pd.status==='final'?'확정본':'초안')+' ('+pv[0]+'년 '+pv[1]+'월)';}
   else if(month.prevPaste){month.tail=parsePrev(month.prevPaste).tail;S.prevSrc='붙여넣기';}
   else S.prevSrc='';
+  S.prevLabel=pv[0]+'년 '+pv[1]+'월';
   var qi=quarterInfo(y,m,rulesOf(S.br));
   if(qi.first){if(!month.qUsed){month.qUsed={};month.qSrc='분기 첫 달 (0h부터)';}}
   else{var qc=await qCalc(qi);month.qCur=qc.sum;
@@ -1107,10 +1108,10 @@ async function ensureMonth(){if(!S.month||S.month.y!==S.y||S.month.m!==S.m)await
 // ================= 3. 월 특이사항 =================
 function viewMonth(mn){
   var M=S.month,br=S.br,N=dim(M.y,M.m),names=activePeople(br).map(function(p){return p.name;}).concat((br.leaders||[]).map(function(l){return l.name;}));
-  var ys=el('select',{id:'ysel',onchange:async function(e){S.y=+e.target.value;await loadMonth();render();}});
-  [S.y-1,S.y,S.y+1].forEach(function(y){ys.appendChild(el('option',{value:y,selected:y===S.y,text:y+'년'}));});
-  var ms=el('select',{id:'msel',onchange:async function(e){S.m=+e.target.value;await loadMonth();render();}});
-  for(var i=1;i<=12;i++)ms.appendChild(el('option',{value:i,selected:i===S.m,text:i+'월'}));
+  // 대상 월: 연도와 월을 한 번에 고름 (12월 다음 1월은 자동으로 다음 해 — 연도를 따로 바꾸다 작년 1월을 여는 실수 방지)
+  var ys=null,ms=el('select',{id:'msel',onchange:async function(e){var v=e.target.value.split('-');S.y=+v[0];S.m=+v[1];await loadMonth();render();}});
+  var t0=new Date(),base=t0.getFullYear()*12+t0.getMonth(),cur=S.y*12+(S.m-1),lo=Math.min(base-12,cur),hi=Math.max(base+6,cur);
+  for(var k=hi;k>=lo;k--){var yy=Math.floor(k/12),mm=k%12+1;ms.appendChild(el('option',{value:yy+'-'+mm,selected:yy===S.y&&mm===S.m,text:yy+'년 '+mm+'월'+(k===base+1?' (다음 달)':k===base?' (이번 달)':'')}));}
   // holidays
   var frowEl=el('div',{class:'chips'});
   for(var fd2=1;fd2<=N;fd2++)(function(d){var wk=M.holidays.indexOf(d)<0;if(!wk)return;var on=(M.fourNight||[]).indexOf(d)>=0;
@@ -1120,7 +1121,7 @@ function viewMonth(mn){
     hrow.appendChild(el('button',{class:'chip'+(on?' on':''),title:hn||DOW[dowIdx(M.y,M.m,d)]+'요일',text:d+DOW[dowIdx(M.y,M.m,d)],onclick:function(){var k=M.holidays.indexOf(d);if(k>=0)M.holidays.splice(k,1);else M.holidays.push(d);M.holidays.sort(function(a,b){return a-b;});render();}}));})(d);
   var named=[];for(d=1;d<=N;d++){var hn=holName(M.y,M.m,d);if(hn)named.push(d+'일 '+hn);}
   var known=krHolidays(M.y).known;
-  var c1=el('div',{class:'card'},[el('h2',{text:'대상 월과 휴일'}),el('div',{class:'row',style:'margin:8px 0 12px'},[ys,ms,el('span',{class:'muted',text:'주말·공휴일 '+M.holidays.length+'일'})]),
+  var c1=el('div',{class:'card'},[el('h2',{text:'대상 월과 휴일'}),el('div',{class:'row',style:'margin:8px 0 12px'},[ms,el('span',{class:'muted',text:'주말·공휴일 '+M.holidays.length+'일'})]),
     el('p',{class:'lead',text:'파란 칩이 휴일(야간 '+rulesOf(br).holNight+'대 운영)이에요. 눌러서 바꿀 수 있어요. 선거일·임시공휴일은 직접 눌러 추가하세요.'}),hrow,
     el('p',{class:'lead',style:'margin-top:12px',text:'야간 4대로 운영할 평일 (파트장 지정 · 기본은 평일 야간 '+rulesOf(br).wkNight+'대)'}),frowEl,
     el('p',{class:'muted',style:'margin-top:8px',text:(named.length?'자동 반영: '+named.join(' · '):'이 달은 공휴일이 없어요')+(known?'':' (이 해의 음력 공휴일 표가 없어 설·추석·부처님오신날은 직접 넣어 주세요)')})]);
@@ -1133,7 +1134,7 @@ function viewMonth(mn){
       return {lv:'ok',t:nm+': '+Object.keys(q).map(Number).sort(function(a,b){return a-b;}).map(function(d){return d+'일 '+q[d];}).join(', ')};});
     if(conv.length)res.notes.push({lv:'warn',t:'휴무 '+rulesOf(br).dMax+'일 넘는 부분은 연차(I)로 바꿨어요: '+conv.join(' / ')});
     S.parseNotes=res.notes;S.result=null;render();}
-  var c2=el('div',{class:'card'},[el('h2',{text:'근무표 일정방 특이사항'}),el('p',{class:'lead',text:'일정방 글을 그대로 붙여넣고 “해석하기”를 누르세요. 날짜만 = 휴무, (N일주간) = 그날 주간, 결혼 = 경조 5일+연차, 예비군 = P, 교육·출장 = G.'}),
+  var c2=el('div',{class:'card'},[el('h2',{text:'근무표 일정방 특이사항'}),el('p',{class:'lead',text:'일정방 글을 그대로 붙여넣고 “해석하기”를 누르세요. 날짜만 = 휴무, (N일주간) = 그날 주간, 결혼 = 경조 5일+연차, 예비군 = K2, 교육·출장 = G.'}),
     ta,el('div',{class:'row',style:'margin-top:10px'},[el('button',{class:'btn pri',text:'해석하기',onclick:doParse}),el('button',{class:'btn',text:'요청 모두 지우기',onclick:function(){M.req={};S.parseNotes=[];render();}})]),noteBox]);
   (S.parseNotes||[]).forEach(function(n){noteBox.appendChild(el('div',{class:'iss '+(n.lv==='ok'?'info':'appr')},[el('span',{class:'tag',text:n.lv==='ok'?'반영':'확인'}),el('span',{text:n.t})]));});
   if(noteBox.childNodes.length)noteBox.style.marginTop='12px';
@@ -1155,7 +1156,9 @@ function viewMonth(mn){
   var pta=el('textarea',{id:'prevtext',style:'min-height:110px',placeholder:'전월 근무표를 붙여넣으세요 (한 줄에 한 사람)\n예) 용승우 D D A A B B D',oninput:function(e){M.prevPaste=e.target.value;}});pta.value=M.prevPaste||'';
   var missing=fieldPeople(br).filter(function(p){return !M.tail[p.name];}).map(function(p){return p.name;});
   var c4=el('div',{class:'card'},[el('h2',{text:'전월 근무표 (마지막 7일)'}),
-    el('div',{class:'banner '+(S.prevSrc?(missing.length?'warn':'ok'):'warn'),text:S.prevSrc?('전월 '+S.prevSrc+' 사용 중 · '+tailNames.length+'명'+(missing.length?' · 없음: '+missing.join(', '):'')):'저장된 전월 근무표가 없어요. 아래에 붙여넣으면 연속 야간·휴무를 이어서 계산해요.'}),
+    el('div',{class:'banner '+(S.prevSrc?(missing.length?'warn':'ok'):'warn'),text:S.prevSrc?('전월('+(S.prevLabel||'')+') '+S.prevSrc.replace(/\s*\(.*\)$/,'')+' 자동 반영 중 · '+tailNames.length+'명'+(missing.length?' · 없음: '+missing.join(', '):'')):(S.prevLabel||'전월')+' 근무표가 저장돼 있지 않아요. 그 달을 열어 결과 화면에서 “확정본 저장”을 하면 여기로 자동으로 이어져요. 급하면 아래에 붙여넣어도 돼요.'}),
+    tailNames.length?el('div',{class:'tbl-wrap',style:'margin-bottom:10px'},[el('table',{},[el('thead',{},[el('tr',{},[el('th',{text:'이름'})].concat((M.tail[tailNames[0]]||[]).map(function(_,i,a){return el('th',{text:(dim(S.prevDoc&&S.prevDoc.y||M.y,S.prevDoc&&S.prevDoc.m||M.m)-a.length+i+1)+'일'});})))]),
+      el('tbody',{},tailNames.map(function(n){return el('tr',{},[el('td',{text:n})].concat((M.tail[n]||[]).map(function(c){return el('td',{class:'c k-'+c,text:c});})));}))])]):null,
     el('p',{class:'lead',text:'월 초 야간 다음날 주간, 연속 일수, 첫 주 근무시간을 전월과 이어서 따져요. 결과 화면에서 “확정본 저장”을 하면 다음 달에 자동으로 불러와요.'}),
     pta,el('div',{class:'row',style:'margin-top:10px'},[el('button',{class:'btn',text:'붙여넣은 내용 적용',onclick:function(){var r=parsePrev(M.prevPaste||'');if(!r.names.length){toast('읽은 사람이 없어요. “이름 코드 코드…” 형식인지 확인해 주세요');return;}M.tail=r.tail;S.prevSrc='붙여넣기';toast(r.names.length+'명 적용');render();}})])]);
   var QI=quarterInfo(M.y,M.m,rulesOf(br));M.qUsed=M.qUsed||{};
@@ -1421,7 +1424,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-11-17c';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-02a';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
