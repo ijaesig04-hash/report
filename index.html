@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203135249">
+<meta name="bsr-ver" content="20261203135620">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4300,7 +4300,7 @@ function viewDuty(){
   var dayCard = '<div class="card dcard"><div class="dc-t"><b>'+mo+'월 '+day+'일 ('+dw+')</b>'+(m===tm&&day===+today.slice(8)?'<span class="dtag">오늘</span>':'')+'</div>'+
     '<div class="dcnt"><span class="ca">☀️ 주간 <b class="num">'+(grp.A.length+grp.AJ.length+grp.U.length)+'</b></span><span class="cb">🌙 야간 <b class="num">'+grp.B.length+'</b></span><span class="co">🏠 휴무 <b class="num">'+grp.off.length+'</b></span></div>'+
     block("A","주간 근무","07:00~18:00",grp.A)+block("B","야간 근무","18:00~07:00",grp.B)+block("AJ","조석회","07:00~19:00",grp.AJ)+block("U","유동","09:00~18:00",grp.U)+block("off","쉬는 사람","휴무·휴가·교육",grp.off,true)+
-    (grp.mg.length?'<div class="dg mg"><div class="dg-h"><b>🛡️ 관리자</b><span>파트장 · 근무 인원 아님</span></div><div class="dg-l">'+grp.mg.map(function(it){ var st = it.c==="A"?"출근 07~18":it.c==="AJ"?"출근 07~19":it.c==="U"?"출근 09~18":it.c==="B"?"야간":(DC[it.c]?DC[it.c][0]:it.c); return '<span class="dp'+(it.x?' chg':'')+'"><b>'+it.n+'</b><small>파트장 · '+st+'</small></span>'; }).join("")+'</div></div>':'')+'</div>';
+    (grp.mg.length?'<div class="dg mg"><div class="dg-h"><b>🛡️ 관리자</b><span>파트장</span></div><div class="dg-l">'+grp.mg.map(function(it){ var st = it.c==="A"?"출근 07~18":it.c==="AJ"?"출근 07~19":it.c==="U"?"출근 09~18":it.c==="B"?"야간":(DC[it.c]?DC[it.c][0]:it.c); return '<span class="dp'+(it.x?' chg':'')+'"><b>'+it.n+'</b><small>파트장 · '+st+'</small></span>'; }).join("")+'</div></div>':'')+'</div>';
   /* 월 근무표 */
   var head = '<tr><th class="dn">이름</th>'; for(var d2=1; d2<=nd; d2++){ var w2=new Date(y,mo-1,d2).getDay(); head += '<th class="'+(w2===0?'sun':w2===6?'sat':'')+(d2===day?' cur':'')+'"><b>'+d2+'</b><small>'+wk[w2]+'</small></th>'; } head += '<th class="dsum">주</th><th class="dsum">야</th><th class="dsum">휴</th></tr>';
   var lastCar = "";
