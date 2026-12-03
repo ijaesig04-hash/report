@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203104850">
+<meta name="bsr-ver" content="20261203105121">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2806,7 +2806,7 @@ function viewRep(){
   var panelView = winBox+goLink("panel")+'<div class="sec"><div class="tiles3">'+
       '<div class="card tile"><h3>'+perLabel+' 건수</h3><div class="v" style="color:var(--accent)">'+(tp+ts)+'<small>건</small></div><p class="tl-s">판넬 '+tp+' · 스티커 '+ts+'</p></div>'+
       '<div class="card tile"><h3>참여 인원</h3><div class="v">'+active+'<small>/'+roster.length+'명</small></div></div>'+
-      (pWin?'<div class="card tile"><h3>순찰방문</h3><div class="v" style="color:#ea6a0c">'+ptTot+'<small>회</small></div></div>':'<div class="card tile"><h3>목표 달성</h3><div class="v" style="color:var(--good)">'+(pUseT?pAch:'–')+'<small>'+(pUseT?'명':'')+'</small></div></div>')+
+      (pWin?'<div class="card tile"><h3>개인 목표</h3><div class="v" style="color:#0c4a6e;font-size:22px">없음</div><p class="tl-s">❄️ 동절기</p></div>':'<div class="card tile"><h3>목표 달성</h3><div class="v" style="color:var(--good)">'+(pUseT?pAch:'–')+'<small>'+(pUseT?'명':'')+'</small></div></div>')+
     '</div>'+
     '<p class="note">'+(pWin?'❄️ 동절기(12~3월)는 판넬 개인 목표 없음 — 순찰방문으로 대신 · ':pUseT?'개인 월 목표 '+PT+'건(판넬+스티커 합계 · 4~10월 20건 · 11월 10건 · 12~3월은 순찰로 대신) 기준 · ':'')+perLabel+' 합계 '+(tp+ts)+'건 · '+(+today.slice(5,7))+'/'+(+today.slice(8))+' 입력 '+td+'건 (마지막 입력일)</p></div>'+
     '<div class="sec"><h2>최근 14일 <span><i class="lg lp"></i>판넬 <i class="lg ls"></i>스티커</span></h2>'+
