@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203104120">
+<meta name="bsr-ver" content="20261203104520">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1840,6 +1840,8 @@ button.aib{cursor:pointer}
 .vl-brtip{grid-column:1/-1;margin:-4px 2px 0;font-size:12px;opacity:.75}.vl-ro-msg{grid-column:1/-1;text-align:center;padding:18px 10px;border:1px dashed rgba(255,255,255,.35);border-radius:14px;font-size:14px;line-height:1.6}
 .vl-ro-ed{grid-column:1/-1}.vl-ro-ed p{font-size:13px;line-height:1.6;margin:0 0 8px}.vl-ro-ed textarea{width:100%;box-sizing:border-box;border-radius:12px;border:0;padding:10px;font:14px/1.6 "Noto Sans KR",sans-serif;color:#14213a}
 html.bso-x .bso{display:none!important}
+.pw-win{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:linear-gradient(120deg,#e0f2fe,#eef2ff);border:1.5px solid #7dd3fc}.pw-ic{font-size:34px;line-height:1}.pw-t{flex:1;min-width:0;word-break:keep-all}.pw-t b{display:block;font-size:15.5px;color:#0c4a6e;line-height:1.4}.pw-t b em{font-style:normal;color:#ea6a0c}.pw-t span{display:block;font-size:12.5px;color:#475569;margin-top:3px}.pw-go{border:0;border-radius:12px;padding:10px 12px;background:#0c4a6e;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer}
+.pw-go{width:100%;padding:11px}
 .bdk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bdk div{background:#eef3ff;border-radius:12px;padding:9px 2px;text-align:center}.bdk b{display:block;font-size:19px;color:#0f2350}.bdk span{font-size:11.5px;color:#5d6879}
 .bdt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}.bdt th{font-size:12px;color:#5d6879;font-weight:700;text-align:right;padding:5px 4px;border-bottom:1px solid #dde3ee}.bdt th:first-child,.bdt td:first-child{text-align:left}.bdt td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:nowrap}.bdt td.w{white-space:normal;word-break:keep-all}.bdt small{color:#5d6879;font-size:11.5px}.bdt .ok{color:#047857;font-weight:800}.bdt .ng,.bdk .ng{color:#dc2626}
 .bdh{margin:0 0 4px;font-size:15px}.bdcm{border-top:1px solid #eef1f6;padding:8px 0;font-size:13.5px;word-break:keep-all}.bdcm:first-of-type{border-top:0}.bdcm small{display:block;color:#5d6879;font-size:12px}
@@ -2778,7 +2780,7 @@ function viewRep(){
   }).join("");
   var rk = 0, last = -1;
   /* 개인 월 목표 (판넬+스티커 합계) — 위험예지와 같은 방식으로 n/목표 표시 */
-  var PT = per==="prev" ? panelGoal(prevYm) : panelGoal(ym), pUseT = per!=="all", pmx = pUseT ? PT : max;
+  var PT = per==="prev" ? panelGoal(prevYm) : panelGoal(ym), pWin = per!=="all" && panelWinter(per==="prev"?prevYm:ym), pUseT = per!=="all" && !pWin, pmx = pUseT ? PT : max;
   var pAch = list.filter(function(x){ return x.p+x.s>=PT; }).length;
   var rows = list.map(function(x,i){
     var t = x.p+x.s; if(t!==last){rk=i+1; last=t;}
@@ -2791,21 +2793,22 @@ function viewRep(){
   }).join("");
   var rs = state.rs || "panel";
   var rTot = RISK.rows.reduce(function(a,r){return a+(inPer(r[0])?r[2]:0)},0);
-  var ptK = {}; PATROL.rows.forEach(function(r){ if(inPer(r[0])) ptK[r[0]+'|'+r[1]+'|'+r[2]+'|'+r[4]]=1; }); var ptTot = Object.keys(ptK).length;
+  var ptK = {}; PATROL.rows.forEach(function(r){ if(inPer(r[0])) ptK[ptKey(r)]=1; }); var ptTot = Object.keys(ptK).length;
   var sw = '<div class="srcsw" role="tablist" aria-label="취합 항목">'+
     '<button type="button" role="tab" class="src src-p" data-rs="panel" aria-selected="'+(rs==="panel")+'">'+
-      '<span class="src-k">PANEL</span><b>판넬 리텐션</b><span class="src-v num">'+(tp+ts)+'<small>건</small></span><span class="src-s">'+perLabel+' · '+(PS?'앱 서버 '+PS.at.slice(11,16):syncLbl(PANEL))+'</span></button>'+
+      '<span class="src-k">PANEL</span><b>판넬 리텐션</b><span class="src-v num">'+(tp+ts)+'<small>건</small></span><span class="src-s">'+(pWin?'❄️ 순찰로 대신':perLabel+' · '+(PS?'앱 서버 '+PS.at.slice(11,16):syncLbl(PANEL)))+'</span></button>'+
     '<button type="button" role="tab" class="src src-r" data-rs="risk" aria-selected="'+(rs==="risk")+'">'+
       '<span class="src-k">SAFETY</span><b>위험예지 활동</b><span class="src-v num">'+rTot+'<small>건</small></span><span class="src-s">'+perLabel+' · '+syncLbl(RISK)+'</span></button>'+
     '<button type="button" role="tab" class="src src-t" data-rs="patrol" aria-selected="'+(rs==="patrol")+'">'+
       '<span class="src-k">PATROL</span><b>순찰방문 현황</b><span class="src-v num">'+ptTot+'<small>회</small></span><span class="src-s">'+perLabel+' · 자료 '+(+PATROL.asof.slice(5,7))+'/'+(+PATROL.asof.slice(8))+'</span></button>'+
     '</div>';
-  var panelView = goLink("panel")+'<div class="sec"><div class="tiles3">'+
+  var winBox = pWin ? '<div class="sec"><div class="card pw-win"><div class="pw-ic" aria-hidden="true">❄️</div><div class="pw-t"><b>동절기(12~3월)엔 판넬 대신 <em>순찰방문</em>으로 대신해요</b><span>'+perLabel+'은 판넬 목표가 없고, 순찰 건수로 활동을 확인해요 · 순찰 '+ptTot+'회</span></div><button type="button" class="pw-go" data-rs="patrol">🚶 순찰방문 보기</button></div></div>' : '';
+  var panelView = winBox+goLink("panel")+'<div class="sec"><div class="tiles3">'+
       '<div class="card tile"><h3>'+perLabel+' 건수</h3><div class="v" style="color:var(--accent)">'+(tp+ts)+'<small>건</small></div><p class="tl-s">판넬 '+tp+' · 스티커 '+ts+'</p></div>'+
       '<div class="card tile"><h3>참여 인원</h3><div class="v">'+active+'<small>/'+roster.length+'명</small></div></div>'+
-      '<div class="card tile"><h3>목표 달성</h3><div class="v" style="color:var(--good)">'+(pUseT?pAch:'–')+'<small>'+(pUseT?'명':'')+'</small></div></div>'+
+      (pWin?'<div class="card tile"><h3>순찰방문</h3><div class="v" style="color:#ea6a0c">'+ptTot+'<small>회</small></div></div>':'<div class="card tile"><h3>목표 달성</h3><div class="v" style="color:var(--good)">'+(pUseT?pAch:'–')+'<small>'+(pUseT?'명':'')+'</small></div></div>')+
     '</div>'+
-    '<p class="note">'+(pUseT?'개인 월 목표 '+PT+'건(판넬+스티커 합계, 11~3월 10건 · 4~10월 20건) 기준 · ':'')+perLabel+' 합계 '+(tp+ts)+'건 · '+(+today.slice(5,7))+'/'+(+today.slice(8))+' 입력 '+td+'건 (마지막 입력일)</p></div>'+
+    '<p class="note">'+(pWin?'❄️ 동절기(12~3월)는 판넬 개인 목표 없음 — 순찰방문으로 대신 · ':pUseT?'개인 월 목표 '+PT+'건(판넬+스티커 합계 · 4~10월 20건 · 11월 10건 · 12~3월은 순찰로 대신) 기준 · ':'')+perLabel+' 합계 '+(tp+ts)+'건 · '+(+today.slice(5,7))+'/'+(+today.slice(8))+' 입력 '+td+'건 (마지막 입력일)</p></div>'+
     '<div class="sec"><h2>최근 14일 <span><i class="lg lp"></i>판넬 <i class="lg ls"></i>스티커</span></h2>'+
     '<div class="card trend">'+bars+'</div></div>'+
     '<div class="sec"><h2>근무자별 '+perLabel+' <span>많은 순</span></h2><div class="card">'+rows+'</div></div>';
@@ -4390,6 +4393,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-03c", date:"12/3", title:"nopush:❄️ 동절기 판넬 → 순찰방문으로 대신", tabs:["home"], items:["📋 12~3월은 판넬 취합 대신 순찰방문 건으로 대신해요 — 취합건 연동 → 판넬 탭 맨 위에 안내와 「순찰방문 보기」 버튼"]},
   {id:"2026-12-03b", date:"12/3", title:"12월 근무표 변경 반영", tabs:["duty"], items:["🗓️ 12/10 김유건 B · 김민수 10~11일 A · 김지원 11일 B · 이재식 12/4 휴가","표와 🗂️ 원본 사진 모두 12/3 최신본"]},
   {id:"2026-12-03a", date:"12/3", title:"고객체감 · 다발보 반영", tabs:["cs","alm"], items:["📞 고객체감 발송 396 · 응답 127 · 만족도 9.89 (10.01~12.03) — 새 응답 3건 모두 10점","🔁 다발보 11월 마감(11.30) · 🚶 순찰방문 12/1 반영"]},
   {id:"2026-12-02b", date:"12/2", title:"운전성향 11월 마감", tabs:["drv"], items:["🚗 15명 모두 「양호」로 11월 마감","평균 발생 적은 순 — 용승우 · 김유건 · 남현준 0.6건"]},
@@ -4703,6 +4707,8 @@ function csStat(name){
 /* 배지 — 기준값은 여기서 수정
    CERT: 자격증 취득자 {이름:"자격증명"} (알려주시면 추가) · 판넬 목표: 4~10월 20건, 11~3월 10건 (판넬+스티커 합계, 이번 달 기준) */
 var CERT = {};
+/* ❄️ 동절기(12~3월): 판넬 취합 대신 순찰방문 건으로 대신 — 12/3 지시 */
+function panelWinter(ym){ var m=+(ym||kstDate(0)).slice(5,7); return m===12||m<=3; }
 function panelGoal(ym){ var m=+(ym||kstDate(0)).slice(5,7); return (m>=11||m<=3) ? 10 : 20; }   /* 개인 월 목표: 11~3월 10건, 4~10월 20건 (판넬+스티커 합계) */
 function praiseTop(){ var c={}; CSR.forEach(function(r){ if(r[6]==="칭찬" && CS_MGR.indexOf(r[0])<0) c[r[0]]=(c[r[0]]||0)+1; });
   var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}); var cut = ks.length>=3 ? c[ks[2]] : 1; return {c:c, cut:Math.max(cut,2)}; }
