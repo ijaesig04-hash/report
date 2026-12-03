@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203105514">
+<meta name="bsr-ver" content="20261203135249">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1845,6 +1845,7 @@ html.bso-x .bso{display:none!important}
 .bdk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bdk div{background:#eef3ff;border-radius:12px;padding:9px 2px;text-align:center}.bdk b{display:block;font-size:19px;color:#0f2350}.bdk span{font-size:11.5px;color:#5d6879}
 .bdt{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}.bdt th{font-size:12px;color:#5d6879;font-weight:700;text-align:right;padding:5px 4px;border-bottom:1px solid #dde3ee}.bdt th:first-child,.bdt td:first-child{text-align:left}.bdt td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:nowrap}.bdt td.w{white-space:normal;word-break:keep-all}.bdt small{color:#5d6879;font-size:11.5px}.bdt .ok{color:#047857;font-weight:800}.bdt .ng,.bdk .ng{color:#dc2626}
 .bdh{margin:0 0 4px;font-size:15px}.bdcm{border-top:1px solid #eef1f6;padding:8px 0;font-size:13.5px;word-break:keep-all}.bdcm:first-of-type{border-top:0}.bdcm small{display:block;color:#5d6879;font-size:12px}
+.dg.mg{background:#f8fafc;border:1.5px dashed #cbd5e1}.dg.mg .dg-h b{color:#475569}.dg.mg .dp{background:#fff;border-color:#e2e8f0}.dg.mg .dp b{color:#334155}
 .xs-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.xs-h b{font-size:16px}
 .xs-h button{border:0;background:#eef2f8;border-radius:10px;padding:7px 11px;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer;margin-left:4px;color:#14213a}
 .xs-n{border-top:1px solid #e3e9f3;padding:10px 0}.xs-n div{display:flex;gap:8px;align-items:baseline}.xs-n span{color:#1f4fd8;font-weight:800;font-size:12px}
@@ -4118,7 +4119,7 @@ function dutyReview(m){
   var months = Object.keys(DUTY.months).sort(), rows = DUTY.months[m], pm = months[months.indexOf(m)-1];
   var y=+m.slice(0,4), mo=+m.slice(5), nd=new Date(y,mo,0).getDate();
   var field = rows.filter(function(r){return r[0]!=="CS파트장"}), leads = rows.length-field.length;
-  var cap = DUTY.cars.length*DUTY.perCar + DUTY.leads, now = rows.length;
+  var cap = DUTY.cars.length*DUTY.perCar, now = field.length;   /* 근무 인원 = 차량 근무자만 (파트장은 관리자라 제외) */
   var short = DUTY.cars.map(function(c){ var n=field.filter(function(r){return r[0]===c}).length; return {c:c,n:n}; }).filter(function(x){return x.n<DUTY.perCar});
   var vac = cap-now;
   var names = rows.map(function(r){return r[1]}), prevN = pm ? DUTY.months[pm].map(function(r){return r[1]}) : null;
@@ -4289,15 +4290,17 @@ function viewDuty(){
   var strip = ''; for(var d=1; d<=nd; d++){ var w=new Date(y,mo-1,d).getDay(), isT=(m===tm && d===+today.slice(8));
     strip += '<button type="button" class="dday'+(d===day?' on':'')+(w===0?' sun':w===6?' sat':'')+(isT?' today':'')+'" data-dd="'+d+'"><small>'+wk[w]+'</small><b class="num">'+d+'</b></button>'; }
   /* 선택한 날 */
-  var grp = {A:[],B:[],AJ:[],U:[],off:[]};
+  var grp = {A:[],B:[],AJ:[],U:[],off:[],mg:[]};
   P.forEach(function(p){ var c=p.d[day-1]; if(!c) return; var item={n:p.n,car:p.car,c:c.c,x:c.x,o:ojtOn(p.n,m+'-'+('0'+day).slice(-2))};
+    if(p.car==="CS파트장"){ grp.mg.push(item); return; }   /* 파트장 = 관리자 — 근무 인원에서 빼고 따로 표시 (12/3) */
     if(c.c==="A") grp.A.push(item); else if(c.c==="B") grp.B.push(item); else if(c.c==="AJ") grp.AJ.push(item); else if(c.c==="U") grp.U.push(item); else grp.off.push(item); });
   var chip = function(it,showCode){ return '<span class="dp'+(it.x?' chg':'')+'"><b>'+it.n+'</b>'+(it.o?'<i class="ojtb">OJT</i>':'')+'<small>'+it.car.replace("CS파트장","파트장")+(it.o?' · '+it.o.with+' 동승':'')+(showCode&&it.c!=='D'?' · '+(DC[it.c]?DC[it.c][0]:it.c):'')+'</small></span>'; };
   var block = function(cls,title,sub,list,showCode){ return list.length? '<div class="dg '+cls+'"><div class="dg-h"><b>'+title+'</b><span>'+sub+'</span><em class="num">'+list.length+'명</em></div><div class="dg-l">'+list.map(function(it){return chip(it,showCode)}).join("")+'</div></div>' : ''; };
   var dw = wk[new Date(y,mo-1,day).getDay()];
   var dayCard = '<div class="card dcard"><div class="dc-t"><b>'+mo+'월 '+day+'일 ('+dw+')</b>'+(m===tm&&day===+today.slice(8)?'<span class="dtag">오늘</span>':'')+'</div>'+
     '<div class="dcnt"><span class="ca">☀️ 주간 <b class="num">'+(grp.A.length+grp.AJ.length+grp.U.length)+'</b></span><span class="cb">🌙 야간 <b class="num">'+grp.B.length+'</b></span><span class="co">🏠 휴무 <b class="num">'+grp.off.length+'</b></span></div>'+
-    block("A","주간 근무","07:00~18:00",grp.A)+block("B","야간 근무","18:00~07:00",grp.B)+block("AJ","조석회","07:00~19:00",grp.AJ)+block("U","유동","09:00~18:00",grp.U)+block("off","쉬는 사람","휴무·휴가·교육",grp.off,true)+'</div>';
+    block("A","주간 근무","07:00~18:00",grp.A)+block("B","야간 근무","18:00~07:00",grp.B)+block("AJ","조석회","07:00~19:00",grp.AJ)+block("U","유동","09:00~18:00",grp.U)+block("off","쉬는 사람","휴무·휴가·교육",grp.off,true)+
+    (grp.mg.length?'<div class="dg mg"><div class="dg-h"><b>🛡️ 관리자</b><span>파트장 · 근무 인원 아님</span></div><div class="dg-l">'+grp.mg.map(function(it){ var st = it.c==="A"?"출근 07~18":it.c==="AJ"?"출근 07~19":it.c==="U"?"출근 09~18":it.c==="B"?"야간":(DC[it.c]?DC[it.c][0]:it.c); return '<span class="dp'+(it.x?' chg':'')+'"><b>'+it.n+'</b><small>파트장 · '+st+'</small></span>'; }).join("")+'</div></div>':'')+'</div>';
   /* 월 근무표 */
   var head = '<tr><th class="dn">이름</th>'; for(var d2=1; d2<=nd; d2++){ var w2=new Date(y,mo-1,d2).getDay(); head += '<th class="'+(w2===0?'sun':w2===6?'sat':'')+(d2===day?' cur':'')+'"><b>'+d2+'</b><small>'+wk[w2]+'</small></th>'; } head += '<th class="dsum">주</th><th class="dsum">야</th><th class="dsum">휴</th></tr>';
   var lastCar = "";

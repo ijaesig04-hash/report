@@ -53,7 +53,7 @@ if m_new and rel == "index.html":
 if old and "var NEWS" in new:
     changed = [k for k, v in data_keys(new).items() if v != data_keys(old)[k]]
     duty_new, duty_old = block(new, "var DUTY =", "var DUTY_IMG"), block(old, "var DUTY =", "var DUTY_IMG")
-    months = lambda d: d[d.find("months:"):]
+    months = lambda d: (lambda x: x[:x.find("/*DUTY_END*/")] if "/*DUTY_END*/" in x else x)(d[d.find("months:"):])   # 근무표 자료만 비교 (아래 화면 코드 수정은 제외)
     if months(duty_new) != months(duty_old):
         changed.append("근무표")
     top = re.search(r'var NEWS = \[\s*\{id:"([^"]+)"', new)
