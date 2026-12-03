@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203105121">
+<meta name="bsr-ver" content="20261203105514">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4545,6 +4545,7 @@ function nseenAdd(ids){ var ch=false; ids.forEach(function(i){ if(i && NSEEN.ind
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") pushClear(); });
 /* 탭마다 그 탭의 최근 소식(3일 이내)을 먼저 보여 줌 — 확인하면 전체 최신 소식으로 */
 function newsBanner(){
+  if(state.tab!=="home") return "";   /* 업데이트 알림창은 브리핑 화면에만 (12/3) — 탭의 N 표시는 그대로 */
   var t = state.tab, n = NEWS[0], key = "bsr_news", tn = (t && t!=="home") ? newsFor(t) : null;
   if(tn && tn!==n && newsFresh(tn) && newsSeen("bsr_nwt_"+t)!==tn.id){ n = tn; key = "bsr_nwt_"+t; }
   if(!n || newsSeen(key)===n.id) return "";
