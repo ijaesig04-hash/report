@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261203104520">
+<meta name="bsr-ver" content="20261203104850">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2802,7 +2802,7 @@ function viewRep(){
     '<button type="button" role="tab" class="src src-t" data-rs="patrol" aria-selected="'+(rs==="patrol")+'">'+
       '<span class="src-k">PATROL</span><b>순찰방문 현황</b><span class="src-v num">'+ptTot+'<small>회</small></span><span class="src-s">'+perLabel+' · 자료 '+(+PATROL.asof.slice(5,7))+'/'+(+PATROL.asof.slice(8))+'</span></button>'+
     '</div>';
-  var winBox = pWin ? '<div class="sec"><div class="card pw-win"><div class="pw-ic" aria-hidden="true">❄️</div><div class="pw-t"><b>동절기(12~3월)엔 판넬 대신 <em>순찰방문</em>으로 대신해요</b><span>'+perLabel+'은 판넬 목표가 없고, 순찰 건수로 활동을 확인해요 · 순찰 '+ptTot+'회</span></div><button type="button" class="pw-go" data-rs="patrol">🚶 순찰방문 보기</button></div></div>' : '';
+  var winBox = pWin ? '<div class="sec"><div class="card pw-win"><div class="pw-ic" aria-hidden="true">❄️</div><div class="pw-t"><b>동절기(12~3월)엔 판넬 대신 <em>순찰방문</em>으로 대신해요</b><span>'+perLabel+'은 판넬 목표가 없고, 순찰 건수로 활동을 확인해요</span></div><button type="button" class="pw-go" data-rs="patrol">🚶 순찰방문 보기</button></div></div>' : '';
   var panelView = winBox+goLink("panel")+'<div class="sec"><div class="tiles3">'+
       '<div class="card tile"><h3>'+perLabel+' 건수</h3><div class="v" style="color:var(--accent)">'+(tp+ts)+'<small>건</small></div><p class="tl-s">판넬 '+tp+' · 스티커 '+ts+'</p></div>'+
       '<div class="card tile"><h3>참여 인원</h3><div class="v">'+active+'<small>/'+roster.length+'명</small></div></div>'+
