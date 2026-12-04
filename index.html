@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261204114535">
+<meta name="bsr-ver" content="20261204150746">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2559,6 +2559,7 @@ function riskSection(per, ym, prevYm, perLabel){
 }
 /* 순찰 1회 = 같은 계약번호는 한 달에 1건 (그 달 처음 순찰한 사람에게 카운트) — 12/3 기준. 계약번호(r[7])가 없는 11월 자료는 차량+계약처로 대신 */
 function ptKey(r){ return r[0].slice(0,7)+'|'+(r[7]||(r[1]+'|'+r[2])); }
+var PATROL_GOAL = 30;   /* 순찰방문 개인 월 목표 */
 function patrolSection(per, ym, prevYm, perLabel){
   var inPer = function(d){ return per==="month" ? d.slice(0,7)===ym : per==="prev" ? d.slice(0,7)===prevYm : true; };
   var rows = PATROL.rows.filter(function(r){ return inPer(r[0]); });
@@ -2569,13 +2570,14 @@ function patrolSection(per, ym, prevYm, perLabel){
   var list = Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){ return b.v-a.v || b.m-a.m || a.name.localeCompare(b.name,"ko"); });
   var act = list.filter(function(x){return x.v>0}).length, max = Math.max.apply(null, list.map(function(x){return x.v}).concat([1]));
   var fails = rows.filter(function(r){return r[6]});
+  var GT = per==="all" ? 0 : PATROL_GOAL, gmx = GT || max, ach = GT ? list.filter(function(x){return x.v>=GT}).length : 0;   /* 🎯 개인 월 목표 30회 (12/4) */
   var rk=0, last=-1;
   var rl = list.map(function(x,i){ if(x.v!==last){rk=i+1; last=x.v;}
     var op = x.v && state.ptn===x.name;
     var det = op ? '<div class="pt-det">'+vl.filter(function(v){return v.cs===x.name}).sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1}).map(function(v){
         return '<div class="pt-dr"><span class="num">'+(+v.d.slice(5,7))+'/'+(+v.d.slice(8))+' '+v.t+'</span><b>'+v.site+'</b><small>'+v.car+'호 · '+v.ind+' · 문자 '+v.m+'건'+(v.f?' · <em>실패 '+v.f+'</em>':'')+'</small></div>'; }).join('')+'</div>' : '';
-    return '<div class="rk'+(x.v?' pt-rk':'')+(op?' on':'')+'"'+(x.v?' data-ptn="'+x.name+'" role="button"':'')+'><span class="n">'+(x.v?rbs(rk):'')+'</span><span class="t">'+x.name+(x.v?' <i class="pt-ar">'+(op?'▲':'▼')+'</i>':'')+'</span>'+(x.v?'<b class="r plain">'+x.v+'회</b>':'<span class="pl bad">0회</span>')+
-      '<div class="bl"><i class="ac" style="width:'+(x.v/max*100)+'%;background:#ea6a0c"></i></div><span class="s num">문자 '+x.m+'건'+(x.v&&!op?' · 눌러서 상세':'')+'</span>'+det+'</div>'; }).join("");
+    return '<div class="rk'+(x.v?' pt-rk':'')+(op?' on':'')+'"'+(x.v?' data-ptn="'+x.name+'" role="button"':'')+'><span class="n">'+(x.v?rbs(rk):'')+'</span><span class="t">'+x.name+(x.v?' <i class="pt-ar">'+(op?'▲':'▼')+'</i>':'')+'</span>'+(x.v?'<b class="r '+(!GT?'plain':x.v>=GT?'good':x.v>=GT/2?'warn':'bad')+'">'+x.v+(GT?'<small class="num" style="color:var(--muted);font-weight:500">/'+GT+'</small>':'회')+'</b>':'<span class="pl bad">0'+(GT?'/'+GT:'회')+'</span>')+
+      '<div class="bl"><i class="ac" style="width:'+Math.min(100,x.v/gmx*100)+'%;background:#ea6a0c"></i></div><span class="s num">'+(GT?(x.v>=GT?'목표 달성 · ':'목표까지 '+(GT-x.v)+'회 · '):'')+'문자 '+x.m+'건'+(x.v&&!op?' · 눌러서 상세':'')+'</span>'+det+'</div>'; }).join("");
   /* 최근 14일 (자료 기준일까지) */
   var end = PATROL.asof, days = []; for(var i=13;i>=0;i--) days.push(addDays(end,-i));
   var dm = {}; PATROL.rows.forEach(function(r){}); vl.forEach(function(x){ dm[x.d]=(dm[x.d]||0)+1; });
@@ -2591,9 +2593,9 @@ function patrolSection(per, ym, prevYm, perLabel){
   if(!rows.length) return '<div class="sec"><div class="card"><p class="note" style="margin:0">'+perLabel+' 순찰방문 자료가 아직 없어요. 엑셀 캡처를 보내 주시면 반영할게요.</p></div></div>';
   return '<div class="sec"><div class="tiles3">'+
       '<div class="card tile"><h3>순찰 방문</h3><div class="v" style="color:#ea6a0c">'+vl.length+'<small>회</small></div></div>'+
-      '<div class="card tile"><h3>안내 문자</h3><div class="v">'+rows.length+'<small>건</small></div></div>'+
+      (GT?'<div class="card tile"><h3>목표 달성</h3><div class="v" style="color:var(--good)">'+ach+'<small>명</small></div></div>':'<div class="card tile"><h3>안내 문자</h3><div class="v">'+rows.length+'<small>건</small></div></div>')+
       '<div class="card tile"><h3>참여 인원</h3><div class="v">'+act+'<small>/'+roster.length+'명</small></div></div>'+
-    '</div><p class="note">'+perLabel+' 기준 · 자료 '+PATROL.period+' · 방문 1회 = 같은 고객처에 같은 시각 보낸 문자 묶음'+(fails.length?' · 전송 실패 '+fails.length+'건':'')+'</p></div>'+
+    '</div><p class="note">'+(GT?'개인 월 목표 '+GT+'회 · ':'')+perLabel+' 기준 · 자료 '+PATROL.period+' · 순찰 1회 = 같은 계약번호 한 달 1회 · 문자 '+rows.length+'건'+(fails.length?' · 전송 실패 '+fails.length+'건':'')+'</p></div>'+
     '<div class="sec"><h2>최근 14일 <span>순찰 방문 횟수</span></h2><div class="card trend">'+bars+'</div></div>'+
     '<div class="sec"><h2>근무자별 '+perLabel+' <span>이름을 누르면 건별 상세</span></h2><div class="card">'+rl+'</div></div>'+
     (fails.length?'<div class="sec"><h2>문자 전송 실패 <span>고객 연락처 확인 필요</span></h2><div class="card">'+fl+'</div></div>':'');
