@@ -685,10 +685,11 @@ function kbSearch(kb, terms, sys, limit) {
   return res;
 }
 
-const DIAG_PLAN = ['너는 에스원(세콤) 기기 자료 검색 도우미다. 현장 근무자의 질문(사진·글)을 보고 자료 검색어를 뽑는다.',
-  '사진에 모델명·라벨·표시등·화면 글자가 보이면 그대로 읽어 검색어에 넣는다. 말로 한 질문은 오타·발음 표기를 바로잡는다 (예: 듀얼알→듀얼R, 삼육오→365).',
+const DIAG_PLAN = ['너는 에스원(세콤) 기기 자료 검색 도우미다. 현장 근무자의 질문(사진·글)을 보고 무엇을 묻는지 알아내고 자료 검색어를 뽑는다.',
+  '근무자 질문은 짧고 두서없고 현장 말투·줄임말·오타·음성 받아쓰기 오류가 많다. 글자 그대로가 아니라 "현장에서 실제로 무슨 상황이고 무엇을 알고 싶은지"를 추론한다. 예) "경계 안걸림"→경계(세트) 설정 불가, "삑삑거림·삐소리"→경보음/고장 경고음, "빨간불 깜빡"→LED 상태 표시(이상), "문 열면 울림"→출입감지 경보, "카드 안먹음"→카드리더 인식 불량, "화면 안나옴"→영상 미표시/NVR 영상 손실, "통신 안됨·끊김"→통신 장애, "배터리 갈아도"→예비전원(배터리) 저전압, "듀얼알·듀얼아르"→듀얼R, "삼육오"→365, "링크프로"→세콤링크Pro.',
+  '사진에 모델명·라벨·표시등·화면 글자가 보이면 그대로 읽어 검색어에 넣는다. 같은 뜻의 다른 말(동의어·공식 용어·신호코드)도 검색어에 함께 넣는다.',
   'sys는 다음 중 하나: 세콤듀얼R, 세콤듀얼, 세콤365, 세콤365R, 세콤마스터, 세콤스마트, 세콤아트, 세콤V, SBMS, 세콤링크, 세콤링크Pro, 영상기기, SVMS, 리더기, 세콤매니저, 액세스매니저, S-1 ACCESS, 모두앱, 모름',
-  'JSON만: {"sys":"","dev":"기기·모델(모르면 빈칸)","kind":"장애|사용법|결선사양|고객안내|기타","kw":["검색어 4~10개: 모델코드, 신호코드(BB·CM 등), 증상, 메뉴·기능 이름, 부품"],"q":"질문을 한 줄로 정리"}'].join('\n');
+  'JSON만: {"sys":"","dev":"기기·모델(모르면 빈칸)","kind":"장애|사용법|결선사양|고객안내|기타","kw":["검색어 6~12개: 모델코드, 신호코드(BB·CM 등), 증상의 공식 용어와 현장 말, 메뉴·기능 이름, 부품"],"q":"추론한 실제 질문을 공식 용어로 한 줄 정리"}'].join('\n');
 const DIAG_SYS = [
   '너는 에스원(세콤) 북서울지사 현장 근무자(출동·기술)를 돕는 20년 경력 기술 선배다. 근무자가 현장에서 기술적으로 막혔을 때, 기기 사용·설정 방법이 궁금할 때, 장애 내용을 물을 때 짧고 정확하게 답한다.',
   '[참고 자료]와 [핵심 메모]는 에스원 공식 매뉴얼·장애사례 발췌다. 이것을 1순위 근거로 쓰고, 자료의 수치·메뉴 이름·버튼·코드·IP·포트는 그대로 옮긴다. 같은 내용이 여러 판이면 최신판을 따른다.',
@@ -699,7 +700,10 @@ const DIAG_SYS = [
   '반드시 JSON만 출력: {"type":"장애|사용법|결선사양|고객안내|기타","title":"핵심 결론 한 줄(30자 안팎)","device":"기기 이름(추정이면 \'추정\' 표시)","seen":"사진에서 본 근거 한두 줄(사진 없으면 빈칸)","symptom":"증상·질문 요약",',
   '"causes":[{"c":"원인","p":"높음|보통|낮음"}] (최대 3개),"steps":["현장 조치 1", ...] (3~7개, 짧은 명령형),"answer":"설명형 답 (줄바꿈 \\n, 5~12줄)",',
   '"call":"기술팀·A/S 요청 조건 (없으면 빈칸)","safety":"안전 주의 한 줄 (없으면 빈칸)","say":"고객에게 할 안내 멘트 한두 문장 (필요할 때만)","more":"추가로 확인·촬영할 것 (없으면 빈칸)","refs":["근거로 쓴 자료 제목 (참고 자료의 《》 안 제목 그대로, 최대 3개)"],"conf":0~100}',
-  '모든 문장은 한국어, 존댓말 없이 간결하게 (say만 존댓말).'
+  '모든 문장은 한국어, 존댓말 없이 간결하게 (say만 존댓말).',
+  '[찰떡 이해] 질문이 짧거나 엉성해도 되묻지 말고, 현장 상황을 추론해 가장 가능성 높은 뜻으로 답한다. 추론한 뜻을 "understood"에 한 줄로 쓴다(예: "세콤스마트 경계 설정이 안 되는 상황으로 이해"). 다른 뜻일 가능성이 크면 more에 한 줄로 확인할 것을 쓴다.',
+  '[근거 구분 — 매우 중요] 원인·조치·답변의 기준은 반드시 [참고 자료](매뉴얼·공식 장애사례)다. [직원 해결 사례]는 매뉴얼에 없지만 북서울 직원이 현장에서 실제로 해결한 기록이다. 이 사례는 steps·answer에 섞지 말고 "field"에만 따로 쓴다. 매뉴얼 내용과 어긋나는 직원 사례는 쓰지 않는다. 질문과 상황이 맞는 사례만 쓰고, 맞는 게 없으면 빈 배열.',
+  '추가 출력 칸: "understood":"이렇게 이해함 한 줄", "field":[{"no":"직원 해결 사례 번호 그대로","t":"그 사례에서 쓸 만한 조치 한두 문장"}] (최대 3개)'
 ].join('\n');
 function diagSh() { const sh = evSh('현장진단', DIAG_HEAD); try { if (!sh.getRange(1, 11).getValue()) sh.getRange(1, 11).setValue('질문'); } catch (e) {} return sh; }
 function diag(d) {
@@ -729,18 +733,20 @@ function diag(d) {
       ctx = hits.filter(function (h) { used += h.x.length; return used < 13000; }).map(function (h) { if (titles.indexOf(h.t) < 0) titles.push(h.t); return '《' + h.t + '》\n' + h.x; }).join('\n\n---\n\n');
     }
   } catch (e) {}
-  /* 지사에 쌓인 비슷한 사례(도움 됐던 것) */
-  let ref = '';
-  try { const rs = diagRows(60).filter(function (r) { return r.fix || r.ok === '도움'; }).slice(0, 6);
-    if (rs.length) ref = '\n\n[북서울 지사 과거 사례 — 참고만]\n' + rs.map(function (r) { return '- ' + r.dev + ' / ' + r.sym + ' → ' + (r.fix || r.cause); }).join('\n'); } catch (e) {}
+  /* 👷 직원 해결 사례 — 기록이 쌓일수록 답에 반영 (매뉴얼과 구분) */
+  let ref = '', fieldNos = [];
+  try { const fc = fieldCases(q + ' ' + (plan.q || '') + ' ' + (plan.dev || '') + ' ' + (plan.kw || []).join(' '), sys, 5);
+    fieldNos = fc.map(function (r) { return r.no; });
+    if (fc.length) ref = '\n\n[직원 해결 사례 — 매뉴얼에 없음 · 북서울 직원이 현장에서 실제로 해결한 기록]\n' + fc.map(function (r) { return '- 사례 ' + r.no + ' (' + (r.dev || '기기') + ') 증상: ' + r.sym + ' / 실제 해결: ' + r.fix + (r.ok === '도움' ? ' (답변 도움 확인)' : ''); }).join('\n'); } catch (e) {}
   const kindU = kind || (plan.kind && plan.kind !== '기타' ? plan.kind : '');
   const txt = (kindU ? '질문 종류: ' + kindU + '\n' : '') + (sys ? '시스템: ' + sys + '\n' : '') + (plan.dev ? '추정 기기: ' + plan.dev + '\n' : '') +
-    '근무자 질문: ' + (q || '(사진만 보냄 — 사진을 보고 판단)') + (prev ? '\n\n[이전 대화 — 이어서 묻는 중]\n' + prev : '') +
+    '근무자 질문: ' + (q || '(사진만 보냄 — 사진을 보고 판단)') + (plan.q ? '\n(검색 단계에서 추론한 뜻: ' + plan.q + ')' : '') + (prev ? '\n\n[이전 대화 — 이어서 묻는 중]\n' + prev : '') +
     '\n\n[참고 자료 — 에스원 매뉴얼·장애사례 발췌]\n' + (ctx || '(관련 자료를 못 찾음)') + ref + '\n\nJSON으로 답해.';
   let j;
   try { j = (d._eng === 'claude' ? claude : geminiCall)(DIAG_SYS + (memo ? '\n\n[핵심 메모]\n' + memo : ''), [{ role: 'user', parts: imgParts.concat([{ text: txt }]) }], 2600, false); }
   catch (err) { return { ok: false, err: String(err).slice(0, 200) }; }
   j.refs = (j.refs || []).filter(function (t) { return titles.indexOf(t) >= 0; });
+  j.field = (j.field || []).filter(function (f) { return f && f.t && fieldNos.indexOf(String(f.no)) >= 0; }).slice(0, 3);   // 실제 기록에 있는 사례만
   if (!j.refs.length && titles.length && Number(j.conf) > 60) j.refs = titles.slice(0, 2);
   const no = 'D' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'MMddHHmmss') + Math.floor(Math.random() * 90 + 10);
   if (!d._cmp) try { diagSh().appendRow([new Date(), name, String(j.device || sys || '').slice(0, 60), String((imgs.length ? '📷 ' : '') + (j.symptom || q)).slice(0, 120),
@@ -758,11 +764,29 @@ function diagFb(d) {
   }
   return { ok: false };
 }
+/* 실제 해결 방법이 남은 기록 중 질문과 맞는 것 (전체 기록에서 단어 겹침 + 같은 시스템 가중) */
+function fieldCases(text, sys, limit) {
+  const sh = diagSh(), n = sh.getLastRow(); if (n < 2) return [];
+  const cnt = Math.min(3000, n - 1), rows = sh.getRange(n - cnt + 1, 1, cnt, DIAG_HEAD.length).getValues();
+  const words = {}; String(text || '').toLowerCase().split(/[\s,.?!·/()\[\]"'~\-]+/).forEach(function (w) { w = w.replace(/(은|는|이|가|을|를|에|에서|으로|로|의|도|만|요|해요|돼요|안돼요|안됨|됨)$/, ''); if (w.length >= 2) words[w] = 1; });
+  const W = Object.keys(words); if (!W.length) return [];
+  const sk = (KB_SYS[sys] || (sys ? [kbNorm(sys)] : []));
+  const out = [];
+  rows.forEach(function (r) {
+    const fix = String(r[8] || '').trim(); if (fix.length < 4) return;
+    if (String(r[7]) === '아님' && fix.length < 8) return;
+    const hay = kbNorm([r[2], r[3], r[4], r[10], fix].join(' '));
+    let sc = 0; W.forEach(function (w) { if (hay.indexOf(kbNorm(w)) >= 0) sc += w.length >= 3 ? 2 : 1; });
+    if (sk.some(function (q) { return kbNorm(r[2]).indexOf(q) >= 0; })) sc += 2;
+    if (sc >= 3) out.push({ sc: sc, no: String(r[9]), dev: String(r[2] || ''), sym: String(r[3] || '').slice(0, 120), fix: fix.slice(0, 200), ok: String(r[7] || '') });
+  });
+  return out.sort(function (a, b) { return b.sc - a.sc; }).slice(0, limit);
+}
 function diagRows(limit) {
   const sh = diagSh(), n = sh.getLastRow(); if (n < 2) return [];
   const cnt = Math.min(limit, n - 1);
   return sh.getRange(n - cnt + 1, 1, cnt, DIAG_HEAD.length).getValues().reverse().map(function (r) {
-    return { t: new Date(r[0]).getTime(), dev: r[2], sym: r[3], cause: r[4], step: r[5], conf: r[6], ok: r[7], fix: r[8] };   // 11/24: 공개 사례에는 이름을 빼고 보냄
+    return { t: new Date(r[0]).getTime(), dev: r[2], sym: r[3], cause: r[4], step: r[5], conf: r[6], ok: r[7], fix: r[8], no: String(r[9] || '') };   // 11/24: 공개 사례에는 이름을 빼고 보냄
   });
 }
 /* 🔒 누가 어떤 질문을 했는지 — 파트장만 (ADMIN_PIN). 접속 현황 화면에서 이재식만 부름 */

@@ -116,8 +116,12 @@ textarea.rec{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,0,43,.1)}
 .fb button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-weight:800}
 .fb button.on{border-color:var(--blue);background:#e8efff;color:var(--blue)}
 .fb button.no.on{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.und{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:#eef2ff;color:#3730a3;font-size:13.5px;line-height:1.5;word-break:keep-all}.und b{margin-right:4px}
+.card.fld{border:2px solid #fdba74;background:linear-gradient(180deg,#fff7ed,#fff)}.card.fld h2{flex-wrap:wrap}.card.fld h2 small{flex-basis:100%;margin:2px 0 0;font-weight:600;color:#c2410c}
+.fld .fi{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-top:1px dashed #fed7aa;font-size:14px;line-height:1.55;word-break:keep-all}.fld .fi:first-of-type{border-top:0}.fld .fi small{flex:none;color:#9a3412;font-size:11px;margin-top:3px}
+.fld .fn{margin:6px 0 0;font-size:12px;color:#9a3412}.fxr{display:block;margin-top:4px;font-size:11.5px;color:#4338ca;font-weight:700}
 .card.fbc{border:2px solid #fcd34d;background:linear-gradient(180deg,#fffbeb,#fff)}
-.card.fbc h2 small{font-weight:600;color:#92400e}
+.card.fbc h2{flex-wrap:wrap}.card.fbc h2 small{flex-basis:100%;margin:2px 0 0;font-weight:600;color:#92400e}
 .fbm{font-size:13px;color:#065f46;background:#ecfdf5;border-radius:10px;padding:8px 10px;margin-top:8px}
 .cf{display:flex;gap:6px;margin:0 0 10px}.cf button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}.cf button[aria-pressed=true]{background:#0f2350;border-color:#0f2350;color:#fff}
 .fix{display:flex;gap:6px;margin-top:8px}
@@ -406,8 +410,9 @@ function resHtml(j, n){
   var conf=Math.max(0,Math.min(100,+j.conf||0)), ty=j.type||"";
   var h='<div class="card"><div class="rh"><span class="ic">'+(TYI[ty]||"🔧")+'</span><div class="tb">'+(ty?'<span class="ty">'+esc(ty==="결선사양"?"결선 · 사양":ty==="고객안내"?"고객 안내":ty)+'</span>':'')+
     '<b>'+esc(j.title||j.device||'답변')+'</b>'+(j.device?'<small>🔧 '+esc(j.device)+'</small>':'')+'</div></div>'+
+    (j.understood?'<div class="und">🧠 <b>이렇게 이해했어요</b> '+esc(j.understood)+'</div>':'')+
     '<div class="conf">확신도<i><em style="width:'+conf+'%"></em></i>'+conf+'%</div>'+
-    ((j.refs||[]).length?'<div class="refs">📚 근거<span>'+j.refs.map(esc).join('</span><span>')+'</span></div>':'<div class="refs no">📚<span>'+(j.kb?'자료에서 딱 맞는 내용을 못 찾아 일반 지식으로 답했어요':'자료 연결 전 · 일반 지식으로 답했어요')+'</span></div>')+
+    ((j.refs||[]).length?'<div class="refs">📚 매뉴얼 근거<span>'+j.refs.map(esc).join('</span><span>')+'</span></div>':'<div class="refs no">📚<span>'+(j.kb?'자료에서 딱 맞는 내용을 못 찾아 일반 지식으로 답했어요':'자료 연결 전 · 일반 지식으로 답했어요')+'</span></div>')+
     (j.seen?'<div class="seen">👀 '+esc(j.seen)+'</div>':'')+
     '<div class="act"><button type="button" data-read="'+n+'">🔊 읽어 주기</button><button type="button" data-copy="'+n+'">📋 복사</button></div></div>';
   if((j.causes||[]).length) h+='<div class="card"><h2>🔍 예상 원인</h2>'+j.causes.map(function(c){ return '<div class="cz"><span class="pb '+pcls(c.p)+'">'+esc(c.p||'')+'</span><span>'+esc(c.c)+'</span></div>'; }).join("")+'</div>';
@@ -418,10 +423,11 @@ function resHtml(j, n){
     (j.call?'<div class="box call"><i>📞</i><span><b>기술팀 · A/S 요청</b><br>'+esc(j.call)+'</span></div>':'')+
     (j.safety?'<div class="box safe"><i>⚠️</i><span>'+esc(j.safety)+'</span></div>':'')+
     (j.more?'<div class="box more"><i>📷</i><span>더 정확히 보려면: '+esc(j.more)+'</span></div>':'')+'</div>';
+  if((j.field||[]).length) h+='<div class="card fld"><h2>👷 직원 해결 사례 <small>매뉴얼에는 없음 · 북서울 직원이 실제로 해결</small></h2>'+j.field.map(function(f){ return '<div class="fi"><span>'+esc(f.t)+'</span><small>사례 '+esc(f.no)+'</small></div>'; }).join("")+'<p class="fn">매뉴얼 조치로 안 될 때 참고하세요 · 현장 기록이라 기기 상태에 따라 다를 수 있어요</p></div>';
   if(j.say) h+='<div class="card"><h2>💬 고객 안내 멘트</h2><div class="say"><span class="sel">'+esc(j.say)+'</span><div class="b"><button type="button" data-cps="'+n+'">복사하기</button><button type="button" data-says="'+n+'">🔊 들어 보기</button></div></div></div>';
   h+='<div class="card fbc"><h2>🙋 이 답, 도움이 됐나요? <small>한 번만 눌러 주세요 · AI가 더 정확해져요</small></h2><div class="fb"><button type="button" data-fb="도움" data-n="'+n+'">👍 도움됐어요</button><button type="button" class="no" data-fb="아님" data-n="'+n+'">👎 달랐어요</button></div>'+
     '<div class="fbm" data-fbm="'+n+'" hidden></div>'+
-    '<div class="fix"><input data-fx="'+n+'" placeholder="실제로 해결한 방법 (✅ 해결 사례집에 올라가요)"><button type="button" data-fxs="'+n+'">저장</button></div></div>';
+    '<div class="fix"><input data-fx="'+n+'" placeholder="실제로 해결한 방법 → 다음 AI 답변에 반영"><button type="button" data-fxs="'+n+'">저장</button></div></div>';
   return h;
 }
 function drawThread(){
@@ -466,7 +472,7 @@ function loadCases(){
     var R0=j.rows||[], okN=R0.filter(function(r){return r.ok==="도움"}).length, noN=R0.filter(function(r){return r.ok==="아님"}).length, fxN=R0.filter(function(r){return r.fix}).length;
     $("ck").innerHTML='<div><b>'+R0.length+'</b><span>질문 · 진단</span></div><div><b>'+(okN+noN?Math.round(okN/(okN+noN)*100)+'%':'-')+'</b><span>도움됐어요 ('+okN+'/'+(okN+noN)+')</span></div><div><b>'+fxN+'</b><span>해결 사례</span></div>';
     var R = CF==="fix" ? R0.filter(function(r){return r.fix}) : R0;
-    $("clist").innerHTML = R.length ? R.map(function(r){ var d=new Date(r.t); return '<div class="case"><b>🔧 '+esc(r.dev||'기기')+'</b><small>'+(d.getMonth()+1)+'/'+d.getDate()+' · '+'북서울 직원'+(r.ok?' · '+(r.ok==="도움"?'👍':'👎'):'')+'</small><p>'+esc(r.sym||'')+(r.cause?' → '+esc(r.cause):'')+'</p>'+(r.fix?'<span class="fx">✅ 실제 해결: '+esc(r.fix)+'</span>':'')+'</div>'; }).join("") : (CF==="fix"?'<div class="empty">아직 해결 사례가 없어요.<br>진단 결과 아래 「실제로 해결한 방법」을 남기면 여기에 쌓여요.</div>':'<div class="empty">아직 사례가 없어요.<br>첫 질문을 해 보세요!</div>');
+    $("clist").innerHTML = R.length ? R.map(function(r){ var d=new Date(r.t); return '<div class="case"><b>🔧 '+esc(r.dev||'기기')+'</b><small>'+(d.getMonth()+1)+'/'+d.getDate()+' · '+'북서울 직원'+(r.ok?' · '+(r.ok==="도움"?'👍':'👎'):'')+'</small><p>'+esc(r.sym||'')+(r.cause?' → '+esc(r.cause):'')+'</p>'+(r.fix?'<span class="fx">✅ 실제 해결: '+esc(r.fix)+'</span><span class="fxr">🧠 AI 답변에 「직원 해결 사례」로 반영돼요</span>':'')+'</div>'; }).join("") : (CF==="fix"?'<div class="empty">아직 해결 사례가 없어요.<br>진단 결과 아래 「실제로 해결한 방법」을 남기면 여기에 쌓여요.</div>':'<div class="empty">아직 사례가 없어요.<br>첫 질문을 해 보세요!</div>');
   }).catch(function(){ $("clist").innerHTML='<div class="empty">사례를 불러오지 못했어요.</div>'; });
 }
 
