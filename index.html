@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261204150746">
+<meta name="bsr-ver" content="20261206213008">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -6551,8 +6551,7 @@ function pcView(){
     '<div><div class="pc-h">🦺 판넬 · 위험예지</div><p class="pc-v">판넬 <b>'+(D.pn===null?'-':D.pn)+'</b> · 위험예지 <b>'+D.rk+'</b></p><small class="pc-s">이번 달</small></div></div>';
   h += '<div class="pc-sec"><div class="pc-h">📅 이번 주 근무</div><div class="pc-w">'+D.week.map(function(w){ return '<div class="'+w.g+'"><small>'+w.d+'</small><b>'+w.l+'</b></div>'; }).join('')+'</div></div>';
   /* 교육 · AI */
-  h += '<div class="pc-sec pc-2"><div><div class="pc-h">📚 교육 이수</div><p class="pc-v"><b>'+D.edu[0]+'</b> / '+D.edu[1]+'</p><small class="pc-s">'+(D.edu[2].length?'미이수 '+D.edu[2].length+'개':'모두 이수')+'</small></div>'+
-    '<div><div class="pc-h">🎧 AI 응대 연습</div><p class="pc-v" id="pc-ai">불러오는 중…</p><small class="pc-s" id="pc-ai2"></small></div></div>';
+  h += '<div class="pc-sec"><div><div class="pc-h">🎧 AI 응대 연습</div><p class="pc-v" id="pc-ai">불러오는 중…</p><small class="pc-s" id="pc-ai2"></small></div></div>';
   if(mgr) h += '<button type="button" class="edu-cp" data-pccp="1">📋 면담용 요약 복사</button>';
   openSheet(h);
   pcAi(n);
@@ -6591,7 +6590,6 @@ function pcText(n){
   L.push('· 고객체감 '+c.mo+'월 발송 '+c.sent+' · 응답 '+c.resp+' · 평균 '+(c.avg===null?'-':c.avg)+'점 · 칭찬 '+c.praise);
   if(D.dr) L.push('· 운전성향 '+D.dr[3]+' (하루 '+(D.dr[2]?Math.round(D.dr[1]/D.dr[2]*10)/10:'-')+'건)');
   L.push('· 이번 달 판넬 '+(D.pn===null?'-':D.pn)+' · 위험예지 '+D.rk);
-  L.push('· 교육 이수 '+D.edu[0]+'/'+D.edu[1]+(D.edu[2].length?' (미이수: '+D.edu[2].join(', ')+')':''));
   if(window.PC_AI && PC_AI.n===n) L.push('· '+PC_AI.txt);
   return L.join('\n');
 }
@@ -7393,7 +7391,7 @@ document.addEventListener("click", function(e){ if(e.target.closest('[data-rpsyn
 .vl-menu button.vl-adm{background:#fffbef;color:#5a4300}.vl-menu button.vl-adm:active{background:#fff1c4}
 </style>
 <button type="button" id="mechip" hidden></button>
-<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc">👤 개인 카드</button><button type="button" data-vl="edu">📚 교육 이수 현황</button><button type="button" data-vl="sug">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
+<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc">👤 개인 카드</button><button type="button" data-vl="sug">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
 <div class="vl-ov" id="vlov" hidden role="dialog" aria-modal="true"><div class="vl-in" id="vlin"></div></div>
 <script>
 (function(){
