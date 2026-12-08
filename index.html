@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208171716">
+<meta name="bsr-ver" content="20261208172432">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4417,6 +4417,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-08h", date:"12/8", title:"nopush:🛠️ 발보관리 메뉴 순서 변경", tabs:["home"], items:["윗줄 고객체감시간 · 당사일괄시간 · 총출동시간, 아랫줄 다발보 · 출동료청구 · 25분초과"]},
   {id:"2026-12-08g", date:"12/8", title:"당사일괄시간 · 25분초과 12월 반영 (12.01~12.08)", tabs:["alm"], items:["🏢 당사일괄시간 — 평균 13.1분 (출동 62건)","⏱️ 25분초과 — 초과 1건 / 출동 94건 (1.1%) · 박수안 제외"]},
   {id:"2026-12-08f", date:"12/8", title:"발보관리에 출동시간 3종 추가 (12.01~12.08)", tabs:["alm"], items:["🚗 총출동시간 — 평균 16.3분 (출동 316건)","🙋 고객체감시간 — 평균 9.4분 (출동 67건) · 🏢 당사일괄시간은 자료 받는 대로 반영"]},
   {id:"2026-12-08e", date:"12/8", title:"운전성향 12/8 반영", tabs:["drv"], items:["🚗 양호 11 · 주의 2 (김태건 · 김민석) — 권재원 주의 → 양호","하루 평균 적은 순 — 남현준 0.3 · 이명섭 0.8 · 김유건 1.0건"]},
@@ -4739,10 +4740,10 @@ function almTime(a){
 
 function viewAlm(){
   var k = ALM[state.al] ? state.al : "multi", a = ALM[k];
-  var seg = '<div class="dper al3" role="group" aria-label="발보관리 항목">'+Object.keys(ALM).map(function(x){ return '<button type="button" data-al="'+x+'" aria-pressed="'+(x===k)+'">'+ALM[x].name+'</button>'; }).join('')+'</div>';
+  var seg = '<div class="dper al3" role="group" aria-label="발보관리 항목">'+["cs","batch","total","multi","fee","over"].filter(function(x){return ALM[x]}).map(function(x){ return '<button type="button" data-al="'+x+'" aria-pressed="'+(x===k)+'">'+ALM[x].name+'</button>'; }).join('')+'</div>';
   var hero = '<div class="alm-hero"><small>'+a.en+' · '+MY+'지사</small><h3>'+a.ic+' '+a.name+'</h3><p>'+a.desc+'</p></div>';
   var body = (MY!=="북서울" && k==="multi") ? brAlm() : MY!=="북서울" ? '<div class="card alm-wait"><b>📥</b>'+MY+'지사 '+a.name+' 자료는 아직 없어요.<br>지사에서 엑셀을 올리면 이곳에 표시됩니다.</div>' : a.rows.length ? (k==="multi" ? almMulti(a) : k==="fee" ? almFee(a) : k==="over" ? almOver(a) : almTime(a)) : '<div class="card alm-wait"><b>📥</b>'+a.name+' 자료 취합 대기 중입니다.<br>자료가 들어오면 이곳에 표시됩니다.</div>';
-  return '<div class="sec"><h2>발보관리 <span>다발보 · 출동료 · 25분초과 · 출동시간</span></h2>'+seg+'</div><div class="sec">'+hero+'</div><div class="sec">'+body+'</div>';
+  return '<div class="sec"><h2>발보관리 <span>출동시간 · 다발보 · 출동료 · 25분초과</span></h2>'+seg+'</div><div class="sec">'+hero+'</div><div class="sec">'+body+'</div>';
 }
 
 /* ===================== 10/22 기능 묶음 =====================
