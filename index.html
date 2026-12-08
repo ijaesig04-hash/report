@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208184526">
+<meta name="bsr-ver" content="20261208184728">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -716,7 +716,7 @@ button.hrow[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 
 .kg2{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:3px}.kg2.ok{background:var(--good-soft);color:var(--good)}.kg2.ng{background:var(--bad-soft);color:var(--bad)}
 .kc-r{display:flex;flex-direction:column;align-items:center;gap:2px}
 .kc-r .kr-n{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;width:auto;min-width:38px;height:28px;padding:0 6px;font-size:14px;border-radius:9px}.kc-r .kr-n small{font-size:9.5px;margin-left:1px;font-weight:600}
-.kc-r .kdl{font-size:10.5px}
+.kc-r .kdl{font-size:10.5px} .kc{padding:7px 10px 7px 12px;gap:9px} .kc > .kc-b{border:0;border-radius:0;padding:0;margin:0;background:none;box-shadow:none} .kc .kc-s{margin-top:1px}
 .kc .note-c{grid-column:1/-1;margin:2px 0 0;font-size:12px;padding:7px 10px}
 .kpgrid{gap:8px!important}.brt{--brbg:var(--dupimg2)}
 .brt .hm-hero{min-height:0!important;margin-top:calc(min(100vw,560px) * .62);background:rgba(4,11,32,.55)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -4487,6 +4487,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-08m", date:"12/8", title:"nopush:🛠️ 지사별 지표 칸 높이 줄임", tabs:["home"], items:["지사별 6개 지표 카드를 더 얇게 줄였어요"]},
   {id:"2026-12-08l", date:"12/8", title:"고객체감 누락 1건 반영", tabs:["cs"], items:["📞 주상덕 11/30 영상방문(오케***) 12/4 응답 10점 추가 — 응답 138 / 발송 415 · 만족도 9.9"]},
   {id:"2026-12-08k", date:"12/8", title:"nopush:🛠️ 맨 위 지표 칸 한 줄로 작게", tabs:["home"], items:["6개 지표 칸을 한 줄로 줄였어요"]},
   {id:"2026-12-08j", date:"12/8", title:"서비스 지표 6개로 변경 — 총출동시간 추가", tabs:["cmp","veh","ppl"], items:["🚗 12월부터 지사·차량·개인 지표에 총출동시간이 들어가 6개가 됐어요 — 가점은 6개 모두 달성 기준","11월까지 지난 기준일은 예전처럼 5개로 보여요"]},
