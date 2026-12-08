@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208175725">
+<meta name="bsr-ver" content="20261208180447">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -133,7 +133,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .score .big small{font-size:20px;color:var(--hero-muted)}
 .score p{margin:0;font-size:13px;color:var(--hero-muted);line-height:1.4}
 .score p b{display:block;color:var(--hero-fg);font-size:15px;font-weight:700}
-.cell.pad{color:#94a3b8;background:#f1f5f9} .hrow.head .hh{flex-direction:column;gap:2px;font-size:10px;letter-spacing:-.4px} .hrow .cell{white-space:nowrap;letter-spacing:-.6px;overflow:hidden} .hchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell.pad{color:#94a3b8;background:#f1f5f9} .hrow.head .hh{flex-direction:column;gap:2px;font-size:10px;letter-spacing:-.4px} .hrow .cell{white-space:nowrap;letter-spacing:-.6px;overflow:hidden} .hchips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px} .hchips .hchip{padding:7px 1px 9px;font-size:10.5px;gap:2px;letter-spacing:-.3px} .hchips .hchip b{font-size:13px;letter-spacing:-.5px} .hchips .hchip em{font-size:10px}
 .hchip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);border-radius:10px;padding:9px 2px 11px;font-size:11.5px;color:var(--muted);overflow:hidden;min-width:0}
 .hchip span{white-space:nowrap}
 .hchip b{color:var(--fg);font-family:var(--mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -4487,6 +4487,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-08k", date:"12/8", title:"nopush:🛠️ 맨 위 지표 칸 한 줄로 작게", tabs:["home"], items:["6개 지표 칸을 한 줄로 줄였어요"]},
   {id:"2026-12-08j", date:"12/8", title:"서비스 지표 6개로 변경 — 총출동시간 추가", tabs:["cmp","veh","ppl"], items:["🚗 12월부터 지사·차량·개인 지표에 총출동시간이 들어가 6개가 됐어요 — 가점은 6개 모두 달성 기준","11월까지 지난 기준일은 예전처럼 5개로 보여요"]},
   {id:"2026-12-08i", date:"12/8", title:"서비스 지표 12/8 반영 (12월 첫 지표)", tabs:["cmp","veh","ppl","mgt"], items:["📊 북서울 사업팀 종합 5위 · 6개 중 5개 달성 (총출동시간 88%만 미달)","🚗 차량 27·28호 5/6 · 26·127호 4/6 · 160호 2/6 — 개인 6/6 이명섭"]},
   {id:"2026-12-08h", date:"12/8", title:"nopush:🛠️ 발보관리 메뉴 순서 변경", tabs:["home"], items:["윗줄 총출동시간 · 당사일괄시간 · 고객체감시간, 아랫줄 다발보 · 출동료청구 · 25분초과","발보관리를 열면 총출동시간이 먼저 보여요"]},
