@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208172432">
+<meta name="bsr-ver" content="20261208172709">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4417,7 +4417,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
-  {id:"2026-12-08h", date:"12/8", title:"nopush:🛠️ 발보관리 메뉴 순서 변경", tabs:["home"], items:["윗줄 고객체감시간 · 당사일괄시간 · 총출동시간, 아랫줄 다발보 · 출동료청구 · 25분초과"]},
+  {id:"2026-12-08h", date:"12/8", title:"nopush:🛠️ 발보관리 메뉴 순서 변경", tabs:["home"], items:["윗줄 총출동시간 · 당사일괄시간 · 고객체감시간, 아랫줄 다발보 · 출동료청구 · 25분초과","발보관리를 열면 총출동시간이 먼저 보여요"]},
   {id:"2026-12-08g", date:"12/8", title:"당사일괄시간 · 25분초과 12월 반영 (12.01~12.08)", tabs:["alm"], items:["🏢 당사일괄시간 — 평균 13.1분 (출동 62건)","⏱️ 25분초과 — 초과 1건 / 출동 94건 (1.1%) · 박수안 제외"]},
   {id:"2026-12-08f", date:"12/8", title:"발보관리에 출동시간 3종 추가 (12.01~12.08)", tabs:["alm"], items:["🚗 총출동시간 — 평균 16.3분 (출동 316건)","🙋 고객체감시간 — 평균 9.4분 (출동 67건) · 🏢 당사일괄시간은 자료 받는 대로 반영"]},
   {id:"2026-12-08e", date:"12/8", title:"운전성향 12/8 반영", tabs:["drv"], items:["🚗 양호 11 · 주의 2 (김태건 · 김민석) — 권재원 주의 → 양호","하루 평균 적은 순 — 남현준 0.3 · 이명섭 0.8 · 김유건 1.0건"]},
@@ -4739,8 +4739,8 @@ function almTime(a){
 }
 
 function viewAlm(){
-  var k = ALM[state.al] ? state.al : "multi", a = ALM[k];
-  var seg = '<div class="dper al3" role="group" aria-label="발보관리 항목">'+["cs","batch","total","multi","fee","over"].filter(function(x){return ALM[x]}).map(function(x){ return '<button type="button" data-al="'+x+'" aria-pressed="'+(x===k)+'">'+ALM[x].name+'</button>'; }).join('')+'</div>';
+  var k = ALM[state.al] ? state.al : "total", a = ALM[k];
+  var seg = '<div class="dper al3" role="group" aria-label="발보관리 항목">'+["total","batch","cs","multi","fee","over"].filter(function(x){return ALM[x]}).map(function(x){ return '<button type="button" data-al="'+x+'" aria-pressed="'+(x===k)+'">'+ALM[x].name+'</button>'; }).join('')+'</div>';
   var hero = '<div class="alm-hero"><small>'+a.en+' · '+MY+'지사</small><h3>'+a.ic+' '+a.name+'</h3><p>'+a.desc+'</p></div>';
   var body = (MY!=="북서울" && k==="multi") ? brAlm() : MY!=="북서울" ? '<div class="card alm-wait"><b>📥</b>'+MY+'지사 '+a.name+' 자료는 아직 없어요.<br>지사에서 엑셀을 올리면 이곳에 표시됩니다.</div>' : a.rows.length ? (k==="multi" ? almMulti(a) : k==="fee" ? almFee(a) : k==="over" ? almOver(a) : almTime(a)) : '<div class="card alm-wait"><b>📥</b>'+a.name+' 자료 취합 대기 중입니다.<br>자료가 들어오면 이곳에 표시됩니다.</div>';
   return '<div class="sec"><h2>발보관리 <span>출동시간 · 다발보 · 출동료 · 25분초과</span></h2>'+seg+'</div><div class="sec">'+hero+'</div><div class="sec">'+body+'</div>';
@@ -4853,7 +4853,7 @@ function briefStrip(){
   var dk=Object.keys(DRIVE.snaps).sort(), dl=DRIVE.snaps[dk[dk.length-1]]||[], myD=dl.filter(function(r){return r[0]===nm})[0];
   C.push(card('drv','data-goto="drv"','운전성향', myD?myD[3]:'양호 '+dl.filter(function(r){return r[3]==="양호"}).length, myD?'내 판정 · '+md2(dk[dk.length-1]):'위험 '+dl.filter(function(r){return r[3]==="위험"}).length+'명'));
   var hot={}; ALM.multi.rows.forEach(function(r){var k2=r[0]+'|'+r[1]; hot[k2]=(hot[k2]||0)+1});
-  C.push(card('mul','data-goto="alm"','다발보 3회↑', Object.keys(hot).filter(function(k2){return hot[k2]>=3}).length+'<u>곳</u>', '조치 현황 보기'));
+  C.push(card('mul','data-goto="alm" data-alsub="multi"','다발보 3회↑', Object.keys(hot).filter(function(k2){return hot[k2]>=3}).length+'<u>곳</u>', '조치 현황 보기'));
   var pc={}; CSR.forEach(function(r){ if(r[6]==="칭찬" && CS_MGR.indexOf(r[0])<0) pc[r[0]]=(pc[r[0]]||0)+1; }); var pk=Object.keys(pc).sort(function(x,y){return pc[y]-pc[x]});
   if(pk.length) C.push(card('prz','data-goto="cs"','칭찬 1위', pk[0], '칭찬 '+pc[pk[0]]+'건'));
   return '<div class="sec bs"><div class="bs-h"><h2>오늘의 브리핑</h2><button type="button" data-brfo="1">전체 보기 ›</button></div><div class="bs-row">'+C.join('')+'</div></div>';
@@ -4866,7 +4866,7 @@ function openBriefing(){
       var sw = e.target.closest("[data-dsw]"); if(sw){ o.querySelectorAll("[data-dsw]").forEach(function(x){x.classList.toggle("on",x===sw)}); o.querySelectorAll("[data-dpn]").forEach(function(x){x.classList.toggle("on",x.dataset.dpn===sw.dataset.dsw)}); return; }
       var g = e.target.closest("[data-goto]"), pp = e.target.closest("[data-goppl]");
       if(e.target.closest("[data-brfx]") || g || pp){ closeBriefing();
-        if(g){ var tb=document.querySelector('#tabs [data-tab="'+g.dataset.goto+'"]'); if(tb){ tb.click(); setTimeout(function(){ document.getElementById("tabs").scrollIntoView({block:"start"}); },50); } }
+        if(g){ if(g.dataset.alsub) state.al=g.dataset.alsub; var tb=document.querySelector('#tabs [data-tab="'+g.dataset.goto+'"]'); if(tb){ tb.click(); setTimeout(function(){ document.getElementById("tabs").scrollIntoView({block:"start"}); },50); } }
         if(pp){ state.pp = pp.dataset.goppl; state.pf="all"; var tp=document.querySelector('#tabs [data-tab="ppl"]'); if(tp) tp.click(); setTimeout(function(){ document.getElementById("tabs").scrollIntoView({block:"start"}); },50); } }
     }); }
   o.innerHTML = '<div class="brf-in">'+viewHome()+'</div><div class="brf-bar"><button type="button" data-brfx="1">리포트 전체 보기 <span>›</span></button></div>';
@@ -6124,7 +6124,7 @@ function mgrView(){
   var H = HC_SVC.indexOf(myName())>=0 ? hcStat() : null;
   if(H) h += sec('📱 해피콜 미제출 <small>'+hcLbl(H.x)+'</small>', H.miss.length, H.miss.length?chips(H.miss):'<p class="mg-ok">모두 제출했어요 👍</p>', H.miss.length?'<button type="button" class="mg-b" data-hccp="'+esc2(H.miss.join(', '))+'">📋 미제출자 안내 복사</button>':'');
   h += d.n0 ? sec('📢 공지 미확인 <small>'+esc2(d.n0.title)+'</small>', d.unNoti?d.unNoti.length:'-', d.unNoti?chips(d.unNoti):'<p class="mg-ok">관리자 PIN을 넣은 폰에서 확인됩니다</p>', d.unNoti&&d.unNoti.length?'<button type="button" class="mg-b" data-mgcp="noti">📋 미확인자 안내 복사</button>':'') : sec('📢 공지', 0, '<p class="mg-ok">올린 공지가 없습니다</p>');
-  h += sec('🔁 다발보 미조치 <small>3회 이상</small>', d.undone.length, d.undone.length?'<div class="mg-l">'+d.undone.slice(0,8).map(function(x){return '<div>'+x.car+'호 · '+esc2(x.name)+' <em>'+x.n+'회</em></div>'}).join('')+(d.undone.length>8?'<div>외 '+(d.undone.length-8)+'곳</div>':'')+'</div>':'<p class="mg-ok">없음 👍</p>', '<button type="button" class="mg-b" data-mggo="alm">발보관리로 이동 ›</button>');
+  h += sec('🔁 다발보 미조치 <small>3회 이상</small>', d.undone.length, d.undone.length?'<div class="mg-l">'+d.undone.slice(0,8).map(function(x){return '<div>'+x.car+'호 · '+esc2(x.name)+' <em>'+x.n+'회</em></div>'}).join('')+(d.undone.length>8?'<div>외 '+(d.undone.length-8)+'곳</div>':'')+'</div>':'<p class="mg-ok">없음 👍</p>', '<button type="button" class="mg-b" data-mggo="alm" data-alsub="multi">발보관리로 이동 ›</button>');
   openSheet(h);
 }
 document.addEventListener("click", function(e){ var b=e.target.closest("[data-chk]"); if(!b) return;
@@ -6137,7 +6137,7 @@ function mgrLoad(cb){
 }
 document.addEventListener("click", function(e){
   if(e.target.closest("[data-mgr]")){ mgrView(); mgrLoad(function(){ var o=document.getElementById("xsheet"); if(o && !o.hidden) mgrView(); }); return; }
-  var g = e.target.closest("[data-mggo]"); if(g){ var o=document.getElementById("xsheet"); if(o){ o.hidden=true; document.body.style.overflow=""; } var tb=document.querySelector('#tabs [data-tab="'+g.dataset.mggo+'"]'); if(tb){ tb.click(); goTop(); } return; }
+  var g = e.target.closest("[data-mggo]"); if(g){ var o=document.getElementById("xsheet"); if(o){ o.hidden=true; document.body.style.overflow=""; } if(g.dataset.alsub) state.al=g.dataset.alsub; var tb=document.querySelector('#tabs [data-tab="'+g.dataset.mggo+'"]'); if(tb){ tb.click(); goTop(); } return; }
   var c = e.target.closest("[data-mgcp]"); if(c){ var d=mgrData(), url='https://ijaesig04-hash.github.io/report/', t='';
     if(c.dataset.mgcp==="noti") t='📢 공지 확인 부탁드립니다!\n'+d.unNoti.join(', ')+'님\n\n「'+d.n0.title+'」\n앱을 열면 맨 위에 공지가 있어요. 읽고 [확인했어요]를 눌러 주세요 🙏\n👉 '+url;
     else t='📲 북서울 Report 앱 설치 부탁드립니다!\n'+(d.inst||[]).join(', ')+'님\n\n👉 '+url+'\n링크를 열고 화면 아래 [설치] 버튼만 누르면 끝! (아이폰은 사파리 → 공유 → 홈 화면에 추가)';
@@ -7136,7 +7136,7 @@ function render(){ tabOrderFix();
   if(state.tab==="home"){ setTimeout(bdayGate, 700); setTimeout(notiGate, 1400); }
   if(state.tab==="sal" && !window._RQ) setTimeout(refCelGate, 500);
   newsDots();
-  var band = document.getElementById("band"); if(band) band.className = "brandband"+(state.tab==="mgt"?" campus":state.tab==="eval"?" evp":state.tab==="ppl"?" hero2":state.tab==="cs"?" cs":state.tab==="rep"?((state.rs||"panel")==="panel"?" pnl":state.rs==="patrol"?" ptb":" rsk"):state.tab==="veh"?" room":state.tab==="cmp"?" cmp":state.tab==="duty"?" duty":state.tab==="drv"?" drv":state.tab==="alm"&&(state.al||"multi")==="multi"?" almm":state.tab==="alm"&&state.al==="fee"?" almf":state.tab==="alm"&&/^(over|cs|batch|total)$/.test(state.al||"")?" almo":state.tab==="home"?" brfb":state.tab==="sal"?" salb":state.tab==="ai"?" aib":"");
+  var band = document.getElementById("band"); if(band) band.className = "brandband"+(state.tab==="mgt"?" campus":state.tab==="eval"?" evp":state.tab==="ppl"?" hero2":state.tab==="cs"?" cs":state.tab==="rep"?((state.rs||"panel")==="panel"?" pnl":state.rs==="patrol"?" ptb":" rsk"):state.tab==="veh"?" room":state.tab==="cmp"?" cmp":state.tab==="duty"?" duty":state.tab==="drv"?" drv":state.tab==="alm"&&state.al==="multi"?" almm":state.tab==="alm"&&state.al==="fee"?" almf":state.tab==="alm"&&/^(over|cs|batch|total)$/.test(state.al||"total")?" almo":state.tab==="home"?" brfb":state.tab==="sal"?" salb":state.tab==="ai"?" aib":"");
   if(state.tab==="duty"){ var on=document.querySelector(".dday.on"); if(on){ try{ var st=document.getElementById("dstrip"); st.scrollLeft = on.offsetLeft - st.clientWidth/2 + on.clientWidth/2; }catch(_){} } }
 }
 
@@ -7152,7 +7152,7 @@ document.getElementById("view").addEventListener("click",function(e){   var dsw 
       pl = e.target.closest("[data-ppl]"), pf = e.target.closest("[data-pf]"), cf = e.target.closest("[data-cf]"), ps = e.target.closest("[data-ps]");
   var rp = e.target.closest("[data-rp]"), rsb = e.target.closest("[data-rs]");
   var nwk=e.target.closest("[data-nwok]"); if(nwk){ var kv=(nwk.dataset.nwok||"").split("|"); if(kv.length<2) kv=["bsr_news",NEWS[0].id]; markSeen(kv[0], kv[1]); nseenAdd([kv[1]]); render(); }
-  else if(e.target.closest("[data-goto]")){ var gq=e.target.closest("[data-goto]"); if(gq.dataset.esGo){ state.es=gq.dataset.esGo; state.tm=""; } var gt=gq.dataset.goto, tb=document.querySelector('#tabs [data-tab="'+gt+'"]'); if(tb){ tb.click(); goTop(); } }
+  else if(e.target.closest("[data-goto]")){ var gq=e.target.closest("[data-goto]"); if(gq.dataset.esGo){ state.es=gq.dataset.esGo; state.tm=""; } if(gq.dataset.alsub) state.al=gq.dataset.alsub; var gt=gq.dataset.goto, tb=document.querySelector('#tabs [data-tab="'+gt+'"]'); if(tb){ tb.click(); goTop(); } }
   else if(e.target.closest("[data-cx]")){ var cxn=e.target.closest("[data-cx]").dataset.cx; state.cx = state.cx===cxn?"":cxn; render(); }
   else if(e.target.closest("[data-cd]")){ state.cd = e.target.closest("[data-cd]").dataset.cd; state.cf="all"; render(); }
   else if(e.target.closest("[data-cm]")){ state.cm = e.target.closest("[data-cm]").dataset.cm; state.cf="all"; state.cx=null; render(); }
@@ -8462,7 +8462,7 @@ function actAlertCard(){
   return '<div class="aa"><div class="aa-h"><b>🔔 새 다발보 조치 <em class="num">'+L.length+'</em>건</b><button type="button" class="aa-ok" data-aaok="1">확인</button></div>'+
     L.slice(0,4).map(function(r){ return '<div class="aa-r"><span class="num">'+notiDate(r[0])+'</span><b>'+esc2(r[2])+'</b><small>'+esc2(actLb(r[1]))+'</small><p>'+esc2(r[3])+'</p></div>'; }).join('')+
     (L.length>4?'<p class="aa-more">외 '+(L.length-4)+'건</p>':'')+
-    '<button type="button" class="aa-go" data-goto="alm">발보관리에서 보기 ›</button></div>';
+    '<button type="button" class="aa-go" data-goto="alm" data-alsub="multi">발보관리에서 보기 ›</button></div>';
 }
 var AA_N = -1;
 function actNotify(){ var L = actNew(); if(AA_N>=0 && L.length>AA_N){ var r = L[0]; nrToast('🔔 '+r[2]+'님이 다발보 조치를 입력했어요'); } AA_N = L.length; }
