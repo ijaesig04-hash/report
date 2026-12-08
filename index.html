@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208173539">
+<meta name="bsr-ver" content="20261208175725">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -105,7 +105,7 @@ html,body{color-scheme:only light}
   --tabbar:#16264a; --tabtext:#c3cfe6; --accent:#1f4fd8; --accent-soft:#e7eeff; --s1red:#e2231a; --s1blue:#1f4fd8;
   --hero-bg:linear-gradient(135deg,#1f4fd8 0%,#2b7be8 55%,#14a3b8 100%); --hero-fg:#ffffff; --hero-muted:rgba(255,255,255,.8); --hero-line:rgba(255,255,255,.28); color-scheme:light;
   /* 지표별 고유색: 불필요 / 발보율 / 25분 / 체감 / 일괄 */
-  --c0:#2563eb; --c1:#ea6a0c; --c2:#7c3aed; --c3:#db2777; --c4:#0891b2;
+  --c0:#2563eb; --c1:#ea6a0c; --c2:#7c3aed; --c3:#db2777; --c4:#0891b2; --c5:#16a34a;
   --gold:#f4c430; --gold-fg:#5c4100; --silver:#d5dce6; --silver-fg:#2c3644; --bronze:#e7a878; --bronze-fg:#55300f;
   --shadow:0 1px 2px rgba(20,33,58,.05),0 6px 20px rgba(20,33,58,.06);
   --good:#127a49; --good-soft:#d5f3e2;
@@ -133,7 +133,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .score .big small{font-size:20px;color:var(--hero-muted)}
 .score p{margin:0;font-size:13px;color:var(--hero-muted);line-height:1.4}
 .score p b{display:block;color:var(--hero-fg);font-size:15px;font-weight:700}
-.hchips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell.pad{color:#94a3b8;background:#f1f5f9} .hrow.head .hh{flex-direction:column;gap:2px;font-size:10px;letter-spacing:-.4px} .hrow .cell{white-space:nowrap;letter-spacing:-.6px;overflow:hidden} .hchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hchip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);border-radius:10px;padding:9px 2px 11px;font-size:11.5px;color:var(--muted);overflow:hidden;min-width:0}
 .hchip span{white-space:nowrap}
 .hchip b{color:var(--fg);font-family:var(--mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -268,7 +268,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 
 /* 히트맵 */
 .heat{padding:10px;display:flex;flex-direction:column;gap:4px}
-.hrow{display:grid;grid-template-columns:var(--namew,64px) repeat(5,minmax(0,1fr));gap:4px;align-items:center;width:100%;border:0;background:transparent;padding:2px;border-radius:8px;text-align:left}
+.hrow{display:grid;grid-template-columns:var(--namew,64px) repeat(6,minmax(0,1fr));gap:4px;align-items:center;width:100%;border:0;background:transparent;padding:2px;border-radius:8px;text-align:left}
 .hrow.head{font-size:11px;color:var(--muted);text-align:center;padding-bottom:4px}
 button.hrow{cursor:pointer}
 button.hrow[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -821,14 +821,14 @@ button.hrow[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 
 .nr-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translateX(-50%);z-index:120;background:#0f172a;color:#fff;border-radius:999px;padding:10px 18px;font:700 13px "Noto Sans KR",sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .fcx{margin:10px 0;border:1px solid #c7d2fe;border-radius:14px;padding:10px 12px;background:linear-gradient(135deg,#eef2ff,#fff)}
 .fcx-h{font-weight:800;font-size:13.5px;color:#3730a3;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}.fcx-h small{font-weight:500;font-size:11px;color:#64748b}
-.fcx-g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0 6px}
+.fcx-g5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:8px 0 6px}
 .fcx-c{border-radius:10px;padding:5px 2px;text-align:center;background:#f8fafc;display:flex;flex-direction:column;gap:1px}
 .fcx-c span{font-size:10.5px;color:#64748b}.fcx-c b{font-size:14px}.fcx-c em{font-style:normal;font-size:10px;color:#64748b}
 .fcx-c.good{background:#dcfce7}.fcx-c.good b{color:#15803d}.fcx-c.warn{background:#fef3c7}.fcx-c.warn b{color:#b45309}.fcx-c.bad{background:#fee2e2}.fcx-c.bad b{color:#b91c1c}
 .fcx-m{margin:0;font-size:12.5px;color:#334155}.fcx-r{color:#b91c1c;font-weight:700}.fcx-g{color:#15803d;font-weight:700}
 .fct{margin-top:8px;border:1px solid #c7d2fe;border-radius:14px;background:#fff;padding:0 10px}
 .fct summary{list-style:none;padding:11px 2px;font-weight:800;font-size:13.5px;color:#3730a3;cursor:pointer}.fct summary::-webkit-details-marker{display:none}.fct summary small{font-weight:500;color:#64748b;font-size:11px;margin-left:4px}
-.fct-h,.fct-r{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr)) 40px;gap:4px;align-items:center;padding:3px 0;font-size:11px;text-align:center}
+.fct-h,.fct-r{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr)) 36px;gap:4px;align-items:center;padding:3px 0;font-size:11px;text-align:center}
 .fct-h{color:#64748b}.fct-r .no{font-weight:800;font-size:12px;text-align:left}
 .fct-c{border-radius:8px;padding:5px 0;font-weight:800;font-size:12.5px;background:#f1f5f9}.fct-c.good{background:#dcfce7;color:#15803d}.fct-c.warn{background:#fef3c7;color:#b45309}.fct-c.bad{background:#fee2e2;color:#b91c1c}
 .fct-k{font-size:12px;color:#64748b}.fct-k.ok{color:#15803d}
@@ -960,7 +960,7 @@ html:not(.prod-on) .dh-prod{display:none!important}
 .pc-ok{text-align:right}.pc-ok b{font-size:26px;color:#ffd769;line-height:1}.pc-ok small{display:block;font-size:11px;color:#c9d6f5}
 .pc-sec{border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff}
 .pc-h{font-size:13px;font-weight:800;color:#1e293b;margin-bottom:6px}.pc-h small{font-weight:600;color:#94a3b8;font-size:11px;margin-left:4px}
-.pc-m{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.pc-m div{border-radius:9px;padding:6px 2px;text-align:center;background:#fef2f2}.pc-m div.ok{background:#ecfdf5}
+.pc-m{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pc-m div{border-radius:9px;padding:6px 2px;text-align:center;background:#fef2f2}.pc-m div.ok{background:#ecfdf5}
 .pc-m small{display:block;font-size:10.5px;color:#64748b}.pc-m b{font-size:13.5px;color:#b91c1c}.pc-m .ok b{color:#047857}
 .pc-row{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:#475569}.pc-row b{color:#1e293b}
 .pc-q{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#9d174d;background:#fdf2f8;border-radius:8px;padding:6px 9px;word-break:keep-all}
@@ -1758,7 +1758,7 @@ button.aib{cursor:pointer}
 .bf-mh{display:flex;align-items:center;gap:10px}
 .bf-mh>div{flex:1;min-width:0}.bf-mh b{display:block;font-size:16px}.bf-mh small{font-size:11.5px;opacity:.85}
 .bf-av{width:40px;height:40px;border-radius:50%;background:#ffd769;color:#3a2600;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
-.bf-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0 10px}
+.bf-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 10px}
 .bf-c{background:rgba(255,255,255,.12);border-radius:10px;padding:7px 2px;text-align:center;border-bottom:3px solid #9ca3af}
 .bf-c.good{border-bottom-color:#4ade80}.bf-c.warn{border-bottom-color:#fbbf24}.bf-c.bad{border-bottom-color:#f87171}
 .bf-c span{display:block;font-size:10.5px;opacity:.85}.bf-c b{font-size:14px}.bf-c em{display:block;font-style:normal;font-size:10px;font-weight:800}
@@ -2187,13 +2187,15 @@ html.bso-x .bso{display:none!important}
 </div>
 
 <script>
-/* 서비스 차량지표 5가지. 모두 낮을수록 좋고, 달성률은 목표(기준) 대비입니다. */
+/* 서비스 차량지표 6가지 (12/8부터 총출동시간 추가). 모두 낮을수록 좋고, 달성률은 목표(기준) 대비입니다.
+   예전 날짜 자료(5개)는 6번째 칸을 빈칸(pad)으로 채워 그 날짜는 5개 기준으로 셉니다. */
 var M = [
   {name:"불필요출동률",     short:"불필요", tl:"목표"},
   {name:"서비스출동 발보율", short:"발보율", tl:"기준"},
   {name:"25분 초과율",      short:"25분↑", tl:"목표"},
   {name:"고객체감 출동시간", short:"체감",   tl:"목표"},
-  {name:"당사일괄 총시간",   short:"일괄",   tl:"목표"}
+  {name:"당사일괄 총시간",   short:"일괄",   tl:"목표"},
+  {name:"총출동시간",       short:"총출동", tl:"목표"}
 ];
 var DATE = "2026-10-15", MY = "북서울";
 /* 🏢 지사 선택 (횡전개 대비) — 고른 지사는 폰에 기억. 북서울 외 지사는 비밀번호(서버 확인, 초기 0000). 서비스 그룹장·서울CS지원은 비밀번호 없이 모든 지사, 이재식(북서울 CS파트장)은 앱 개발자라 마스터 권한 */
@@ -2218,8 +2220,12 @@ function fa(x){return isNaN(x)?'-':x.toFixed(1)}
 function lvl(r){return r>=100?"good":r>=80?"warn":"bad"}
 function fr(r){return isNaN(r)?"-":Math.round(r)+"%"}
 function okc(row){return row.m.filter(function(c){return c.r>=100}).length}
-function score2(row){return row.m.reduce(function(s,c){return s+(isNaN(c.r)?0:Math.min(Math.max(c.r,0),200))},0)/5}
-function score(row){return row.m.reduce(function(s,c){return s+(isNaN(c.r)?0:Math.min(Math.max(c.r,0),100))},0)/5}
+/* 지표 칸을 M 개수에 맞춤 — 예전 날짜(5개)는 빈칸(pad) 추가 · nmc = 그 행의 실제 지표 수 · NMC = 지금 보는 기준일의 지표 수 */
+function PM(m){ m=m.slice(); while(m.length<M.length) m.push({t:NaN,a:NaN,r:NaN,pad:1}); return m; }
+function nmc(row){ return row&&row.m ? row.m.filter(function(c){return !c.pad}).length : M.length; }
+var NMC = 6;
+function score2(row){return row.m.reduce(function(s,c){return s+(isNaN(c.r)?0:Math.min(Math.max(c.r,0),200))},0)/nmc(row)}
+function score(row){return row.m.reduce(function(s,c){return s+(isNaN(c.r)?0:Math.min(Math.max(c.r,0),100))},0)/nmc(row)}
 function rank(mi,r){return 1+BR.filter(function(b){return b.m[mi].r>r}).length}
 function bullet(r){
   var w = Math.max(0,Math.min(r,160))/160*100;
@@ -2241,6 +2247,7 @@ function medal(n,size){
 function rbm(n){return n<=3?medal(n,26):rbs(n)}
 function rb(n){return (n && !isNaN(n)) ? '<span class="rb'+rbc(n)+'">'+n+'위</span>' : ''}
 function mrow(mi,c,extra,rk){
+  if(c && c.pad) return '';
   if(isNaN(c.r)) rk = null;
   var st = lvl(c.r), ok = !isNaN(c.r);
   var gap = !ok ? '' : c.r>=100 ? '<span class="mgap ok">+'+Math.round(c.r-100)+'%p 여유</span>' : '<span class="mgap ng">'+Math.round(100-c.r)+'%p 부족</span>';
@@ -2259,7 +2266,7 @@ var NOTES = {
 };
 /*NOTE_END*/
 function note(key,date){ var n=NOTES[date]; return n&&n[key] ? '<div class="note-c"><i>💬</i><span>'+n[key]+'</span></div>' : ''; }
-var KICON = ["🚓","📡","⏱️","🏃","⏳"];
+var KICON = ["🚓","📡","⏱️","🏃","⏳","🚗"];
 function kTrend(mi){
   var pts = DATES.slice().filter(function(x){return x.br && x.d<=SD.br}).sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){
     var r = mapBR(x.br).filter(function(b){return b.name===MY})[0]; return r ? {d:x.d, r:r.m[mi].r} : null; }).filter(Boolean).slice(-6);
@@ -2273,6 +2280,7 @@ function kTrend(mi){
     pts.map(function(p,i){return '<circle cx="'+x(i)+'" cy="'+y(p.r)+'" r="'+(i===pts.length-1?3.2:2)+'" class="'+(p.r>=100?'kg':'kb2')+'"/>'}).join('')+'</svg>';
 }
 function kpiCard(mi,c,rk){
+  if(c && c.pad) return '';
   var st = lvl(c.r), fill = Math.max(0,Math.min(100,c.r));
   var lab = st==="good" ? "달성" : st==="warn" ? "근접" : "미달";
   var dl = '';
@@ -2289,7 +2297,7 @@ function kpiCard(mi,c,rk){
 function heatHead(){
   return '<div class="hrow head"><span></span>'+M.map(function(m,i){return '<span class="hh"><i class="md" style="background:var(--c'+i+')"></i>'+m.short+'</span>'}).join("")+'</div>';
 }
-function cells(row,fi){return row.m.map(function(c,i){return '<span class="cell '+lvl(c.r)+(i===fi?' fx':'')+'">'+fr(c.r)+'</span>'}).join("")}
+function cells(row,fi){return row.m.map(function(c,i){return c.pad?'<span class="cell pad">–</span>':'<span class="cell '+lvl(c.r)+(i===fi?' fx':'')+'">'+fr(c.r)+'</span>'}).join("")}
 
 var me;
 var state = {tab:"home", veh:0, met:"all", mg:"video", pf:"all", pp:"", cf:"all", ps:"rank", rp:"month", rs:"panel", ev:"", es:"total", bm:"sum", bp:""};
@@ -2300,7 +2308,7 @@ function renderHero(){
   var chips = me.m.map(function(c,i){
     var dl = '';
     if(PREV && PREV.me){
-      var dv = Math.round(c.r) - Math.round(PREV.me.m[i].r);
+      var dv = Math.round(c.r) - Math.round(PREV.me.m[i].r); if(isNaN(dv)) dv=0;
       dl = '<em class="dl '+(dv>0?'up':dv<0?'dn':'eq')+'">'+(dv>0?'▲'+dv:dv<0?'▼'+(-dv):'–')+'</em>';
     }
     return '<div class="hchip '+lvl(c.r)+'"><span><i class="md" style="background:var(--c'+i+')"></i>'+M[i].short+'</span><b>'+fr(c.r)+'</b>'+dl+'<i></i></div>';
@@ -2309,7 +2317,7 @@ function renderHero(){
     '<div class="himg" role="img" aria-label="오늘도 고객의 안전을 지키는 에스원"></div>'+
     '<div class="htop"><div class="eyebrow"><i></i>에스원 서울사업팀 · 기준일 '+DATE+(SD.br!==DATE?' (지표 '+md(SD.br)+')':'')+'</div>'+
     '<div class="dsel" role="group" aria-label="기준일 선택">'+DATES.map(function(x){return '<button type="button" data-date="'+x.d+'" aria-pressed="'+(x.d===DATE)+'">'+x.d.slice(5).replace("-","/")+'</button>'}).join("")+'</div>'+'<h1>'+MY+' 서비스 Report</h1>'+'</div>'+
-    '<div class="hbody"><div class="score"><div class="big">'+n+'<small>/5</small></div><p><b>차량지표</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
+    '<div class="hbody"><div class="score"><div class="big">'+n+'<small>/'+nmc(me)+'</small></div><p><b>차량지표</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
     '<div class="hchips">'+chips+'</div></div>';
 }
 
@@ -2328,7 +2336,7 @@ function brHero(nOk,avgRk){
     '<div class="brh-main">'+
       '<div class="brh-rank"><span>사업팀 종합</span><b class="num">'+oRk+'<small>위</small></b><em>/ '+BR.length+'개 지사</em></div>'+
       '<div class="brh-side">'+
-        '<div class="brh-ok"><span>지표 달성</span><b class="num">'+nOk+'<small>/5</small></b><div class="brh-seg">'+segs+'</div></div>'+
+        '<div class="brh-ok"><span>지표 달성</span><b class="num">'+nOk+'<small>/'+nmc(me)+'</small></b><div class="brh-seg">'+segs+'</div></div>'+
         '<div class="cs-mini"><div><span>평균 순위</span><b class="num">'+avgRk+'위</b></div><div><span>최고</span><b>'+M[best.i].short+'</b></div><div><span>보완</span><b>'+M[worst.i].short+'</b></div></div>'+
       '</div></div>'+
     '<div class="brh-top3"><span class="lab">종합 TOP3</span>'+top3+'</div>'+
@@ -2337,7 +2345,7 @@ function brHero(nOk,avgRk){
 function mySummary(){
   var _bs = '';
   var mine = me.m.map(function(c,i){ return kpiCard(i,c,rank(i,c.r)); }).join("");
-  var nOk = okc(me), avgRk = Math.round(me.m.reduce(function(a,c,i){return a+rank(i,c.r)},0)/5);
+  var nOk = okc(me), avgRk = Math.round(me.m.reduce(function(a,c,i){return a+(c.pad?0:rank(i,c.r))},0)/nmc(me));
   return _bs+'<div class="sec"><h2>'+MY+'지사 전체 <span>사업팀 '+BR.length+'개 지사·직할 기준</span></h2>'+
     brHero(nOk,avgRk)+
     '<div class="kpgrid">'+mine+'</div>'+
@@ -2369,7 +2377,7 @@ function fcVeh(v){
 }
 function fcPpl(p){
   var cur = SD.ppl, left = fcLeft(cur), b = fcBaseD(cur); if(left<=0 || !b) return null;
-  var q = null; for(var k=0;k<DATES.length;k++){ if(DATES[k].d===b.d && DATES[k].ppl){ var VP=mapVEH(pick("veh",b.d).veh); DATES[k].ppl.forEach(function(x){ if(x[0]!==p.name) return; var no=String(parseInt(x[1],10)), v=VP.filter(function(z){return z.no===no})[0]; if(v) q=v.m.slice(0,2).concat(P(x[2])); }); } }
+  var q = null; for(var k=0;k<DATES.length;k++){ if(DATES[k].d===b.d && DATES[k].ppl){ var VP=mapVEH(pick("veh",b.d).veh); DATES[k].ppl.forEach(function(x){ if(x[0]!==p.name) return; var no=String(parseInt(x[1],10)), v=VP.filter(function(z){return z.no===no})[0]; if(v) q=PM(v.m.slice(0,2).concat(P(x[2]))); }); } }
   return p.m.map(function(c,i){ return fcProj(c.r, q?q[i].r:null, b.gap, left); });
 }
 function fcBox(m, pr, cur){
@@ -2378,7 +2386,7 @@ function fcBox(m, pr, cur){
   m.forEach(function(c,i){ if(isNaN(c.r)||isNaN(pr[i])) return; if(c.r>=100 && pr[i]<100) risk.push(M[i].short); if(c.r<100 && pr[i]>=100) save.push(M[i].short); });
   var cells = m.map(function(c,i){ var p=pr[i], d=isNaN(p)||isNaN(c.r)?0:p-c.r;
     return '<div class="fcx-c '+lvl(p)+'"><span>'+M[i].short+'</span><b class="num">'+(isNaN(p)?'-':Math.round(p)+'%')+'</b><em class="num">'+(d>=1?'▲':d<=-1?'▼':'·')+'</em></div>'; }).join('');
-  var msg = okN===5 ? '이대로면 <b>5개 모두 달성</b> 예상 👍' : '이대로면 <b>'+okN+'/5</b> 달성 예상';
+  var nT = m.filter(function(c){return !c.pad}).length, msg = okN===nT ? '이대로면 <b>'+nT+'개 모두 달성</b> 예상 👍' : '이대로면 <b>'+okN+'/'+nT+'</b> 달성 예상';
   if(risk.length) msg += ' · <span class="fcx-r">⚠ '+risk.join('·')+' 미달 위험</span>';
   if(save.length) msg += ' · <span class="fcx-g">↗ '+save.join('·')+' 회복 가능</span>';
   return '<div class="fcx"><div class="fcx-h">📈 월말('+meLbl()+') 예상 <small>추세 참고용 · '+md(fcBaseD(cur).d)+'→'+md(cur)+' 변화 기준</small></div><div class="fcx-g5">'+cells+'</div><p class="fcx-m">'+msg+'</p></div>';
@@ -2386,7 +2394,7 @@ function fcBox(m, pr, cur){
 function fcTable(){
   var cur = SD.veh, b = fcBaseD(cur); if(fcLeft(cur)<=0 || !b) return '';
   var rows = VEH.map(function(v){ var pr=fcVeh(v); if(!pr) return ''; var ok=pr.filter(function(r){return r>=100}).length;
-    return '<div class="fct-r"><span class="no">'+v.no+'호</span>'+pr.map(function(p){return '<span class="fct-c '+lvl(p)+'">'+(isNaN(p)?'-':Math.round(p))+'</span>'}).join('')+'<b class="fct-k'+(ok===5?' ok':'')+'">'+ok+'/5</b></div>'; }).join('');
+    return '<div class="fct-r"><span class="no">'+v.no+'호</span>'+pr.map(function(p){return '<span class="fct-c '+lvl(p)+'">'+(isNaN(p)?'-':Math.round(p))+'</span>'}).join('')+'<b class="fct-k'+(ok===nmc(v)?' ok':'')+'">'+ok+'/'+nmc(v)+'</b></div>'; }).join('');
   return '<details class="fct"><summary>📈 월말('+meLbl()+') 예상 달성률 보기 <small>추세 참고용</small></summary><div class="fct-h"><span></span>'+M.map(function(m){return '<span>'+m.short+'</span>'}).join('')+'<span>달성</span></div>'+rows+
     '<p class="note">'+md(b.d)+' → '+md(cur)+' 변화가 월말까지 절반 정도 이어진다고 보고 계산한 값입니다. 실제와 다를 수 있습니다.</p></details>';
 }
@@ -2402,12 +2410,12 @@ function focusInfo(){
 function focusIdx(){ var f=focusInfo(); return f.active? f.active.i : f.next.i; }
 function focusCard(){
   var f = focusInfo(), h = '';
-  h += '<p class="fc-rule">매월 <b>말일 기준 북서울 지사별 지표</b> 5개 중 <b>가장 부진한 항목 1개</b>를 집중개선 항목으로 정합니다. <b>익월 말일</b>에 차량별로 그 항목이 100% 이상이면 <b>해당 차량 +'+FOCUS_PTS+'점</b>. (5개 모두 달성 +'+BONUS_V+'점과 별도)</p>'+
+  h += '<p class="fc-rule">매월 <b>말일 기준 북서울 지사별 지표</b> '+NMC+'개 중 <b>가장 부진한 항목 1개</b>를 집중개선 항목으로 정합니다. <b>익월 말일</b>에 차량별로 그 항목이 100% 이상이면 <b>해당 차량 +'+FOCUS_PTS+'점</b>. ('+NMC+'개 모두 달성 +'+BONUS_V+'점과 별도)</p>'+
        '<div class="fc-steps"><div><b>① 선정</b>전월 말일<br>지사 최저 항목</div><div><b>② 도전</b>익월 한 달간<br>차량별 개선</div><div><b>③ 판정</b>익월 말일<br>차량 100%↑ +'+FOCUS_PTS+'점</div></div>';
   function block(title, sub, it, brr, brLbl, judge){
     var ok = VEH.filter(function(v){return v.m[it].r>=100}).length;
     var x = '<div class="fc-h">'+title+' <span>'+sub+'</span></div>'+
-      '<div class="fc-pick"><span class="fc-big">🎯 '+M[it].name+'</span><small>'+FOCUS_BR+' 지사 '+brLbl+' '+fr(brr)+' · 5개 항목 중 최저</small>'+
+      '<div class="fc-pick"><span class="fc-big">🎯 '+M[it].name+'</span><small>'+FOCUS_BR+' 지사 '+brLbl+' '+fr(brr)+' · '+NMC+'개 항목 중 최저</small>'+
       '<span class="fc-cnt">현재 차량 <b>'+ok+'</b> / '+VEH.length+'대 100% 이상</span></div>';
     x += VEH.map(function(v){ var r=v.m[it].r, g=r>=100;
       return '<div class="fc-row"><span class="no">'+v.no+'호</span><span class="it">'+v.lead+'<small>'+M[it].short+' 달성률</small></span><span class="now '+lvl(r)+'t">'+fr(r)+'</span><span class="fc-st '+(judge?(g?'ok':'no'):(g?'ok':'wait'))+'">'+(judge?(g?'+'+FOCUS_PTS+'점 대상':'미달'):(g?'달성 중':'미달 중'))+'</span></div>'; }).join('');
@@ -2424,17 +2432,17 @@ function focusCard(){
 function viewVeh(){
   var rows = VEH.map(function(v,i){
     return '<button type="button" class="hrow" data-veh="'+i+'" aria-pressed="'+(i===state.veh)+'">'+
-      '<span class="hname"><span class="hn">'+v.no+'호'+(okc(v)===5?'<span class="bonus-tag">+'+BONUS_V+'점</span>':'')+(NOTES[SD.veh]&&NOTES[SD.veh]['veh:'+v.no]?'<span class="note-dot">💬</span>':'')+'</span><small>'+v.lead+'</small></span>'+cells(v,focusIdx())+'</button>';
+      '<span class="hname"><span class="hn">'+v.no+'호'+(okc(v)===nmc(v)?'<span class="bonus-tag">+'+BONUS_V+'점</span>':'')+(NOTES[SD.veh]&&NOTES[SD.veh]['veh:'+v.no]?'<span class="note-dot">💬</span>':'')+'</span><small>'+v.lead+'</small></span>'+cells(v,focusIdx())+'</button>';
   }).join("");
   var v = VEH[state.veh];
   var detail = v.m.map(function(c,i){return mrow(i,c,'차량 '+VEH.length+'대 중 · '+(c.r>=100?'달성':'미달'),1+VEH.filter(function(q){return q.m[i].r>c.r}).length)}).join("");
-  var vFull = VEH.filter(function(q){return okc(q)===5}).length, vNear = VEH.filter(function(q){return okc(q)===4}).length;
+  var vFull = VEH.filter(function(q){return okc(q)===nmc(q)}).length, vNear = VEH.filter(function(q){return okc(q)===nmc(q)-1}).length;
   var dV = dday();
   var top = '<div class="sec"><h2>차량별 지표 <span>북서울 '+VEH.length+'대 · 기준일 '+md(SD.veh)+'</span></h2>'+
-    bonusPanel(vFull, vNear, VEH.length, '대', BONUS_V, dV, '차량 지표 5개를 모두 100% 이상 달성하면')+'</div>'+leagueCard()+focusCard();
+    bonusPanel(vFull, vNear, VEH.length, '대', BONUS_V, dV, '차량 지표 '+NMC+'개를 모두 100% 이상 달성하면')+'</div>'+leagueCard()+focusCard();
   return top+'<div class="sec"><h2>차량별 달성률 <span>행을 누르면 상세</span></h2><div class="card heat">'+heatHead()+rows+'</div>'+
     '</div>'+
-    '<div class="sec"><div class="card"><button type="button" class="vhead vtg" data-vdo="1" aria-expanded="'+!!state.vdo+'"><b>'+v.no+'호 상세</b><span>'+v.lead+' 파트장 · 달성 '+okc(v)+'/5</span><em>'+(state.vdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.vdo?'<div class="vdo">'+note('veh:'+v.no,SD.veh)+bonusBox(v,BONUS_V,"")+fcBox(v.m,fcVeh(v),SD.veh)+'</div>':'')+trendCard("veh",v.no)+(function(){var f=focusInfo(),fi=focusIdx(),r=v.m[fi].r;return '<div class="bbox'+(r>=100?' good':'')+'"><b>🎯 '+(f.active?f.mo+'월 집중개선: ':f.nm+'월 집중개선(예상): ')+M[fi].name+' '+fr(r)+'</b><span>'+FOCUS_BR+' 지사 최저 항목 · '+(f.active?f.endLbl+'에 100% 이상이면 +'+FOCUS_PTS+'점':f.endLbl+' 확정 후 '+f.nm+'월 말 100% 이상이면 +'+FOCUS_PTS+'점')+'</span></div>'})()+'<div class="mlist">'+detail+'</div></div></div>';
+    '<div class="sec"><div class="card"><button type="button" class="vhead vtg" data-vdo="1" aria-expanded="'+!!state.vdo+'"><b>'+v.no+'호 상세</b><span>'+v.lead+' 파트장 · 달성 '+okc(v)+'/'+nmc(v)+'</span><em>'+(state.vdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.vdo?'<div class="vdo">'+note('veh:'+v.no,SD.veh)+bonusBox(v,BONUS_V,"")+fcBox(v.m,fcVeh(v),SD.veh)+'</div>':'')+trendCard("veh",v.no)+(function(){var f=focusInfo(),fi=focusIdx(),r=v.m[fi].r;return '<div class="bbox'+(r>=100?' good':'')+'"><b>🎯 '+(f.active?f.mo+'월 집중개선: ':f.nm+'월 집중개선(예상): ')+M[fi].name+' '+fr(r)+'</b><span>'+FOCUS_BR+' 지사 최저 항목 · '+(f.active?f.endLbl+'에 100% 이상이면 +'+FOCUS_PTS+'점':f.endLbl+' 확정 후 '+f.nm+'월 말 100% 이상이면 +'+FOCUS_PTS+'점')+'</span></div>'})()+'<div class="mlist">'+detail+'</div></div></div>';
 }
 
 
@@ -2446,11 +2454,11 @@ function brRankTable(rows){
     var mine = b.name===MY;
     return '<div class="brk'+(mine?' mine':'')+(rk<=3?' top':'')+'"><span class="brk-r">'+(rk<=3?medal(rk,24):'<b class="num">'+rk+'</b>')+'</span>'+
       '<span class="brk-n">'+b.name+'</span>'+
-      '<span class="brk-s">'+segs+'</span><span class="brk-o num"><b>'+okc(b)+'</b>/5</span><span class="brk-v num">'+score(b).toFixed(1)+'</span></div>';
+      '<span class="brk-s">'+segs+'</span><span class="brk-o num"><b>'+okc(b)+'</b>/'+nmc(b)+'</span><span class="brk-v num">'+score(b).toFixed(1)+'</span></div>';
   }).join("");
   return '<div class="sec"><h2>지사별 순위표 <span>달성 지표 수 → 종합점수 순</span></h2><div class="card brk-w">'+
-    '<div class="brk head"><span>순위</span><span>지사</span><span>지표 5개</span><span>달성</span><span>점수</span></div>'+body+'</div>'+
-    '<p class="note">종합점수 = 지표 5개 달성률 평균(각 0~100%로 맞춤). 점수가 같으면 초과 달성분까지 넣은 평균으로 순위를 가립니다. '+MY+'은(는) 노란색으로 표시됩니다.</p></div>';
+    '<div class="brk head"><span>순위</span><span>지사</span><span>지표 '+NMC+'개</span><span>달성</span><span>점수</span></div>'+body+'</div>'+
+    '<p class="note">종합점수 = 지표 '+NMC+'개 달성률 평균(각 0~100%로 맞춤). 점수가 같으면 초과 달성분까지 넣은 평균으로 순위를 가립니다. '+MY+'은(는) 노란색으로 표시됩니다.</p></div>';
 }
 function viewCmp(){
   var labels = [["all","종합"]].concat(M.map(function(m,i){return [String(i),m.name]}));
@@ -2462,7 +2470,7 @@ function viewCmp(){
     var rows = BR.slice().sort(function(a,b){return okc(b)-okc(a) || score(b)-score(a) || score2(b)-score2(a)});
     body = '<div class="sec"><h2>종합 히트맵 <span>달성 지표 수 순</span></h2><div class="card heat" style="--namew:96px">'+heatHead()+
       rows.map(function(b){
-        return '<div class="hrow'+(b.name===MY?' mine':'')+'"><span class="hname">'+b.name+'<small>달성 '+okc(b)+'/5</small></span>'+cells(b)+'</div>';
+        return '<div class="hrow'+(b.name===MY?' mine':'')+'"><span class="hname">'+b.name+'<small>달성 '+okc(b)+'/'+nmc(b)+'</small></span>'+cells(b)+'</div>';
       }).join("")+'</div>'+
       '<div class="legend"><span><i class="g"></i>100% 이상</span><span><i class="w"></i>80~99%</span><span><i class="b"></i>80% 미만</span></div></div>'+brRankTable(rows);
   } else {
@@ -2642,7 +2650,7 @@ function kcText(c){
   var f=function(x){ return x.name+' 목표 '+x.t+x.u+' · 실적 '+x.a+x.u+' · 달성률 '+x.r+'%'+(x.dr!=null?' (직전 '+(x.dr>=0?'+':'')+x.dr+'%p)':'')+' · 남은 '+c.R+'일 필요 수치 '+(x.need===null?'-':(x.imp?'불가(남은 기간 0이어도 미달)':(x.r>=100?'평균 '+x.need+x.u+' 이하면 유지':'평균 '+x.need+x.u+' 이하로 해야 달성'))); };
   return '기준일 '+c.d+' (이번 달 '+c.E+'일 경과 / '+c.ld+'일, 남은 '+c.R+'일)\n사업팀 '+c.tot+'개 지사 중 '+c.rank+'위\n\n[북서울 지사]\n'+c.me.map(f).join('\n')+
     '\n\n[차량별]\n'+c.cars.map(function(v){ return v.no+'호(파트장 '+v.lead+'): '+v.m.map(function(x){ return x.name+' '+x.r+'%'+(x.r<100?(x.imp?'(이번 달 불가)':'(필요 '+x.need+x.u+' 이하)'):''); }).join(', '); }).join('\n')+
-    '\n\n[개인별 달성 지표 수]\n'+c.ppl.map(function(p){ return p.n+'('+p.no+'호) '+p.ok+'/5'+(p.weak.length?' 미달: '+p.weak.join(', '):''); }).join('\n');
+    '\n\n[개인별 달성 지표 수]\n'+c.ppl.map(function(p){ return p.n+'('+p.no+'호) '+p.ok+'/'+NMC+(p.weak.length?' 미달: '+p.weak.join(', '):''); }).join('\n');
 }
 function kcOpen(){
   var c=kcCalc(); if(!c){ openSheet('<div class="xs-h"><b>📈 AI 지표 예측 코치</b><button type="button" data-xs="close">✕</button></div><p class="xs-p">지표 자료가 없어요.</p>'); return; }
@@ -2713,7 +2721,7 @@ function apOpen(){
     /* ③ 지표 변화 */
     h+='<div class="kc-b"><h4>📈 ③ 서비스 지표 변화 ('+d0.slice(5).replace('-','/')+' → '+d1.slice(5).replace('-','/')+')</h4>';
     if(b0&&b1){ h+='<table class="kc-t"><tr><th>지표</th><th>처음</th><th>지금</th></tr>'+M.map(function(m,k){ var r0=b0.m[k].r, r1=b1.m[k].r; return '<tr><td><b>'+m.short+'</b></td><td class="'+(r0>=100?'ok':'ng')+'">'+Math.round(r0)+'%</td><td class="'+(r1>=100?'ok':'ng')+'">'+Math.round(r1)+'%'+(r1!==r0?'<small>'+(r1>r0?'▲':'▼')+Math.abs(Math.round(r1-r0))+'%p</small>':'')+'</td></tr>'; }).join('')+
-        '<tr><td><b>달성 지표 수</b></td><td>'+okc(b0)+'/5</td><td><b>'+okc(b1)+'/5</b></td></tr></table>'; }
+        '<tr><td><b>달성 지표 수</b></td><td>'+okc(b0)+'/'+nmc(b0)+'</td><td><b>'+okc(b1)+'/'+nmc(b1)+'</b></td></tr></table>'; }
     h+='<p class="ap-n">고객체감 만족도 '+cs0.sat+'점 → <b>'+cs1.sat+'점</b> · 발송 '+cs1.sent+'건 · 응답 '+cs1.resp+'건 ('+cs1.period+')'+(lic?' · 근무자 자격증 취득 '+lic+'건 (지사평가 가점 기록)':'')+'</p></div>';
     /* ④ 업무시간 절감 */
     var SV=apSave(), tot=apSaveMin(SV);
@@ -2734,7 +2742,7 @@ function apOpen(){
   window.AP_TXT=function(){ var t='[북서울 서비스 Report · AI 활용 성과 '+mo+'월]\n';
     if(A.u) t+='■ 앱 사용: 직원 '+A.u.all+'명 중 '+A.u.un+'명 사용 · 화면 열람 '+A.u.n+'회 · 1인 평균 '+A.u.ad+'일\n';
     if(A.ai) t+='■ AI 현장 진단: 이번 달 '+A.ai.dn+'건('+A.ai.du+'명) · 누적 '+A.ai.dt+'건 · 도움됐어요 '+(A.ai.ok+A.ai.no?Math.round(A.ai.ok/(A.ai.ok+A.ai.no)*100)+'%':'-')+' · 현장 해결 사례 '+A.ai.fix+'건\n■ AI 응대 롤플레잉: 이번 달 '+A.ai.rn+'회('+A.ai.ru+'명)'+(A.ai.ra!=null?' 평균 '+A.ai.ra+'점':'')+' · 누적 '+A.ai.rt+'회 · 평가 '+A.ai.en+'건\n';
-    if(b0&&b1) t+='■ 서비스 지표('+d0.slice(5).replace('-','/')+'→'+d1.slice(5).replace('-','/')+'): 달성 '+okc(b0)+'/5 → '+okc(b1)+'/5 · '+M.map(function(m,k){ return m.short+' '+Math.round(b0.m[k].r)+'→'+Math.round(b1.m[k].r)+'%'; }).join(', ')+'\n';
+    if(b0&&b1) t+='■ 서비스 지표('+d0.slice(5).replace('-','/')+'→'+d1.slice(5).replace('-','/')+'): 달성 '+okc(b0)+'/'+nmc(b0)+' → '+okc(b1)+'/'+nmc(b1)+' · '+M.map(function(m,k){ return m.short+' '+Math.round(b0.m[k].r)+'→'+Math.round(b1.m[k].r)+'%'; }).join(', ')+'\n';
     t+='■ 고객체감 만족도 '+cs0.sat+' → '+cs1.sat+'점'+(lic?' · 자격증 취득 '+lic+'건':'')+'\n';
     var m=apSaveMin(apSave()); if(m) t+='■ 업무시간 절감: 한 달 약 '+(Math.round(m/6)/10)+'시간 ('+apSave().filter(function(r){return (+r[1])>(+r[2])&&(+r[3])}).map(function(r){return r[0]+' '+r[1]+'분→'+r[2]+'분'}).join(', ')+')\n';
     return t; };
@@ -3002,33 +3010,33 @@ var PPL_31 = [
 ];
 /* ===== 2026-11-16 시트 ===== */
 /* 11월 마감 (2026-11-30) */
-/* ===== 2026-12-08 시트 — 제주 체감 100%(미달 표시)는 99.5 · 강동 25분 #DIV/0!(목표·실적 0.0)는 200 · 박수안은 12/1 기술부서 이동이라 개인별에서 뺌 ===== */
+/* ===== 2026-12-08 시트 (지표 6개 — 총출동시간 추가 · 서울동부 총출동 99%는 시트 값 그대로) — 제주 체감 100%(미달 표시)는 99.5 · 강동 25분 #DIV/0!(목표·실적 0.0)는 200 · 박수안은 12/1 기술부서 이동이라 개인별에서 뺌 ===== */
 var BR_08 = [
- ["강남광역", "14.1,15.1,93|34.8,31.4,110|1.5,1.6,92|9.2,10.2,90|15.6,17.6,87"],
- ["서초", "17.4,18.1,96|43.2,39.1,109|0.4,0.3,125|9.5,10.7,87|13.7,17.5,72"],
- ["제주", "12.5,12.8,98|48.5,44.5,108|15.2,8.9,142|14.4,14.5,99.5|14.2,4.4,169"],
- ["서강", "14.9,16.7,88|36.8,32.0,113|1.2,2.8,-44|8.8,10.6,79|13.9,17.4,75"],
- ["구로", "11.0,9.5,114|23.3,24.2,96|1.5,2.6,25|9.1,10.2,87|13.8,16.0,85"],
- ["강서", "13.1,12.6,104|37.8,35.8,105|1.4,0.6,159|10.8,10.6,101|13.1,12.5,105"],
- ["영등포", "12.1,11.6,105|39.4,35.3,110|1.2,0.0,200|10.7,10.4,103|14.6,14.9,98"],
- ["남양주", "12.0,12.0,100|29.4,27.0,108|9.1,8.8,103|11.5,13.0,87|15.3,13.0,115"],
- ["송파", "10.4,7.5,128|37.9,32.1,115|0.3,0.0,200|9.0,6.9,123|13.1,12.1,108"],
- ["서울동부", "17.1,17.6,97|39.9,35.3,112|4.9,3.1,138|10.9,10.1,107|17.8,14.9,116"],
- ["강동", "9.8,7.8,120|33.0,30.1,109|0.0,0.0,200|11.1,10.8,102|12.3,12.4,99"],
- ["동서울", "16.7,16.6,100|39.4,39.2,100|4.5,1.3,171|10.9,9.2,115|16.8,15.1,110"],
- ["서서울", "17.8,16.1,109|53.4,52.2,102|6.6,5.9,111|12.0,12.3,97|18.7,19.1,98"],
- ["북서울", "12.8,11.4,111|53.1,49.3,107|3.7,1.0,172|11.2,9.4,117|16.9,13.1,122"],
- ["강북광역(중앙)", "17.4,18.7,92|53.0,37.2,130|1.2,1.6,70|8.6,9.5,89|13.3,12.4,106"],
- ["강북광역(한남)", "12.1,13.8,86|37.7,35.6,105|0.1,0.7,-295|7.4,6.4,113|10.6,8.1,123"],
- ["성북(직할)", "12.8,14.4,87|56.2,47.1,116|1.3,0.0,200|11.5,10.4,110|17.1,18.6,91"],
- ["성북(SSFT)", "19.6,17.3,112|75.3,71.3,105|2.1,0.0,200|10.0,6.4,135|15.8,16.5,96"]
+ ["강남광역", "14.1,15.1,93|34.8,31.4,110|1.5,1.6,92|9.2,10.2,90|15.6,17.6,87|10.8,12.1,88"],
+ ["서초", "17.4,18.1,96|43.2,39.1,109|0.4,0.3,125|9.5,10.7,87|13.7,17.5,72|10.3,12.2,82"],
+ ["제주", "12.5,12.8,98|48.5,44.5,108|15.2,8.9,142|14.4,14.5,99.5|14.2,4.4,169|22.0,21.4,103"],
+ ["서강", "14.9,16.7,88|36.8,32.0,113|1.2,2.8,-44|8.8,10.6,79|13.9,17.4,75|11.6,13.7,76"],
+ ["구로", "11.0,9.5,114|23.3,24.2,96|1.5,2.6,25|9.1,10.2,87|13.8,16.0,85|13.8,17.8,71"],
+ ["강서", "13.1,12.6,104|37.8,35.8,105|1.4,0.6,159|10.8,10.6,101|13.1,12.5,105|14.6,13.8,106"],
+ ["영등포", "12.1,11.6,105|39.4,35.3,110|1.2,0.0,200|10.7,10.4,103|14.6,14.9,98|15.2,16.1,95"],
+ ["남양주", "12.0,12.0,100|29.4,27.0,108|9.1,8.8,103|11.5,13.0,87|15.3,13.0,115|17.9,18.6,96"],
+ ["송파", "10.4,7.5,128|37.9,32.1,115|0.3,0.0,200|9.0,6.9,123|13.1,12.1,108|11.1,14.3,72"],
+ ["서울동부", "17.1,17.6,97|39.9,35.3,112|4.9,3.1,138|10.9,10.1,107|17.8,14.9,116|13.0,13.0,99"],
+ ["강동", "9.8,7.8,120|33.0,30.1,109|0.0,0.0,200|11.1,10.8,102|12.3,12.4,99|17.5,16.0,108"],
+ ["동서울", "16.7,16.6,100|39.4,39.2,100|4.5,1.3,171|10.9,9.2,115|16.8,15.1,110|13.4,14.5,92"],
+ ["서서울", "17.8,16.1,109|53.4,52.2,102|6.6,5.9,111|12.0,12.3,97|18.7,19.1,98|14.3,16.2,87"],
+ ["북서울", "12.8,11.4,111|53.1,49.3,107|3.7,1.0,172|11.2,9.4,117|16.9,13.1,122|14.7,16.4,88"],
+ ["강북광역(중앙)", "17.4,18.7,92|53.0,37.2,130|1.2,1.6,70|8.6,9.5,89|13.3,12.4,106|11.4,12.7,89"],
+ ["강북광역(한남)", "12.1,13.8,86|37.7,35.6,105|0.1,0.7,-295|7.4,6.4,113|10.6,8.1,123|9.7,9.0,107"],
+ ["성북(직할)", "12.8,14.4,87|56.2,47.1,116|1.3,0.0,200|11.5,10.4,110|17.1,18.6,91|18.9,16.2,114"],
+ ["성북(SSFT)", "19.6,17.3,112|75.3,71.3,105|2.1,0.0,200|10.0,6.4,135|15.8,16.5,96|7.5,6.5,114"]
 ]
 var VEH_08 = [
- ["26", "이재식", "12.7,11.9,106|53.6,55.1,97|4.3,0.0,200|12.0,7.8,135|20.1,14.1,130"],
- ["27", "최문혁", "11.7,16.6,58|47.5,37.0,122|5.0,0.0,200|12.6,9.7,123|18.4,9.7,147"],
- ["28", "이재식", "15.0,13.3,111|48.1,55.1,85|3.0,0.0,200|11.0,7.3,133|15.8,15.3,103"],
- ["127", "최문혁", "11.5,4.7,159|39.5,42.2,93|3.8,0.0,200|11.0,9.4,115|17.2,13.7,120"],
- ["160", "이재식", "13.1,10.4,121|71.4,56.6,121|2.8,6.3,-23|9.9,12.6,74|12.5,14.8,82"]
+ ["26", "이재식", "12.7,11.9,106|53.6,55.1,97|4.3,0.0,200|12.0,7.8,135|20.1,14.1,130|17.2,20.7,79"],
+ ["27", "최문혁", "11.7,16.6,58|47.5,37.0,122|5.0,0.0,200|12.6,9.7,123|18.4,9.7,147|13.9,10.9,121"],
+ ["28", "이재식", "15.0,13.3,111|48.1,55.1,85|3.0,0.0,200|11.0,7.3,133|15.8,15.3,103|12.9,12.8,101"],
+ ["127", "최문혁", "11.5,4.7,159|39.5,42.2,93|3.8,0.0,200|11.0,9.4,115|17.2,13.7,120|13.7,19.8,56"],
+ ["160", "이재식", "13.1,10.4,121|71.4,56.6,121|2.8,6.3,-23|9.9,12.6,74|12.5,14.8,82|15.9,18.3,85"]
 ]
 var MGN_08 = [
  ["강남광역", 10.2, 0, "26-11-02", 36, "24-04-29", 953, 76, 0, 0, 9.1, -255, 151, 132, 87],
@@ -3050,18 +3058,18 @@ var MGN_08 = [
 ]
 var MGT_08 = {name:"사업팀 전체",cars:98,acc:0,carLast:"26-11-24",carDays:14,safeLast:"26-11-03",safeDays:35,lpC:323,lpO:18,lpD:12,vAct:8.9,vRate:-244,vTot:2113,vSent:1769,sent:84}
 var PPL_08 = [
- ["용승우", "026", "4.3,0.0,200|12.0,5.4,155|20.1,7.0,165"],
- ["고혁진", "026", "4.3,0.0,200|12.0,6.0,150|20.1,16.3,119"],
- ["주상덕", "027", "5.0,0.0,200|12.6,5.5,156|18.4,4.4,176"],
- ["유영민", "027", "5.0,0.0,200|12.6,10.0,120|18.4,7.1,162"],
- ["김민석", "027", "5.0,0.0,200|12.6,12.5,100|18.4,15.3,117"],
- ["김지원", "028", "3.0,0.0,200|11.0,7.7,130|15.8,23.3,52"],
- ["양심영", "028", "3.0,0.0,200|11.0,8.1,126|15.8,5.1,168"],
- ["김태건", "028", "3.0,25.0,-631|11.0,15.7,57|15.8,13.1,117"],
- ["김민수", "127", "3.8,0.0,200|11.0,18.8,29|17.2,13.0,124"],
- ["권재원", "127", "3.8,0.0,200|11.0,9.1,117|17.2,14.4,116"],
- ["이명섭", "160", "2.8,0.0,200|9.9,8.1,119|12.5,10.1,120"],
- ["남현준", "160", "2.8,0.0,200|9.9,11.2,87|12.5,12.3,102"]
+ ["용승우", "026", "4.3,0.0,200|12.0,5.4,155|20.1,7.0,165|17.2,17.6,97"],
+ ["고혁진", "026", "4.3,0.0,200|12.0,6.0,150|20.1,16.3,119|17.2,23.3,64"],
+ ["주상덕", "027", "5.0,0.0,200|12.6,5.5,156|18.4,4.4,176|13.9,8.5,139"],
+ ["유영민", "027", "5.0,0.0,200|12.6,10.0,120|18.4,7.1,162|13.9,12.9,107"],
+ ["김민석", "027", "5.0,0.0,200|12.6,12.5,100|18.4,15.3,117|13.9,15.2,90"],
+ ["김지원", "028", "3.0,0.0,200|11.0,7.7,130|15.8,23.3,52|12.9,16.1,75"],
+ ["양심영", "028", "3.0,0.0,200|11.0,8.1,126|15.8,5.1,168|12.9,7.7,141"],
+ ["김태건", "028", "3.0,25.0,-631|11.0,15.7,57|15.8,13.1,117|12.9,16.7,71"],
+ ["김민수", "127", "3.8,0.0,200|11.0,18.8,29|17.2,13.0,124|13.7,23.8,27"],
+ ["권재원", "127", "3.8,0.0,200|11.0,9.1,117|17.2,14.4,116|13.7,16.7,79"],
+ ["이명섭", "160", "2.8,0.0,200|9.9,8.1,119|12.5,10.1,120|15.9,12.2,123"],
+ ["남현준", "160", "2.8,0.0,200|9.9,11.2,87|12.5,12.3,102|15.9,22.4,59"]
 ]
 var BR_30 = [
  ["강남광역", "13.2,14.9,87|32.4,30.1,107|1.2,3.7,-108|9.0,10.7,81|14.9,17.5,83"],
@@ -3449,8 +3457,8 @@ var DATES = [
 ];
 DATES.sort(function(a,b){return a.d<b.d?1:-1});
 var BR, VEH, MGN, MGT, PPL, mg, PREV = null, SD = {};
-function mapBR(a){return a.map(function(x){return {name:x[0],m:P(x[1])}})}
-function mapVEH(a){return a.map(function(x){return {no:x[0],lead:x[1],m:P(x[2])}})}
+function mapBR(a){return a.map(function(x){return {name:x[0],m:PM(P(x[1]))}})}
+function mapVEH(a){return a.map(function(x){return {no:x[0],lead:x[1],m:PM(P(x[2]))}})}
 /* 날짜 d 이전(포함)에서 key 항목이 있는 가장 최근 묶음 */
 function pick(key,d){
   for(var k=0;k<DATES.length;k++){ if(DATES[k].d<=d && DATES[k][key]) return DATES[k]; }
@@ -3470,7 +3478,7 @@ function loadDate(d){
   DATE = d;
   var Db = pick("br",d), Dv = pick("veh",d), Dm = pick("mgn",d), Dp = pick("ppl",d);
   SD = {br:Db.d, veh:Dv.d, mgn:Dm.d, ppl:Dp.d};
-  BR = mapBR(Db.br); VEH = mapVEH(Dv.veh);
+  BR = mapBR(Db.br); VEH = mapVEH(Dv.veh); NMC = nmc(BR[0]);
   MGN = Dm.mgn.map(function(x){return {name:x[0],cars:x[1],acc:x[2],carLast:x[3],carDays:liveDays(x[3],x[4]),safeLast:x[5],safeDays:liveDays(x[5],x[6]),lpC:x[7],lpO:x[8],lpD:x[9],vAct:x[10],vRate:x[11],vTot:x[12],vSent:x[13],sent:x[14]}});
   MGT = Object.assign({}, Dm.mgt, {carDays:liveDays(Dm.mgt.carLast,Dm.mgt.carDays), safeDays:liveDays(Dm.mgt.safeLast,Dm.mgt.safeDays)});
   mg = MGN.filter(function(b){return b.name===MY})[0] || MGN.filter(function(b){return b.name===MY.replace(/\(.*\)/,"")})[0] || MGN.filter(function(b){return b.name==="북서울"})[0];
@@ -3479,10 +3487,10 @@ function loadDate(d){
   var VP = mapVEH(pick("veh",Dp.d).veh);
   PPL = Dp.ppl.map(function(x){
     var no = String(parseInt(x[1],10)), v = VP.filter(function(q){return q.no===no})[0];
-    return {name:x[0], no:no, lead:v.lead, m:v.m.slice(0,2).concat(P(x[2]))};
+    return {name:x[0], no:no, lead:v.lead, m:PM(v.m.slice(0,2).concat(P(x[2])))};
   });
   /* 순위: 달성 지표 수 → 같으면 평균 달성률(각 지표 0~200% 범위로 맞춤) 높은 순 */
-  PPL.forEach(function(p){p.ok=okc(p); p.avg=Math.round(p.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/5*10)/10;});
+  PPL.forEach(function(p){p.ok=okc(p); p.cnt=nmc(p); p.avg=Math.round(p.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/p.cnt*10)/10;});
   PPL.sort(function(a,b){return b.ok-a.ok || b.avg-a.avg || a.name.localeCompare(b.name,"ko")});
   PPL.forEach(function(p){p.rank=1+PPL.filter(function(q){return q.ok>p.ok || (q.ok===p.ok && q.avg>p.avg)}).length; p.tied=PPL.filter(function(q){return q.ok===p.ok && q.avg===p.avg}).length});
   /* 직전 서비스 지표(상단 ▲▼ 비교용) */
@@ -3501,7 +3509,7 @@ function staleNote(){
     old.map(function(k){return name[k]+' '+md(SD[k])}).join(", ")+'</div>';
 }
 
-/* 가점: 월말일 기준으로 개인목표(지표 5개)를 모두 100% 이상 달성하면 +2점 */
+/* 가점: 월말일 기준으로 개인목표(지표 6개 · 11월까지는 5개)를 모두 100% 이상 달성하면 +2점 */
 var BONUS = 2, BONUS_V = 3;
 /* 월말 결산 — 자료 기준일의 달 말일이 판정일. 말일 자료가 들어오면 자동으로 '확정' 표시 */
 function dataME(d){ d = d || SD.ppl || SD.veh || kstDate(0); var y=+d.slice(0,4), m=+d.slice(5,7), ld=lastDay(y,m); return {y:y, m:m, ld:ld, lbl:m+'/'+ld, fin:+d.slice(8,10)===ld}; }
@@ -3519,7 +3527,7 @@ function bonusPanel(full, near, total, unit, pts, dd, rule){
       '<div class="bz-txt"><span class="bz-k">BONUS 가점 대상</span><b class="num">'+full+'<small>'+unit+' / '+total+unit+'</small></b><div class="bz-dots">'+dots+'</div></div>'+
       '<div class="bz-dd'+(isFinal()?' fin':'')+'"><span>월말 판정</span><b class="num">'+(isFinal()?'확정':dd>=0?'D-'+dd:'마감')+'</b><small>'+meLbl()+'</small></div>'+
     '</div>'+
-    '<div class="bz-near"><span class="bz-ic">↗</span><span><b class="num">'+near+unit+'</b>'+(unit==='대'?'가':'이')+' 1개만 더 달성하면 가점</span><span class="bz-sub">현재 4/5</span></div>'+
+    '<div class="bz-near"><span class="bz-ic">↗</span><span><b class="num">'+near+unit+'</b>'+(unit==='대'?'가':'이')+' 1개만 더 달성하면 가점</span><span class="bz-sub">현재 '+(NMC-1)+'/'+NMC+'</span></div>'+
     '<p class="bz-rule">'+rule+' +'+pts+'점 · '+(isFinal()?meLbl()+' 월말 확정 결과':dd<0?meLbl()+' 월말 자료 대기 중':'지금은 중간 현황')+'</p>'+
   '</div>';
 }
@@ -3528,7 +3536,7 @@ function bonusBox(p,pts,tail){
   var miss = [];
   p.m.forEach(function(c,i){ if(c.r<100) miss.push(M[i].name); });
   var fin = isFinal();
-  if(!miss.length) return '<div class="bbox good"><b>'+(fin?'🎉 '+meLbl()+' 확정 · 가점 +'+pts+'점':'가점 +'+pts+'점 대상')+'</b><span>지표 5개 모두 100% 이상입니다.'+(fin?'':tail)+'</span></div>';
+  if(!miss.length) return '<div class="bbox good"><b>'+(fin?'🎉 '+meLbl()+' 확정 · 가점 +'+pts+'점':'가점 +'+pts+'점 대상')+'</b><span>지표 '+nmc(p)+'개 모두 100% 이상입니다.'+(fin?'':tail)+'</span></div>';
   return '<div class="bbox"><b>'+(fin?meLbl()+' 확정 · 미달 '+miss.length+'개':'가점까지 '+miss.length+'개 남음')+'</b><span>미달: '+miss.join(", ")+'</span></div>';
 }
 
@@ -3541,7 +3549,7 @@ var FC = null;
 function fcRate(a,t){ if(!(t>0)) return a>0?0:200; return Math.min(200, Math.round((2 - a/t)*1000)/10); }
 function fcDef(p,k){ return k>=3 ? p.m[k].t : 0; }
 /* '27 상반기 CS평가안 (CS사원) 출동 항목 배점 — 5개 모두 5점 (서비스전담은 체감 3·금융사 2) · 점수 = 달성률(0~100%) × 배점 */
-var FC_PT = [5,5,5,5,5];
+var FC_PT = [5,5,5,5,5,5];
 function fcPt(r,k){ return Math.round(Math.max(0,Math.min(100,r))/100*FC_PT[k]*10)/10; }
 function fcInit(keepName){
   var d = SD.ppl || kstDate(0), y=+d.slice(0,4), m=+d.slice(5,7), ld = new Date(y,m,0).getDate(), day=+d.slice(8,10);
@@ -3591,10 +3599,10 @@ document.addEventListener("input", function(e){ if(e.target.id!=="fc-x") return;
 
 function viewPpl(){
   var all = PPL.length;
-  var full = PPL.filter(function(p){return p.ok===5}).length;
-  var near = PPL.filter(function(p){return p.ok===4}).length;
+  var full = PPL.filter(function(p){return p.ok===p.cnt}).length;
+  var near = PPL.filter(function(p){return p.ok===p.cnt-1}).length;
   var list = PPL.filter(function(p){
-    return state.pf==="all" ? true : state.pf==="miss" ? p.ok<5 : p.no===state.pf;
+    return state.pf==="all" ? true : state.pf==="miss" ? p.ok<p.cnt : p.no===state.pf;
   });
   if(state.ps==="worst") list = list.slice().reverse();
   var sel = list.filter(function(p){return p.name===state.pp})[0] || list[0];
@@ -3607,22 +3615,22 @@ function viewPpl(){
   }).join("");
   var pv = pplPrev();
   var rows = list.map(function(p){
-    var tag = p.ok===5 ? '<span class="bonus-tag">+'+BONUS+'점</span>' : '';
+    var tag = p.ok===p.cnt ? '<span class="bonus-tag">+'+BONUS+'점</span>' : '';
     var q = pv && pv.p[p.name], dk = q ? p.ok-q.ok : 0, dtx = q && dk ? ' <em class="pdl '+(dk>0?'up':'dn')+'">'+(dk>0?'▲':'▼')+Math.abs(dk)+'</em>' : '';
     return '<button type="button" class="hrow" data-ppl="'+p.name+'" aria-pressed="'+(p===sel)+'">'+
       '<span class="hname"><span class="hn"><span class="rb sm'+rbc(p.rank)+'">'+p.rank+'위</span>'+p.name+tag+'</span><small class="psm">'+p.no+'호 · '+Math.round(p.avg)+'%'+dtx+'</small></span>'+cells(p)+'</button>';
   }).join("");
   var sq = sel && pv && pv.p[sel.name], sb = sel ? badges(sel.name, sel) : [];
   var binfo = sel && (sb.length || sq) ? '<div class="pbadge">'+sb.map(function(x){return '<span>'+x[0]+' '+x[1]+'</span>'}).join('')+(sq?'<span class="pd">'+md(pv.d)+' 대비 달성 '+sq.ok+' → '+sel.ok+'개</span>':'')+'</div>' : '';
-  var detail = sel ? '<div class="card"><div class="vhead">'+sel.name+'<span>'+rankText(sel)+' · 달성 '+sel.ok+'/5 · 평균 '+sel.avg+'%</span></div>'+binfo+'<button type="button" class="vtg ptg" data-pdo="1" aria-expanded="'+!!state.pdo+'"><em>'+(state.pdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.pdo?'<div class="vdo">'+note('ppl:'+sel.name,SD.ppl)+bonusBox(sel,BONUS,' 월말('+meLbl()+')까지 유지하면 확정됩니다.')+fcBox(sel.m,fcPpl(sel),SD.ppl)+'</div>':'')+trendCard("ppl",sel.name)+'<div class="mlist">'+
+  var detail = sel ? '<div class="card"><div class="vhead">'+sel.name+'<span>'+rankText(sel)+' · 달성 '+sel.ok+'/'+sel.cnt+' · 평균 '+sel.avg+'%</span></div>'+binfo+'<button type="button" class="vtg ptg" data-pdo="1" aria-expanded="'+!!state.pdo+'"><em>'+(state.pdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.pdo?'<div class="vdo">'+note('ppl:'+sel.name,SD.ppl)+bonusBox(sel,BONUS,' 월말('+meLbl()+')까지 유지하면 확정됩니다.')+fcBox(sel.m,fcPpl(sel),SD.ppl)+'</div>':'')+trendCard("ppl",sel.name)+'<div class="mlist">'+
     sel.m.map(function(c,i){return mrow(i,c,PPL.length+'명 중 · '+(c.r>=100?'달성':'미달'),1+PPL.filter(function(q){return q.m[i].r>c.r}).length)}).join("")+'</div></div>' : '';
   var d = dday();
   return '<div class="sec"><h2>개인별 지표 <span>북서울 '+all+'명 · 기준일 '+SD.ppl+'</span></h2>'+
-    bonusPanel(full, near, all, '명', BONUS, d, '개인목표 5개를 모두 100% 이상 달성하면')+'</div>'+
+    bonusPanel(full, near, all, '명', BONUS, d, '개인목표 '+NMC+'개를 모두 100% 이상 달성하면')+'</div>'+
     '<div class="sec"><div class="chips" role="group" aria-label="보기 선택">'+chips+'</div>'+
     '<div class="psrow"><div class="chips" role="group" aria-label="정렬 선택">'+schips+'</div><button type="button" class="fc-btn" data-fcb="1" aria-expanded="'+!!(FC&&FC.open)+'"><span>🧮</span>월말 계산기</button></div>'+fcCard()+
     '<div class="card heat" style="--namew:104px">'+heatHead()+rows+'</div>'+
-    '<details class="hlp2"><summary><span class="h2i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>지표 읽는 법<svg class="h2c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="h2g"><div><b>평균 달성률</b><span>이름 아래 %는 5개 지표의 평균</span></div>'+(pv?'<div><b>변화</b><span>▲▼는 '+md(pv.d)+' 대비 달성 지표 개수</span></div>':'')+'<div><b>배지</b><span>🏆 5개 지표 달성 · 📨 고객체감 응답률 80%↑ · 🌟 칭찬 우수(TOP3) · 📋 판넬 목표 달성(이번 달 '+panelGoal()+'건↑ · 4~10월 20건, 11~3월 10건) · 🎓 자격증 취득 · 🛡️ 안전운전 모범 — 이름을 누르면 상세에 표시</span></div><div><b>순위 기준</b><span>달성 개수 → 같으면 평균 달성률(지표별 최대 200%)</span></div><div><b>차량 공통</b><span>불필요출동률·발보율은 차량 단위라 같은 차량 근무자는 같은 값</span></div></div></details></div>'+
+    '<details class="hlp2"><summary><span class="h2i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>지표 읽는 법<svg class="h2c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="h2g"><div><b>평균 달성률</b><span>이름 아래 %는 '+NMC+'개 지표의 평균</span></div>'+(pv?'<div><b>변화</b><span>▲▼는 '+md(pv.d)+' 대비 달성 지표 개수</span></div>':'')+'<div><b>배지</b><span>🏆 '+NMC+'개 지표 달성 · 📨 고객체감 응답률 80%↑ · 🌟 칭찬 우수(TOP3) · 📋 판넬 목표 달성(이번 달 '+panelGoal()+'건↑ · 4~10월 20건, 11~3월 10건) · 🎓 자격증 취득 · 🛡️ 안전운전 모범 — 이름을 누르면 상세에 표시</span></div><div><b>순위 기준</b><span>달성 개수 → 같으면 평균 달성률(지표별 최대 200%)</span></div><div><b>차량 공통</b><span>불필요출동률·발보율은 차량 단위라 같은 차량 근무자는 같은 값</span></div></div></details></div>'+
     '<div class="sec">'+detail+'</div>';
 }
 
@@ -4479,7 +4487,8 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
-  {id:"2026-12-08i", date:"12/8", title:"서비스 지표 12/8 반영 (12월 첫 지표)", tabs:["cmp","veh","ppl","mgt"], items:["📊 북서울 사업팀 종합 2위 · 5개 지표 모두 달성 (불필요 111% · 발보율 107% · 25분 172% · 체감 117% · 일괄 122%)","🚗 차량 26·27·28·127호 4/5 · 160호 2/5 — 개인 5/5 이명섭"]},
+  {id:"2026-12-08j", date:"12/8", title:"서비스 지표 6개로 변경 — 총출동시간 추가", tabs:["cmp","veh","ppl"], items:["🚗 12월부터 지사·차량·개인 지표에 총출동시간이 들어가 6개가 됐어요 — 가점은 6개 모두 달성 기준","11월까지 지난 기준일은 예전처럼 5개로 보여요"]},
+  {id:"2026-12-08i", date:"12/8", title:"서비스 지표 12/8 반영 (12월 첫 지표)", tabs:["cmp","veh","ppl","mgt"], items:["📊 북서울 사업팀 종합 5위 · 6개 중 5개 달성 (총출동시간 88%만 미달)","🚗 차량 27·28호 5/6 · 26·127호 4/6 · 160호 2/6 — 개인 6/6 이명섭"]},
   {id:"2026-12-08h", date:"12/8", title:"nopush:🛠️ 발보관리 메뉴 순서 변경", tabs:["home"], items:["윗줄 총출동시간 · 당사일괄시간 · 고객체감시간, 아랫줄 다발보 · 출동료청구 · 25분초과","발보관리를 열면 총출동시간이 먼저 보여요"]},
   {id:"2026-12-08g", date:"12/8", title:"당사일괄시간 · 25분초과 12월 반영 (12.01~12.08)", tabs:["alm"], items:["🏢 당사일괄시간 — 평균 13.1분 (출동 62건)","⏱️ 25분초과 — 초과 1건 / 출동 94건 (1.1%) · 박수안 제외"]},
   {id:"2026-12-08f", date:"12/8", title:"발보관리에 출동시간 3종 추가 (12.01~12.08)", tabs:["alm"], items:["🚗 총출동시간 — 평균 16.3분 (출동 316건)","🙋 고객체감시간 — 평균 9.4분 (출동 67건) · 🏢 당사일괄시간은 자료 받는 대로 반영"]},
@@ -4819,7 +4828,7 @@ function pplAt(d){
   if(!Dp) return null;
   var VP = mapVEH(pick("veh",Dp.d).veh), out = {};
   Dp.ppl.forEach(function(x){ var no=String(parseInt(x[1],10)), v=VP.filter(function(q){return q.no===no})[0]; if(!v) return;
-    var p={name:x[0], m:v.m.slice(0,2).concat(P(x[2]))}; p.ok=okc(p); out[x[0]]=p; });
+    var p={name:x[0], m:PM(v.m.slice(0,2).concat(P(x[2])))}; p.ok=okc(p); out[x[0]]=p; });
   return {d:Dp.d, p:out};
 }
 var _PPLPREV = {};
@@ -4842,7 +4851,7 @@ function panelMonth(name){ if(typeof PANEL==="undefined") return 0; var ym=kstDa
   return PANEL.rows.filter(function(r){return r[1]===name && String(r[0]).slice(0,7)===ym}).reduce(function(a,r){return a+r[2]+r[3]},0); }
 function badges(name, p){
   var b = [];
-  if(p && p.ok===5) b.push(['🏆','5개 지표 전부 달성']);
+  if(p && p.ok===nmc(p)) b.push(['🏆',nmc(p)+'개 지표 전부 달성']);
   var c = csStat(name), rate = c.sent ? c.resp/c.sent*100 : 0;
   if(CS_MGR.indexOf(name)<0 && c.sent>=2 && rate>=80) b.push(['📨','고객체감 응답률 '+Math.round(rate)+'%']);
   var pt = praiseTop(); if(CS_MGR.indexOf(name)<0 && (pt.c[name]||0)>=pt.cut) b.push(['🌟','칭찬 우수 ('+pt.c[name]+'건)']);
@@ -4899,12 +4908,12 @@ function briefStrip(){
   var md2 = function(d){ return (+d.slice(5,7))+'/'+(+d.slice(8)); };
   var p = PPL.filter(function(x){return x.name===nm})[0];
   if(p){ var miss=[]; p.m.forEach(function(c,i){ if(c.r<100) miss.push(M[i].short); });
-    C.push(card('me','data-brfo="1"','내 지표', p.ok+'<u>/5 달성</u>', miss.length?'미달 '+miss.join('·'):'전부 달성 🏆')); }
+    C.push(card('me','data-brfo="1"','내 지표', p.ok+'<u>/'+p.cnt+' 달성</u>', miss.length?'미달 '+miss.join('·'):'전부 달성 🏆')); }
   var dt = function(d){ var o=dutyOn(d); if(!o) return null; return o.day.indexOf(nm)>=0?'주간':o.night.indexOf(nm)>=0?'야간':o.off.some(function(x){return x.indexOf(nm)===0})?'휴무':null; };
   var d0=dutyOn(t), d1=dutyOn(tm);
   if(d0){ var my0=dt(t), my1=d1?dt(tm):null;
     C.push(card('duty','data-brfo="1"','오늘 '+md2(t)+'('+w[new Date(t+"T00:00:00+09:00").getDay()]+')', my0||('주간 '+d0.day.length), my0?(my1?'내일은 '+my1:'근무 명단 보기'):'야간 '+d0.night.length+' · 휴무 '+d0.off.length)); }
-  var dd = dday(); if(isFinal()) C.push(card('dday','data-mrep="1"','월말 결산', '확정', meLbl()+' · 가점 '+PPL.filter(function(x){return x.ok===5}).length+'명')); else if(dd>=0) C.push(card('dday','data-brfo="1"','월말 판정', 'D-'+dd, '1개만 더 '+PPL.filter(function(x){return x.ok===4}).length+'명'));
+  var dd = dday(); if(isFinal()) C.push(card('dday','data-mrep="1"','월말 결산', '확정', meLbl()+' · 가점 '+PPL.filter(function(x){return x.ok===x.cnt}).length+'명')); else if(dd>=0) C.push(card('dday','data-brfo="1"','월말 판정', 'D-'+dd, '1개만 더 '+PPL.filter(function(x){return x.ok===x.cnt-1}).length+'명'));
   var ck=Object.keys(CSD).sort(), k0=ck[ck.length-1], a=CSD[k0];
   var cy=+k0.slice(0,4), ref=Date.UTC(cy,+k0.slice(5,7)-1,+k0.slice(8));
   var nr = CSR.filter(function(r){ return r[5]==null && r[1]==="서비스" && CS_MGR.indexOf(r[0])<0 && (ref-Date.UTC(cy,+r[2].slice(0,2)-1,+r[2].slice(3)))/86400000>=3; }), myNr=nr.filter(function(r){return r[0]===nm}).length;
@@ -4963,10 +4972,10 @@ function brief(){
     var pv = pplPrev(), pp = pv && pv.p[nm];
     var ev = (typeof BEVAL!=="undefined") ? Object.keys(BEVAL).sort().reduce(function(a,k){var r=BEVAL[k].rows[nm];return a+(r?r[4]:0)},0) : null;
     var miss = []; p.m.forEach(function(c,i){ if(c.r<100) miss.push(M[i].short); });
-    h += '<div class="bf-me"><div class="bf-mh"><span class="bf-av">'+nm.slice(-2)+'</span><div><b>'+nm+'님의 지표</b><small>'+p.no+'호 · '+p.rank+'위 / '+PPL.length+'명'+(pp?' · 지난 기준일 '+pp.ok+'/5 → 지금 '+p.ok+'/5':'')+'</small></div>'+badgeHtml(nm,p)+'</div>'+
+    h += '<div class="bf-me"><div class="bf-mh"><span class="bf-av">'+nm.slice(-2)+'</span><div><b>'+nm+'님의 지표</b><small>'+p.no+'호 · '+p.rank+'위 / '+PPL.length+'명'+(pp?' · 지난 기준일 '+pp.ok+'/'+nmc(pp)+' → 지금 '+p.ok+'/'+p.cnt:'')+'</small></div>'+badgeHtml(nm,p)+'</div>'+
       '<div class="bf-cells">'+p.m.map(function(c,i){ var d=pp?Math.round(c.r)-Math.round(pp.m[i].r):null;
         return '<div class="bf-c '+lvl(c.r)+'"><span>'+M[i].short+'</span><b class="num">'+fr(c.r)+'</b>'+(d!=null?'<em class="'+(d>0?'up':d<0?'dn':'eq')+'">'+(d>0?'▲'+d:d<0?'▼'+(-d):'–')+'</em>':'')+'</div>'; }).join('')+'</div>'+
-      '<div class="bf-mf">'+(p.ok===5?'🏆 5개 모두 달성 — 월말까지 유지하면 +'+BONUS+'점':'남은 항목: <b>'+miss.join(' · ')+'</b>')+(ev!=null?'<span>평가 누계 <b class="num">'+ev+'</b>점</span>':'')+'</div>'+
+      '<div class="bf-mf">'+(p.ok===p.cnt?'🏆 '+p.cnt+'개 모두 달성 — 월말까지 유지하면 +'+BONUS+'점':'남은 항목: <b>'+miss.join(' · ')+'</b>')+(ev!=null?'<span>평가 누계 <b class="num">'+ev+'</b>점</span>':'')+'</div>'+
       '<button type="button" class="bf-go" data-goppl="'+nm+'">내 상세 보기 ›</button></div>';
   } else if(nm){
     h += '<div class="bf-hi">👋 <b>'+esc2(nm)+'님</b>, 오늘도 안전 운행하세요.</div>';
@@ -4989,13 +4998,13 @@ function brief(){
   var nHot = Object.keys(hot).filter(function(k){return hot[k]>=3}).length; if(nHot) items.push(['dn','다발보 3회 이상 고객처 '+nHot+'곳']);
   h += '<details class="bf-more"><summary><span>📅 월말 D-'+Math.max(0,dday())+'</span><em>더 보기</em></summary><div class="bf-more-in">';
   /* 4) 월말 D-day */
-  var dd2 = dday(), near = PPL.filter(function(x){return x.ok===4}), vnear = VEH.filter(function(v){return okc(v)===4});
+  var dd2 = dday(), near = PPL.filter(function(x){return x.ok===x.cnt-1}), vnear = VEH.filter(function(v){return okc(v)===nmc(v)-1});
   var nearTxt = near.map(function(x){ var mi=x.m.findIndex(function(c){return !(c.r>=100)}); return x.name+'('+M[mi].short+' '+fr(x.m[mi].r)+')'; });
   var fin2 = isFinal();
   if(dd2>=0 || fin2) h += '<div class="bf-dday"><div class="bf-dd"><b class="num">'+(fin2?'확정':'D-'+dd2)+'</b><small>'+meLbl()+(fin2?' 월말 결산':' 월말 판정')+'</small></div><div class="bf-dl">'+
-    '<div>🏆 개인 +'+BONUS+'점 '+(fin2?'확정':'확정권')+' <b>'+PPL.filter(function(x){return x.ok===5}).length+'명</b></div>'+
-    (near.length?'<div>'+(fin2?'😢 아깝게 4/5 ':'⚡ 1개만 더! ')+'<b>'+nearTxt.join(', ')+'</b></div>':'')+
-    (vnear.length?'<div>🚓 차량 '+(fin2?'아깝게 4/5 ':'1개만 더 ')+'<b>'+vnear.map(function(v){return v.no+'호'}).join(', ')+'</b> (+'+BONUS_V+'점)</div>':'')+'</div></div>';
+    '<div>🏆 개인 +'+BONUS+'점 '+(fin2?'확정':'확정권')+' <b>'+PPL.filter(function(x){return x.ok===x.cnt}).length+'명</b></div>'+
+    (near.length?'<div>'+(fin2?'😢 아깝게 '+(NMC-1)+'/'+NMC+' ':'⚡ 1개만 더! ')+'<b>'+nearTxt.join(', ')+'</b></div>':'')+
+    (vnear.length?'<div>🚓 차량 '+(fin2?'아깝게 '+(NMC-1)+'/'+NMC+' ':'1개만 더 ')+'<b>'+vnear.map(function(v){return v.no+'호'}).join(', ')+'</b> (+'+BONUS_V+'점)</div>':'')+'</div></div>';
   h += '</div></details>';
   var hr = new Date(Date.now()+9*3600000).getUTCHours(), gp = (function(){ var k=new Date(Date.now()+9*3600000), t=k.getUTCHours()+k.getUTCMinutes()/60;
       var dd0 = typeof deptOf==="function" ? deptOf() : "서비스"; if(dd0==="영업"||dd0==="기술") return deptGreet(dd0);
@@ -5042,8 +5051,8 @@ document.addEventListener("click", function(e){
 /* ===== 🧾 월말 결산 보고서 (말일 자료면 '확정', 아니면 '중간') ===== */
 function showMonthReport(){
   var e = dataME(), fin = isFinal(), t = kstDate(0), ck = csLatest(), cs = CSD[ck];
-  var full = PPL.filter(function(p){return p.ok===5}), near = PPL.filter(function(p){return p.ok===4});
-  var vfull = VEH.filter(function(v){return okc(v)===5}), vnear = VEH.filter(function(v){return okc(v)===4});
+  var full = PPL.filter(function(p){return p.ok===p.cnt}), near = PPL.filter(function(p){return p.ok===p.cnt-1});
+  var vfull = VEH.filter(function(v){return okc(v)===nmc(v)}), vnear = VEH.filter(function(v){return okc(v)===nmc(v)-1});
   var f = focusInfo(), fi = f.active ? f.active.i : null;
   var dk = Object.keys(DRIVE.snaps).sort().pop(), dl = DRIVE.snaps[dk]||[];
   var pc = {}; CSR.forEach(function(r){ if(r[6]==="칭찬" && CS_MGR.indexOf(r[0])<0) pc[r[0]]=(pc[r[0]]||0)+1; });
@@ -5058,12 +5067,12 @@ function showMonthReport(){
       me.m.map(function(c,i){return '<tr><td>'+M[i].name+'</td><td>'+c.t.toFixed(1)+'</td><td>'+fa(c.a)+'</td><td class="'+lvl(c.r)+'">'+fr(c.r)+'</td><td>'+rank(i,c.r)+'위</td></tr>'}).join('')+'</table>'+
     '<h4>② 가점 '+(fin?'확정':'현황')+'</h4><table>'+
       '<tr><td>개인 +'+BONUS+'점 ('+(fin?'확정':'현재')+')</td><td>'+(full.length?full.map(function(p){return p.name}).join(', '):'없음')+'</td></tr>'+
-      '<tr><td>개인 4/5 ('+(fin?'아깝게 놓침':'1개만 더')+')</td><td>'+(near.length?near.map(function(p){var mi=p.m.findIndex(function(c){return !(c.r>=100)});return p.name+'('+M[mi].short+' '+fr(p.m[mi].r)+')'}).join(', '):'없음')+'</td></tr>'+
-      '<tr><td>차량 +'+BONUS_V+'점</td><td>'+(vfull.length?vfull.map(function(v){return v.no+'호'}).join(', '):'없음')+(vnear.length?' · 4/5: '+vnear.map(function(v){return v.no+'호'}).join(', '):'')+'</td></tr>'+
+      '<tr><td>개인 '+(NMC-1)+'/'+NMC+' ('+(fin?'아깝게 놓침':'1개만 더')+')</td><td>'+(near.length?near.map(function(p){var mi=p.m.findIndex(function(c){return !(c.r>=100)});return p.name+'('+M[mi].short+' '+fr(p.m[mi].r)+')'}).join(', '):'없음')+'</td></tr>'+
+      '<tr><td>차량 +'+BONUS_V+'점</td><td>'+(vfull.length?vfull.map(function(v){return v.no+'호'}).join(', '):'없음')+(vnear.length?' · '+(NMC-1)+'/'+NMC+': '+vnear.map(function(v){return v.no+'호'}).join(', '):'')+'</td></tr>'+
       (fi!=null?'<tr><td>집중개선 '+f.mo+'월 ('+M[fi].short+')</td><td>'+VEH.filter(function(v){return v.m[fi].r>=100}).map(function(v){return v.no+'호'}).join(', ')+' 달성'+(fin?' → +'+FOCUS_PTS+'점':'')+'</td></tr>':'')+
       '<tr><td>'+f.nm+'월 집중개선 항목</td><td>'+M[f.next.i].name+' ('+(isFinal(f.next.d)?'확정':'예상')+' · 지사 '+fr(f.next.r)+')</td></tr></table>'+
     '<h4>③ 차량별 달성</h4><table><tr><th>차량</th>'+M.map(function(m){return '<th>'+m.short+'</th>'}).join('')+'<th>달성</th></tr>'+
-      VEH.map(function(v){return '<tr><td>'+v.no+'호</td>'+v.m.map(function(c){return '<td class="'+lvl(c.r)+'">'+fr(c.r)+'</td>'}).join('')+'<td>'+okc(v)+'/5</td></tr>'}).join('')+'</table>'+
+      VEH.map(function(v){return '<tr><td>'+v.no+'호</td>'+v.m.map(function(c){return '<td class="'+lvl(c.r)+'">'+fr(c.r)+'</td>'}).join('')+'<td>'+okc(v)+'/'+nmc(v)+'</td></tr>'}).join('')+'</table>'+
     '<h4>④ 고객체감 · 운전성향 · 다발보</h4><table>'+
       (cs?'<tr><td>고객체감 ('+md(ck)+')</td><td>발송 '+cs.sent+' · 응답 '+cs.resp+' · 응답률 '+(cs.resp/cs.sent*100).toFixed(1)+'% · 만족도 '+cs.sat+' · 미응답(3일↑) '+nrd.old.length+'건</td></tr>':'')+
       (pk.length?'<tr><td>칭찬 TOP3</td><td>'+pk.map(function(n){return n+' '+pc[n]+'건'}).join(', ')+'</td></tr>':'')+
@@ -5076,7 +5085,7 @@ function showMonthReport(){
 
 function monthText(){
   var e = dataME(), fin = isFinal(), ck = csLatest(), cs = CSD[ck];
-  var full = PPL.filter(function(p){return p.ok===5}), vfull = VEH.filter(function(v){return okc(v)===5});
+  var full = PPL.filter(function(p){return p.ok===p.cnt}), vfull = VEH.filter(function(v){return okc(v)===nmc(v)});
   var dk = Object.keys(DRIVE.snaps).sort().pop(), dl = DRIVE.snaps[dk]||[];
   var cnt = function(k){ return dl.filter(function(r){return r[3]===k}).length; };
   var mv = []; try{ mv = cheerTop().slice(0,3); }catch(x){}
@@ -5103,7 +5112,7 @@ function trendCard(kind, key){
   var ser = ds.map(function(d){
     if(kind==="veh"){ var v=mapVEH(pick("veh",d).veh).filter(function(q){return q.no===key})[0]; return v?v.m.map(function(c){return c.r}):null; }
     var D=null; DATES.forEach(function(x){ if(x.d===d && x.ppl) D=x; }); if(!D) return null;
-    var VP=mapVEH(pick("veh",d).veh), out=null; D.ppl.forEach(function(x){ if(x[0]!==key) return; var no=String(parseInt(x[1],10)), v=VP.filter(function(z){return z.no===no})[0]; if(v) out=v.m.slice(0,2).concat(P(x[2])).map(function(c){return c.r}); }); return out;
+    var VP=mapVEH(pick("veh",d).veh), out=null; D.ppl.forEach(function(x){ if(x[0]!==key) return; var no=String(parseInt(x[1],10)), v=VP.filter(function(z){return z.no===no})[0]; if(v) out=PM(v.m.slice(0,2).concat(P(x[2]))).map(function(c){return c.r}); }); return out;
   });
   var rows = M.map(function(m,i){ var vals = ser.map(function(a){return a?Math.min(200,a[i]):NaN}), last = vals[vals.length-1], first = vals.filter(function(x){return !isNaN(x)})[0];
     var d = isNaN(last)||isNaN(first)?0:last-first;
@@ -5141,7 +5150,7 @@ function mvpCard(){
   var L = mvpList(); if(!L.length) return '';
   var top = L.filter(function(x){return x.rk<=3}).slice(0,4), fin = isFinal(), e = dataME(), md = {1:'🥇',2:'🥈',3:'🥉'};
   return '<div class="sec mvp"><div class="mvp-h"><b>🏅 '+e.m+'월 MVP '+(fin?'<i class="fin">지표 확정</i>':'<i>중간 순위</i>')+'</b><button type="button" data-mvpi="1">전체 순위 ⓘ</button></div>'+
-    top.map(function(x){ return '<div class="mvp-r r'+x.rk+'"><span class="mvp-m">'+md[x.rk]+'</span><b>'+x.name+'</b><small>'+x.no+'호</small><span class="mvp-d">지표 '+x.ok+'/5 달성'+(x.miss.length?' · 미달 '+x.miss.join('·'):' 🏆')+'</span><em class="num">'+Math.round(x.avg)+'%</em></div>'; }).join('')+
+    top.map(function(x){ return '<div class="mvp-r r'+x.rk+'"><span class="mvp-m">'+md[x.rk]+'</span><b>'+x.name+'</b><small>'+x.no+'호</small><span class="mvp-d">지표 '+x.ok+'/'+NMC+' 달성'+(x.miss.length?' · 미달 '+x.miss.join('·'):' 🏆')+'</span><em class="num">'+Math.round(x.avg)+'%</em></div>'; }).join('')+
     '<p class="mvp-n">개인별 평가 기준(달성 지표 수 → 평균 달성률) · 기준일 '+md2s(SD.ppl)+' · 사업팀 월별 평가는 익월 자료로 최종 반영</p>'+mvpFinal()+'</div>';
 }
 /* 최근 확정 MVP — 사업팀 평가를 받은 가장 최근 달의 종합 평가(사업팀 80% + 지사 20) 1~3위 */
@@ -5156,7 +5165,7 @@ function mvpInfo(){
   var L = mvpList();
   openSheet('<div class="xs-h"><b>🏅 MVP 순위 (개인별 평가 기준)</b><button type="button" data-xs="close">✕</button></div>'+
     '<p class="xs-p">달성한 지표 수가 많은 순 → 같으면 평균 달성률(지표별 최대 200%) 높은 순 · 파트장 제외<br>최종 평가는 <b>사업팀 평가 + 지사 평가 = 종합 평가</b>이며, 사업팀 월별 평가는 익월에 받아 반영합니다.</p>'+
-    '<table class="mvp-t"><tr><th>순위</th><th>이름</th><th>차량</th><th>달성</th><th>평균</th></tr>'+L.map(function(x){return '<tr><td>'+x.rk+'</td><td>'+x.name+'</td><td>'+x.no+'호</td><td>'+x.ok+'/5</td><td><b>'+Math.round(x.avg)+'%</b></td></tr>'}).join('')+'</table>');
+    '<table class="mvp-t"><tr><th>순위</th><th>이름</th><th>차량</th><th>달성</th><th>평균</th></tr>'+L.map(function(x){return '<tr><td>'+x.rk+'</td><td>'+x.name+'</td><td>'+x.no+'호</td><td>'+x.ok+'/'+NMC+'</td><td><b>'+Math.round(x.avg)+'%</b></td></tr>'}).join('')+'</table>');
 }
 document.addEventListener("click", function(e){ if(e.target.closest("[data-mvpi]")) mvpInfo(); });
 /* ===== 🏆 이달의 MVP — 고과 미반영 · 동기부여/인지도 목적 =====
@@ -5182,9 +5191,9 @@ function mxCalc(m){
     var n = r[1], pp = P && P.p[n], tr = T && T.rows[n], br = !P && !T && B ? B.rows[n] : null;
     var ok = pp ? pp.ok : tr ? [0,1,2,3,4].filter(function(i){ return tmax[i]>0 && (+tr[2][i]||0) >= tmax[i]; }).length : 0;
     /* 7·8월처럼 개인 지표가 없는 달: 지사평가 점수(위험예지·판넬 등, 가감점 제외)를 20점으로 환산 */
-    var kp = pp || tr ? ok*W.kpi : br ? Math.max(0, Math.min(20, Math.round((+br[4]||0) - (+br[0]||0)))) : 0;
+    var kp = pp ? Math.round(ok/nmc(pp)*20*10)/10 : tr ? ok*W.kpi : br ? Math.max(0, Math.min(20, Math.round((+br[4]||0) - (+br[0]||0)))) : 0;
     var rs = EVB[m] && EVB[m][n] != null ? +EVB[m][n] : null, ee = rs==null ? 0 : Math.round(Math.max(0,Math.min(100,rs))*W.rp/100);
-    var avg = pp ? pp.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/5 : tr ? +tr[1]||0 : br ? +br[4]||0 : 0;
+    var avg = pp ? pp.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/nmc(pp) : tr ? +tr[1]||0 : br ? +br[4]||0 : 0;
     var io = mxIn(m, n), b = Math.min(W.cap, io[0]*W.so + io[1]*W.up);
     var adj = B && B.rows[n] ? +B.rows[n][0]||0 : 0, pr = CSR.filter(function(x){ return x[0]===n && x[6]==="칭찬" && String(x[2]).slice(0,2)===mo; }).length;
     var dr = drv.filter(function(x){return x[0]===n})[0], risk = dr && dr[3]==="위험" && !(DRIVE.notes[n] && DRIVE.notes[n].from<=m+"-31" && DRIVE.notes[n].to>=m+"-01");
@@ -5274,7 +5283,7 @@ function mxInfo(){ openSheet('<div class="xs-h"><b>🏆 이달의 MVP 선정 기
 function mxRule(){
   return '<p class="xs-p" style="background:#fff7e0;border-radius:10px;padding:8px 10px;color:#7a4e00"><b>이달의 MVP는 고과에 반영되지 않습니다.</b> 서로 응원하고 잘한 점을 알리기 위한 제도예요.</p><p class="xs-p"><b>취지</b> — 한 달 동안 지표·지사 기여·고객 응대·앱 활용까지 고르게 잘한 동료를 뽑아 함께 축하하는 제도예요. <b>고과에는 반영되지 않고</b>, 서로 응원하고 잘한 점을 알리기 위한 동기부여·인지도 목적입니다.</p>'+
     '<p class="xs-p">매월 말 기준으로 점수를 계산해 관리자가 확정하면 다음 달 브리핑 맨 위에 게시되고, MVP가 될 때마다 이름 옆에 ⭐가 하나씩 붙어요. 관리자(지사장·서비스팀장·파트장)는 대상에서 빠집니다.</p>'+
-    '<div class="mx-cr"><p><i style="background:#1f6fd8"></i><b>📊 개인별 지표</b><em>20점</em><small>5개 지표 중 달성 1개당 4점 (월말 기준)</small></p>'+
+    '<div class="mx-cr"><p><i style="background:#1f6fd8"></i><b>📊 개인별 지표</b><em>20점</em><small>지표 달성 비율 × 20점 (월말 기준 · 11월까지 5개 = 1개당 4점, 12월부터 6개)</small></p>'+
     '<p><i style="background:#db2777"></i><b>🎧 AI 응대 평가</b><em>20점</em><small>롤플레잉 「평가」 한 달 3번 중 가장 좋은 점수 × 0.2 (100점 → 20점, 미응시 0점)</small></p>'+
     '<p><i style="background:#0e9f6e"></i><b>🤝 지사 기여도</b><em>25점</em><small>소개 1건 5점 · 인상 1건 3점 (최대 25점)</small></p>'+
     '<p><i style="background:#c2410c"></i><b>➕➖ 각종 가감점</b><em>±15점</em><small>지사평가 가감점 · 고객 칭찬 1건 +1 (최대 +3) · 🏁 차량 대항전 주간 개선 1위 차량 +2/주 (최대 +4) · 운전성향 위험 −3</small></p>'+
@@ -5383,8 +5392,8 @@ function leagueCard(){
     var dots = x.m.map(function(c,i){ return '<i class="'+(c.r>=100?'y':'n')+'" title="'+M[i].short+' '+Math.round(c.r)+'%"></i>'; }).join('');
     var md = x.rk===1?'👑':x.rk===2?'🥈':x.rk===3?'🥉':'';
     var mv = !D.prev ? '' : x.dr>0 ? '<em class="up">▲'+x.dr+'</em>' : x.dr<0 ? '<em class="dn">▼'+(-x.dr)+'</em>' : '<em class="eq">–</em>';
-    var tags = (D.up===x.no?'<span class="vlg-tag up">🚀 상승</span>':'')+(x.ok===5?'<span class="vlg-tag ok">올클리어</span>':'');
-    return '<div class="vlg-r r'+x.rk+(x.no===myCar?' me':'')+'"><span class="vlg-k">'+(md||x.rk)+'</span><span class="vlg-n"><b>'+x.no+'호'+(x.no===myCar?' <small>우리 차</small>':'')+'</b>'+tags+'<span class="vlg-d">'+dots+'</span></span><span class="vlg-s"><b class="num">'+x.ok+'<small>/5</small></b><small>평균 '+Math.round(x.avg)+'%</small></span><span class="vlg-m">'+mv+'</span></div>';
+    var tags = (D.up===x.no?'<span class="vlg-tag up">🚀 상승</span>':'')+(x.ok===NMC?'<span class="vlg-tag ok">올클리어</span>':'');
+    return '<div class="vlg-r r'+x.rk+(x.no===myCar?' me':'')+'"><span class="vlg-k">'+(md||x.rk)+'</span><span class="vlg-n"><b>'+x.no+'호'+(x.no===myCar?' <small>우리 차</small>':'')+'</b>'+tags+'<span class="vlg-d">'+dots+'</span></span><span class="vlg-s"><b class="num">'+x.ok+'<small>/'+NMC+'</small></b><small>평균 '+Math.round(x.avg)+'%</small></span><span class="vlg-m">'+mv+'</span></div>';
   }).join('');
   var top = D.L[0];
   var mine = D.L.filter(function(x){return x.no===myCar})[0];
@@ -5819,13 +5828,13 @@ function sxCopy(title, t){
 function shareText(){
   var md2 = function(d){ return (+d.slice(5,7))+'/'+(+d.slice(8)); }, L = [];
   L.push('📊 북서울 지표 업데이트 ('+md2(SD.br)+' 기준)');
-  if(me){ var ok = me.m.filter(function(c){return c.r>=100}).length; L.push(''); L.push('✅ 지사 5개 중 '+ok+'개 달성'); L.push(me.m.map(function(c,i){ return M[i].short+' '+Math.round(c.r)+'%'+(c.r<100?' ⚠️':''); }).join(' · ')); }
+  if(me){ var ok = me.m.filter(function(c){return c.r>=100}).length; L.push(''); L.push('✅ 지사 '+nmc(me)+'개 중 '+ok+'개 달성'); L.push(me.m.map(function(c,i){ return M[i].short+' '+Math.round(c.r)+'%'+(c.r<100?' ⚠️':''); }).join(' · ')); }
   var V = VEH.map(function(v){ return {no:v.no, ok:v.m.filter(function(c){return c.r>=100}).length, miss:v.m.map(function(c,i){return c.r<100?M[i].short+' '+Math.round(c.r)+'%':null}).filter(Boolean)}; });
   L.push(''); L.push('🚗 차량별');
-  V.filter(function(x){return x.ok===5}).forEach(function(x){ L.push('· '+x.no+'호 5개 모두 달성 👏'); });
+  V.filter(function(x){return x.ok===NMC}).forEach(function(x){ L.push('· '+x.no+'호 '+NMC+'개 모두 달성 👏'); });
   var mi = V.filter(function(x){return x.miss.length}).map(function(x){ return x.no+'호 '+x.miss.join('·'); }); if(mi.length) L.push('· 집중 필요: '+mi.join(' / '));
   try{ var D = lgData(); if(D) L.push('· 🏁 대항전 1위 '+D.L[0].no+'호'); }catch(e){}
-  var full = PPL.filter(function(p){return p.ok===5}).length, near = PPL.filter(function(p){return p.ok===4}).length;
+  var full = PPL.filter(function(p){return p.ok===p.cnt}).length, near = PPL.filter(function(p){return p.ok===p.cnt-1}).length;
   L.push(''); L.push('👤 개인별 · 가점 대상 '+full+'명 · 1개만 더 달성하면 가점 '+near+'명');
   try{ var o = ALM.over.rows, ex = o.reduce(function(a,r){return a+r[1]},0), tt = o.reduce(function(a,r){return a+r[2]},0); L.push('⏱️ 25분 초과 '+ex+'건 / 출동 '+tt+'건 ('+(tt?(ex/tt*100).toFixed(1):'0')+'%)'); }catch(e){}
   try{ var ck = Object.keys(CSD).sort().pop(), c = CSD[ck]; L.push('📞 고객체감 응답 '+c.resp+'건 · 만족도 '+c.sat+'점'); }catch(e){}
@@ -5840,12 +5849,12 @@ function lastCard(){
   var L = lastDays(); if(L.left>3 || L.left<0 || !SD.ppl || SD.ppl.slice(0,7)!==L.ym) return '';
   var nm = myName(), E = +SD.ppl.slice(8), T = L.ld, R = T-E;
   if(mgrIs()){
-    var near = PPL.filter(function(p){return p.ok===4});
+    var near = PPL.filter(function(p){return p.ok===p.cnt-1});
     return '<div class="x6ld mg"><b>⏰ 월말 '+(L.left?'D-'+L.left:'당일')+' · 1개만 더 하면 가점 '+near.length+'명</b><span>'+near.map(function(p){ var i = p.m.findIndex(function(c){return !(c.r>=100)}); return esc2(p.name)+' '+M[i].short+' '+fr(p.m[i].r); }).join(' · ')+'</span></div>';
   }
   var p = PPL.filter(function(x){return x.name===nm})[0]; if(!p) return '';
   var miss = p.m.map(function(c,i){ return {c:c,i:i}; }).filter(function(x){ return x.c.r<100; });
-  if(!miss.length) return '<div class="x6ld ok"><b>⏰ 월말 '+(L.left?'D-'+L.left:'당일')+' · 5개 모두 달성 중 🏆</b><span>끝까지 지키면 가점 +'+BONUS+'점이에요</span></div>';
+  if(!miss.length) return '<div class="x6ld ok"><b>⏰ 월말 '+(L.left?'D-'+L.left:'당일')+' · '+NMC+'개 모두 달성 중 🏆</b><span>끝까지 지키면 가점 +'+BONUS+'점이에요</span></div>';
   return '<div class="x6ld"><b>⏰ 월말 '+(L.left?'D-'+L.left:'당일')+' · 남은 기간 이것만 지켜요</b>'+miss.map(function(x){ var c=x.c, k=x.i, t=c.t, a=c.a, u=k>=3?'분':'%', s;
       if(k<=2 && R>0){ var r0 = Math.round(fcRate(fcAt(a,0,E,T),t)); s = '추가 발생 0건이면 월말 <b>'+r0+'%</b>'+(r0>=100?' ✅':' · 최대치'); }
       else if(R>0){ var need = (t*T - a*E)/R; s = need>0 ? '남은 '+R+'일 평균 <b>'+(Math.floor(need*10)/10)+u+' 이하</b>면 달성' : '이번 달은 100%가 어려워요'; }
@@ -6304,7 +6313,7 @@ document.addEventListener("click", function(e){
 });
 
 /* ===== 🧮 내 점수 계산기 — 사업팀 하반기 배점(CS사원)으로 '올리기 쉬운 항목' 계산 (추정) ===== */
-var CALC_W = [5,7,3,4,null];   /* 불필요·발보율·25분·체감 배점 · 일괄은 사업팀 항목 아님 */
+var CALC_W = [5,7,3,4,null,null];   /* 불필요·발보율·25분·체감 배점 · 일괄은 사업팀 항목 아님 */
 function calcFor(who){
   var p = PPL.filter(function(x){return x.name===who})[0]; if(!p) return null;
   var out = [];
@@ -6343,7 +6352,7 @@ function raceData(){
   if(!prev) return null;
   var PV = mapVEH(prev.veh), cl = function(r){ return isNaN(r)?0:Math.max(0,Math.min(200,r)); };
   var L = VEH.map(function(v){ var q=PV.filter(function(z){return z.no===v.no})[0]; if(!q) return null;
-    var d = v.m.reduce(function(a,c,i){return a+cl(c.r)-cl(q.m[i].r)},0)/5, best=-1e9, bi=0;
+    var nn = v.m.filter(function(c,i){return !c.pad && q.m[i] && !q.m[i].pad}).length||1, d = v.m.reduce(function(a,c,i){return a+((c.pad||!q.m[i]||q.m[i].pad)?0:cl(c.r)-cl(q.m[i].r))},0)/nn, best=-1e9, bi=0;
     v.m.forEach(function(c,i){ var dd=cl(c.r)-cl(q.m[i].r); if(dd>best){best=dd;bi=i;} });
     return {no:v.no, lead:v.lead, d:Math.round(d*10)/10, best:M[bi].short, bd:Math.round(best)}; }).filter(Boolean).sort(function(a,b){return b.d-a.d});
   return {from:prev.d, to:cur, L:L};
@@ -6353,7 +6362,7 @@ function raceCard(){
   var mx = Math.max.apply(null, R.L.map(function(x){return Math.abs(x.d)}).concat([1]));
   return '<div class="sec race"><div class="race-h"><b>🏁 차량 대항전</b><small>'+md(R.from)+' → '+md(R.to)+' 개선폭</small></div>'+
     R.L.map(function(x,i){ return '<div class="race-r'+(i===0?' win':'')+'"><span class="race-k">'+(i===0?'🏆':(i+1))+'</span><b>'+x.no+'호</b><span class="race-b"><i class="'+(x.d>=0?'up':'dn')+'" style="width:'+Math.round(Math.abs(x.d)/mx*100)+'%"></i></span><em class="num '+(x.d>=0?'up':'dn')+'">'+(x.d>0?'+':'')+x.d+'%p</em>'+(i===0&&x.bd>0?'<small class="race-s">'+x.best+' +'+x.bd+'%p 상승</small>':'')+'</div>'; }).join('')+
-    '<p class="tc-src">순위가 아니라 직전 기준일보다 얼마나 좋아졌는지(5개 지표 평균 달성률 변화)로 겨룹니다.</p></div>';
+    '<p class="tc-src">순위가 아니라 직전 기준일보다 얼마나 좋아졌는지(지표 평균 달성률 변화)로 겨룹니다.</p></div>';
 }
 
 /* ===== 🖼️ 칭찬 카드 이미지 ===== */
@@ -6388,8 +6397,8 @@ function weeklyText(){
   lines.push("[북서울지사 서비스 주간 보고 · "+md(t)+"]");
   lines.push(""); lines.push("■ 지사 지표 ("+md(SD.br)+" 기준"+(PREV?", "+md(PREV.d)+" 대비":"")+")");
   me.m.forEach(function(c,i){ var d = pv ? Math.round(c.r)-Math.round(pv.m[i].r) : null; lines.push("- "+M[i].name+" "+fr(c.r)+(d?" ("+(d>0?"▲":"▼")+Math.abs(d)+"%p)":"")+(c.r>=100?" ✅":" ⚠️")); });
-  var vf = VEH.filter(function(v){return okc(v)===5}).length, pf = PPL.filter(function(p){return p.ok===5}).length;
-  lines.push(""); lines.push("■ 가점 현황 (월말 "+meLbl()+" 판정)"); lines.push("- 차량 5개 달성 "+vf+"/"+VEH.length+"대 · 개인 5개 달성 "+pf+"/"+PPL.length+"명");
+  var vf = VEH.filter(function(v){return okc(v)===nmc(v)}).length, pf = PPL.filter(function(p){return p.ok===p.cnt}).length;
+  lines.push(""); lines.push("■ 가점 현황 (월말 "+meLbl()+" 판정)"); lines.push("- 차량 "+NMC+"개 달성 "+vf+"/"+VEH.length+"대 · 개인 "+NMC+"개 달성 "+pf+"/"+PPL.length+"명");
   var ck = csLatest(), cs = CSD[ck], nd = nrData();
   if(cs){ lines.push(""); lines.push("■ 고객체감 ("+md(ck)+")"); lines.push("- 발송 "+cs.sent+" · 응답 "+cs.resp+" · 응답률 "+(cs.resp/cs.sent*100).toFixed(1)+"% · 만족도 "+cs.sat); lines.push("- 3일 지난 미응답 "+nd.old.length+"건"); }
   var w0 = Date.now()-7*86400000, y=+ck.slice(0,4), pr = CSR.filter(function(r){ return r[6]==="칭찬" && r[3] && Date.UTC(y,+r[3].slice(0,2)-1,+r[3].slice(3))>=w0-86400000; });
@@ -6657,7 +6666,7 @@ function pcView(){
   var sel = mgr ? '<select class="pc-sel" data-pcsel aria-label="직원 선택">'+S.map(function(x){ return '<option'+(x===n?' selected':'')+'>'+esc2(x)+'</option>'; }).join('')+'</select>' : '';
   var D = pcData(n), h = head + sel;
   /* 머리 */
-  h += '<div class="pc-top"><div class="pc-av">'+esc2(n.slice(1))+'</div><div class="pc-nm"><b>'+esc2(n)+'</b><small>'+(D.p?D.p.no+'호 · 개인 '+D.p.rank+'위 / '+PPL.length+'명':'지표 대상 아님')+'</small></div>'+(D.p?'<div class="pc-ok"><b class="num">'+D.p.ok+'</b><small>/5 달성</small></div>':'')+'</div>';
+  h += '<div class="pc-top"><div class="pc-av">'+esc2(n.slice(1))+'</div><div class="pc-nm"><b>'+esc2(n)+'</b><small>'+(D.p?D.p.no+'호 · 개인 '+D.p.rank+'위 / '+PPL.length+'명':'지표 대상 아님')+'</small></div>'+(D.p?'<div class="pc-ok"><b class="num">'+D.p.ok+'</b><small>/'+NMC+' 달성</small></div>':'')+'</div>';
   /* 지표 */
   if(D.p) h += '<div class="pc-sec"><div class="pc-h">📊 서비스 지표 <small>'+md(SD.ppl||SD.br)+' 기준</small></div><div class="pc-m">'+D.p.m.map(function(c,i){ return '<div class="'+(c.r>=100?'ok':'no')+'"><small>'+M[i].short+'</small><b>'+fr(c.r)+'</b></div>'; }).join('')+'</div></div>';
   /* 고객체감 */
@@ -6704,7 +6713,7 @@ function pcAi(n){
 }
 function pcText(n){
   var D = pcData(n), c = D.cs, L = ['[개인 카드] '+n+' ('+kstDate(0)+')'];
-  if(D.p) L.push('· 지표 '+D.p.ok+'/5 달성 (개인 '+D.p.rank+'위) — '+D.p.m.map(function(m,i){return M[i].short+' '+fr(m.r)}).join(', '));
+  if(D.p) L.push('· 지표 '+D.p.ok+'/'+NMC+' 달성 (개인 '+D.p.rank+'위) — '+D.p.m.map(function(m,i){return M[i].short+' '+fr(m.r)}).join(', '));
   L.push('· 고객체감 '+c.mo+'월 발송 '+c.sent+' · 응답 '+c.resp+' · 평균 '+(c.avg===null?'-':c.avg)+'점 · 칭찬 '+c.praise);
   if(D.dr) L.push('· 운전성향 '+D.dr[3]+' (하루 '+(D.dr[2]?Math.round(D.dr[1]/D.dr[2]*10)/10:'-')+'건)');
   L.push('· 이번 달 판넬 '+(D.pn===null?'-':D.pn)+' · 위험예지 '+D.rk);
@@ -7021,7 +7030,7 @@ function myBox(){
   var dl = DRIVE.snaps[dk[dk.length-1]].filter(function(x){return x[0]===who})[0];
   var drH = dl ? '<div class="my-c"><div class="my-h">🚗 내 운전성향 <span class="my-j '+(dl[3]==="양호"?'g':dl[3]==="주의"?'w':'b')+'">'+dl[3]+'</span><small>하루 평균 '+(dl[2]?(dl[1]/dl[2]).toFixed(1):'-')+'건 · '+md(dk[dk.length-1])+'</small></div>'+sparkSvg(dv.slice(-8), null, dl[3]==="양호")+'<small class="my-s">최근 '+Math.min(8,dk.length)+'회 기준일 추이 (낮을수록 좋음)</small></div>' : '';
   var pp = PPL.filter(function(x){return x.name===who})[0];
-  var fcH = pp ? '<div class="my-c"><div class="my-h">📊 내 지표 <b class="num">'+pp.ok+'</b>/5 달성 <small>'+pp.rank+'위 · 기준일 '+md(SD.ppl)+'</small></div>'+fcBox(pp.m, fcPpl(pp), SD.ppl)+'</div>' : '';
+  var fcH = pp ? '<div class="my-c"><div class="my-h">📊 내 지표 <b class="num">'+pp.ok+'</b>/'+NMC+' 달성 <small>'+pp.rank+'위 · 기준일 '+md(SD.ppl)+'</small></div>'+fcBox(pp.m, fcPpl(pp), SD.ppl)+'</div>' : '';
   return '<div class="sec my"><h2 style="font-size:14px">👤 '+who+'님 할 일</h2>'+sel+
     '<div class="my-c"><div class="my-h">🗓️ 이번 주 근무</div><div class="my-w">'+days+'</div></div>'+calcBox(who)+'<details class="bf-more"><summary><span>✉️ 내 미응답 · 📊 내 지표 · 🚗 운전성향</span><em>더 보기</em></summary><div class="bf-more-in">'+nrH+fcH+drH+'</div></details></div>';
 }
@@ -7135,10 +7144,10 @@ function showOnePage(){
     '<div class="op"><div class="op-t"><b>북서울 서비스 Report</b><span>출력 '+t+' · 지표 기준일 '+SD.br+'</span></div>'+
     '<h4>지사 지표 (사업팀 '+BR.length+'곳 중)</h4><table><tr><th>지표</th><th>목표</th><th>실적</th><th>달성률</th><th>순위</th></tr>'+
       me.m.map(function(c,i){return '<tr><td>'+M[i].name+'</td><td>'+c.t.toFixed(1)+'</td><td>'+fa(c.a)+'</td><td class="'+lvl(c.r)+'">'+fr(c.r)+'</td><td>'+rank(i,c.r)+'위</td></tr>'}).join('')+'</table>'+
-    '<h4>차량별 달성 (5개 지표)</h4><table><tr><th>차량</th>'+M.map(function(m){return '<th>'+m.short+'</th>'}).join('')+'<th>달성</th></tr>'+
-      VEH.map(function(v){return '<tr><td>'+v.no+'호</td>'+v.m.map(function(c){return '<td class="'+lvl(c.r)+'">'+fr(c.r)+'</td>'}).join('')+'<td>'+okc(v)+'/5</td></tr>'}).join('')+'</table>'+
+    '<h4>차량별 달성 ('+NMC+'개 지표)</h4><table><tr><th>차량</th>'+M.map(function(m){return '<th>'+m.short+'</th>'}).join('')+'<th>달성</th></tr>'+
+      VEH.map(function(v){return '<tr><td>'+v.no+'호</td>'+v.m.map(function(c){return '<td class="'+lvl(c.r)+'">'+fr(c.r)+'</td>'}).join('')+'<td>'+okc(v)+'/'+nmc(v)+'</td></tr>'}).join('')+'</table>'+
     '<h4>개인별 순위</h4><table><tr><th>순위</th><th>이름</th><th>차량</th><th>달성</th><th>평균</th></tr>'+
-      PPL.map(function(p){return '<tr><td>'+p.rank+'</td><td>'+p.name+'</td><td>'+p.no+'호</td><td>'+p.ok+'/5</td><td>'+Math.round(p.avg)+'%</td></tr>'}).join('')+'</table>'+
+      PPL.map(function(p){return '<tr><td>'+p.rank+'</td><td>'+p.name+'</td><td>'+p.no+'호</td><td>'+p.ok+'/'+NMC+'</td><td>'+Math.round(p.avg)+'%</td></tr>'}).join('')+'</table>'+
     '<h4>기타</h4><table>'+
       (cs?'<tr><td>고객체감 ('+ck.slice(5)+')</td><td colspan="4">발송 '+cs.sent+' · 응답 '+cs.resp+' · 응답률 '+(cs.resp/cs.sent*100).toFixed(1)+'% · 만족도 '+cs.sat+'</td></tr>':'')+
       (mg0?'<tr><td>무사고</td><td colspan="4">차량 '+mg0.carDays+'일 · 안전 '+mg0.safeDays+'일 ('+t.slice(5)+' 기준)</td></tr>':'')+
@@ -8652,12 +8661,12 @@ function vbScenes(D){
 function vbFallback(D){
   return {intro:D.branch+' '+D.month+'월 서비스 실적 브리핑을 시작합니다.',
     rank:'사업팀 '+D.brN+'개 지사 중 종합 '+D.rank+'위, 다섯 개 지표 중 '+D.ok+'개를 달성했습니다.',
-    kpi:'가장 강한 지표는 '+D.best.full+' '+D.best.r+'퍼센트'+(D.ok===5?', 다섯 개 모두 목표를 넘었습니다.':', 보완할 지표는 '+D.worst.full+'입니다.'),
+    kpi:'가장 강한 지표는 '+D.best.full+' '+D.best.r+'퍼센트'+(D.ok===NMC?', 모든 지표가 목표를 넘었습니다.':', 보완할 지표는 '+D.worst.full+'입니다.'),
     car:'차량별로는 '+D.cars[0].no+'가 지표 '+D.cars[0].ok+'개를 달성하며 가장 앞섰습니다.',
     cs:'고객체감은 '+D.cs.sent+'건 발송에 '+D.cs.resp+'건 응답, 만족도는 '+D.cs.sat+'점입니다.',
     safe:'안전 무사고 '+D.safe+'일째, 운전성향은 '+D.drv.n+'명 중 '+D.drv.good+'명이 양호합니다.',
     mvp:D.mvp?D.mvp.m+'월 이달의 MVP는 '+D.mvp.n+' 프로입니다. 축하합니다.':'',
-    outro:(D.ok===5?'다음 달도 다섯 개 지표 모두 지키겠습니다. 특히 '+D.worst.full+'을 챙기겠습니다.':'다음 달은 '+D.worst.full+' 개선에 집중하겠습니다.')+' 이상 '+D.branch+'였습니다.'};
+    outro:(D.ok===NMC?'다음 달도 모든 지표를 지키겠습니다. 특히 '+D.worst.full+'을 챙기겠습니다.':'다음 달은 '+D.worst.full+' 개선에 집중하겠습니다.')+' 이상 '+D.branch+'였습니다.'};
 }
 function vbApi(body){ return fetch(RP_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json()}); }
 function vbPcm(b64, rate){ var s=atob(b64), n=s.length>>1, f=new Float32Array(n), dv=new DataView(new ArrayBuffer(s.length)); for(var i=0;i<s.length;i++) dv.setUint8(i,s.charCodeAt(i)); for(var k=0;k<n;k++) f[k]=dv.getInt16(k*2,true)/32768; var b=VB.ac.createBuffer(1,n,rate); b.copyToChannel(f,0); return b; }
@@ -8761,7 +8770,7 @@ var VB_SC = {
     vbT(cx, "사업팀 종합 순위", W/2, 300, 40, "#93c5fd", 700);
     vbT(cx, String(Math.max(1, Math.round(D.brN - (D.brN - D.rank)*c))), W/2-20, 560, 260, "#fff", 900); vbT(cx, "위", W/2+150, 560, 70, "#fff", 800);
     vbT(cx, "/ "+D.brN+"개 지사", W/2, 640, 34, "rgba(255,255,255,.7)", 600);
-    for(var i=0;i<5;i++){ var on = i < D.ok && le > 1.2 + i*0.25; vbRR(cx, 140+i*92, 720, 76, 76, 20, on ? "#22c55e" : "rgba(255,255,255,.14)"); vbT(cx, on?"✓":"", 178+i*92, 774, 40); }
+    for(var i=0;i<NMC;i++){ var on = i < D.ok && le > 1.2 + i*0.25; vbRR(cx, 140+i*92-(NMC-5)*46, 720, 76, 76, 20, on ? "#22c55e" : "rgba(255,255,255,.14)"); vbT(cx, on?"✓":"", 178+i*92-(NMC-5)*46, 774, 40); }
     vbT(cx, "지표 달성 "+D.ok+" / 5", W/2, 880, 40, "#fff", 800);
     vbT(cx, "TOP3  "+D.top3.join(" · "), W/2, 960, 28, "rgba(255,255,255,.6)", 600); },
   kpi:function(cx,D,le,W){ vbT(cx, "5대 지표 달성률", W/2, 230, 44, "#fff", 800);
@@ -8778,7 +8787,7 @@ var VB_SC = {
     ord.forEach(function(k){ var c = D.cars[k]; if(!c) return; var e = vbEase((le-0.3-(2-k)*0.25)/0.8), h = hs[k]*e, x = xs[k];
       vbRR(cx, x-90, 860-h, 180, h, 18, k===0 ? "#f59e0b" : "rgba(255,255,255,.22)");
       vbT(cx, (k+1)+"", x, 860-h+60, 48, k===0?"#3b2400":"#fff", 900);
-      if(e>.9){ vbT(cx, c.no, x, 860-h-70, 42, "#fff", 800); vbT(cx, "달성 "+c.ok+"/5", x, 860-h-26, 26, "#fde68a", 700); } });
+      if(e>.9){ vbT(cx, c.no, x, 860-h-70, 42, "#fff", 800); vbT(cx, "달성 "+c.ok+"/"+NMC, x, 860-h-26, 26, "#fde68a", 700); } });
     vbRR(cx, 60, 860, W-120, 8, 4, "rgba(255,255,255,.3)"); },
   cs:function(cx,D,le,W){ vbT(cx, "📞 고객체감", W/2, 250, 48, "#fff", 800);
     var c = vbEase((le-0.2)/1.4), R = 170, cxp = W/2, cyp = 520;
@@ -8793,7 +8802,7 @@ var VB_SC = {
   mvp:function(cx,D,le,W){ vbT(cx, "🏆", W/2, 420, 170); vbT(cx, D.mvp.m+"월 이달의 MVP", W/2, 540, 40, "#fde68a", 800);
     var c = vbEase((le-0.4)/0.7); cx.save(); cx.globalAlpha = c; vbT(cx, D.mvp.n, W/2, 680, 120, "#fff", 900); vbT(cx, Math.round(D.mvp.t)+"점", W/2, 760, 36, "#93c5fd", 700); cx.restore();
     for(var i=0;i<26;i++){ var a = (i*137.5)%360, r = 200 + ((le*120 + i*30) % 260); cx.fillStyle = ["#fde68a","#f472b6","#38bdf8","#4ade80"][i%4]; cx.fillRect(W/2 + Math.cos(a)*r, 600 + Math.sin(a)*r*0.8, 10, 18); } },
-  outro:function(cx,D,le,W){ var all = D.ok===5; vbT(cx, all ? "다음 달도 5 / 5 유지" : "다음 달 집중 과제", W/2, 330, 40, "#93c5fd", 700);
+  outro:function(cx,D,le,W){ var all = D.ok===NMC; vbT(cx, all ? "다음 달도 "+NMC+" / "+NMC+" 유지" : "다음 달 집중 과제", W/2, 330, 40, "#93c5fd", 700);
     vbRR(cx, 90, 380, W-180, 170, 30, all ? "rgba(34,197,94,.18)" : "rgba(239,68,68,.18)"); vbT(cx, (all?"🔎 ":"🎯 ")+D.worst.full, W/2, 482, 50, "#fff", 900);
     vbT(cx, all ? "가장 여유가 적은 지표 · 현재 "+D.worst.r+"%" : "현재 "+D.worst.r+"% → 목표 100%", W/2, 620, 34, all ? "#86efac" : "#fca5a5", 700);
     vbT(cx, "에스원 "+D.branch, W/2, 820, 40, "#fff", 800); vbT(cx, "고객의 안전을 지킵니다", W/2, 880, 30, "rgba(255,255,255,.7)", 600); }
