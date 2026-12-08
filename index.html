@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261208104439">
+<meta name="bsr-ver" content="20261208104827">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -3597,7 +3597,7 @@ CSR = CSR.filter(function(r){ return r[1]!=="공사"; });
 /* 관리자(파트장)는 평가 대상 제외 — 미응답 알림·사원별 응답·칭찬 게시판·배지에서 뺌 */
 var CS_MGR = ["최문혁","이재식","지사장","서비스팀장"];
 /* 영업 · 기술 부서원 — 고객체감 자료의 직무 기준 (명단 바뀌면 여기만 고치면 됨) */
-var DEPTS = {"영업":["최영국","이수열","임영민","정문재","박광춘"], "기술":["박정훈","김상훈"]}   /* 12/8 박수안·김동현 12월부터 명단 제외 (부서이동·전배) */;
+var DEPTS = {"영업":["최영국","이수열","임영민","정문재","박광춘"], "기술":["박정훈","김상훈","박수안"]}   /* 박수안 12/1 지사 내 부서이동 → 기술 (서비스 차량 명단에서는 제외) */;
 var SALES_URL = "https://jhsim2545.github.io/DailySales/User.html";
 var REF_URL = "https://www.appcreator24.com/app4193156-lb0sei";   /* 🤝 소개영업(지사장님 운영) — 지금은 앱 받기 페이지, 웹 주소 받으면 교체 */
 setTimeout(function(){ try{ var b=document.getElementById("vldiag"); if(b) b.hidden=false; }catch(e){} }, 1500);
