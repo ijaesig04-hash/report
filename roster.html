@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-08a">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-08b">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -841,10 +841,16 @@ function renderCtx(){var c=$('#ctx');c.textContent='';
 function go(n){if(n>=3&&!S.br.people.length){toast('먼저 근무자를 등록해 주세요');n=1;}
   S.step=n;render();window.scrollTo({top:0,behavior:'smooth'});
   if(n===4&&S.autoRun){S.autoRun=false;setTimeout(runSolve,200);}}
-function render(){renderSteps();renderCtx();var mn=$('#main');mn.textContent='';mn.setAttribute('data-step',String(S.step));
+function render(){var mn=$('#main');
+  // 같은 단계 안에서 다시 그릴 때(칸 고치기 등) 화면 위치·표 가로 스크롤을 그대로 유지
+  var keep=mn.getAttribute('data-step')===String(S.step),sy=window.scrollY,sx={};function wk(x){var r=x.querySelector('tr');return (r?r.textContent:'').slice(0,60);}
+  if(keep){mn.querySelectorAll('.tbl-wrap,[data-keepx]').forEach(function(x){if(x.scrollLeft)sx[wk(x)]=x.scrollLeft;});mn.style.minHeight=mn.offsetHeight+'px';}
+  renderSteps();renderCtx();mn.textContent='';mn.setAttribute('data-step',String(S.step));
   if(!S.br){mn.appendChild(el('div',{class:'card'},[el('h2',{text:'불러오는 중'})]));return;}
   var sb=saveBanner();if(sb)mn.appendChild(sb);
-  [null,viewBranch,viewRules,viewMonth,viewRun,viewResult][S.step](mn);}
+  [null,viewBranch,viewRules,viewMonth,viewRun,viewResult][S.step](mn);
+  if(keep){var rs=function(){mn.querySelectorAll('.tbl-wrap,[data-keepx]').forEach(function(x){var v=sx[wk(x)];if(v&&x.scrollLeft!==v)x.scrollLeft=v;});if(Math.abs(window.scrollY-sy)>2)window.scrollTo({top:sy,left:0,behavior:'instant'});};
+    rs();requestAnimationFrame(rs);setTimeout(function(){rs();mn.style.minHeight='';},60);}}
 // ================= PC 저장 모드 (html 파일로 열었을 때) =================
 // claude.ai 밖(내려받은 html)에서는 이 PC 브라우저에 저장. 백업 파일·지사용 html로 주고받음
 function readEmbed(){try{var t=document.getElementById('embed');var o=JSON.parse(t&&t.textContent||'{}');return {docs:o.docs||{},bid:o.bid||'',at:o.at||''};}catch(e){return {docs:{},bid:'',at:''};}}
@@ -1472,7 +1478,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-08a';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-08b';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
