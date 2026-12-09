@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261209184654">
+<meta name="bsr-ver" content="20261209184816">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4054,11 +4054,12 @@ function viewVoc(){
   /* 개인별 */
   var pc='';
   if(MY==="북서울" && S.ppl && S.ppl.length){
-    var pr = S.ppl.map(function(r){ var pt=r[3]?r[2]/r[3]*100:null, ct=r[7]?r[6]/r[7]*100:null, lo=r[9]+r[10]+r[11]+r[12]+r[13];
+    var vpk = state.vp||"CS", grp=function(r){return r[1].indexOf("CS")===0?"CS":r[1]}, cntG=function(g){return S.ppl.filter(function(r){return grp(r)===g}).length};
+    var pr = S.ppl.filter(function(r){return grp(r)===vpk}).map(function(r){ var pt=r[3]?r[2]/r[3]*100:null, ct=r[7]?r[6]/r[7]*100:null, lo=r[9]+r[10]+r[11]+r[12]+r[13];
       var bad=(pt!=null&&pt<100?1:0)+(ct!=null&&ct<100?1:0)+(r[10]+r[11]+r[12]+r[13]?1:0); return {r:r,pt:pt,ct:ct,lo:lo,bad:bad}; })
       .sort(function(a,b){ return b.bad-a.bad || (a.ct==null?101:a.ct)-(b.ct==null?101:b.ct) || (a.pt==null?101:a.pt)-(b.pt==null?101:b.pt) || b.lo-a.lo; });
     var cl=function(v){return v==null?'':v<100?' bd':' gd'};
-    pc = '<h2 class="alm-h2">👤 개인별 VOC <span>북서울 · 미흡 먼저</span></h2><div class="card vp">'+
+    pc = '<h2 class="alm-h2">👤 개인별 VOC <span>북서울 · 미흡 먼저</span></h2><div class="dper al3 vr3" role="group" aria-label="부서">'+[["CS","🚗 CS"],["기술","🛠️ 기술"],["영업","💼 영업"]].map(function(x){return '<button type="button" data-vp="'+x[0]+'" aria-pressed="'+(x[0]===vpk)+'">'+x[1]+' <small>'+cntG(x[0])+'</small></button>'}).join('')+'</div><div class="card vp">'+
       '<div class="vp-r vp-h"><span>이름</span><span>기한내 처리</span><span>30분 접촉</span><span>미처리</span></div>'+
       pr.map(function(x){ var r=x.r;
         return '<div class="vp-r'+(x.bad?' warn':'')+'"><span><b>'+r[0]+'</b><small>'+r[1]+'</small></span>'+
@@ -4834,6 +4835,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-09h", date:"12/9", title:"nopush:🛠️ 개인별 VOC에 CS · 기술 · 영업 탭", tabs:["home"], items:["개인별 VOC를 CS · 기술 · 영업으로 나눠 볼 수 있어요"]},
   {id:"2026-12-09g", date:"12/9", title:"nopush:🛠️ VOC 화면 순서 변경", tabs:["home"], items:["개인별 VOC · 접수코드 검색을 처리율 위로 올렸어요"]},
   {id:"2026-12-09f", date:"12/9", title:"VOC 현황 12/9 반영 (처리율 97.9% · 30분 접촉 91.1%)", tabs:["cs"], items:["📣 고객체감 → VOC — 기준시간 내 처리율 97.9% (16개 지사 중 9위) · 30분 내 접촉률 91.1% (16위, 전월 93.4)","📦 미처리 23건 (10일↑ 1건) · 접촉률 약점: 소프트웨어 45.5% · 영업판매 78.9% · 공사 82.4%"]},
   {id:"2026-12-09e", date:"12/9", title:"nopush:🛠️ VOC에 접수코드 검색 추가", tabs:["home"], items:["고객체감 → 📣 VOC에서 접수코드 248개를 코드·이름으로 찾고 처리기한을 볼 수 있어요 (누르면 코드 복사)"]},
@@ -7600,6 +7602,7 @@ document.getElementById("view").addEventListener("click",function(e){   var dsw 
   else if(e.target.closest("[data-av]")){ var avv=e.target.closest("[data-av]").dataset.av; state.av = (state.av===avv && avv!=="all")?"all":avv; render(); }
   else if(e.target.closest("[data-as]")){ state.as = e.target.closest("[data-as]").dataset.as; render(); }
   else if(e.target.closest("[data-am]")){ state.am = e.target.closest("[data-am]").dataset.am; render(); }
+  else if(e.target.closest("[data-vp]")){ state.vp = e.target.closest("[data-vp]").dataset.vp; render(); }
   else if(e.target.closest("[data-vr]")){ state.vr = e.target.closest("[data-vr]").dataset.vr; render(); }
   else if(e.target.closest("[data-cv]")){ state.cv = e.target.closest("[data-cv]").dataset.cv; render(); }
   else if(e.target.closest("[data-al]")){ state.al = e.target.closest("[data-al]").dataset.al; render(); }
