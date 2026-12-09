@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261209114625">
+<meta name="bsr-ver" content="20261209125749">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1910,7 +1910,7 @@ html.bso-x .bso{display:none!important}
 /* 근무표 기간 */
 .dper{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--track);padding:4px;border-radius:14px}
 .dper button{border:0;background:transparent;border-radius:10px;padding:8px 0;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
-.dper.al3{grid-template-columns:repeat(3,1fr)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
+.dper.al3{grid-template-columns:repeat(3,1fr)} .dper.al3{gap:6px;padding:6px} .dper.al3 button{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06);color:var(--fg)} .dper.al3 button[aria-pressed="true"]{border-color:var(--accent)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
 .alm-hero{border-radius:18px;padding:18px 16px;color:#fff;background:linear-gradient(135deg,#0b1736 0%,#1b3a8a 55%,#c9302c 130%);box-shadow:0 10px 24px rgba(11,23,54,.25);position:relative;overflow:hidden}
 .alm-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
 .alm-hero small{font-size:10.5px;letter-spacing:.14em;font-weight:700;opacity:.75}
@@ -4494,6 +4494,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-09c", date:"12/9", title:"nopush:🛠️ 발보관리 메뉴 칸 구분", tabs:["home"], items:["발보관리 6개 메뉴를 칸마다 흰 버튼으로 나눠 보기 쉽게 했어요"]},
   {id:"2026-12-09b", date:"12/9", title:"운전성향 12/9 반영", tabs:["drv"], items:["🚗 양호 11 · 주의 2 (김태건 하루 9.0 · 김민석 6.7건)","하루 평균 적은 순 — 남현준 0.3 · 이명섭 0.7 · 김유건 · 양심영 1.5건"]},
   {id:"2026-12-09a", date:"12/9", title:"고객체감 12/9 반영 (발송 420, 응답 140)", tabs:["cs"], items:["📞 새 발송 5건 · 새 응답 2건 (양심영 · 박정훈 10점) — 만족도 9.9","😊 양심영 고객 의견 「퇴근시 미비사항 점검에 대한 친절한 설명」"]},
   {id:"2026-12-08o", date:"12/8", title:"nopush:🛠️ 발보관리 출동시간 탭 하단 사진 다시 교체", tabs:["home"], items:["총출동시간 · 당사일괄시간 · 고객체감시간 사진을 새 그림으로 바꿨어요"]},
