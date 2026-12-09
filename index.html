@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261209183154">
+<meta name="bsr-ver" content="20261209183922">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1910,7 +1910,7 @@ html.bso-x .bso{display:none!important}
 /* 근무표 기간 */
 .dper{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--track);padding:4px;border-radius:14px}
 .dper button{border:0;background:transparent;border-radius:10px;padding:8px 0;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
-.dper.al3{grid-template-columns:repeat(3,1fr)} .dper.al3.cv2{grid-template-columns:repeat(2,1fr);margin-bottom:12px} .voc-hero{background:linear-gradient(135deg,#1e1b4b 0%,#6d28d9 60%,#db2777 130%)} .dper.al3{gap:6px;padding:6px} .dper.al3 button{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06);color:var(--fg)} .dper.al3 button[aria-pressed="true"]{border-color:var(--accent)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
+.dper.al3{grid-template-columns:repeat(3,1fr)} .dper.al3.cv2{grid-template-columns:repeat(2,1fr);margin-bottom:12px}   .vc-wrap{padding:10px 10px 6px} .vc-sb input{width:100%;height:44px;font-size:16px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#f9fafb;outline:none;-webkit-appearance:none} .vc-sb input:focus{border-color:var(--accent);background:#fff} .vc-chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 4px;scrollbar-width:none} .vc-chips::-webkit-scrollbar{display:none} .vc-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--fg)} .vc-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700} .vc-cnt{font-size:11.5px;color:var(--muted);padding:2px 2px 6px} .vc-list{max-height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch} .vc-card{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:#fff;cursor:pointer} .vc-card.cp{background:#eff6ff;border-color:#93c5fd} .vc-code{flex:none;width:58px;font:700 14.5px ui-monospace,Menlo,Consolas,monospace;color:#1d4ed8} .vc-body{flex:1;min-width:0} .vc-nm{font-size:14px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere} .vc-sub{font-size:11.5px;color:var(--muted);margin-top:2px} .vc-day{flex:none;text-align:center;min-width:42px;border-radius:9px;padding:4px 3px;background:#f3f4f6} .vc-day b{display:block;font-size:16px;line-height:1.1} .vc-day i{font-style:normal;font-size:10px;color:var(--muted)} .vc-day.d1{background:#ecfdf5;color:#047857} .vc-day.d2{background:#eff6ff;color:#1d4ed8} .vc-day.d3{background:#fff7ed;color:#c2410c} .vc-day.d5{background:#fef2f2;color:#b91c1c} .vc-day.d0,.vc-day.dn{background:#f3f4f6;color:#9ca3af} .vc-empty{text-align:center;color:var(--muted);padding:30px 0} .vc-list mark{background:#fde68a;color:inherit;border-radius:2px} #vctoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9999} #vctoast.on{opacity:1} .voc-hero{background:linear-gradient(135deg,#1e1b4b 0%,#6d28d9 60%,#db2777 130%)} .dper.al3{gap:6px;padding:6px} .dper.al3 button{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06);color:var(--fg)} .dper.al3 button[aria-pressed="true"]{border-color:var(--accent)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
 .alm-hero{border-radius:18px;padding:18px 16px;color:#fff;background:linear-gradient(135deg,#0b1736 0%,#1b3a8a 55%,#c9302c 130%);box-shadow:0 10px 24px rgba(11,23,54,.25);position:relative;overflow:hidden}
 .alm-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
 .alm-hero small{font-size:10.5px;letter-spacing:.14em;font-weight:700;opacity:.75}
@@ -3735,10 +3735,284 @@ function csSeg(){
   var k = state.cv==="voc" ? "voc" : "cs";
   return '<div class="dper al3 cv2" role="group" aria-label="고객체감 항목">'+[["cs","😊 고객체감"],["voc","📣 VOC"]].map(function(x){ return '<button type="button" data-cv="'+x[0]+'" aria-pressed="'+(x[0]===k)+'">'+x[1]+'</button>'; }).join('')+'</div>';
 }
+/* 📣 VOC — 접수코드 검색 (사용자 전달 「접수코드_검색.html」 내용 그대로: 코드|코드명|2025기준 시간(h)|처리기한(일)) */
+var VCODE_CAT = {"01":"기기관련","02":"S/W","03":"안전상품","05":"공사","06":"출동서비스"};
+var VCODE = `010100|감지기|60|3
+010101|감지기(대표/키맨)|60|3
+010102|열선감지기|60|3
+010103|자석감지기|60|3
+010104|적외선감지기|60|3
+010105|유리감지기|60|3
+010106|금고감지기|60|3
+010107|진동감지기|60|3
+010108|기타감지기|60|3
+010200|컨트롤러|60|3
+010201|컨트롤러(대표/키맨)|60|3
+010202|메인컨트롤러|60|3
+010203|출입컨트롤러|60|3
+010204|로컬컨트롤러|60|3
+010300|카드리더|60|3
+010301|카드리더(대표/키맨)|60|3
+010302|카드리더기|60|3
+010303|지문리더기|60|3
+010304|근태리더기|60|3
+010305|식수리더기|60|3
+010306|얼굴인식리더기|60|3
+010400|부속기기|60|3
+010401|부속기기(대표/키맨)|60|3
+010402|전기정(락)|60|3
+010403|개폐기|60|3
+010404|보조전원장치|60|3
+010405|통신(유무선)|24|3
+010406|통신변환기|60|3
+010407|모듈(전원/통신/확장)|60|3
+010408|조작표시기|60|3
+010409|프린터|60|3
+010410|전원|60|3
+010411|선로(케이블)|24|3
+010412|프린터용지|60|3
+010413|기타부속기기|60|3
+010501|카드추가발급|72|5
+010502|카드불량재발급|72|5
+010503|카드분실파손재발급|72|5
+010505|카드전달요청/문의(일반)|24|1
+010506|카드습득|24|3
+010507|카드/지문등록/삭제|24|1
+010509|카드점검요청|72|3
+010510|카드전달일정확인|24|1
+010511|카드습득고객통보|0|NA
+010512|카드추가발급(예비카드)|72|5
+010513|카드추가발급(모바일)|24|1
+010514|카드재발급(모바일)|24|1
+010515|카드삭제요청(모바일)|24|1
+010516|카드CRT변경(모바일)|24|1
+010517|OM|0|0
+010518|카드관련문의|0|0
+010519|카드전달요청/문의(주문형)|24|1
+010520|카드추가발급(배송모바일)|24|1
+010522|카드신청취소(지원)|24|1
+010601|[방문] 발열감지리더-영업|24|1
+010602|[방문] 발열감지리더-CS(Alarm)|60|3
+010603|[방문] 발열감지리더-기술(매각/렌탈)|60|3
+010604|[원격] 발열감지리더-CRM(S/W)|24|1
+010605|[방문] 발열감지리더-기술(매각/ZKTeco)|60|3
+020101|[방문]신규/추가설치|24|1
+020102|[원격]사용방법설명(출입/근태/식수)|24|1
+020103|[원격]프로그램등록/삭제/수정(출입/근태/식수)|24|1
+020104|[방문]방문점검(출입/근태/식수)|24|1
+020105|[원격]프로그램 설정변경|24|1
+020106|[원격]카드/지문 등록(출입/근태/식수)|24|1
+020107|[원격]통신점검(출입/근태/식수)|24|1
+020108|[원격]연동/출력이상(출입/근태/식수)|24|1
+020109|[방문]사용방법설명(출입/근태/식수)|24|1
+020110|[방문]프로그램등록/삭제(출입/근태/식수)|24|1
+020111|[방문]카드/지문 등록(출입/근태/식수)|24|1
+020112|[방문]통신점검(출입/근태/식수)|24|1
+020113|[방문]연동/출력이상(출입/근태/식수)|60|3
+020114|[방문]기기이상|60|3
+020115|[방문]프로그램 설정변경|24|1
+020201|NS서비스문의|24|NA
+020202|PS프로그램운영문의|24|NA
+020203|VP프로그램운영문의|24|NA
+020204|ES서비스문의|24|NA
+020205|IS인터넷지연/불가점검요청|24|NA
+020206|IS보안정책변경|24|NA
+020207|IS고객장비/프로그램사용|24|NA
+020208|IS보안기기(UTM/방화벽)|24|NA
+020209|PS설치/재설치|24|NA
+020210|VP설치/재설치|24|NA
+020301|SVMS|60|3
+020302|서버|60|3
+020303|카메라|60|3
+020304|프로그램관련|24|1
+020305|네트워크관련|24|1
+020306|기타 부속기기|60|3
+020401|ACCESS 매니저(시큐리티)|60|1
+020402|프로그램관련|24|1
+020403|네트워크관련|24|1
+020404|기기관련|24|3
+020501|CLES시스템|24|1
+020502|컨트롤러관련|24|1
+020503|프로그램관련|24|1
+020504|네트워크관련|24|1
+020601|휴엔 매니저|24|1
+020602|프로그램관련|24|1
+020603|네트워크관련|24|NA
+030111|당사원격처리(지사전용)|24|1
+030112|[원격/영상이상]PC에서 전체 안보임|24|1
+030113|[원격/영상이상]모바일에서 전체 안보임|24|1
+030114|[원격/영상이상]인터폰 영상이상/신규/재설치|24|1
+030115|[원격/프로그램]PC에 신규/재 설치|24|1
+030116|[원격/프로그램]모바일에 신규/재 설치|24|1
+030117|[원격/로그인확인]아이디/패스워드 문의|24|1
+030118|[원격/문의]녹화영상확인|24|1
+030119|[원격/문의]일반영상 백업/저장|24|1
+030120|[원격/문의]사용설명|24|1
+030121|[원격/기기점검]공유기/허브|24|1
+030122|[방문/기기점검]마우스/모니터 점검|48|2
+030123|[원격/문의]사고영상 백업/저장|24|1
+030124|[원격/영상이상]PC에서 일부 안보임|24|1
+030125|[원격/영상이상]모바일에서 일부 안보임|24|1
+030126|[원격/기기점검]본체점검|24|1
+030127|[원격/프로그램]PC뷰어 설정변경|24|1
+030128|[원격/프로그램]모바일뷰어 설정변경|24|1
+030130|[방문/영상이상]PC에서 일부 안보임|24|1
+030131|[방문/영상이상]모바일에서 일부 안보임|24|1
+030132|[방문/문의]사고영상 백업/저장|24|1
+030133|[방문/기기점검]카메라 점검|60|3
+030134|[방문/기기점검]본체점검|60|3
+030135|[방문/기기점검]배선정리 및 연결요청|24|5
+030136|[방문/요청]카메라 각도조절/탈착/재부착|72|5
+030138|[방문/기기점검]공유기/허브|48|2
+030139|[방문/로그인확인]아이디/패스워드 문의|24|1
+030140|[방문/문의]녹화영상확인|24|1
+030141|[방문/문의]사용설명|24|1
+030142|[방문/문의]일반영상 백업/저장|24|1
+030143|[방문/영상이상]PC에서 전체 안보임|24|1
+030144|[방문/영상이상]모바일에서 전체 안보임|24|1
+030145|[방문/영상이상]인터폰 영상이상/신규/재설치|60|3
+030146|[방문/프로그램]PC에 신규/재 설치|24|1
+030147|[방문/프로그램]모바일에 신규/재 설치|24|1
+030149|[원격/문의]영상업그레이드 관련문의|24|1
+030150|[방문/문의]영상업그레이드 관련문의|24|1
+030151|[방문/기기점검]하드HDD 저장장치 관련|60|3
+030152|[방문/기기점검]선로이상|60|3
+030153|[방문/기기점검]기타 영상부속기기관련|48|2
+030154|[방문/프로그램]PC뷰어 설정변경|24|1
+030155|[방문/프로그램]모바일뷰어 설정변경|24|1
+030156|[영상AS] 녹화기 교체/점검|72|5
+030157|[영상AS] 카메라 교체/점검|72|5
+030158|[영상AS] 카메라 이동/각도조절/재부착|72|5
+030159|[영상AS] 선로 및 부속기기 기타|72|5
+030201|AED소모품(신규/변경/추가)|24|1
+030202|AED유지보수(불량/교체/점검)|60|3
+030203|AED교육문의(CPR)|24|1
+030300|안전금고관련|0|0
+030500|안전상품기타|60|3
+030502|알람매각기타|60|3
+030503|휴엔매각기타|60|3
+030706|도청|0|0
+030707|S&M장애처리|0|0
+030708|S&M외기타|0|0
+030709|프로젝트 VOC|24|1
+030801|(종료예정)UVIS계산서/지로 재발행|24|NA
+030802|(종료예정)UVIS신용카드/자동이체|24|NA
+030807|(종료예정)UVIS단말기관련|24|NA
+030808|(종료예정)UVIS차량전기계통(배터리/온도/속도…)|24|NA
+030809|(종료예정)UVIS아이디/패스워드 문의|24|NA
+030810|(종료예정)UVIS프로그램설치문의|24|NA
+030811|(종료예정)UVIS전반적인사용문의|24|NA
+030812|(종료예정)UVIS운행기록문의|24|NA
+030813|(종료예정)UVIS조회관련|24|NA
+050101|경비구역변경/추가|120|5
+050102|통신(전화,인터넷)공사|24|5
+050103|배선/배관관련|24|5
+050105|기기일시제거/재부착요청|120|5
+050201|신규공사요청|24|5
+050301|철거요청|24|5
+050401|공사일정확인-담당부서답변|24|1
+050402|공사일정확인-즉시처리|0|0
+050500|설치불만|0|0
+050601|영상본체/카메라 위치이동|72|5
+050602|영상본체/카메라 추가|72|5
+050603|영상본체/카메라 변경|72|5
+050604|영상본체/카메라 철거|72|5
+060101|운영시간재조정|24|1
+060102|365코너설비단순문의|0|0
+060103|365코너장애단순문의|0|0
+060104|카드걸림|0|0
+060105|카드삼킴|0|0
+060106|전표걸림|0|0
+060107|전표부족|0|0
+060108|현금걸림|0|0
+060109|현금보충|0|0
+060110|시재이동|0|0
+060111|수표걸림|0|0
+060112|수표부족|0|0
+060113|통장걸림|0|0
+060114|통장삼킴|0|0
+060115|입금장애|0|0
+060116|기기장애|0|0
+060117|전산장애|0|0
+060118|일반업무|0|0
+060119|입회업무|0|0
+060120|재실자|0|0
+060130|365코너기타조치불필요|0|0
+060201|휴가안심서비스|24|1
+060202|일반업무|0|0
+060203|휴가,공휴일등록|0|0
+060204|무단/휴일해제|0|0
+060205|연장/철야|0|0
+060206|출동취소|0|0
+060207|전달사항등록|0|0
+060208|선출입|0|0
+060301|실상황확인요청|24|1
+060302|출동내용확인요청|24|1
+060303|고객공사/정전후기기복구요청|24|1
+060304|정전통보|24|1
+060305|사용법설명요청|24|1
+060306|회선관련(점검,잡음)|24|1
+060307|정전|0|0
+060308|비상벨테스트|0|0
+060309|세트유도/성공|0|0
+060310|세트지원|0|0
+060311|출동내용단순확인|0|0
+060312|KEY지원|0|0
+060313|SET상태,해제상태|0|0
+060314|출동재촉|0|0
+060315|미제공서비스|0|0
+060316|원격세트|0|0
+060317|긴급요청|0|0
+060318|카드지원|0|0
+060319|열쇠/카드지원|0|0
+060320|원격해제|0|0
+060321|소방점검|0|0
+060322|관제업무|0|0
+060323|비상벨테스트(원격)|0|0
+060324|영상렌탈도난확인요청|0|0
+060414|불문경고|0|0
+060415|출동보고서미작성|0|0
+060501|고객열쇠|24|1
+060502|출입관련확인요청|24|1
+060503|경비확인번호방문확인|24|1
+060504|출입비밀번호즉시변경|0|0
+060505|암호변경|0|0
+060506|경비확인번호즉시변경|0|0
+060601|NO-SET점검서비스,무단해제|24|1
+060602|세트/해제문자서비스|24|1
+060603|SMS수신인원변경|24|1
+060701|긴급처리카드/비상연락망|24|1
+060702|세트/해제시간조정|24|1
+060703|[방문] 긴급처리카드/비상연락망|24|1
+060801|스티커/판넬전달|24|1`.split("\n").map(function(l){ var a=l.split("|"); return {code:a[0],cat:a[0].slice(0,2),name:a[1],h:+a[2],d:a[3]}; });
+function vcEsc(s){ return String(s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]}); }
+function vcHl(s,q){ s=vcEsc(s); if(!q) return s; var k=vcEsc(q), i=s.toLowerCase().indexOf(k.toLowerCase()); return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+k.length)+"</mark>"+s.slice(i+k.length); }
+function vcList(){
+  var q=(state.vq||"").trim(), c=state.vcat||"전체";
+  var rows=VCODE.filter(function(r){ return (c==="전체"||r.cat===c) && (!q||r.code.indexOf(q)>=0||r.name.toLowerCase().indexOf(q.toLowerCase())>=0); });
+  return '<div class="vc-cnt">'+rows.length+'건 / 전체 '+VCODE.length+'건 · 카드를 누르면 코드가 복사돼요</div>'+(rows.length?rows.map(function(r){
+    var k=r.d==="NA"?"dn":"d"+r.d, v=r.d==="NA"?"N/A":r.d, u=r.d==="NA"?"&nbsp;":"일";
+    return '<div class="vc-card" data-vcode="'+r.code+'"><div class="vc-code">'+vcHl(r.code,q)+'</div><div class="vc-body"><div class="vc-nm">'+vcHl(r.name,q)+'</div><div class="vc-sub">'+VCODE_CAT[r.cat]+' · 2025기준 '+r.h+'h</div></div><div class="vc-day '+k+'"><b>'+v+'</b><i>'+u+'</i></div></div>';
+  }).join(''):'<div class="vc-empty">검색 결과가 없습니다</div>');
+}
+function vcBox(){
+  var c=state.vcat||"전체";
+  return '<h2 class="alm-h2">🔎 접수코드 검색 <span>코드 · 코드명 · 처리기한</span></h2><div class="card vc-wrap"><div class="vc-sb"><input id="vq" type="search" inputmode="search" placeholder="코드 또는 코드명 (예: 0301, 카드)" autocomplete="off" value="'+vcEsc(state.vq||"")+'"></div>'+
+    '<div class="vc-chips">'+["전체"].concat(Object.keys(VCODE_CAT)).map(function(x){ return '<button type="button" class="vc-chip'+(x===c?' on':'')+'" data-vcat="'+x+'">'+(x==="전체"?"전체":VCODE_CAT[x])+'</button>'; }).join('')+'</div>'+
+    '<div id="vclist" class="vc-list">'+vcList()+'</div></div>';
+}
+document.addEventListener("input",function(e){ if(e.target && e.target.id==="vq"){ state.vq=e.target.value; var L=document.getElementById("vclist"); if(L){ L.innerHTML=vcList(); L.scrollTop=0; } } });
+document.addEventListener("click",function(e){
+  var ch=e.target.closest&&e.target.closest("[data-vcat]");
+  if(ch){ state.vcat=ch.dataset.vcat; document.querySelectorAll(".vc-chip").forEach(function(x){x.classList.toggle("on",x.dataset.vcat===state.vcat)}); var L=document.getElementById("vclist"); if(L){ L.innerHTML=vcList(); L.scrollTop=0; } return; }
+  var cd=e.target.closest&&e.target.closest("[data-vcode]");
+  if(cd){ var code=cd.dataset.vcode; try{ navigator.clipboard.writeText(code); }catch(_){} cd.classList.add("cp"); setTimeout(function(){cd.classList.remove("cp")},900);
+    var t=document.getElementById("vctoast"); if(!t){ t=document.createElement("div"); t.id="vctoast"; document.body.appendChild(t); } t.textContent=code+" 복사됨"; t.classList.add("on"); setTimeout(function(){t.classList.remove("on")},1000); }
+});
 function viewVoc(){
   var hero = '<div class="alm-hero voc-hero"><small>VOICE OF CUSTOMER · '+MY+'지사</small><h3>📣 VOC</h3><p>고객 불만 · 요청(VOC) 접수와 처리 현황을 관리합니다.</p></div>';
-  if(!VOCD.rows.length) return hero+'<div class="card" style="margin-top:12px;text-align:center;padding:22px 14px"><div style="font-size:30px">📭</div><b style="display:block;margin:6px 0 4px">VOC 자료 취합 대기 중</b><p class="note" style="margin:0">VOC 자료가 들어오면 이 화면에 반영돼요.</p></div>';
-  return hero;
+  if(!VOCD.rows.length) return hero+vcBox()+'<div class="card" style="margin-top:12px;text-align:center;padding:18px 14px"><div style="font-size:26px">📭</div><b style="display:block;margin:6px 0 4px">VOC 현황 자료 취합 대기 중</b><p class="note" style="margin:0">VOC 자료가 들어오면 이 화면에 반영돼요.</p></div>';
+  return hero+vcBox();
 }
 function viewCs(){
   var MS = csMonths(), cm = state.cm && MS.indexOf(state.cm)>=0 ? state.cm : MS[MS.length-1], d = csMonthSnap(cm), cur = d.asof, mmN = +cm.slice(5), monthDone = cur.slice(0,7)===cm && Object.keys(CSD).sort().pop().slice(0,7)>cm;
@@ -4505,6 +4779,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-09e", date:"12/9", title:"nopush:🛠️ VOC에 접수코드 검색 추가", tabs:["home"], items:["고객체감 → 📣 VOC에서 접수코드 248개를 코드·이름으로 찾고 처리기한을 볼 수 있어요 (누르면 코드 복사)"]},
   {id:"2026-12-09d", date:"12/9", title:"nopush:🛠️ 고객체감 탭을 고객체감 · VOC로 나눔", tabs:["home"], items:["고객체감 탭 맨 위에서 😊 고객체감 / 📣 VOC를 골라 볼 수 있어요 — VOC는 자료 받는 대로 반영"]},
   {id:"2026-12-09c", date:"12/9", title:"nopush:🛠️ 발보관리 메뉴 칸 구분", tabs:["home"], items:["발보관리 6개 메뉴를 칸마다 흰 버튼으로 나눠 보기 쉽게 했어요"]},
   {id:"2026-12-09b", date:"12/9", title:"운전성향 12/9 반영", tabs:["drv"], items:["🚗 양호 11 · 주의 2 (김태건 하루 9.0 · 김민석 6.7건)","하루 평균 적은 순 — 남현준 0.3 · 이명섭 0.7 · 김유건 · 양심영 1.5건"]},
