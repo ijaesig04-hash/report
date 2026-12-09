@@ -21,6 +21,7 @@ description: "북서울 서비스 Report(ijaesig04-hash/report)에 지표·고�
 | 근무표 | `DUTY` 표 + `DUTY_IMG = {"YYYY-MM":"data:image/jpeg;base64,..."}` | duty |
 | 월별 평가 | eval 데이터 | eval |
 | 다발보 | alm 데이터 | alm |
+| VOC 현황(처리율·30분 접촉률·장기미처리·개인별) | `var VOCD` → `"YYYY-MM-DD":{month,period,proc,cont,long,ppl}` 맨 위에 추가 (열 순서는 코드 주석) | cs → 📣 VOC |
 
 - 캡처를 받으면 따로 지시가 없어도 **시트의 기준 날짜**로 해당 탭에 반영.
 - 반기: 상반기 = 12·1·2·3·4·5월, 하반기 = 6~11월.
