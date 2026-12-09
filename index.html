@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261209184317">
+<meta name="bsr-ver" content="20261209184654">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4067,7 +4067,7 @@ function viewVoc(){
           '<span class="num'+(r[10]+r[11]+r[12]+r[13]?' bd':'')+'">'+(x.lo?x.lo+'건'+(r[10]+r[11]+r[12]+r[13]?'<small>10일↑ '+(r[10]+r[11]+r[12]+r[13])+'</small>':''):'–')+'</span></div>'; }).join('')+
       '<p class="note" style="margin:8px 2px 0">100% 미만 · 10일 넘은 미처리는 빨간색 · 숫자 아래는 건수(준수/전체)</p></div>';
   }
-  return hero+kp+procC+contC+lg+rank+pc+'<p class="note">'+L.d+' 기준 · CS지원그룹 VOC 현황 자료</p>'+vcBox();
+  return hero+kp+pc+vcBox()+procC+contC+lg+rank+'<p class="note">'+L.d+' 기준 · CS지원그룹 VOC 현황 자료</p>';
 }
 function viewCs(){
   var MS = csMonths(), cm = state.cm && MS.indexOf(state.cm)>=0 ? state.cm : MS[MS.length-1], d = csMonthSnap(cm), cur = d.asof, mmN = +cm.slice(5), monthDone = cur.slice(0,7)===cm && Object.keys(CSD).sort().pop().slice(0,7)>cm;
@@ -4834,6 +4834,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-09g", date:"12/9", title:"nopush:🛠️ VOC 화면 순서 변경", tabs:["home"], items:["개인별 VOC · 접수코드 검색을 처리율 위로 올렸어요"]},
   {id:"2026-12-09f", date:"12/9", title:"VOC 현황 12/9 반영 (처리율 97.9% · 30분 접촉 91.1%)", tabs:["cs"], items:["📣 고객체감 → VOC — 기준시간 내 처리율 97.9% (16개 지사 중 9위) · 30분 내 접촉률 91.1% (16위, 전월 93.4)","📦 미처리 23건 (10일↑ 1건) · 접촉률 약점: 소프트웨어 45.5% · 영업판매 78.9% · 공사 82.4%"]},
   {id:"2026-12-09e", date:"12/9", title:"nopush:🛠️ VOC에 접수코드 검색 추가", tabs:["home"], items:["고객체감 → 📣 VOC에서 접수코드 248개를 코드·이름으로 찾고 처리기한을 볼 수 있어요 (누르면 코드 복사)"]},
   {id:"2026-12-09d", date:"12/9", title:"nopush:🛠️ 고객체감 탭을 고객체감 · VOC로 나눔", tabs:["home"], items:["고객체감 탭 맨 위에서 😊 고객체감 / 📣 VOC를 골라 볼 수 있어요 — VOC는 자료 받는 대로 반영"]},
