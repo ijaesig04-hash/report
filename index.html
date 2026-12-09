@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261209125749">
+<meta name="bsr-ver" content="20261209183154">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1910,7 +1910,7 @@ html.bso-x .bso{display:none!important}
 /* 근무표 기간 */
 .dper{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--track);padding:4px;border-radius:14px}
 .dper button{border:0;background:transparent;border-radius:10px;padding:8px 0;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
-.dper.al3{grid-template-columns:repeat(3,1fr)} .dper.al3{gap:6px;padding:6px} .dper.al3 button{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06);color:var(--fg)} .dper.al3 button[aria-pressed="true"]{border-color:var(--accent)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
+.dper.al3{grid-template-columns:repeat(3,1fr)} .dper.al3.cv2{grid-template-columns:repeat(2,1fr);margin-bottom:12px} .voc-hero{background:linear-gradient(135deg,#1e1b4b 0%,#6d28d9 60%,#db2777 130%)} .dper.al3{gap:6px;padding:6px} .dper.al3 button{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06);color:var(--fg)} .dper.al3 button[aria-pressed="true"]{border-color:var(--accent)} .ov-bar em{white-space:nowrap} .ov-pm .pmi{white-space:nowrap}
 .alm-hero{border-radius:18px;padding:18px 16px;color:#fff;background:linear-gradient(135deg,#0b1736 0%,#1b3a8a 55%,#c9302c 130%);box-shadow:0 10px 24px rgba(11,23,54,.25);position:relative;overflow:hidden}
 .alm-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
 .alm-hero small{font-size:10.5px;letter-spacing:.14em;font-weight:700;opacity:.75}
@@ -3729,6 +3729,17 @@ function csMonthSnap(mk){
   return {mk:mk, asof:asof, period:y+"."+mm+".01 ~ "+mm+"."+asof.slice(8), sent:t[0], resp:t[1], sat:t[2]==null?0:t[2], ten:sc.filter(function(v){return v===10}).length, low:sc.filter(function(v){return v<=6}).length, src:"xls",
     job:jo.map(function(j){ return [j].concat(ag(rows.filter(function(r){return r[1]===j}))); }), route:ro.map(function(j){ return [j].concat(ag(rows.filter(function(r){return r[4]===j}))); }), p:pp};
 }
+/* 고객체감 탭 = 고객체감 · VOC 두 갈래 (12/9 사용자 지시). VOC 자료는 받는 대로 VOCD에 넣음 */
+var VOCD = {asof:"", rows:[]};
+function csSeg(){
+  var k = state.cv==="voc" ? "voc" : "cs";
+  return '<div class="dper al3 cv2" role="group" aria-label="고객체감 항목">'+[["cs","😊 고객체감"],["voc","📣 VOC"]].map(function(x){ return '<button type="button" data-cv="'+x[0]+'" aria-pressed="'+(x[0]===k)+'">'+x[1]+'</button>'; }).join('')+'</div>';
+}
+function viewVoc(){
+  var hero = '<div class="alm-hero voc-hero"><small>VOICE OF CUSTOMER · '+MY+'지사</small><h3>📣 VOC</h3><p>고객 불만 · 요청(VOC) 접수와 처리 현황을 관리합니다.</p></div>';
+  if(!VOCD.rows.length) return hero+'<div class="card" style="margin-top:12px;text-align:center;padding:22px 14px"><div style="font-size:30px">📭</div><b style="display:block;margin:6px 0 4px">VOC 자료 취합 대기 중</b><p class="note" style="margin:0">VOC 자료가 들어오면 이 화면에 반영돼요.</p></div>';
+  return hero;
+}
 function viewCs(){
   var MS = csMonths(), cm = state.cm && MS.indexOf(state.cm)>=0 ? state.cm : MS[MS.length-1], d = csMonthSnap(cm), cur = d.asof, mmN = +cm.slice(5), monthDone = cur.slice(0,7)===cm && Object.keys(CSD).sort().pop().slice(0,7)>cm;
   var rate = d.resp/d.sent*100;
@@ -4494,6 +4505,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-09d", date:"12/9", title:"nopush:🛠️ 고객체감 탭을 고객체감 · VOC로 나눔", tabs:["home"], items:["고객체감 탭 맨 위에서 😊 고객체감 / 📣 VOC를 골라 볼 수 있어요 — VOC는 자료 받는 대로 반영"]},
   {id:"2026-12-09c", date:"12/9", title:"nopush:🛠️ 발보관리 메뉴 칸 구분", tabs:["home"], items:["발보관리 6개 메뉴를 칸마다 흰 버튼으로 나눠 보기 쉽게 했어요"]},
   {id:"2026-12-09b", date:"12/9", title:"운전성향 12/9 반영", tabs:["drv"], items:["🚗 양호 11 · 주의 2 (김태건 하루 9.0 · 김민석 6.7건)","하루 평균 적은 순 — 남현준 0.3 · 이명섭 0.7 · 김유건 · 양심영 1.5건"]},
   {id:"2026-12-09a", date:"12/9", title:"고객체감 12/9 반영 (발송 420, 응답 140)", tabs:["cs"], items:["📞 새 발송 5건 · 새 응답 2건 (양심영 · 박정훈 10점) — 만족도 9.9","😊 양심영 고객 의견 「퇴근시 미비사항 점검에 대한 친절한 설명」"]},
@@ -7210,7 +7222,7 @@ function tabOrderFix(){ try{ if(typeof notiRefilter==="function") notiRefilter()
   var at = document.querySelector('[role=tab][data-tab="ai"]'); if(at){ if(!isSvc){ if(hm.nextElementSibling!==at) hm.parentNode.insertBefore(at, hm.nextElementSibling); } else { var rp = document.querySelector('[role=tab][data-tab="rep"]'); if(rp && rp.nextElementSibling!==at) rp.parentNode.insertBefore(at, rp.nextElementSibling); } }
   document.documentElement.classList.toggle("dept-sal", d==="영업" || (typeof mgrIs==="function" && mgrIs()));   /* 개시 방문 체크리스트는 서비스만 */ }catch(e){} }
 function render(){ tabOrderFix();
-  var v = (MY!=="북서울" && state.tab==="cs") ? brCs() : (MY!=="북서울" && ["cmp","mgt","ai","sal","alm"].indexOf(state.tab)<0) ? brWait(state.tab) : state.tab==="home" ? bdayCard()+przBanner()+'<div class="brt">'+viewHome()+'</div>' : state.tab==="sal" ? viewSal() : state.tab==="veh" ? viewVeh() : state.tab==="cmp" ? viewCmp() : state.tab==="mgt" ? viewMgt() : state.tab==="ppl" ? viewPpl() : state.tab==="eval" ? viewEval() : state.tab==="cs" ? viewCs() : state.tab==="duty" ? viewDuty() : state.tab==="drv" ? viewDrive() : state.tab==="alm" ? viewAlm() : state.tab==="ai" ? viewAi() : viewRep();
+  var v = (MY!=="북서울" && state.tab==="cs") ? brCs() : (MY!=="북서울" && ["cmp","mgt","ai","sal","alm"].indexOf(state.tab)<0) ? brWait(state.tab) : state.tab==="home" ? bdayCard()+przBanner()+'<div class="brt">'+viewHome()+'</div>' : state.tab==="sal" ? viewSal() : state.tab==="veh" ? viewVeh() : state.tab==="cmp" ? viewCmp() : state.tab==="mgt" ? viewMgt() : state.tab==="ppl" ? viewPpl() : state.tab==="eval" ? viewEval() : state.tab==="cs" ? csSeg()+(state.cv==="voc" ? viewVoc() : viewCs()) : state.tab==="duty" ? viewDuty() : state.tab==="drv" ? viewDrive() : state.tab==="alm" ? viewAlm() : state.tab==="ai" ? viewAi() : viewRep();
   var nft = newsFor(state.tab); if(nft) markSeen("bsr_tab_"+state.tab, nft.id); nseenAdd(NEWS.slice(0,40).filter(function(n){return n.tabs.indexOf(state.tab)>=0}).map(function(n){return n.id}));
   var VW0 = document.getElementById("view"), dk = function(d){ var sm = d.querySelector('summary'); return (d.className||'')+'|'+(sm?sm.textContent.replace(/[\d\s▾▴]/g,'').slice(0,24):''); }, op = [];
   VW0.querySelectorAll("details[open]").forEach(function(d){ op.push(dk(d)); });
@@ -7256,6 +7268,7 @@ document.getElementById("view").addEventListener("click",function(e){   var dsw 
   else if(e.target.closest("[data-av]")){ var avv=e.target.closest("[data-av]").dataset.av; state.av = (state.av===avv && avv!=="all")?"all":avv; render(); }
   else if(e.target.closest("[data-as]")){ state.as = e.target.closest("[data-as]").dataset.as; render(); }
   else if(e.target.closest("[data-am]")){ state.am = e.target.closest("[data-am]").dataset.am; render(); }
+  else if(e.target.closest("[data-cv]")){ state.cv = e.target.closest("[data-cv]").dataset.cv; render(); }
   else if(e.target.closest("[data-al]")){ state.al = e.target.closest("[data-al]").dataset.al; render(); }
   else if(e.target.closest("[data-vd]")){ state.vd = e.target.closest("[data-vd]").dataset.vd; render(); }
   else if(e.target.closest("[data-dp]")){ state.dp = e.target.closest("[data-dp]").dataset.dp; state.dwk=""; render(); goDp(); }
