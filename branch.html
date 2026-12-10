@@ -237,7 +237,7 @@ function cmpHtml(){
   if(!cs.length&&!al.length) h+='<div class="card"><div class="empty">아직 올라온 지사 자료가 없어요.</div></div>';
   if(cs.length) h+='<div class="card"><h2>📞 고객체감 순위 <small>만족도 → 응답률</small></h2><table><tr><th>지사</th><th>발송</th><th>응답률</th><th>만족도</th></tr>'+cs.map(function(r,i){ return '<tr'+mk(r[0])+'><td><b>'+(i+1)+'</b> '+esc(r[0])+rf(r[4])+'</td><td>'+r[1]+'</td><td>'+r[2]+'%</td><td>'+(r[3]==null?'-':r[3])+'</td></tr>'; }).join("")+'</table></div>';
   if(al.length) h+='<div class="card"><h2>🔁 다발보 조치율 순위</h2><table><tr><th>지사</th><th>고객처</th><th>건수</th><th>조치율</th><th>3회↑</th></tr>'+al.map(function(r,i){ return '<tr'+mk(r[0])+'><td><b>'+(i+1)+'</b> '+esc(r[0])+rf(r[5])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="'+(r[3]>=50?'ok':'ng')+'">'+r[3]+'%</td><td>'+r[4]+'</td></tr>'; }).join("")+'</table></div>';
-  if(FREE){ h+=invCard(); h+=upStat(); h+=pwCard(); }
+  if(FREE){ h+=invCard(); h+=pwCard(); }   /* 📅 자료 올림 현황은 고객체감 · 다발보만 보여 줘서 뺌 (12/10) */
   return h+'<p class="note">지사마다 가장 최근 자료로 비교해요. 「참고」는 다른 지사가 올린 전체 엑셀에서 가져온 숫자예요.</p>';
 }
 /* 📅 지사별 마지막 업로드 (그룹장 · 개발자용) — 7일 넘으면 빨간색 */
