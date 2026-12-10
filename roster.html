@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10b">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10c">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -183,7 +183,7 @@ td input[type=text]{width:100%}
   .card{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){.prog>div{transition:none}}
-/* v5.8 근무시간 표시 */
+/* v6.2 근무시간 표시 */
 .q-bad{color:var(--bad)!important;font-weight:700;background:var(--bad-soft)}
 .q-warn{color:var(--warn)!important;font-weight:600}
 td.wk{white-space:nowrap}
@@ -853,8 +853,8 @@ function renderSteps(){var nv=$('#steps');nv.textContent='';STEPS.forEach(functi
 function renderCtx(){var c=$('#ctx');c.textContent='';
   c.appendChild(el('span',{class:'pill'},['지사 ',el('b',{text:S.br?S.br.name:'-'})]));
   c.appendChild(el('span',{class:'pill'},['대상 ',el('b',{text:S.y+'년 '+S.m+'월'})]));
-  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.1'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v5.8'}));
-  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.1'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v5.8'}));
+  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.2'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v6.2'}));
+  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.2'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v6.2'}));
   else if(S.dirtyBranch)c.appendChild(el('span',{class:'pill warn',text:'설정 저장 안 됨'}));
   if(S.month&&S.month.status==='final')c.appendChild(el('span',{class:'pill ok',text:'확정'}));}
 function go(n){if(n>=3&&!S.br.people.length){toast('먼저 근무자를 등록해 주세요');n=1;}
@@ -1586,6 +1586,25 @@ async function wfBuild(JSZ,buf,opts){
   var fo={createFolders:false};O.zip.file(O.P.plan,sheet,fo);O.zip.file('xl/sharedStrings.xml',ssx,fo);O.zip.file('xl/workbook.xml',wbx,fo);
   var out=await O.zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
   return {info:info,out:out};}
+// ----- 붙여넣기용 표 (양식 파일을 읽을 수 없을 때): 양식 G7 칸부터 그대로 붙여넣는 배치 -----
+// 주(월~일) 7칸 + 計 빈 칸 반복. 분기 첫날이 속한 주의 월요일부터 마지막날이 속한 주의 일요일까지.
+async function wfPasteGrid(opts){ // opts:{Y,q,names,getMonth,map,finalOnly}
+  var m0=(opts.q-1)*3+1,first=new Date(Date.UTC(opts.Y,m0-1,1)),last=new Date(Date.UTC(opts.Y,m0+2,0));
+  var start=new Date(first.getTime()-((first.getUTCDay()+6)%7)*86400000),end=new Date(last.getTime()+((7-last.getUTCDay())%7)*86400000);
+  var WDN='일월화수목금토',cols=[],cache={},st={};
+  for(var t=start.getTime();t<=end.getTime();){var wk=[];for(var k=0;k<7;k++,t+=86400000){var d=new Date(t);wk.push({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),w:WDN[d.getUTCDay()],inQ:d.getTime()<=last.getTime()});}cols.push(wk);}
+  var keys={};cols.forEach(function(wk){wk.forEach(function(c){keys[c.y*100+c.m]={y:c.y,m:c.m};});});
+  for(var kk in keys){var g=await opts.getMonth(keys[kk].y,keys[kk].m),s={key:+kk,y:keys[kk].y,m:keys[kk].m,state:'none'};
+    if(g&&g.sched){if(opts.finalOnly&&g.status!=='final')s.state='draftSkip';else{cache[kk]=g.sched;s.state=g.status==='final'?'final':'draft';}}st[kk]=s;}
+  var r1=['',''],r2=['성명',''],blank=[''],filled=0,unm={},map=opts.map||WF_MAP0;
+  r1=['성명'];r2=['(요일)'];
+  cols.forEach(function(wk,wi){wk.forEach(function(c){r1.push(c.m+'/'+c.d);r2.push(c.w);});r1.push('計');r2.push('');});
+  var rows=[r1,r2],present={};
+  opts.names.forEach(function(nm){var row=[nm],any=false;
+    cols.forEach(function(wk){wk.forEach(function(c){var sc=cache[c.y*100+c.m],code=c.inQ&&sc&&sc[nm]?sc[nm][c.d-1]:'',v='';
+      if(code){var to=map[code];if(to===undefined)unm[code]=(unm[code]||0)+1;else if(to){v=to;filled++;any=true;}}row.push(v);});row.push('');});
+    present[nm]=any;rows.push(row);});
+  return {rows:rows,weeks:cols.length,filled:filled,months:Object.keys(st).sort().map(function(k){return st[k];}),unmapped:unm,present:present};}
 
 // ----- 화면(창) -----
 var WF_ST={file:null,buf:null,prev:null,map:null,res:null,busy:false};
@@ -1646,12 +1665,13 @@ function wfRender(body){body.textContent='';var st=WF_ST;
   // 3) 실행
   var go=el('button',{class:'btn pri',text:st.busy?'만드는 중…':(st.res?'다시 만들어서 받기':'양식 채워서 받기'),disabled:!st.buf||st.busy,onclick:function(){wfRun(body);}});
   body.append(el('div',{class:'row',style:'margin-top:16px'},[go,el('span',{class:'muted',style:'margin:0',text:st.buf?'원본 파일은 그대로, 새 파일로 받아요':'먼저 양식 파일을 올려 주세요'})]));
+  wfPasteSec(body);
   if(st.res)body.appendChild(wfResult(st.res));}
 async function wfPick(f,body){var st=WF_ST;st.err='';st.res=null;st.file=f;st.buf=null;st.prev=null;
   if(!/\.xlsx$/i.test(f.name)){st.err='엑셀(.xlsx) 파일만 올릴 수 있어요. (.xls·.xlsm은 xlsx로 저장해서 올려 주세요)';st.file=null;wfRender(body);return;}
   st.busy=true;wfRender(body);
   try{var JSZ=await wfJSZip();if(!JSZ)throw new Error('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');
-    var buf=await f.arrayBuffer(),O=await wfOpen(JSZ,buf),rep=wfScan({sheet:O.sheet,ss:O.ss});
+    var buf=await f.arrayBuffer();var hd=new Uint8Array(buf.slice(0,2));if(hd[0]!==80||hd[1]!==75)throw new Error('암호화(DRM) 파일이라 브라우저에서 읽을 수 없어요. 아래 ③ 「붙여넣기용 파일」을 받아 양식에 붙여넣으세요');var O=await wfOpen(JSZ,buf),rep=wfScan({sheet:O.sheet,ss:O.ss});
     var months=[],seen={};for(var i=0;i<rep.dcols.length;i++){var d=rep.dcols[i],k=d.y*100+d.m;if(seen[k])continue;seen[k]=1;
       var g=await wfGetMonth(d.y,d.m);months.push({y:d.y,m:d.m,state:g?(g.status==='final'?'final':'draft'):'none',tag:g?g.tag:''});}
     st.buf=buf;st.prev={title:rep.title,range:rep.dcols.length?(rep.dcols[0].m+'/'+rep.dcols[0].d+' ~ '+rep.dcols[rep.dcols.length-1].m+'/'+rep.dcols[rep.dcols.length-1].d):'날짜 없음',formN:wfFormNames(rep).length,months:months,warn:rep.warn};
@@ -1685,6 +1705,39 @@ function wfResult(i){var kp=function(l,v,c){return el('div',{class:'wfk '+(c||''
   if(ppl.length)box.appendChild(el('div',{class:'muted',style:'margin-top:8px',text:'넣은 칸 수: '+ppl.map(function(n){return n+' '+i.peopleFilled[n];}).join(' · ')}));
   box.appendChild(el('div',{class:'muted',style:'margin-top:8px',text:'엑셀을 열면 수식이 한 번 다시 계산돼요(닫을 때 저장 여부를 물으면 「예」). 반영 기간: '+i.range}));
   return box;}
+
+// ----- ③ 붙여넣기용 파일 (양식을 읽을 수 없을 때, DRM 등) -----
+function wfPasteSec(body){var st=WF_ST;
+  if(!st.pY){var y=(S.month&&S.month.y)||new Date().getFullYear(),m=(S.month&&S.month.m)||new Date().getMonth()+1;st.pY=y;st.pQ=Math.ceil(m/3);}
+  var sy=el('select',{onchange:function(){st.pY=+sy.value;}}),sq=el('select',{onchange:function(){st.pQ=+sq.value;}});
+  for(var y=st.pY-2;y<=st.pY+2;y++)sy.appendChild(el('option',{value:y,text:y+'년',selected:y===st.pY}));
+  for(var q=1;q<=4;q++)sq.appendChild(el('option',{value:q,text:q+'분기',selected:q===st.pQ}));
+  var b=el('button',{class:'btn',text:st.pBusy?'만드는 중…':'붙여넣기용 엑셀 받기',disabled:!!st.pBusy,onclick:function(){wfPasteRun(body);}});
+  body.append(el('div',{class:'wfsec'},[el('h3',{text:'③ 양식을 못 읽을 때 — 붙여넣기용 파일'}),
+    el('p',{class:'muted',text:'양식 파일을 올릴 수 없으면(암호화 등) 같은 칸 배치의 근무코드표를 받아서 양식 「주차별_근무계획(양식)」 탭 첫 날짜 칸(G7)에 값 붙여넣기 하세요. 양식은 건드리지 않아 서식이 그대로예요.'}),
+    el('div',{class:'row'},[sy,sq,b]),
+    st.pMsg?el('div',{class:'wfw '+(st.pBad?'bad':'ok'),text:st.pMsg}):el('span')]));}
+async function wfPasteRun(body){var st=WF_ST;st.pBusy=true;st.pMsg='';st.pBad=false;wfRender(body);
+  try{var X=window.XLSX;if(!X){await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']);X=window.XLSX;}
+    if(!X)throw new Error('엑셀 도구를 못 불러왔어요');
+    var br=S.br||{},names=[];(br.leaders||[]).forEach(function(l){if(l&&l.name)names.push(l.name);});
+    (br.people||[]).forEach(function(p){if(p&&p.name&&names.indexOf(p.name)<0)names.push(p.name);});
+    var g=await wfPasteGrid({Y:st.pY,q:st.pQ,names:names,getMonth:wfGetMonth,map:st.map,finalOnly:st.fo===true});
+    // 이번 분기에 코드가 하나도 없는 사람은 뺀다(양식에 없는 사람 방지)
+    var rows=[g.rows[0],g.rows[1]],kept=[],drop=[];g.rows.slice(2).forEach(function(r){if(g.present[r[0]]){rows.push(r);kept.push(r[0]);}else drop.push(r[0]);});
+    var ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:9}].concat(Array(rows[0].length-1).fill({wch:5}));
+    var use=[['붙여넣기 방법'],['1. 이 파일 「붙여넣기」 시트에서 B3 ~ 맨 끝 칸까지 선택 → 복사 (성명 열 A와 위 2줄은 빼고)'],
+      ['2. 양식 「주차별_근무계획(양식)」 탭 G7 칸 선택 → 마우스 오른쪽 → 선택하여 붙여넣기 → 값(V)'],
+      ['3. 행 순서가 양식 성명 순서와 같아야 해요: '+kept.join(', ')],
+      ['4. 마지막 주(3/31 등)는 양식 칸이 따로 있어 어긋날 수 있으니 날짜를 눈으로 확인하세요'],
+      ['5. 붙여넣은 뒤 「주차별_근무실적」 탭은 건드릴 필요 없어요 (자동)'],
+      ['※ 근무자 행이 양식과 다르면 행을 지우거나 끼워 넣어 맞추세요']];
+    var wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'붙여넣기');X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(use),'사용법');
+    var out=X.write(wb,{bookType:'xlsx',type:'array'});
+    await saveFile('주차별_근무계획_붙여넣기용_'+st.pY+'년'+st.pQ+'분기.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    st.pMsg='저장했어요 · '+g.filled+'칸 · 근무자 '+kept.length+'명'+(drop.length?' (코드 없는 '+drop.join(',')+' 제외)':'')+' · '+g.months.filter(function(m){return m.y===st.pY&&m.m>(st.pQ-1)*3&&m.m<=st.pQ*3;}).map(function(m){return m.m+'월 '+wfStateTxt(m.state);}).join(' / ');
+  }catch(e){st.pBad=true;st.pMsg=(e&&e.code==='declined')?'저장을 취소했어요':'만들지 못했어요: '+(e&&e.message||e);}
+  st.pBusy=false;wfRender(body);}
 
 async function exportExcel(){
   toast('엑셀 만드는 중…');
@@ -1735,7 +1788,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10b';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10c';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
