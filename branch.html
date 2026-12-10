@@ -58,7 +58,9 @@ function toast(m){ var t=document.createElement("div"); t.className="toast"; t.t
 function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k)||""; localStorage.setItem(k,v); }catch(e){ return ""; } }
 var ME = ls("bsr_me");
 /* 들어올 수 있는 사람: 이재식(개발자) · 서비스 그룹장 → 모든 지사 / 지사 담당자(그 지사 명단의 서비스 팀장·파트장) → 자기 지사만 */
-var BRC = ls("bsr_br")||"북서울", FREE = (ME==="이재식"&&ls("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"), MGR = false /* 지사 담당자 사용은 공식 요청 후 다시 켬 (12/2) */, OK = FREE;
+/* 🧪 지사 담당자 시범 운영 (12/10) — 공식 요청 전 테스트: 정해진 지사 · 사람만 (index.html의 BR_PILOT과 같게) */
+var BR_PILOT = {"강북광역(중앙)":["김동현"]};
+var BRC = ls("bsr_br")||"북서울", FREE = (ME==="이재식"&&ls("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"), MGR = !FREE && BRC!=="북서울" && !!(BR_PILOT[BRC] && BR_PILOT[BRC].indexOf(ME)>=0) && ls("bsr_brmgr")===BRC, OK = FREE || MGR;
 if(!OK){ $("main").innerHTML='<div class="lock">🔒<br>준비 중인 화면이에요.</div>'; }
 
 /* ───── 상태 ───── */
@@ -248,10 +250,12 @@ document.addEventListener("click",function(e){ if(!e.target.closest("#npwok")) r
 });
 /* 🔗 지사 담당자 초대 — 링크를 카톡으로 보내면 그 지사 비밀번호 → 명단(없으면 직접 입력)으로 담당자 등록 */
 function invTxt(k){ return "[북서울 Report · "+k+"지사 담당자 초대]\n"+k+"지사 서비스 팀장·파트장님, 아래 링크를 열고\n① 지사 비밀번호 0000 입력\n② 본인 이름 선택 (명단이 없으면 「직접 입력」에 이름 → 담당자로 등록)\n③ 이름 버튼 → 🔑 비밀번호를 우리 지사만 아는 번호로 바꿔 주세요\n👉 https://ijaesig04-hash.github.io/report/#br="+encodeURIComponent(k); }
-function invCard(){ return '<div class="card"><h2>🔗 지사 담당자 초대 <small>카톡으로 보내기</small></h2><p class="note" style="margin:0 0 6px">지사를 눌러 안내문을 복사한 뒤 그 지사 서비스 팀장·파트장에게 보내 주세요.</p><div class="inv">'+BRL.filter(function(k){return k!=="북서울"}).map(function(k){ return '<button type="button" data-inv="'+esc(k)+'">'+esc(k)+'</button>'; }).join('')+'</div></div>'; }
+function invCard(){ var pl=Object.keys(BR_PILOT).map(function(k){ return '<b>'+esc(k)+'</b> · '+BR_PILOT[k].map(esc).join(', '); }).join(' / ');
+  return '<div class="card"><h2>🔗 지사 담당자 초대</h2><p class="note" style="margin:0 0 6px">지사를 누르면 <b>카톡 · 문자 보내기 창</b>이 열려요. 창이 안 뜨면 안내문이 복사되니 카톡에 붙여넣어 주세요.</p><p class="note" style="margin:0 0 8px;color:#b45309">🧪 시범 담당자(권한 있음): '+pl+' — 다른 지사는 아직 초대해도 들어올 수 없어요.</p><div class="inv">'+BRL.filter(function(k){return k!=="북서울"}).map(function(k){ return '<button type="button" data-inv="'+esc(k)+'">'+esc(k)+'</button>'; }).join('')+'</div></div>'; }
 document.addEventListener("click",function(e){ var t=e.target.closest("[data-inv]"); if(!t) return; var x=invTxt(t.dataset.inv);
   var done=function(){ toast(t.dataset.inv+"지사 초대 안내를 복사했어요 — 카톡에 붙여넣기"); };
-  try{ navigator.clipboard.writeText(x).then(done,function(){ prompt("길게 눌러 복사하세요",x); }); }catch(_){ prompt("길게 눌러 복사하세요",x); } });
+  var copy=function(){ try{ navigator.clipboard.writeText(x).then(done,function(){ prompt("길게 눌러 복사하세요",x); }); }catch(_){ prompt("길게 눌러 복사하세요",x); } };
+  if(navigator.share){ navigator.share({title:t.dataset.inv+"지사 담당자 초대", text:x}).catch(function(err){ if(!err || err.name!=="AbortError") copy(); }); } else copy(); });
 function pwCard(){ return '<div class="card"><h2>🔑 지사 비밀번호 바꾸기 <small>초기 0000</small></h2><p class="note" style="margin:0">리포트에서 이 지사를 고를 때 넣는 비밀번호예요. 위에서 고른 <b>'+esc(S.br)+'지사</b>에 적용돼요.</p><div class="pin"><input id="bpw" type="text" inputmode="numeric" maxlength="20" placeholder="새 비밀번호"><button type="button" class="go" id="bpwok" style="width:auto;margin:0;padding:9px 16px">바꾸기</button></div></div>'; }
 document.addEventListener("click",function(e){ if(!e.target.closest("#bpwok")) return; var w=$("bpw").value.trim(); if(!w) return;
   fetch(API,{method:"POST",body:JSON.stringify({act:"brpw",pin:pin(),branch:S.br,pw:w})}).then(function(r){return r.json()}).then(function(j){ toast(j&&j.ok?S.br+"지사 비밀번호를 바꿨어요":"바꾸지 못했어요 ("+((j&&j.err)||"오류")+")"); if(j&&j.ok) $("bpw").value=""; }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); });
