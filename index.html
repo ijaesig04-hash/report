@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210152229">
+<meta name="bsr-ver" content="20261210155251">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -7761,8 +7761,9 @@ function brHome(d){
   var hero = '<div class="hm-hero"><small>TODAY BRIEFING · '+wd(t)+' · '+esc2(MY)+'지사</small>'+(typeof sfxChip==="function"?sfxChip():'')+'<b>'+(nm?'<span class="hm-nm">'+esc2(nm)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
   setTimeout(wxAuto, 900);
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
-  return '<div class="sec">'+hero+brMvpCard(d)+(typeof wxCard==="function"?wxCard():'')+'<div class="bf">'+brDutyCard(d)+'</div></div>'+
-    '<div class="sec"><h2 style="font-size:14px">🚀 바로가기</h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div>';
+  /* 북서울 브리핑과 같은 틀(.brt) — 배경 · 바로가기 크기 · 아래 그림이 똑같이 나옴 */
+  return '<div class="brt"><div class="sec">'+hero+brMvpCard(d)+(typeof wxCard==="function"?wxCard():'')+'<div class="bf">'+brDutyCard(d)+'</div></div>'+
+    '<div class="sec"><h2 style="font-size:14px;display:flex;justify-content:space-between;align-items:center">🚀 바로가기</h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div></div>';
 }
 function brDutyCard(d){
   var DK = Object.keys(d).filter(function(k){ return /^duty_\d{4}-\d{2}$/.test(k) && d[k].data && d[k].data.rows && d[k].data.rows.length; });
