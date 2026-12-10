@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-08b">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10b">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -191,6 +191,25 @@ td.wk{white-space:nowrap}
 .warn-t{color:var(--warn);font-weight:600}
 .planlist{display:flex;flex-direction:column;gap:8px}.planrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}.planrow.cur{border-color:var(--accent);background:var(--accent-soft)}.planrow .pinfo{flex:1;min-width:160px}.planrow .ptag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--sub)}.planrow.cur .ptag{background:var(--accent);color:var(--accent-ink)}
 .ord{white-space:nowrap}.ord .btn{padding:2px 6px;min-width:0}.grip{cursor:grab;font-size:18px;color:var(--sub);padding:0 6px;user-select:none;vertical-align:middle}tr.dragging{opacity:.45}tr.dragover td{box-shadow:inset 0 3px 0 var(--accent)}
+/* 주차별 근무시간관리 양식 창 */
+.wfov{position:fixed;inset:0;z-index:60;background:rgba(10,16,26,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.wfbox{background:var(--panel);color:var(--ink);border-radius:14px;width:min(760px,100%);box-shadow:0 18px 60px rgba(0,0,0,.35);padding:18px 18px 18px;border:1px solid var(--line)}
+.wfhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}.wfhead h2{margin:0;font-size:18px;flex:1}
+.wfsec{margin-top:14px}.wfsec h3{font-size:13.5px;margin:0 0 6px}
+.wfdrop{border:2px dashed var(--line);border-radius:12px;padding:18px 14px;text-align:center;background:var(--soft);cursor:pointer;transition:background .15s,border-color .15s}
+.wfdrop:hover,.wfdrop.on{border-color:var(--accent);background:var(--accent-soft)}.wfdrop.ok{border:2px solid var(--ok);background:var(--ok-soft)}
+.wfdn{font-weight:700;word-break:break-all}
+.wfmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:6px}
+.wfmap label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--panel);font-size:12.5px}
+.wfmap b{font:700 12px var(--f-mono);min-width:24px}.wfmap input{width:62px;font:600 12.5px var(--f-mono);padding:4px 6px}
+.wfck{display:flex;align-items:flex-start;gap:8px;margin:6px 0;font-size:13px;cursor:pointer}.wfck input{margin-top:3px}
+.wfsec summary{cursor:pointer;font-weight:700;font-size:13.5px}
+.wfw{margin-top:8px;padding:8px 11px;border-radius:8px;font-size:12.5px;line-height:1.5;border:1px solid var(--line)}
+.wfw.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}.wfw.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}.wfw.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.wfres{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.wfks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.wfk{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}.wfk .l{font-size:11.5px;color:var(--sub)}.wfk .v{font:700 20px var(--f-mono)}
+.wfk.ok{background:var(--ok-soft);border-color:transparent}.wfk.ok .v{color:var(--ok)}.wfk.warn{background:var(--warn-soft);border-color:transparent}.wfk.warn .v{color:var(--warn)}
 </style>
 
 <div class="bgimg" aria-hidden="true"></div>
@@ -834,8 +853,8 @@ function renderSteps(){var nv=$('#steps');nv.textContent='';STEPS.forEach(functi
 function renderCtx(){var c=$('#ctx');c.textContent='';
   c.appendChild(el('span',{class:'pill'},['지사 ',el('b',{text:S.br?S.br.name:'-'})]));
   c.appendChild(el('span',{class:'pill'},['대상 ',el('b',{text:S.y+'년 '+S.m+'월'})]));
-  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v5.9'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v5.8'}));
-  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v5.9'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v5.8'}));
+  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.1'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v5.8'}));
+  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.1'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v5.8'}));
   else if(S.dirtyBranch)c.appendChild(el('span',{class:'pill warn',text:'설정 저장 안 됨'}));
   if(S.month&&S.month.status==='final')c.appendChild(el('span',{class:'pill ok',text:'확정'}));}
 function go(n){if(n>=3&&!S.br.people.length){toast('먼저 근무자를 등록해 주세요');n=1;}
@@ -1037,7 +1056,7 @@ function viewBranch(mn){
   var cm=mgrCard(br,mark);
   var cf=(S.db&&!S.db.local)?el('div',{class:'card'},[el('h2',{text:'파일로 나눠 주기'}),el('p',{class:'lead',text:'claude.ai에 들어올 수 없는 직원에게는 이 지사 설정·근무표가 들어간 html 파일을 보내세요. 받은 사람은 엣지·크롬으로 열면 자기 PC에 저장하며 쓸 수 있어요. (그 PC에서 고친 내용은 여기로 자동으로 오지 않아요 — 백업 파일로 주고받기)'}),
     el('div',{class:'row'},[el('button',{class:'btn sm pri',text:'지사용 html 받기',onclick:exportBranchHtml}),el('button',{class:'btn sm',text:'백업 받기',onclick:exportBackup}),el('button',{class:'btn sm',text:'백업 불러오기',onclick:importBackup})])]):null;
-  mn.append(c1);if(cm)mn.appendChild(cm);if(cf)mn.appendChild(cf);mn.append(c2,c3,c4,el('div',{class:'navrow'},[el('button',{class:'btn',text:'지사 설정 저장',onclick:saveBranch}),el('button',{class:'btn pri',text:'다음: 편성 원칙 →',onclick:async function(){if(S.dirtyBranch&&S.db){if(!await saveBranch())return;}go(2);}})]));
+  mn.append(c1);if(cm)mn.appendChild(cm);if(cf)mn.appendChild(cf);mn.append(c2,c3,c4,wfCard(),el('div',{class:'navrow'},[el('button',{class:'btn',text:'지사 설정 저장',onclick:saveBranch}),el('button',{class:'btn pri',text:'다음: 편성 원칙 →',onclick:async function(){if(S.dirtyBranch&&S.db){if(!await saveBranch())return;}go(2);}})]));
 }
 // ================= 지사별 저장 담당자 =================
 // 담당자(managers)로 등록된 사람만 그 지사 설정·근무표를 저장. 담당자가 없으면 처음 저장한 사람이 담당자가 됨. 대시보드 주인은 모든 지사 저장 가능.
@@ -1347,7 +1366,7 @@ function viewResult(mn){
     el('div',{class:'row'},[el('button',{class:'btn',text:'초안 저장',onclick:function(){saveMonth('draft');}}),
       M.status==='final'?el('button',{class:'btn pri',text:'변경 근무 저장 (최종 근무표)',disabled:!S.chgDirty,onclick:function(){var ab=hard.filter(function(x){return x.abs;});if(ab.length){alert('주간 최소 인원·야간 최소 대수는 고정값이라 저장할 수 없어요:\n'+ab.slice(0,5).map(function(x){return x.d+'일 '+x.t;}).join('\n'));return;}if(hard.length&&!confirm('원칙 위반 '+hard.length+'건이 있어요. 실제로 바뀐 근무라면 그대로 저장할까요?'))return;saveMonth('final');}}):
       el('button',{class:'btn pri',text:'확정본 저장',disabled:!!(hard.length||appr.length),onclick:function(){saveMonth('final');}}),
-      el('button',{class:'btn',text:'회사 양식 엑셀 받기',onclick:exportExcel}),el('button',{class:'btn pri',text:'HR 업로드 파일 받기 (.xls)',onclick:exportHR}),el('button',{class:'btn ghost',text:'다시 편성',onclick:function(){go(4);}})])]);
+      el('button',{class:'btn',text:'회사 양식 엑셀 받기',onclick:exportExcel}),el('button',{class:'btn pri',text:'HR 업로드 파일 받기 (.xls)',onclick:exportHR}),el('button',{class:'btn',text:'주차별 근무시간 양식',onclick:openWeeklyForm}),el('button',{class:'btn ghost',text:'다시 편성',onclick:function(){go(4);}})])]);
   var cl=null;if(M.status==='final'){var chs=(M.changes||[]).slice().reverse();
     cl=el('div',{class:'card'},[el('h2',{text:'근무 변경 기록 · '+chs.length+'건'}),el('p',{class:'lead',text:'확정 후 “변경 근무 저장”으로 바꾼 내역이에요. 최종 근무표 기준으로 분기 시간과 다음 달 전월 근무표가 계산돼요.'}),
       el('div',{class:'chglog'},chs.length?chs.map(function(x){return el('div',{text:String(x.at||'').slice(5,16).replace('T',' ')+' · '+x.name+' '+x.d+'일 '+(x.from||'-')+' → '+x.to});}):[el('div',{class:'muted',text:'아직 변경 내역이 없어요.'})])]);}
@@ -1429,6 +1448,244 @@ function hrMapCard(br){var mp=hrMap(br),keys=[['A','주간(파트장 포함)'],[
     el('td',{},[el('input',{type:'text',value:mp[k[0]],style:'width:90px;text-transform:uppercase',onchange:function(e){br.hrMap=br.hrMap||{};br.hrMap[k[0]]=e.target.value.trim().toUpperCase();S.dirtyBranch=true;}})])]);}))]);
   return el('details',{class:'card'},[el('summary',{style:'font-weight:700;cursor:pointer',text:'HR 코드 대응표 (HR 업로드 파일에 들어갈 회사 코드)'}),
     el('p',{class:'lead',text:'대시보드 코드를 HR 근태 전용 코드로 바꿔 넣어요. HR 업로드에서 받는 코드: '+HR_ALLOWED.filter(function(x){return x!=='FO';}).join(' · ')+'. 연차=TI(사전 휴가), 공가·예비군=TK(사전 공가), 경조=TJ, 교육·출장=TG. 고친 뒤 1단계 “저장”을 누르면 다음부터 그대로 써요.'}),el('div',{class:'tbl-wrap'},[tb])]);}
+// ================= 주차별 근무시간관리 양식 (주차별_근무계획 탭 채우기) =================
+// 엑셀 파일을 다시 쓰지 않고(ExcelJS 등 X) xlsx 압축 안의 sheet XML 에서 필요한 칸 값만 바꾼다.
+// → 서식·수식·조건부서식·데이터 유효성·메모·인쇄설정·다른 탭이 원본 그대로 유지된다.
+var WF_MAP0={A:'A11',AJ:'AJ1',B:'B13',D:'D0',I:'I1',J:'J1',K:'K6',P:'K2',G:'G3',U:'U11',N:'','/':''};
+var WF_NAME={A:'주간',AJ:'파트장 주간',B:'야간',D:'휴무',I:'연차',J:'경조',K:'공가',P:'예비군',G:'교육출장',U:'유동',N:'입사 전·OJT','/':'빈 칸'};
+var WF_WD={'일':0,'월':1,'화':2,'수':3,'목':4,'금':5,'토':6};
+function wfCol2n(s){var n=0;for(var i=0;i<s.length;i++)n=n*26+s.charCodeAt(i)-64;return n;}
+function wfN2col(n){var s='';while(n>0){var r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26);}return s;}
+function wfUnesc(t){return String(t).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');}
+function wfEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function wfSS(xml){var list=[],plain={},re=/<si>([\s\S]*?)<\/si>|<si\/>/g,m;
+  while((m=re.exec(xml))){var inner=(m[1]||'').replace(/<rPh\b[\s\S]*?<\/rPh>/g,''),txt='',tr=/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g,t;
+    while((t=tr.exec(inner)))txt+=wfUnesc(t[1]);list.push(txt);
+    if(/^<t(?:\s[^>]*)?>[\s\S]*<\/t>$/.test(inner.trim())&&!Object.prototype.hasOwnProperty.call(plain,txt))plain[txt]=list.length-1;}
+  return {list:list,plain:plain};}
+function wfCells(rowXml){var out=[],re=/<c r="([A-Z]+)(\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,m;
+  while((m=re.exec(rowXml)))out.push({col:wfCol2n(m[1]),colL:m[1],row:+m[2],attrs:m[3],inner:m[4]||'',s:m.index,e:m.index+m[0].length});return out;}
+function wfVal(c,ss){var t=/\bt="(\w+)"/.exec(c.attrs);t=t?t[1]:'n';var v=/<v>([\s\S]*?)<\/v>/.exec(c.inner);
+  if(t==='s')return v?(ss.list[+v[1]]||''):'';
+  if(t==='inlineStr'){var x=/<t[^>]*>([\s\S]*?)<\/t>/.exec(c.inner);return x?wfUnesc(x[1]):'';}
+  if(!v)return '';return t==='n'?+v[1]:wfUnesc(v[1]);}
+function wfRows(sheet){var re=/<row r="(\d+)"[^>]*?(?:\/>|>[\s\S]*?<\/row>)/g,m,rows={};
+  while((m=re.exec(sheet)))rows[+m[1]]={s:m.index,e:m.index+m[0].length,xml:m[0]};return rows;}
+function wfSerialMD(serial){var d=new Date(Math.round((serial-25569)*86400000));return {m:d.getUTCMonth()+1,d:d.getUTCDate()};}
+function wfDow(y,m,d){return new Date(Date.UTC(y,m-1,d)).getUTCDay();}
+// 양식 읽기: 제목(분기), 날짜 칸, 사람 줄
+function wfScan(zipFiles){ // zipFiles: {wb,rels,sheet,ss}
+  var ss=wfSS(zipFiles.ss),rows=wfRows(zipFiles.sheet),rep={warn:[]};
+  var r1=rows[1]?wfCells(rows[1].xml):[],a1=r1.filter(function(c){return c.col===1;})[0],title=a1?String(wfVal(a1,ss)):'';
+  var tm=/(\d{2})\s*\.\s*(\d)\s*분기/.exec(title);rep.title=title;
+  if(tm){rep.Y=2000+(+tm[1]);rep.q=+tm[2];}
+  var c5=rows[5]?wfCells(rows[5].xml):[],c6=rows[6]?wfCells(rows[6].xml):[],lab={};
+  c6.forEach(function(c){lab[c.col]=String(wfVal(c,ss));});
+  var dcols=[],mism=0;
+  c5.forEach(function(c){var v=wfVal(c,ss),l=lab[c.col];if(typeof v!=='number'||!(l in WF_WD))return;
+    var md=wfSerialMD(v),y=null;
+    if(rep.Y){var nat=(rep.q===1&&md.m===12)?rep.Y-1:(rep.q===4&&md.m<10)?rep.Y+1:rep.Y,tr=[nat,nat-1,nat+1];
+      for(var i=0;i<tr.length;i++)if(wfDow(tr[i],md.m,md.d)===WF_WD[l]){y=tr[i];break;}
+      if(y==null){y=nat;mism++;}}
+    dcols.push({col:c.col,colL:c.colL,y:y,m:md.m,d:md.d,label:l});});
+  rep.dcols=dcols;rep.mism=mism;
+  if(!rep.Y)rep.warn.push('A1 칸에서 분기(예: \'27.1분기)를 읽지 못했어요 — 날짜 연도를 정확히 맞추지 못할 수 있어요.');
+  if(!dcols.length)rep.warn.push('날짜·요일이 있는 칸을 찾지 못했어요. 「주차별_근무계획(양식)」 탭이 맞는지 확인해 주세요.');
+  if(mism)rep.warn.push('요일 표기와 날짜가 안 맞는 칸이 '+mism+'개 있어요(양식의 요일 줄 확인).');
+  rep.rows=rows;rep.ss=ss;return rep;}
+function wfZipPaths(wbx,rels){
+  function pathOf(pred){var re=/<sheet\b([^>]*?)\/>/g,m;
+    while((m=re.exec(wbx))){var nm=/\bname="([^"]*)"/.exec(m[1]),rid=/\br:id="([^"]*)"/.exec(m[1]);
+      if(nm&&rid&&pred(wfUnesc(nm[1]))){var rr=new RegExp('<Relationship\\b[^>]*\\bId="'+rid[1]+'"[^>]*>').exec(rels);if(!rr)continue;
+        var tg=/\bTarget="([^"]*)"/.exec(rr[0]);if(!tg)continue;return 'xl/'+tg[1].replace(/^\/?(xl\/)?/,'');}}
+    return null;}
+  return {plan:pathOf(function(n){return n.indexOf('근무계획')>=0&&n.indexOf('예시')<0;}),code:pathOf(function(n){return n==='근무코드';})};}
+async function wfOpen(JSZ,buf){
+  var zip=await JSZ.loadAsync(buf);
+  var f=function(p){var z=zip.file(p);return z?z.async('string'):Promise.resolve(null);};
+  var wb=await f('xl/workbook.xml'),rels=await f('xl/_rels/workbook.xml.rels');
+  if(!wb||!rels)throw new Error('엑셀(xlsx) 파일이 아니에요');
+  var P=wfZipPaths(wb,rels);if(!P.plan)throw new Error('「주차별_근무계획(양식)」 탭을 찾지 못했어요');
+  var sheet=await f(P.plan),ss=(await f('xl/sharedStrings.xml'))||'<sst/>',codeSheet=P.code?await f(P.code):null;
+  return {zip:zip,wb:wb,P:P,sheet:sheet,ss:ss,codeSheet:codeSheet};}
+// 양식 안에서 쓸 수 있는 근무코드(근무코드 탭 B열)
+function wfCodes(O){var s={};if(!O.codeSheet)return null;var ss=wfSS(O.ss),rows=wfRows(O.codeSheet);
+  Object.keys(rows).forEach(function(r){wfCells(rows[r].xml).forEach(function(c){if(c.col===2){var v=wfVal(c,ss);if(typeof v==='string'&&v)s[v]=1;}});});return s;}
+// 양식 사람 줄: 성명(B열)이 명단에 있는 줄
+function wfPeopleRows(rep,names){var out={};var set={};names.forEach(function(n){set[n]=1;});
+  Object.keys(rep.rows).forEach(function(r){r=+r;if(r<7)return;var cs=wfCells(rep.rows[r].xml);
+    for(var i=0;i<cs.length;i++)if(cs[i].col===2){var v=wfVal(cs[i],rep.ss);if(typeof v==='string'&&set[v]&&!(v in out))out[v]=r;break;}});return out;}
+function wfFormNames(rep){ // 성명 칸(B7~) 중 사번(C열)이 있는 줄 = 양식의 근무자
+  var out=[];Object.keys(rep.rows).map(Number).sort(function(a,b){return a-b;}).forEach(function(r){if(r<7||r>60)return;
+    var cs=wfCells(rep.rows[r].xml),b=null,c=null;cs.forEach(function(x){if(x.col===2)b=wfVal(x,rep.ss);if(x.col===3)c=wfVal(x,rep.ss);});
+    if(typeof b==='string'&&b&&c!==''&&c!=null)out.push(b);});return out;}
+// 본 작업: opts={getMonth(y,m)->Promise({sched,status,tag}|null), map, overwrite, finalOnly}
+async function wfBuild(JSZ,buf,opts){
+  var O=await wfOpen(JSZ,buf),rep=wfScan({sheet:O.sheet,ss:O.ss});
+  var info={title:rep.title,Y:rep.Y,q:rep.q,warn:rep.warn.slice(),months:[],filled:0,same:0,over:0,kept:0,unmapped:{},notInSheet:[],noData:0,noDataBy:{},peopleFilled:{},formOnly:[],rosterOnly:[]};
+  var dcols=rep.dcols;if(!dcols.length)return {info:info,out:null};
+  info.range=dcols[0].m+'/'+dcols[0].d+' ~ '+dcols[dcols.length-1].m+'/'+dcols[dcols.length-1].d;
+  // 월별 근무표 불러오기
+  var need={},mk=[];dcols.forEach(function(d){var k=d.y*100+d.m;if(!need[k]){need[k]={y:d.y,m:d.m};mk.push(k);}});
+  mk.sort();var MD={};
+  for(var i=0;i<mk.length;i++){var o=need[mk[i]],g=await opts.getMonth(o.y,o.m),st={key:mk[i],y:o.y,m:o.m,state:'none',n:0};
+    if(!g||!g.sched)st.state='none';
+    else if(opts.finalOnly&&g.status!=='final')st.state='draftSkip';
+    else{MD[mk[i]]=g.sched;st.state=g.status==='final'?'final':'draft';st.tag=g.tag||'';}
+    info.months.push(st);}
+  var allNames={};Object.keys(MD).forEach(function(k){Object.keys(MD[k]).forEach(function(n){allNames[n]=1;});});
+  var names=Object.keys(allNames),prow=wfPeopleRows(rep,names),formNames=wfFormNames(rep);
+  info.formOnly=formNames.filter(function(n){return !(n in allNames);});
+  info.rosterOnly=names.filter(function(n){return !(n in prow);}).sort();
+  var codeSet=wfCodes(O),map=opts.map||WF_MAP0;
+  // 공유 문자열
+  var ssx=O.ss,ssi=wfSS(ssx),addSI=[],plain=ssi.plain,nextIdx=ssi.list.length;
+  function sidx(txt){if(Object.prototype.hasOwnProperty.call(plain,txt))return plain[txt];plain[txt]=nextIdx++;addSI.push('<si><t>'+wfEsc(txt)+'</t></si>');return plain[txt];}
+  var used={};
+  // 줄별 수정
+  var rowEdits=[];
+  Object.keys(prow).forEach(function(nm){var r=prow[nm],R=rep.rows[r],cells=wfCells(R.xml),byCol={};cells.forEach(function(c){byCol[c.col]=c;});
+    var ed=[];
+    dcols.forEach(function(dc){var g=MD[dc.y*100+dc.m];if(!g)return;var arr=g[nm];var code=arr?arr[dc.d-1]:null;
+      if(!code){info.noData++;info.noDataBy[nm]=(info.noDataBy[nm]||0)+1;return;}
+      var to=map[code];if(to===undefined){info.unmapped[code]=(info.unmapped[code]||0)+1;return;}
+      if(!to)return;
+      var cell=byCol[dc.col],cur=cell?wfVal(cell,rep.ss):'';
+      if(cur===to){info.same++;return;}
+      if(cur!==''&&!opts.overwrite){info.kept++;return;}
+      if(cur!=='')info.over++;
+      used[to]=1;info.filled++;info.peopleFilled[nm]=(info.peopleFilled[nm]||0)+1;
+      var mo=info.months.filter(function(x){return x.key===dc.y*100+dc.m;})[0];if(mo)mo.n++;
+      ed.push({col:dc.col,colL:dc.colL,to:to,cell:cell});});
+    if(ed.length)rowEdits.push({r:r,R:R,cells:cells,ed:ed});});
+  if(codeSet)Object.keys(used).forEach(function(c){if(!codeSet[c])info.notInSheet.push(c);});
+  if(info.notInSheet.length)info.warn.push('양식의 「근무코드」 탭에 없는 코드가 들어갔어요: '+info.notInSheet.join(', ')+' — 근무시간 계산에 안 잡혀요. 코드 대응을 확인해 주세요.');
+  // sheet XML 다시 쓰기 (뒤 줄부터 바꿔 위치 유지)
+  var sheet=O.sheet;
+  rowEdits.sort(function(a,b){return b.R.s-a.R.s;}).forEach(function(re_){
+    var xml=re_.R.xml,edits=re_.ed.slice().sort(function(a,b){return b.col-a.col;});
+    edits.forEach(function(e){
+      var idx=sidx(e.to),attrs;
+      if(e.cell){attrs=e.cell.attrs.replace(/\s+t="[^"]*"/,'');var nc='<c r="'+e.colL+re_.r+'"'+attrs+' t="s"><v>'+idx+'</v></c>';
+        // 줄 안 위치는 처음 읽은 offset 그대로 (뒤 칸부터 수정하므로 안전)
+        xml=xml.slice(0,e.cell.s)+nc+xml.slice(e.cell.e);}
+      else{var nc2='<c r="'+e.colL+re_.r+'" t="s"><v>'+idx+'</v></c>',after=re_.cells.filter(function(c){return c.col>e.col;})[0];
+        if(after)xml=xml.slice(0,after.s)+nc2+xml.slice(after.s);
+        else if(/\/>$/.test(xml)&&!/<\/row>$/.test(xml))xml=xml.replace(/\s*\/>$/,'>'+nc2+'</row>');
+        else xml=xml.replace(/<\/row>$/,nc2+'</row>');}});
+    sheet=sheet.slice(0,re_.R.s)+xml+sheet.slice(re_.R.e);});
+  // 공유문자열 덧붙이기
+  if(addSI.length){var cnt=/\bcount="(\d+)"/.exec(ssx),uc=/\buniqueCount="(\d+)"/.exec(ssx);
+    ssx=ssx.replace(/<\/sst>\s*$/,addSI.join('')+'</sst>');
+    if(cnt)ssx=ssx.replace(/\bcount="\d+"/,'count="'+(+cnt[1]+info.filled)+'"');
+    if(uc)ssx=ssx.replace(/\buniqueCount="\d+"/,'uniqueCount="'+(+uc[1]+addSI.length)+'"');}
+  // 열 때 수식 다시 계산 (주차별_근무실적 등 자동서식 탭이 새 값으로 갱신)
+  var wbx=O.wb;
+  if(/<calcPr\b[^>]*\/>/.test(wbx)){if(!/fullCalcOnLoad/.test(wbx))wbx=wbx.replace(/<calcPr\b([^>]*?)\s*\/>/,'<calcPr$1 fullCalcOnLoad="1"/>');}
+  else wbx=wbx.replace(/<\/workbook>\s*$/,'<calcPr fullCalcOnLoad="1"/></workbook>');
+  var fo={createFolders:false};O.zip.file(O.P.plan,sheet,fo);O.zip.file('xl/sharedStrings.xml',ssx,fo);O.zip.file('xl/workbook.xml',wbx,fo);
+  var out=await O.zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
+  return {info:info,out:out};}
+
+// ----- 화면(창) -----
+var WF_ST={file:null,buf:null,prev:null,map:null,res:null,busy:false};
+function wfLoadMap(){var m={};Object.keys(WF_MAP0).forEach(function(k){m[k]=WF_MAP0[k];});
+  var j=null;try{j=JSON.parse(localStorage.getItem('wf.map')||'null');}catch(e){}
+  [j,S.br&&S.br.wfMap].forEach(function(o){if(o&&typeof o==='object')Object.keys(m).forEach(function(k){if(typeof o[k]==='string')m[k]=o[k];});});return m;}
+function wfSaveMap(m){try{localStorage.setItem('wf.map',JSON.stringify(m));}catch(e){}
+  if(S.br){S.br.wfMap=Object.assign({},m);S.dirtyBranch=true;}}
+function wfJSZip(){if(window.JSZip)return Promise.resolve(window.JSZip);
+  return loadScript(['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js']).then(function(){return window.JSZip;});}
+// 월별 근무표: 화면에서 작업 중인 달은 화면 내용, 나머지는 저장본
+async function wfGetMonth(y,m){var key=ymKey(y,m);
+  if(S.month&&S.result&&S.result.sched&&ymKey(S.month.y,S.month.m)===key)return {sched:S.result.sched,status:S.month.status||'draft',tag:'화면 작업본'};
+  var d=null;if(S.db&&S.bid){try{var a=await S.db.doc('branches/'+S.bid+'/months/'+key).get();if(a.exists)d=a.data();}catch(e){}}
+  return d&&d.sched?{sched:d.sched,status:d.status||'draft',tag:'저장본'}:null;}
+function wfStateTxt(s){return s==='final'?'확정':s==='draft'?'초안':s==='draftSkip'?'초안(제외)':'없음';}
+function closeWeeklyForm(){var o=document.getElementById('wfov');if(o)o.remove();document.removeEventListener('keydown',wfKey);}
+function wfKey(e){if(e.key==='Escape')closeWeeklyForm();}
+function wfCard(){return el('div',{class:'card'},[el('h2',{text:'주차별 근무시간관리 양식'}),
+  el('p',{class:'lead',text:'분기 양식 엑셀(주차별_근무계획 탭)에 저장된 근무표를 날짜·이름 기준으로 근무코드(A11·B13…)로 넣어 줘요. 서식·수식·다른 탭은 그대로 둬요.'}),
+  el('div',{class:'row'},[el('button',{class:'btn pri',text:'주차별 근무시간 양식 만들기',onclick:openWeeklyForm})])]);}
+function openWeeklyForm(){
+  closeWeeklyForm();WF_ST={file:null,buf:null,prev:null,map:wfLoadMap(),res:null,busy:false};
+  var ov=el('div',{class:'wfov',id:'wfov',onclick:function(e){if(e.target===ov)closeWeeklyForm();}});
+  var box=el('div',{class:'wfbox',role:'dialog','aria-modal':'true','aria-label':'주차별 근무시간관리 양식 만들기'});ov.appendChild(box);
+  var body=el('div');
+  box.append(el('div',{class:'wfhead'},[el('h2',{text:'주차별 근무시간관리 양식 만들기'}),el('button',{class:'btn sm ghost',text:'닫기',onclick:closeWeeklyForm})]),
+    el('p',{class:'lead',text:'① 이번 분기 양식 엑셀을 올리면 → ② 근무표의 근무코드를 「주차별_근무계획(양식)」 탭에 넣어서 → ③ 같은 양식 그대로 받아요. 「주차별_근무실적」 탭은 자동 서식이라 건드리지 않아요.'}),body);
+  document.body.appendChild(ov);document.addEventListener('keydown',wfKey);wfRender(body);}
+function wfRender(body){body.textContent='';var st=WF_ST;
+  // 1) 파일
+  var inp=el('input',{type:'file',accept:'.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',style:'display:none',onchange:function(){if(inp.files[0])wfPick(inp.files[0],body);}});
+  var drop=el('div',{class:'wfdrop'+(st.file?' ok':''),tabindex:'0',role:'button',onclick:function(){inp.click();},
+    onkeydown:function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}},
+    ondragover:function(e){e.preventDefault();drop.classList.add('on');},ondragleave:function(){drop.classList.remove('on');},
+    ondrop:function(e){e.preventDefault();drop.classList.remove('on');var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)wfPick(f,body);}},
+    st.file?[el('div',{class:'wfdn',text:'📄 '+st.file.name}),el('div',{class:'muted',text:'다른 파일로 바꾸려면 여기를 다시 눌러 주세요'})]
+           :[el('div',{class:'wfdn',text:'양식 엑셀을 여기에 끌어놓거나 눌러서 고르세요'}),el('div',{class:'muted',text:'예: 2027 주차별 근무시간관리 1분기 양식.xlsx'})]);
+  body.append(el('div',{class:'wfsec'},[el('h3',{text:'① 분기 양식 파일'}),inp,drop]));
+  if(st.err)body.appendChild(el('div',{class:'wfw bad',text:st.err}));
+  // 미리보기(분기·기간·필요한 월)
+  if(st.prev){var p=st.prev,chips=[el('span',{class:'pill ok',text:(p.title||'분기 미확인')}),el('span',{class:'pill',text:p.range}),el('span',{class:'pill',text:'근무자 '+p.formN+'명 인식'})];
+    var ml=p.months.map(function(m){var cls=m.state==='final'?'ok':m.state==='draft'?'warn':'bad';return el('span',{class:'pill '+cls,title:m.tag||'',text:(m.y+'년 '+m.m+'월 · '+wfStateTxt(m.state))});});
+    body.append(el('div',{class:'wfsec'},[el('h3',{text:'양식에서 읽은 내용'}),el('div',{class:'row'},chips),
+      el('div',{class:'muted',style:'margin-top:8px',text:'필요한 월별 근무표 (저장된 것 기준)'}),el('div',{class:'row'},ml)]));
+    (p.warn||[]).forEach(function(w){body.appendChild(el('div',{class:'wfw warn',text:w}));});}
+  // 2) 옵션 + 코드 대응
+  var ow=el('input',{type:'checkbox',id:'wf_ow',checked:st.ow===true,onchange:function(){st.ow=ow.checked;}}),
+      fo=el('input',{type:'checkbox',id:'wf_fo',checked:st.fo===true,onchange:function(){st.fo=fo.checked;}});
+  var mp=el('div',{class:'wfmap'});
+  Object.keys(WF_MAP0).forEach(function(k){var i=el('input',{type:'text',maxlength:'6',value:st.map[k],placeholder:'비움',oninput:function(){i.value=i.value.toUpperCase().replace(/\s/g,'');st.map[k]=i.value;wfSaveMap(st.map);}});
+    mp.appendChild(el('label',{},[el('b',{text:k}),el('span',{class:'muted',style:'margin:0;flex:1',text:WF_NAME[k]}),el('span',{text:'→'}),i]));});
+  body.append(el('div',{class:'wfsec'},[el('h3',{text:'② 옵션'}),
+    el('label',{class:'wfck'},[ow,el('span',{text:'이미 값이 들어 있는 칸도 근무표로 덮어쓰기 (끄면 빈 칸만 채워요 — 손으로 고친 칸 보호)'})]),
+    el('label',{class:'wfck'},[fo,el('span',{text:'확정본만 사용 (초안 상태 달은 건너뜀)'})])]),
+    el('details',{class:'wfsec'},[el('summary',{text:'근무코드 대응 보기·수정 (대시보드 코드 → 양식 코드)'}),
+      el('p',{class:'muted',text:'칸을 비우면 그 코드는 양식에 넣지 않아요. 고친 내용은 1단계 「지사 설정 저장」을 누르면 지사 설정에 함께 저장돼요(이 기기에도 기억). G(교육출장)·U(유동)·K/P는 양식 쪽 실제 쓰임에 맞게 조정하세요.'}),mp]));
+  // 3) 실행
+  var go=el('button',{class:'btn pri',text:st.busy?'만드는 중…':(st.res?'다시 만들어서 받기':'양식 채워서 받기'),disabled:!st.buf||st.busy,onclick:function(){wfRun(body);}});
+  body.append(el('div',{class:'row',style:'margin-top:16px'},[go,el('span',{class:'muted',style:'margin:0',text:st.buf?'원본 파일은 그대로, 새 파일로 받아요':'먼저 양식 파일을 올려 주세요'})]));
+  if(st.res)body.appendChild(wfResult(st.res));}
+async function wfPick(f,body){var st=WF_ST;st.err='';st.res=null;st.file=f;st.buf=null;st.prev=null;
+  if(!/\.xlsx$/i.test(f.name)){st.err='엑셀(.xlsx) 파일만 올릴 수 있어요. (.xls·.xlsm은 xlsx로 저장해서 올려 주세요)';st.file=null;wfRender(body);return;}
+  st.busy=true;wfRender(body);
+  try{var JSZ=await wfJSZip();if(!JSZ)throw new Error('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');
+    var buf=await f.arrayBuffer(),O=await wfOpen(JSZ,buf),rep=wfScan({sheet:O.sheet,ss:O.ss});
+    var months=[],seen={};for(var i=0;i<rep.dcols.length;i++){var d=rep.dcols[i],k=d.y*100+d.m;if(seen[k])continue;seen[k]=1;
+      var g=await wfGetMonth(d.y,d.m);months.push({y:d.y,m:d.m,state:g?(g.status==='final'?'final':'draft'):'none',tag:g?g.tag:''});}
+    st.buf=buf;st.prev={title:rep.title,range:rep.dcols.length?(rep.dcols[0].m+'/'+rep.dcols[0].d+' ~ '+rep.dcols[rep.dcols.length-1].m+'/'+rep.dcols[rep.dcols.length-1].d):'날짜 없음',formN:wfFormNames(rep).length,months:months,warn:rep.warn};
+  }catch(e){st.err='파일을 읽지 못했어요: '+(e&&e.message||e);st.file=null;}
+  st.busy=false;wfRender(body);}
+async function wfRun(body){var st=WF_ST;if(!st.buf||st.busy)return;st.busy=true;st.err='';wfRender(body);
+  try{var JSZ=await wfJSZip();var r=await wfBuild(JSZ,st.buf,{getMonth:wfGetMonth,map:st.map,overwrite:st.ow===true,finalOnly:st.fo===true});
+    st.res=r.info;
+    if(r.out){var nm=st.file.name.replace(/\.xlsx$/i,'');
+      await saveFile(nm+'_근무계획반영.xlsx',new Blob([r.out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      toast(r.info.filled?'양식을 채워서 저장했어요':'새로 채울 칸이 없었어요 — 결과를 확인해 주세요');}
+  }catch(e){st.err=(e&&e.code==='declined')?'저장을 취소했어요':'만들지 못했어요: '+(e&&e.message||e);}
+  st.busy=false;wfRender(body);}
+function wfResult(i){var kp=function(l,v,c){return el('div',{class:'wfk '+(c||'')},[el('div',{class:'l',text:l}),el('div',{class:'v',text:String(v)})]);};
+  var box=el('div',{class:'wfres'});
+  box.appendChild(el('div',{class:'wfks'},[kp('새로 넣은 칸',i.filled,i.filled?'ok':'warn'),kp('이미 같은 값',i.same),kp('다른 값이라 그대로 둠',i.kept,i.kept?'warn':''),kp('덮어쓴 칸',i.over)]));
+  var warn=[],W=function(t){warn.push({c:'warn',t:t});};
+  var lab=function(st){return i.months.filter(function(m){return m.state===st;}).map(function(m){return m.y+'년 '+m.m+'월';}).join(', ');};
+  if(lab('none'))W(lab('none')+' 근무표가 저장돼 있지 않아 비워 뒀어요. (근무표를 저장·확정한 뒤 다시 만들면 채워져요)');
+  if(lab('draftSkip'))W(lab('draftSkip')+'은(는) 초안이라 건너뛰었어요(확정본만 사용 선택).');
+  if(lab('draft'))W(lab('draft')+'은(는) 아직 초안이에요 — 확정 후 다시 만들면 갱신돼요.');
+  var nb=Object.keys(i.noDataBy||{});if(nb.length)W('근무표에 해당 날짜가 없어 비운 사람: '+nb.map(function(n){return n+'('+i.noDataBy[n]+'칸)';}).join(', ')+' — 명단 제외·퇴사 등이면 정상이에요.');
+  if(i.formOnly&&i.formOnly.length)W('양식에는 있는데 근무표 명단에 없는 사람: '+i.formOnly.join(', ')+' (비워 둠)');
+  if(i.rosterOnly&&i.rosterOnly.length)W('근무표에는 있는데 양식 성명 칸에 없는 사람: '+i.rosterOnly.join(', ')+' (양식에 넣지 못함)');
+  var um=Object.keys(i.unmapped||{});if(um.length)W('코드 대응이 없어 넣지 못한 코드: '+um.map(function(c){return c+'('+i.unmapped[c]+'칸)';}).join(', '));
+  (i.warn||[]).forEach(W);
+  if(i.kept)W('양식에 이미 다른 값이 있는 칸이 '+i.kept+'개 있어요(손으로 고친 값일 수 있어 그대로 둠). 근무표 기준으로 바꾸려면 위 옵션의 「덮어쓰기」를 켜고 다시 만드세요.');
+  if(!warn.length)warn.push({c:'ok',t:'모든 달·모든 사람이 문제없이 반영됐어요.'});
+  warn.forEach(function(w){box.appendChild(el('div',{class:'wfw '+w.c,text:w.t}));});
+  var ppl=Object.keys(i.peopleFilled||{});
+  if(ppl.length)box.appendChild(el('div',{class:'muted',style:'margin-top:8px',text:'넣은 칸 수: '+ppl.map(function(n){return n+' '+i.peopleFilled[n];}).join(' · ')}));
+  box.appendChild(el('div',{class:'muted',style:'margin-top:8px',text:'엑셀을 열면 수식이 한 번 다시 계산돼요(닫을 때 저장 여부를 물으면 「예」). 반영 기간: '+i.range}));
+  return box;}
+
 async function exportExcel(){
   toast('엑셀 만드는 중…');
   try{if(!window.ExcelJS)await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js']);}catch(e){toast('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');return;}
@@ -1478,7 +1735,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-08b';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10b';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
