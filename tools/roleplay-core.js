@@ -871,7 +871,7 @@ function bdPut(d) {
   return bdSave(br, String(d.kind || '').slice(0, 20), d.period, d.data, d.name);
 }
 function bdSave(br, kind, period, data, name) {
-  if (!br || (['cs', 'alm', 'cs_r', 'alm_r', 'voc_p', 'voc_c', 'voc_l', 'voc_m', 'veh', 'ppl', 'tm_total', 'tm_cs', 'tm_batch', 'ov', 'drv'].indexOf(kind) < 0 && !/^(duty|tev|bev)_\d{4}-\d{2}$/.test(kind))) return { ok: false, err: 'bad' };   // duty · tev · bev 는 월별로 쌓임 (예: duty_2026-12)   // voc_* · veh · ppl · tm_* · ov · drv = 캡처 사진을 담당자 본인 AI 열쇠로 읽어 올린 표 (12/10)
+  if (!br || (['cs', 'alm', 'cs_r', 'alm_r', 'voc_p', 'voc_c', 'voc_l', 'voc_m', 'veh', 'ppl', 'tm_total', 'tm_cs', 'tm_batch', 'ov', 'drv', 'rules'].indexOf(kind) < 0 && !/^(duty|tev|bev)_\d{4}-\d{2}$/.test(kind))) return { ok: false, err: 'bad' };   // duty · tev · bev 는 월별로 쌓임 (예: duty_2026-12)   // voc_* · veh · ppl · tm_* · ov · drv = 캡처 사진을 담당자 본인 AI 열쇠로 읽어 올린 표 (12/10)
   const js = JSON.stringify(data || {});
   if (js.length > 48000) return { ok: false, err: 'too big' };
   const sh = evSh('지사데이터', BD_HEAD), n = sh.getLastRow();
