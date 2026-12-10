@@ -864,7 +864,7 @@ function bdPut(d) {
   return bdSave(br, String(d.kind || '').slice(0, 10), d.period, d.data, d.name);
 }
 function bdSave(br, kind, period, data, name) {
-  if (!br || ['cs', 'alm', 'cs_r', 'alm_r', 'voc_p', 'voc_c', 'voc_l', 'voc_m'].indexOf(kind) < 0) return { ok: false, err: 'bad' };   // voc_* = 캡처 사진을 담당자 본인 AI 열쇠로 읽어 올린 VOC 표 (12/10)
+  if (!br || ['cs', 'alm', 'cs_r', 'alm_r', 'voc_p', 'voc_c', 'voc_l', 'voc_m', 'veh', 'ppl', 'tm_total', 'tm_cs', 'tm_batch', 'ov', 'drv'].indexOf(kind) < 0) return { ok: false, err: 'bad' };   // voc_* · veh · ppl · tm_* · ov · drv = 캡처 사진을 담당자 본인 AI 열쇠로 읽어 올린 표 (12/10)
   const js = JSON.stringify(data || {});
   if (js.length > 48000) return { ok: false, err: 'too big' };
   const sh = evSh('지사데이터', BD_HEAD), n = sh.getLastRow();

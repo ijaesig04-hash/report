@@ -48,7 +48,7 @@ td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:
 .aidel{border:1.5px solid #fecaca;background:#fff;color:#b91c1c;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;margin-top:8px}
 .aikey{border:0;background:none;color:#1f4fd8;font-weight:800;font-size:12.5px;padding:0}
 .okm{font-size:13px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:12px;padding:9px 11px;margin-top:8px}
-.aimeta{display:flex;gap:8px}.aimeta label{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--mute);white-space:nowrap}.aimeta label:last-child{flex:1}.aimeta input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:7px 8px;font-size:13.5px}.aimeta label:first-child input{width:44px}
+.aimeta{display:flex;gap:8px}.aimeta label{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--mute);white-space:nowrap}.aimeta label:last-child{flex:1}.aimeta input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:7px 8px;font-size:13.5px}.aimeta label:first-child input{width:44px}.aimeta label:first-child input.dd{width:108px}
 .aitw{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
 .aitb{border-collapse:collapse;font-size:12px;min-width:100%}.aitb th{background:#f3f6fb;padding:6px 4px;font-size:11px;white-space:nowrap;position:sticky;top:0}
 .aitb td{padding:2px;border-top:1px solid #eef1f6}.aitb td:first-child{position:sticky;left:0;background:#fff;z-index:1}.aitb tr.tot td{background:#f7f9fd;font-weight:800}
@@ -56,6 +56,7 @@ td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:
 .aitb input:focus{border-color:#1f4fd8;background:#fff;outline:0}.aitb input.bad{background:#fee2e2;border-color:#f87171;color:#b91c1c;font-weight:800}
 .aidr{border:0;background:none;color:#94a3b8;font-size:13px;padding:4px 6px}
 .aibtn{display:flex;gap:8px;align-items:center}.aibtn .go{flex:1}.aibtn .aidel{margin-top:10px;white-space:nowrap}
+.can{display:grid;grid-template-columns:1fr 1fr;gap:6px}.can div{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 9px;display:grid;grid-template-columns:24px 1fr;column-gap:4px;align-items:center}.can i{font-style:normal;font-size:17px;grid-row:span 2}.can b{font-size:13.5px;color:var(--navy)}.can span{font-size:11.5px;color:var(--mute);line-height:1.35;word-break:keep-all}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(15,35,80,.94);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9;max-width:90%}
 </style>
 </head>
@@ -85,10 +86,10 @@ function brs(){ var o={}; BRL.concat(brX()).concat([S.br]).forEach(function(k){ 
 function pin(){ return ls("bsr_pin"); }
 
 function draw(){
-  var tabs = MGR ? [["up","📥 자료 올리기"],["view","📊 우리 지사"],["cmp","🏆 비교"],["pw","🔑"]] : [["up","📥 엑셀 올리기"],["view","📊 지사 현황"],["cmp","🏆 지사 비교"]];
+  var tabs = MGR ? [["up","📥 자료 올리기"],["view","📊 우리 지사"],["cmp","🏆 비교"],["pw","🔑"]] : [["up","📥 자료 올리기"],["view","📊 지사 현황"],["cmp","🏆 지사 비교"]];
   if(MGR){ $("main").innerHTML='<div class="bsel"><span>지사</span><b style="flex:1;color:#0f2350;font-size:16px">'+esc(S.br)+'지사 <small style="color:#5d6879;font-weight:600">· '+esc(ME)+' 담당</small></b></div><div class="seg s4" id="seg">'+tabs.map(function(x){ return '<button type="button" data-t="'+x[0]+'" aria-pressed="'+(S.tab===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div><div id="body"></div>'; body(); return; }
   var h='<div class="bsel"><span>지사</span><select id="br">'+brs().map(function(b){ return '<option'+(b===S.br?' selected':'')+'>'+esc(b)+'</option>'; }).join("")+'<option value="+">＋ 다른 지사 입력</option></select></div>'+
-    '<div class="seg" id="seg">'+[["up","📥 엑셀 올리기"],["view","📊 지사 현황"],["cmp","🏆 지사 비교"]].map(function(x){ return '<button type="button" data-t="'+x[0]+'" aria-pressed="'+(S.tab===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div><div id="body"></div>';
+    '<div class="seg" id="seg">'+[["up","📥 자료 올리기"],["view","📊 지사 현황"],["cmp","🏆 지사 비교"]].map(function(x){ return '<button type="button" data-t="'+x[0]+'" aria-pressed="'+(S.tab===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div><div id="body"></div>';
   $("main").innerHTML=h; body();
 }
 function body(){ var el=$("body"); if(S.tab==="up") el.innerHTML=upHtml(); else if(S.tab==="view") el.innerHTML=viewHtml(); else if(S.tab==="pw") el.innerHTML=myPwCard()+keyCard(); else el.innerHTML=cmpHtml(); }
@@ -105,11 +106,8 @@ document.addEventListener("click",function(e){
 
 /* ───── 📥 엑셀 읽기 (SheetJS) ───── */
 function upHtml(){
-  var h=aiCard()+'<div class="card"><h2>📥 엑셀 파일 올리기 <small>고객체감 · 다발보</small></h2>'+
-    '<button type="button" class="drop" id="pick"><i>📄</i>엑셀 파일 고르기<small>회사 시스템에서 받은 ExcelDown 파일을 그대로 올리세요<br>필요한 칸만 알아서 찾아 읽어요 (열 순서가 달라도 괜찮아요)</small></button>'+
-    '<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></div>';
-  if(S.pv) h+=pvHtml(S.pv);
-  else h+='<p class="note">• 고객체감: 「사원명 · 발송일 · 답변일 · 종합만족도」 칸이 있는 엑셀<br>• 다발보: 「계약처명 · 발생일자 · 종료처리」 칸이 있는 엑셀<br>• 공사팀(직무 공사 · 접수경로 공사품질)과 직무가 빈 줄(업체)은 자동으로 빼요<br>• 지사 칸이 있으면 지사를 알아서 골라요</p>';
+  var h=aiCard();
+  if(S.pv) h+=pvHtml(S.pv); else if(!AIP) h+=canCard();
   return h;
 }
 var XL=null;
@@ -234,9 +232,9 @@ function one(){ var b=S.br; if(S.one[b]) return; S.one[b]={busy:1};
 function viewHtml(){
   var o=S.one[S.br]; if(!o||o.busy){ one(); return '<div class="card"><div class="empty">불러오는 중…</div></div>'; }
   var B=o.d||{}, h='';
-  if(!B.cs&&!B.alm&&!B.voc_p&&!B.voc_c&&!B.voc_l&&!B.voc_m) return '<div class="card"><div class="empty">'+esc(S.br)+'지사 자료가 아직 없어요.<br>「자료 올리기」에서 엑셀이나 캡처 사진을 올려 주세요.</div></div>';
-  var vk=["p","c","l","m"].filter(function(k){ return B["voc_"+k]; });
-  if(vk.length) h+='<div class="card"><h2>📋 VOC <small>캡처로 올린 자료</small></h2><table><tr><th>표</th><th>기간</th><th>올린 날</th></tr>'+vk.map(function(k){ var x=B["voc_"+k], d=x.data||{}; return '<tr><td>'+VK[k].t+'</td><td>'+esc((d.month?d.month+'월 ':'')+(x.period||''))+'</td><td>'+when(x.t)+'</td></tr>'; }).join('')+'</table><p class="note">리포트 고객체감 → VOC 탭에 바로 나와요.</p></div>';
+  var AK=function(k){ return /^voc_/.test(k)?k.slice(4):k; }, vk=Object.keys(B).filter(function(k){ return VK[AK(k)]; });
+  if(!B.cs&&!B.alm&&!vk.length) return '<div class="card"><div class="empty">'+esc(S.br)+'지사 자료가 아직 없어요.<br>「자료 올리기」에서 엑셀이나 캡처 사진을 올려 주세요.</div></div>';
+  if(vk.length) h+='<div class="card"><h2>📸 캡처로 올린 자료</h2><table><tr><th>자료</th><th>기준</th><th>올린 날</th></tr>'+vk.map(function(k){ var x=B[k], d=x.data||{}; return '<tr><td>'+VK[AK(k)].t+'</td><td>'+esc(d.d||((d.month?d.month+'월 ':'')+(d.period||'')))+'</td><td>'+when(x.t)+'</td></tr>'; }).join('')+'</table><p class="note">리포트의 해당 메뉴(VOC · 차량별 · 개인별 · 발보관리 · 운전성향)에 바로 나와요.</p></div>';
   if(B.cs) h+='<div class="card"><h2>📞 고객체감 <small>'+esc(B.cs.period)+' · '+when(B.cs.t)+' 올림</small></h2>'+csBody(B.cs.data)+
     ((B.cs.data.cm||[]).length?'<h2 style="margin-top:14px">💬 최근 고객 의견</h2>'+B.cs.data.cm.slice(0,6).map(function(c){ return '<div class="cm">'+esc(c[3])+'<br><small>'+esc(c[0])+' · '+esc(c[1])+(c[2]!=null?' · '+c[2]+'점':'')+(c[4]?' · '+esc(c[4]):'')+'</small></div>'; }).join(""):'')+'</div>';
   if(B.alm) h+='<div class="card"><h2>🔁 다발보 <small>'+esc(B.alm.period)+' · '+when(B.alm.t)+' 올림</small></h2>'+almBody(B.alm.data)+'</div>';
@@ -274,7 +272,6 @@ function pwCard(){ return '<div class="card"><h2>🔑 지사 비밀번호 바꾸
 document.addEventListener("click",function(e){ if(!e.target.closest("#bpwok")) return; var w=$("bpw").value.trim(); if(!w) return;
   fetch(API,{method:"POST",body:JSON.stringify({act:"brpw",pin:pin(),branch:S.br,pw:w})}).then(function(r){return r.json()}).then(function(j){ toast(j&&j.ok?S.br+"지사 비밀번호를 바꿨어요":"바꾸지 못했어요 ("+((j&&j.err)||"오류")+")"); if(j&&j.ok) $("bpw").value=""; }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); });
 });
-if(OK){ draw(); load(); one(); }
 /* ───── 📸 캡처 사진 → AI 읽기 (12/10 시범) ─────
    지사 담당자 본인의 구글 AI 열쇠(Gemini API 키)로 휴대폰에서 바로 구글에 보냄 — 열쇠는 이 폰에만 저장, 사용료는 열쇠 주인 계정에서만 나감.
    읽은 표는 「이렇게 읽었어요」 확인 화면에서 고친 뒤 지사 자료로 저장 (종류: voc_p 처리율 · voc_c 30분 접촉 · voc_l 장기미처리 · voc_m 개인별) */
@@ -282,23 +279,39 @@ var VK = {
  p:{t:"⏱️ VOC 기준시간 내 처리율", cols:["지사","기기관련","안전상품","소프트웨어","기기품질 계","서비스 출동","서비스 계","준수","미준수","전체","처리율","전월","1일초과 건","1일초과율","5일초과 건","5일초과율","미완료"]},
  c:{t:"📞 VOC 30분 내 접촉률", cols:["지사","기기관련","안전상품","소프트웨어","기기품질 계","영업 관리","영업 판매","영업 계","서비스 공사","서비스 출동","서비스 계","30분 내","전체","접촉률","전월比","전월"]},
  l:{t:"📦 미처리 VOC 현황", cols:["지사","10일이내","10일이상","30일이상","50일이상","100일이상","계"]},
- m:{t:"👤 개인별 VOC 현황", cols:["이름","직계","기한내 준수","기한 전체","1일초과","5일초과","30분 준수","30분 전체","24시간초과","10일이내","10일이상","30일이상","50일이상","100일이상"]}
+ m:{t:"👤 개인별 VOC 현황", cols:["이름","직계","기한내 준수","기한 전체","1일초과","5일초과","30분 준수","30분 전체","24시간초과","10일이내","10일이상","30일이상","50일이상","100일이상"]},
+ veh:{t:"🚗 차량별 서비스 지표", d:1, txt:2, cols:["차량","파트장"].concat(MX6())},
+ ppl:{t:"👥 개인별 서비스 지표", d:1, txt:2, cols:["이름","차량"].concat(MX6().slice(6))},
+ tm_total:{t:"🚗 총출동시간", txt:2, cols:["이름","차량","건수","소요 합(분)","15분초과","20분이상"]},
+ tm_cs:{t:"🙋 고객체감시간", txt:2, cols:["이름","차량","건수","소요 합(분)","15분초과","20분이상"]},
+ tm_batch:{t:"🏢 당사일괄시간", txt:2, cols:["이름","차량","건수","소요 합(분)","15분초과","20분이상"]},
+ ov:{t:"⏱️ 25분 초과", txt:2, cols:["이름","차량","25분초과","전체 건수","소요 합(분)","15분초과","20분이상"]},
+ drv:{t:"🛞 운전성향", d:1, txt:1, cols:["이름","총 발생","근무일","판정"]}
 };
+/* 서비스 지표 6개 (리포트 M과 같은 순서) — 칸마다 목표 · 실적 · 달성률 */
+function MX6(){ var o=[]; ["불필요출동률","발보율","25분초과율","고객체감","당사일괄","총출동"].forEach(function(n){ o.push(n+" 목표",n+" 실적",n+" 달성%"); }); return o; }
+function isTxt(k,i){ if(k==="drv"&&i===3) return true; var t=VK[k].txt; return t===undefined ? (i===0 || (k==="m"&&i===1)) : i<t; }
 var VBR = ["강남광역","강북광역","서초","제주","서강","구로","강서","영등포","남양주","송파","서울동부","강동","성북","동서울","서서울","북서울","계"];
 var AIP = null;   /* {busy:n, items:[{kind,month,period,rows,file}], errs:[]} */
 function gkey(){ return ls("bsr_gkey"); }
 var AI_PROMPT = [
- "이 이미지는 에스원 서울사업팀 VOC 관리 엑셀 화면을 캡처한 것이다. 아래 4가지 표 중 무엇인지 판단하고, 표의 숫자를 화면 그대로 정확히 읽어 JSON 하나로만 답하라.",
- "공통 규칙: '-' 또는 빈칸은 0. 퍼센트는 % 없이 숫자만(예: 97.9, -2.3). 천 단위 쉼표는 빼고 숫자로. 추측하지 말고 안 보이는 칸은 null.",
- "kind 값:",
- " p = 「VOC 기준시간 內 처리율」 (지사별 줄). rows 각 줄 = [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 서비스 출동%, 서비스 계%, 총 준수, 미 준수, 전체건, 처리율%, 전월%, 1일초과 초과건, 1일초과 초과율%, 5일이상초과 초과건, 5일이상초과 초과율%, 미완료]",
- " c = 「VOC 30분 內 접촉률」 (지사별 줄). rows 각 줄 = [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 영업 관리%, 영업 판매%, 영업 계%, 서비스 공사%, 서비스 출동%, 서비스 계%, 30분 內 건수, 전체건수, 처리율%, 전월 比%, 전월%]",
- " l = 「지사별 미처리 VOC 현황」. rows 각 줄 = [지사, 10일이내, 10일이상, 30일이상, 50일이상, 100일이상, 계]",
- " m = 「개인별 VOC 현황」 (사람별 줄). 부서명 칸은 빼고, rows 각 줄 = [성명, 직계, 기준시간 준수, 기준시간 전체, 기준시간 1일초과 건수, 기준시간 5일초과 건수, 30분 내 접촉 준수, 30분 내 접촉 전체, 30분 24시간초과 건수, 장기미처리 10일이내, 10일이상, 30일이상, 50일이상, 100일이상]. 직계는 'CS(직)'→'CS', '기술(직)'→'기술', '영업(직)'→'영업', 'CS(간)'→'CS(간)'. 모든 칸이 '-'인 사람은 뺀다.",
- " none = 위 4가지가 아님.",
- "p · c · l 표는 맨 아래 합계 줄도 지사 이름을 \"계\"로 해서 넣는다. 지사 이름은 화면 글자 그대로(예: 강북광역, 서울동부).",
- "month = 제목에 있는 월 숫자(예: \"12\"), 없으면 \"\". period = 화면에 조회 기간이 보이면 그대로(예: \"2026.12.01 ~ 2026.12.08\"), 없으면 \"\".",
- "답 형식: {\"kind\":\"p\",\"month\":\"12\",\"period\":\"\",\"rows\":[[...],[...]]}"
+ "이 이미지는 에스원 서울사업팀 업무 자료(엑셀·시스템 화면)를 캡처한 것이다. 안에 있는 표가 아래 종류 중 무엇인지 판단하고, 숫자를 화면 그대로 정확히 옮겨 JSON 하나로만 답하라.",
+ "공통 규칙: '-'·빈칸은 0. 퍼센트는 % 없이 숫자만(예: 97.9, -23). 쉼표는 빼고 숫자로. 추측 금지 — 안 보이는 칸은 null. 한 이미지에 표가 여러 개면 items에 여러 개 넣는다.",
+ "kind 종류와 rows 각 줄 모양:",
+ " p = 「VOC 기준시간 內 처리율」 지사별 표: [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 서비스 출동%, 서비스 계%, 총 준수, 미 준수, 전체건, 처리율%, 전월%, 1일초과 초과건, 1일초과 초과율%, 5일이상초과 초과건, 5일이상초과 초과율%, 미완료]",
+ " c = 「VOC 30분 內 접촉률」 지사별 표: [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 영업 관리%, 영업 판매%, 영업 계%, 서비스 공사%, 서비스 출동%, 서비스 계%, 30분 內 건수, 전체건수, 처리율%, 전월 比%, 전월%]",
+ " l = 「지사별 미처리 VOC 현황」: [지사, 10일이내, 10일이상, 30일이상, 50일이상, 100일이상, 계]",
+ " m = 「개인별 VOC 현황」(부서명 칸은 뺌): [성명, 직계, 기준시간 준수, 기준시간 전체, 1일초과 건수, 5일초과 건수, 30분 내 접촉 준수, 30분 내 접촉 전체, 24시간초과 건수, 장기미처리 10일이내, 10일이상, 30일이상, 50일이상, 100일이상]. 직계 'CS(직)'→'CS', '기술(직)'→'기술', '영업(직)'→'영업', 'CS(간)'은 그대로. 모든 칸이 '-'인 사람은 뺀다.",
+ " veh = 서비스 지표 「차량별」 표(차량 번호별 줄). 지표 6개 순서: 불필요출동률, 서비스출동 발보율, 25분 초과율, 고객체감 출동시간, 당사일괄 총시간, 총출동시간. 각 지표마다 목표·실적·달성률 3칸. 줄 = [차량번호(예: \"26\"), 담당 파트장(없으면 \"\"), 불필요 목표, 불필요 실적, 불필요 달성률, 발보율 목표, 실적, 달성률, 25분 목표, 실적, 달성률, 체감 목표, 실적, 달성률, 일괄 목표, 실적, 달성률, 총출동 목표, 실적, 달성률]. 화면에 없는 지표는 세 칸 모두 null.",
+ " ppl = 서비스 지표 「개인별」 표(사람별 줄): [이름, 차량번호, 25분 목표, 실적, 달성률, 체감 목표, 실적, 달성률, 일괄 목표, 실적, 달성률, 총출동 목표, 실적, 달성률].",
+ " tm = 출동시간 개인별 표(총출동시간 · 고객체감시간 · 당사일괄시간 중 하나). sub = \"total\"(총출동시간) | \"cs\"(고객체감시간) | \"batch\"(당사일괄시간). 줄 = [이름, 차량번호(없으면 \"\"), 출동 건수, 출동소요시간 합(분), 15분초과 건수, 20분이상 건수]. 합계 줄은 뺀다.",
+ " ov = 「25분 초과」 개인별 표: [이름, 차량번호(없으면 \"\"), 25분초과 건수, 전체 건수, 출동소요시간 합(분), 15분초과, 20분이상]. 합계 줄은 뺀다.",
+ " drv = 「운전성향 분석표」: [이름, 총발생 건수, 근무일수, 판정(양호/주의/위험 — 화면 글자 그대로)].",
+ " list = 건별 원본 목록(고객체감 발송 목록 또는 다발보 발생 목록처럼 한 줄이 한 건인 표). head = 화면 첫 줄 칸 이름들 그대로(예: 사원명, 직무, 발송일, 답변일, 접수경로, 종합만족도 / 계약처명, 발생일자, 종료처리 …), rows = 각 줄을 head 순서대로 글자 그대로. 날짜는 YYYY-MM-DD.",
+ " none = 위 어느 것도 아님(근무표 등).",
+ "p · c · l 표는 맨 아래 합계 줄도 지사 이름을 \"계\"로 넣는다. 지사 이름은 화면 글자 그대로.",
+ "각 item: {\"kind\":..., \"sub\":(tm만), \"month\":제목의 월 숫자 또는 \"\", \"period\":화면의 조회 기간 그대로 또는 \"\", \"date\":기준일이 보이면 YYYY-MM-DD 또는 \"\", \"head\":(list만), \"rows\":[[...]]}",
+ "답 형식: {\"items\":[ ... ]}"
 ].join("\n");
 function aiImg(f){ return new Promise(function(ok,no){ var u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ var m=2000, w=im.width, h=im.height, k=Math.min(1,m/Math.max(w,h)); var c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",0.9).split(",")[1]); }; im.onerror=function(){ no(new Error("사진을 열 수 없어요")); }; im.src=u; }); }
 var GM_L=null;
@@ -308,11 +321,11 @@ function aiModels(k){ if(GM_L) return Promise.resolve(GM_L);
     L.sort(function(a,b){ var la=/lite/.test(a)?1:0, lb=/lite/.test(b)?1:0; return la-lb || (a<b?1:-1); });   /* 정확도 위해 일반 flash 먼저, 그다음 lite */
     GM_L=L; return L; }); }
 function aiErr(st,j){ var m=(j&&j.error&&j.error.message)||""; if(st===400&&/API key/i.test(m)) return new Error("AI 열쇠가 맞지 않아요. 열쇠를 다시 복사해 넣어 주세요.");
-  if(st===403) return new Error("AI 열쇠 권한이 없어요. 구글 AI Studio에서 새 열쇠를 만들어 주세요."); if(st===429) return new Error("오늘 쓸 수 있는 양을 넘었어요. 결제 등록을 하거나 내일 다시 해 주세요."); return new Error("AI 오류 ("+st+") "+m.slice(0,80)); }
+  if(st===403) return new Error("AI 열쇠 권한이 없어요. 구글 AI Studio에서 새 열쇠를 만들어 주세요."); if(st===429) return new Error("쓸 수 있는 양을 넘었어요. 결제 등록을 하거나 잠시 뒤 다시 해 주세요."); return new Error("AI 오류 ("+st+") "+m.slice(0,80)); }
 function aiRead(b64){ var k=gkey(); if(!k) return Promise.reject(new Error("AI 열쇠가 없어요"));
   return aiModels(k).then(function(L){ L=L.length?L:["gemini-3.5-flash"]; var i=0, last=null;
     var go=function(){ if(i>=L.length||i>=5) return Promise.reject(last||new Error("읽지 못했어요")); var m=L[i++];
-      return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:AI_PROMPT},{inline_data:{mime_type:"image/jpeg",data:b64}}]}],generationConfig:{temperature:0,responseMimeType:"application/json",maxOutputTokens:8192}})})
+      return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:AI_PROMPT},{inline_data:{mime_type:"image/jpeg",data:b64}}]}],generationConfig:{temperature:0,responseMimeType:"application/json",maxOutputTokens:16384}})})
        .then(function(r){ return r.json().then(function(j){ if(!r.ok){ last=aiErr(r.status,j); if(r.status===400&&/API key/i.test((j.error&&j.error.message)||"")) throw last; return go(); }
          var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||""}).join(""); t=t.replace(/^```(json)?|```$/g,"").trim();
          try{ return JSON.parse(t); }catch(e){ last=new Error("AI 답을 읽지 못했어요"); return go(); } }); }); };
@@ -320,47 +333,67 @@ function aiRead(b64){ var k=gkey(); if(!k) return Promise.reject(new Error("AI �
 function nnum(v){ if(v==null||v==="") return 0; if(typeof v==="number") return v; var s=String(v).replace(/[,%\s]/g,""); if(s==="-"||s==="") return 0; var n=parseFloat(s); return isNaN(n)?0:n; }
 function bfix(n){ n=String(n||"").replace(/\s/g,"").replace(/[()]/g,""); if(VBR.indexOf(n)>=0) return n; if(/^(합계|計|총계|전체)$/.test(n)) return "계";
   var best="", sc=0; VBR.forEach(function(b){ var c=0; for(var i=0;i<b.length;i++) if(n.indexOf(b[i])>=0) c++; var v=c/Math.max(b.length,n.length); if(v>sc){ sc=v; best=b; } }); return sc>=0.5?best:n; }
-function aiNorm(o){ var k=o&&o.kind; if(!VK[k]) return null; var n=VK[k].cols.length;
-  var rows=(o.rows||[]).filter(function(r){ return Array.isArray(r)&&r.length>=2; }).map(function(r){ var x=r.slice(0,n); while(x.length<n) x.push(0);
-    return x.map(function(v,i){ if(i===0) return k==="m"?String(v||"").replace(/\s/g,""):bfix(v); if(k==="m"&&i===1) return String(v||"").replace(/\(직\)/,"").replace(/\s/g,""); return nnum(v); }); });
-  return {kind:k, month:String(o.month||"").replace(/\D/g,""), period:String(o.period||""), rows:rows}; }
+function ymd(s){ s=String(s||""); var m=s.match(/(\d{4})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/); if(m) return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
+  m=s.match(/(\d{1,2})[.\/월\s]+(\d{1,2})/); if(m){ var y=new Date().getFullYear(); return y+"-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2); } return ""; }
+function tday(){ var d=new Date(Date.now()+9*3600000); return d.toISOString().slice(0,10); }
+function aiNorm(o){ var k=o&&o.kind; if(k==="tm") k="tm_"+(["total","cs","batch"].indexOf(o.sub)>=0?o.sub:"total");
+  if(k==="list") return {kind:"list", head:o.head||[], rows:o.rows||[]};
+  if(!VK[k]) return null; var n=VK[k].cols.length;
+  var rows=(o.rows||[]).filter(function(r){ return Array.isArray(r)&&r.length>=2&&String(r[0]==null?"":r[0]).trim(); }).map(function(r){ var x=r.slice(0,n); while(x.length<n) x.push(null);
+    return x.map(function(v,i){ if(i===0) return (k==="p"||k==="c"||k==="l")?bfix(v):k==="veh"?String(v||"").replace(/\s/g,"").replace(/호$/,"").replace(/^0+(?=\d)/,""):String(v||"").replace(/\s/g,""); if(isTxt(k,i)){ v=String(v==null?"":v).replace(/\s/g,""); if(k==="m") v=v.replace(/\(직\)/,""); if(i===1&&(k==="veh"||k==="ppl"||/^tm_|^ov$/.test(k))) v=v.replace(/호$/,"").replace(/^0+(?=\d)/,""); return v; } return v==null&&(k==="veh"||k==="ppl")?null:nnum(v); }); });
+  if(/^tm_|^ov$/.test(k)) rows=rows.filter(function(r){ return !/^(합계|계|소계|전체)$/.test(r[0]); });
+  return {kind:k, month:String(o.month||"").replace(/\D/g,""), period:String(o.period||""), d:VK[k].d?(ymd(o.date)||ymd(o.period)||tday()):"", rows:rows}; }
 /* 숫자 맞춰 보기 — 틀린 칸은 빨간색: bad["줄,칸"]=1 */
 function aiCheck(it){ var R=it.rows, k=it.kind, bad={}, b=function(r,c){ bad[r+","+c]=1; }, T=R.filter(function(r){return r[0]==="계"})[0], ti=R.indexOf(T), body=R.filter(function(r){return r[0]!=="계"});
   var sum=function(c){ return body.reduce(function(a,r){return a+(+r[c]||0)},0); };
   R.forEach(function(r,i){ if(k==="p"){ if(r[0]!=="계"&&Math.abs(r[7]+r[8]-r[9])>0) { b(i,7); b(i,8); b(i,9); } if(r[9]&&Math.abs(r[7]/r[9]*100-r[10])>0.15) b(i,10); }
     if(k==="c"){ if(r[11]>r[12]) { b(i,11); b(i,12); } if(r[12]&&Math.abs(r[11]/r[12]*100-r[13])>0.15) b(i,13); }
     if(k==="l"){ if(r[1]+r[2]+r[3]+r[4]+r[5]!==r[6]) b(i,6); }
-    if(k==="m"){ if(r[2]>r[3]) { b(i,2); b(i,3); } if(r[6]>r[7]) { b(i,6); b(i,7); } } });
+    if(k==="m"){ if(r[2]>r[3]) { b(i,2); b(i,3); } if(r[6]>r[7]) { b(i,6); b(i,7); } }
+    if(k==="veh"||k==="ppl"){ for(var c=2;c+2<r.length;c+=3){ var t=r[c], a=r[c+1], q=r[c+2]; if(t==null&&a==null&&q==null) continue; if(t==null||a==null||q==null){ b(i,c); b(i,c+1); b(i,c+2); continue; }
+        if(t>0){ var e=(2-a/t)*100; if(Math.abs(Math.min(e,200)-Math.min(q,200))>4) b(i,c+2); } } }
+    if(/^tm_/.test(k)){ if(r[4]>r[2]) b(i,4); if(r[5]>r[4]) b(i,5); }
+    if(k==="ov"){ if(r[2]>r[3]) b(i,2); if(r[2]>r[6]) b(i,2); if(r[6]>r[5]) b(i,6); }
+    if(k==="drv"){ if(["양호","주의","위험"].indexOf(r[3])<0) b(i,3); if(r[2]>31) b(i,2); } });
   if(T){ var cs = k==="p"?[7,8,9,12,16] : k==="c"?[11,12] : k==="l"?[1,2,3,4,5,6] : []; cs.forEach(function(c){ if(Math.abs(sum(c)-T[c])>0) b(ti,c); }); }
-  var miss = k==="m" ? [] : VBR.filter(function(x){ return x!=="계" && !R.some(function(r){return r[0]===x}); });
+  var miss = (k==="p"||k==="c"||k==="l") ? VBR.filter(function(x){ return x!=="계" && !R.some(function(r){return r[0]===x}); }) : [];
   it.bad=bad; it.miss=miss; return it; }
-function aiFiles(fs){ if(!gkey()){ toast("먼저 🔑 AI 열쇠를 넣어 주세요"); return; } fs=Array.prototype.slice.call(fs||[]).slice(0,6); if(!fs.length) return;
-  AIP={busy:fs.length, items:[], errs:[]}; body();
-  fs.forEach(function(f){ aiImg(f).then(aiRead).then(function(o){ var it=aiNorm(o); if(!it||!it.rows.length) AIP.errs.push(f.name+" — VOC 표를 찾지 못했어요 (처리율 · 30분 접촉 · 미처리 · 개인별 캡처인지 확인)"); else { it.file=f.name; AIP.items.push(aiCheck(it)); } })
+/* 건별 목록 캡처(고객체감 · 다발보) → 엑셀과 같은 읽기(공사팀 빼기 · 고객처 가리기 그대로) */
+function aiList(it,name){ var rows=[it.head].concat(it.rows.map(function(r){ return it.head.map(function(_,i){ var v=r[i]; var d=ymd(v); return /일|일자|날짜/.test(it.head[i])&&d?d:(v==null?"":v); }); }));
+  var res=multi(rows); if(!res) return name+" — 고객체감 · 다발보 목록 칸(사원명·발송일 / 계약처명·종료처리)을 찾지 못했어요"; if(res.err) return name+" — "+res.err;
+  res.name=name+" (캡처)"; res.branch=S.br; delete res.others; S.pv=res; return ""; }
+function aiFiles(fs){ if(!gkey()){ S.gkEdit=true; body(); toast("먼저 🔑 AI 열쇠를 넣어 주세요"); setTimeout(function(){ var k=$("gk"); if(k) k.scrollIntoView({block:"center"}); },50); return; } fs=Array.prototype.slice.call(fs||[]).slice(0,8); if(!fs.length) return;
+  AIP={busy:fs.length, items:(AIP&&AIP.items)||[], errs:[]}; body();
+  fs.forEach(function(f){ aiImg(f).then(aiRead).then(function(o){ var L=Array.isArray(o)?o:(o&&o.items)?o.items:[o], n=0;
+      L.forEach(function(x){ var it=aiNorm(x); if(!it) return; if(it.kind==="list"){ var e=aiList(it,f.name); if(e) AIP.errs.push(e); else n++; return; } if(!it.rows.length) return; it.file=f.name; AIP.items.push(aiCheck(it)); n++; });
+      if(!n) AIP.errs.push(f.name+" — 아는 표를 찾지 못했어요 (아래 「읽을 수 있는 자료」 확인)"); })
     .catch(function(e){ AIP.errs.push(f.name+" — "+(e.message||e)); }).then(function(){ AIP.busy--; if(S.tab==="up") body(); }); }); }
 function keyCard(){ var k=gkey();
   return '<div class="card" id="keycard"><h2>🔑 AI 열쇠 <small>'+(k?'저장됨 · '+esc(k.slice(0,4))+'••••':'처음 한 번')+'</small></h2>'+
    '<p class="note" style="margin:0 0 8px">캡처 사진을 읽을 때 쓰는 <b>본인의 구글 AI 열쇠</b>예요. 이 폰에만 저장되고, 사용료는 열쇠 주인 계정에서만 나가요.</p>'+
    '<ol class="aist"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> 에 구글 계정으로 로그인</li><li>「Create API key」(키 만들기) → 나온 열쇠 복사</li><li>결제 등록을 권해요 (무료일 때는 올린 자료가 구글 AI 개선에 쓰일 수 있어요)</li><li>아래 칸에 붙여넣고 저장</li></ol>'+
    '<div class="pin"><input id="gk" type="password" autocomplete="off" placeholder="AI 열쇠 붙여넣기 (AIza…)"><button type="button" class="go" id="gkok" style="width:auto;margin:0;padding:9px 16px">저장</button></div>'+(k?'<button type="button" class="aidel" id="gkdel">열쇠 지우기</button>':'')+'</div>'; }
+function CANL(){ return [["📣","VOC","처리율 · 30분 접촉률 · 미처리 · 개인별"],["🚗","서비스 지표","차량별 · 개인별 (지표 6개)"],["🚨","발보관리","총출동 · 고객체감 · 당사일괄 시간 · 25분 초과"],["🛞","운전성향","운전성향 분석표"],["📞","고객체감","발송 목록 (엑셀 또는 캡처)"],["🔁","다발보","발생 목록 (엑셀 또는 캡처)"]]; }
 function aiCard(){ var k=gkey();
-  var h='<div class="card"><h2>📸 캡처 사진으로 올리기 <small>VOC · AI가 읽어요</small></h2>'+
-    (k?'<button type="button" class="drop" id="aipick"><i>📸</i>캡처 사진 고르기<small>VOC 처리율 · 30분 접촉률 · 미처리 · 개인별 화면 캡처 (여러 장 한 번에, 최대 6장)<br>AI가 어떤 표인지 알아서 판단해 숫자를 읽어요</small></button><input type="file" id="aifile" accept="image/*" multiple hidden><p class="note" style="margin:8px 0 0">저장 전에 읽은 숫자를 꼭 확인해 주세요 · <button type="button" class="aikey" id="gkedit">🔑 열쇠 바꾸기</button></p>'
-     :'<div class="warn" style="margin:0">🔑 캡처 사진을 읽으려면 먼저 <b>본인 AI 열쇠</b>를 넣어 주세요 (아래)</div>')+'</div>';
+  var h='<div class="card"><h2>📥 자료 올리기</h2>'+
+    '<button type="button" class="drop" id="aipick"><i>📸</i>캡처 사진 · 엑셀 고르기<small>여러 장을 한 번에 골라도 돼요 (최대 8장)<br>AI가 무슨 자료인지 알아서 읽어요</small></button><input type="file" id="aifile" accept="image/*,.xlsx,.xls,.csv" multiple hidden>'+
+    (k?'<p class="note" style="margin:8px 0 0">저장 전에 읽은 숫자를 꼭 확인해 주세요 · <button type="button" class="aikey" id="gkedit">🔑 AI 열쇠 바꾸기</button></p>':'<div class="warn">🔑 캡처 사진을 읽으려면 먼저 <b>본인 AI 열쇠</b>를 넣어 주세요 (엑셀은 열쇠 없이 돼요)</div>')+'</div>';
   if(!k || S.gkEdit) h+=keyCard();
   if(AIP) h+=aiPv();
   return h; }
+function canCard(){ return '<div class="card"><h2>📋 읽을 수 있는 자료</h2><div class="can">'+CANL().map(function(c){ return '<div><i>'+c[0]+'</i><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'; }).join('')+'</div>'+
+  '<p class="note">• 공사팀(직무 공사 · 공사품질)은 자동으로 빼요 · 고객처 이름은 일부 가려서 저장해요<br>• <b>지사별 · 관리지표</b>는 사업팀 전체 자료라 따로 올리지 않아도 돼요<br>• 근무표 · 월별 평가는 아직 준비 중이에요</p></div>'; }
 function aiPv(){ var h='';
-  if(AIP.busy>0) h+='<div class="card"><div class="empty">🔎 AI가 사진을 읽는 중… ('+AIP.busy+'장 남음 · 한 장에 10~30초)</div></div>';
+  if(AIP.busy>0) h+='<div class="card"><div class="empty">🔎 AI가 사진을 읽는 중… ('+AIP.busy+'장 남음 · 한 장에 10~40초)</div></div>';
   AIP.errs.forEach(function(e){ h+='<div class="card"><div class="warn" style="margin:0">⚠️ '+esc(e)+'</div></div>'; });
   AIP.items.forEach(function(it,ix){ var V=VK[it.kind], nb=Object.keys(it.bad).length;
-    h+='<div class="card aipv"><h2>'+V.t+' <small>'+esc(it.file)+'</small></h2>'+
-      '<div class="aimeta"><label>월 <input data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" inputmode="numeric" maxlength="2"></label><label>기간 <input data-aim="'+ix+'" data-f="period" value="'+esc(it.period)+'" placeholder="예) 12.01 ~ 12.08"></label></div>'+
+    h+='<div class="card aipv"><h2>'+V.t+' <small>'+esc(it.file)+'</small></h2><p class="note" style="margin:0 0 6px">이렇게 읽었어요 — 캡처와 다르면 칸을 눌러 고쳐 주세요</p>'+
+      '<div class="aimeta">'+(V.d?'<label>기준일 <input class="dd" data-aim="'+ix+'" data-f="d" value="'+esc(it.d)+'" placeholder="2026-12-09"></label>':'<label>월 <input data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" inputmode="numeric" maxlength="2"></label>')+'<label>기간 <input data-aim="'+ix+'" data-f="period" value="'+esc(it.period)+'" placeholder="예) 12.01 ~ 12.08"></label></div>'+
       (nb?'<div class="warn">⚠️ 숫자가 서로 안 맞는 칸 '+nb+'곳 (빨간 칸) — 캡처와 비교해 고쳐 주세요</div>':'<div class="okm">✅ 합계 · 비율 맞춰 봤어요 — 이상 없음</div>')+
       (it.miss&&it.miss.length?'<div class="warn">빠진 지사: '+it.miss.map(esc).join(', ')+' — 캡처가 잘렸는지 확인해 주세요</div>':'')+
       '<div class="aitw"><table class="aitb"><tr>'+V.cols.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'<th></th></tr>'+
-      it.rows.map(function(r,ri){ return '<tr'+(r[0]==="계"?' class="tot"':'')+'>'+r.map(function(v,ci){ return '<td><input data-ai="'+ix+','+ri+','+ci+'" class="'+(it.bad[ri+","+ci]?'bad':'')+'" value="'+esc(v)+'"'+(ci===0||(it.kind==="m"&&ci===1)?'':' inputmode="decimal"')+'></td>'; }).join('')+'<td><button type="button" class="aidr" data-aidr="'+ix+','+ri+'" aria-label="줄 빼기">✕</button></td></tr>'; }).join('')+'</table></div>'+
-      '<div class="aibtn"><button type="button" class="go" data-aisave="'+ix+'">💾 '+esc(S.br)+'지사 자료로 저장</button><button type="button" class="aidel" data-aidrop="'+ix+'">이 사진 빼기</button></div></div>'; });
+      it.rows.map(function(r,ri){ return '<tr'+(r[0]==="계"?' class="tot"':'')+'>'+r.map(function(v,ci){ return '<td><input data-ai="'+ix+','+ri+','+ci+'" class="'+(it.bad[ri+","+ci]?'bad':'')+'" value="'+esc(v==null?'':v)+'"'+(isTxt(it.kind,ci)?'':' inputmode="decimal"')+'></td>'; }).join('')+'<td><button type="button" class="aidr" data-aidr="'+ix+','+ri+'" aria-label="줄 빼기">✕</button></td></tr>'; }).join('')+'</table></div>'+
+      '<div class="aibtn"><button type="button" class="go" data-aisave="'+ix+'">💾 '+esc(S.br)+'지사 자료로 저장</button><button type="button" class="aidel" data-aidrop="'+ix+'">빼기</button></div></div>'; });
   return h; }
 document.addEventListener("click",function(e){ var t;
   if(e.target.closest("#aipick")){ $("aifile").click(); return; }
@@ -369,20 +402,25 @@ document.addEventListener("click",function(e){ var t;
     fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=5&key="+encodeURIComponent(v)).then(function(r){ if(!r.ok) throw 0; ls("bsr_gkey",v); S.gkEdit=false; toast("AI 열쇠를 저장했어요 ✅"); body(); }).catch(function(){ toast("열쇠가 맞지 않아요 — 다시 확인해 주세요"); }); return; }
   if(e.target.closest("#gkdel")){ if(!confirm("이 폰에서 AI 열쇠를 지울까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} GM_L=null; body(); return; }
   if((t=e.target.closest("[data-aidr]"))){ var a=t.dataset.aidr.split(",").map(Number), it=AIP.items[a[0]]; it.rows.splice(a[1],1); aiCheck(it); body(); return; }
-  if((t=e.target.closest("[data-aidrop]"))){ AIP.items.splice(+t.dataset.aidrop,1); body(); return; }
+  if((t=e.target.closest("[data-aidrop]"))){ AIP.items.splice(+t.dataset.aidrop,1); if(!AIP.items.length&&!AIP.errs.length&&!AIP.busy) AIP=null; body(); return; }
   if((t=e.target.closest("[data-aisave]"))){ var it=AIP.items[+t.dataset.aisave], pw=auth(S.br); if(!pw){ toast("지사 비밀번호(또는 관리자 PIN)가 필요해요"); return; }
     if(Object.keys(it.bad).length && !confirm("빨간 칸이 남아 있어요. 그래도 저장할까요?")) return;
-    var rows=it.rows.map(function(r){ return r.map(function(v,i){ return (i===0||(it.kind==="m"&&i===1))?String(v):nnum(v); }); });
+    if(VK[it.kind].d && !/^\d{4}-\d{2}-\d{2}$/.test(it.d)){ toast("기준일을 2026-12-09 모양으로 넣어 주세요"); return; }
+    var rows=it.rows.map(function(r){ return r.map(function(v,i){ return isTxt(it.kind,i)?String(v==null?"":v):(v===null||v===""?((it.kind==="veh"||it.kind==="ppl")?null:0):nnum(v)); }); });
+    var kind=/^[pclm]$/.test(it.kind)?"voc_"+it.kind:it.kind;
     t.disabled=true; t.textContent="저장 중…";
-    fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw,branch:S.br,kind:"voc_"+it.kind,period:it.period,data:{month:it.month,period:it.period,rows:rows},name:ME})}).then(function(r){return r.json()}).then(function(j){
-      if(j&&j.ok){ toast(VK[it.kind].t.replace(/^\S+\s/,"")+" 저장했어요 ✅"); AIP.items.splice(AIP.items.indexOf(it),1); if(!AIP.items.length&&!AIP.errs.length) AIP=null; body(); }
+    fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw,branch:S.br,kind:kind,period:it.d||it.period,data:{month:it.month,period:it.period,d:it.d,rows:rows},name:ME})}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.ok){ toast(VK[it.kind].t.replace(/^\S+\s/,"")+" 저장했어요 ✅ 리포트에 바로 나와요"); AIP.items.splice(AIP.items.indexOf(it),1); if(!AIP.items.length&&!AIP.errs.length) AIP=null; delete S.one[S.br]; body(); }
       else { toast("저장하지 못했어요 ("+((j&&j.err)||"오류")+")"); t.disabled=false; t.textContent="💾 다시 저장"; } }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); t.disabled=false; t.textContent="💾 다시 저장"; }); return; }
 });
-document.addEventListener("change",function(e){ if(e.target.id==="aifile"){ aiFiles(e.target.files); e.target.value=""; } });
+document.addEventListener("change",function(e){ if(e.target.id==="aifile"){ var fs=Array.prototype.slice.call(e.target.files||[]), im=fs.filter(function(f){ return /^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name); }), xl=fs.filter(function(f){ return im.indexOf(f)<0; });
+  if(xl.length) readFile(xl[0]); if(xl.length>1) toast("엑셀은 한 번에 한 개씩 읽어요 — 나머지는 다시 올려 주세요"); if(im.length) aiFiles(im); e.target.value=""; } });
 document.addEventListener("input",function(e){ var t=e.target, d;
-  if((d=t.dataset.ai)){ var a=d.split(",").map(Number), it=AIP.items[a[0]]; it.rows[a[1]][a[2]] = (a[2]===0||(it.kind==="m"&&a[2]===1)) ? t.value : nnum(t.value);
+  if((d=t.dataset.ai)){ var a=d.split(",").map(Number), it=AIP.items[a[0]]; it.rows[a[1]][a[2]] = isTxt(it.kind,a[2]) ? t.value : (t.value===""&&(it.kind==="veh"||it.kind==="ppl")?null:nnum(t.value));
     var was=t.classList.contains("bad"); aiCheck(it); if(was && !it.bad[a[1]+","+a[2]]) t.classList.remove("bad"); }
   if((d=t.dataset.aim)){ AIP.items[+d][t.dataset.f]=t.value; } });
+/* 처음 그리기는 모든 함수·표 정의가 끝난 뒤에 */
+if(OK){ draw(); load(); one(); }
 </script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210115346">
+<meta name="bsr-ver" content="20261210120335">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2448,8 +2448,8 @@ function viewVeh(){
   var detail = v.m.map(function(c,i){return mrow(i,c,'차량 '+VEH.length+'대 중 · '+(c.r>=100?'달성':'미달'),1+VEH.filter(function(q){return q.m[i].r>c.r}).length)}).join("");
   var vFull = VEH.filter(function(q){return okc(q)===nmc(q)}).length, vNear = VEH.filter(function(q){return okc(q)===nmc(q)-1}).length;
   var dV = dday();
-  var top = '<div class="sec"><h2>차량별 지표 <span>북서울 '+VEH.length+'대 · 기준일 '+md(SD.veh)+'</span></h2>'+
-    bonusPanel(vFull, vNear, VEH.length, '대', BONUS_V, dV, '차량 지표 '+NMC+'개를 모두 100% 이상 달성하면')+'</div>'+leagueCard()+focusCard();
+  var top = '<div class="sec"><h2>차량별 지표 <span>'+MY+' '+VEH.length+'대 · 기준일 '+md(SD.veh)+'</span></h2>'+
+    (BRSW?'':bonusPanel(vFull, vNear, VEH.length, '대', BONUS_V, dV, '차량 지표 '+NMC+'개를 모두 100% 이상 달성하면'))+'</div>'+(BRSW?'':leagueCard()+focusCard());
   return top+'<div class="sec"><h2>차량별 달성률 <span>행을 누르면 상세</span></h2><div class="card heat">'+heatHead()+rows+'</div>'+
     '</div>'+
     '<div class="sec"><div class="card"><button type="button" class="vhead vtg" data-vdo="1" aria-expanded="'+!!state.vdo+'"><b>'+v.no+'호 상세</b><span>'+v.lead+' 파트장 · 달성 '+okc(v)+'/'+nmc(v)+'</span><em>'+(state.vdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.vdo?'<div class="vdo">'+note('veh:'+v.no,SD.veh)+bonusBox(v,BONUS_V,"")+fcBox(v.m,fcVeh(v),SD.veh)+'</div>':'')+trendCard("veh",v.no)+(function(){var f=focusInfo(),fi=focusIdx(),r=v.m[fi].r;return '<div class="bbox'+(r>=100?' good':'')+'"><b>🎯 '+(f.active?f.mo+'월 집중개선: ':f.nm+'월 집중개선(예상): ')+M[fi].name+' '+fr(r)+'</b><span>'+FOCUS_BR+' 지사 최저 항목 · '+(f.active?f.endLbl+'에 100% 이상이면 +'+FOCUS_PTS+'점':f.endLbl+' 확정 후 '+f.nm+'월 말 100% 이상이면 +'+FOCUS_PTS+'점')+'</span></div>'})()+'<div class="mlist">'+detail+'</div></div></div>';
@@ -3635,8 +3635,8 @@ function viewPpl(){
   var detail = sel ? '<div class="card"><div class="vhead">'+sel.name+'<span>'+rankText(sel)+' · 달성 '+sel.ok+'/'+sel.cnt+' · 평균 '+sel.avg+'%</span></div>'+binfo+'<button type="button" class="vtg ptg" data-pdo="1" aria-expanded="'+!!state.pdo+'"><em>'+(state.pdo?'접기 ▴':'코멘트·가점·월말 예상 ▾')+'</em></button>'+(state.pdo?'<div class="vdo">'+note('ppl:'+sel.name,SD.ppl)+bonusBox(sel,BONUS,' 월말('+meLbl()+')까지 유지하면 확정됩니다.')+fcBox(sel.m,fcPpl(sel),SD.ppl)+'</div>':'')+trendCard("ppl",sel.name)+'<div class="mlist">'+
     sel.m.map(function(c,i){return mrow(i,c,PPL.length+'명 중 · '+(c.r>=100?'달성':'미달'),1+PPL.filter(function(q){return q.m[i].r>c.r}).length)}).join("")+'</div></div>' : '';
   var d = dday();
-  return '<div class="sec"><h2>개인별 지표 <span>북서울 '+all+'명 · 기준일 '+SD.ppl+'</span></h2>'+
-    bonusPanel(full, near, all, '명', BONUS, d, '개인목표 '+NMC+'개를 모두 100% 이상 달성하면')+'</div>'+
+  return '<div class="sec"><h2>개인별 지표 <span>'+MY+' '+all+'명 · 기준일 '+SD.ppl+'</span></h2>'+
+    (BRSW?'':bonusPanel(full, near, all, '명', BONUS, d, '개인목표 '+NMC+'개를 모두 100% 이상 달성하면'))+'</div>'+
     '<div class="sec"><div class="chips" role="group" aria-label="보기 선택">'+chips+'</div>'+
     '<div class="psrow"><div class="chips" role="group" aria-label="정렬 선택">'+schips+'</div><button type="button" class="fc-btn" data-fcb="1" aria-expanded="'+!!(FC&&FC.open)+'"><span>🧮</span>월말 계산기</button></div>'+fcCard()+
     '<div class="card heat" style="--namew:104px">'+heatHead()+rows+'</div>'+
@@ -5169,7 +5169,7 @@ function almOver(a){
   var R = a.rows, sum = function(arr,i){return arr.reduce(function(t,r){return t+r[i]},0)};
   var o25 = sum(R,1), n = sum(R,2), t = sum(R,3), o15 = sum(R,4), o20 = sum(R,5);
   var pct = function(x,y){return y?(x/y*100):0};
-  var kp = '<div class="fee-hero ov-hero"><div class="fee-top"><div><span>북서울 25분 초과율</span><b class="num">'+pct(o25,n).toFixed(1)+'<small>%</small></b><em>'+a.period+' · 출동 '+n+'건 중 '+o25+'건 초과</em></div><div class="ov-avg"><span>평균 소요</span><b class="num">'+(t/n).toFixed(1)+'</b><small>분</small></div></div>'+
+  var kp = '<div class="fee-hero ov-hero"><div class="fee-top"><div><span>'+MY+' 25분 초과율</span><b class="num">'+pct(o25,n).toFixed(1)+'<small>%</small></b><em>'+a.period+' · 출동 '+n+'건 중 '+o25+'건 초과</em></div><div class="ov-avg"><span>평균 소요</span><b class="num">'+(t/n).toFixed(1)+'</b><small>분</small></div></div>'+
     '<div class="fee-k ov-k"><div><span>25분 초과</span><b class="num">'+o25+'</b></div><div><span>20분 이상</span><b class="num">'+o20+'</b></div><div><span>15분 초과</span><b class="num">'+o15+'</b></div><div><span>전체 출동</span><b class="num">'+n+'</b></div></div></div>';
   var byN = {}; R.forEach(function(r){byN[r[0]]=r});
   var cr = Object.keys(a.cars).map(function(c){ var rs=a.cars[c].map(function(x){return byN[x]}).filter(Boolean);
@@ -5213,7 +5213,8 @@ function viewAlm(){
   var k = ALM[state.al] ? state.al : "total", a = ALM[k];
   var seg = '<div class="dper al3" role="group" aria-label="발보관리 항목">'+["total","batch","cs","multi","fee","over"].filter(function(x){return ALM[x]}).map(function(x){ return '<button type="button" data-al="'+x+'" aria-pressed="'+(x===k)+'">'+ALM[x].name+'</button>'; }).join('')+'</div>';
   var hero = '<div class="alm-hero"><small>'+a.en+' · '+MY+'지사</small><h3>'+a.ic+' '+a.name+'</h3><p>'+a.desc+'</p></div>';
-  var body = (MY!=="북서울" && k==="multi") ? brAlm() : MY!=="북서울" ? '<div class="card alm-wait"><b>📥</b>'+MY+'지사 '+a.name+' 자료는 아직 없어요.<br>지사에서 엑셀을 올리면 이곳에 표시됩니다.</div>' : a.rows.length ? (k==="multi" ? almMulti(a) : k==="fee" ? almFee(a) : k==="over" ? almOver(a) : almTime(a)) : '<div class="card alm-wait"><b>📥</b>'+a.name+' 자료 취합 대기 중입니다.<br>자료가 들어오면 이곳에 표시됩니다.</div>';
+  var bA = (MY!=="북서울" && ["total","batch","cs","over"].indexOf(k)>=0) ? brAlmT(k,a) : null;
+  var body = bA ? (k==="over" ? almOver(bA) : almTime(bA))+'<p class="note" style="text-align:center">📸 '+MY+'지사 담당자가 올린 캡처 자료</p>' : (MY!=="북서울" && k==="multi") ? brAlm() : MY!=="북서울" ? '<div class="card alm-wait"><b>📥</b>'+MY+'지사 '+a.name+' 자료는 아직 없어요.<br>지사 담당자가 캡처·엑셀을 올리면 이곳에 표시됩니다.</div>' : a.rows.length ? (k==="multi" ? almMulti(a) : k==="fee" ? almFee(a) : k==="over" ? almOver(a) : almTime(a)) : '<div class="card alm-wait"><b>📥</b>'+a.name+' 자료 취합 대기 중입니다.<br>자료가 들어오면 이곳에 표시됩니다.</div>';
   return '<div class="sec"><h2>발보관리 <span>출동시간 · 다발보 · 출동료 · 25분초과</span></h2>'+seg+'</div><div class="sec">'+hero+'</div><div class="sec">'+body+'</div>';
 }
 
@@ -7594,7 +7595,7 @@ function tabOrderFix(){ try{ if(typeof notiRefilter==="function") notiRefilter()
   var at = document.querySelector('[role=tab][data-tab="ai"]'); if(at){ if(!isSvc){ if(hm.nextElementSibling!==at) hm.parentNode.insertBefore(at, hm.nextElementSibling); } else { var rp = document.querySelector('[role=tab][data-tab="rep"]'); if(rp && rp.nextElementSibling!==at) rp.parentNode.insertBefore(at, rp.nextElementSibling); } }
   document.documentElement.classList.toggle("dept-sal", d==="영업" || (typeof mgrIs==="function" && mgrIs()));   /* 개시 방문 체크리스트는 서비스만 */ }catch(e){} }
 function render(){ tabOrderFix();
-  var v = (MY!=="북서울" && state.tab==="cs") ? csSeg()+(state.cv==="voc" ? viewVoc() : brCs()) : (MY!=="북서울" && ["cmp","mgt","ai","sal","alm"].indexOf(state.tab)<0) ? brWait(state.tab) : state.tab==="home" ? bdayCard()+przBanner()+'<div class="brt">'+viewHome()+'</div>' : state.tab==="sal" ? viewSal() : state.tab==="veh" ? viewVeh() : state.tab==="cmp" ? viewCmp() : state.tab==="mgt" ? viewMgt() : state.tab==="ppl" ? viewPpl() : state.tab==="eval" ? viewEval() : state.tab==="cs" ? csSeg()+(state.cv==="voc" ? viewVoc() : viewCs()) : state.tab==="duty" ? viewDuty() : state.tab==="drv" ? viewDrive() : state.tab==="alm" ? viewAlm() : state.tab==="ai" ? viewAi() : viewRep();
+  var v = (MY!=="북서울" && state.tab==="cs") ? csSeg()+(state.cv==="voc" ? viewVoc() : brCs()) : (MY!=="북서울" && ["cmp","mgt","ai","sal","alm"].indexOf(state.tab)<0) ? brView(state.tab) : state.tab==="home" ? bdayCard()+przBanner()+'<div class="brt">'+viewHome()+'</div>' : state.tab==="sal" ? viewSal() : state.tab==="veh" ? viewVeh() : state.tab==="cmp" ? viewCmp() : state.tab==="mgt" ? viewMgt() : state.tab==="ppl" ? viewPpl() : state.tab==="eval" ? viewEval() : state.tab==="cs" ? csSeg()+(state.cv==="voc" ? viewVoc() : viewCs()) : state.tab==="duty" ? viewDuty() : state.tab==="drv" ? viewDrive() : state.tab==="alm" ? viewAlm() : state.tab==="ai" ? viewAi() : viewRep();
   var nft = newsFor(state.tab); if(nft) markSeen("bsr_tab_"+state.tab, nft.id); nseenAdd(NEWS.slice(0,40).filter(function(n){return n.tabs.indexOf(state.tab)>=0}).map(function(n){return n.id}));
   var VW0 = document.getElementById("view"), dk = function(d){ var sm = d.querySelector('summary'); return (d.className||'')+'|'+(sm?sm.textContent.replace(/[\d\s▾▴]/g,'').slice(0,24):''); }, op = [];
   VW0.querySelectorAll("details[open]").forEach(function(d){ op.push(dk(d)); });
@@ -7668,10 +7669,40 @@ document.getElementById("view").addEventListener("click",function(e){   var dsw 
 });
 function brWait(t){
   var nm = {home:"브리핑",veh:"차량별",ppl:"개인별",eval:"월별 평가",cs:"고객체감",duty:"근무표",drv:"운전성향",alm:"다발보",rep:"취합건 연동"}[t]||"이 탭";
-  return '<div class="sec"><div class="card brw"><div class="brw-i" aria-hidden="true">🏢</div><b>'+esc2(MY)+'지사 · '+nm+'</b><p>이 지사의 '+nm+' 자료는 아직 없어요.<br>지사에서 엑셀을 올리면 여기에 나와요.</p>'+
+  return '<div class="sec"><div class="card brw"><div class="brw-i" aria-hidden="true">🏢</div><b>'+esc2(MY)+'지사 · '+nm+'</b><p>이 지사의 '+nm+' 자료는 아직 없어요.<br>지사 담당자가 <span style="white-space:nowrap">「📥 지사 자료」</span>에서 캡처·엑셀을 올리면 여기에 나와요.</p>'+
     '<div class="brw-go"><button type="button" data-brgo="cmp">📊 지사별 지표 보기</button><button type="button" data-brgo="mgt">🛡️ 관리지표 보기</button></div>'+
     (brDev()?'<button type="button" class="brw-back" data-brset="북서울">↩ 북서울지사로 돌아가기</button>':'')+'</div></div>';
 }
+/* 📸 지사 담당자가 캡처로 올린 표(서버 veh · ppl · drv · tm_* · ov)를 북서울과 같은 화면으로 보여 줌 (12/10 시범)
+   — 화면 함수는 그대로 쓰고, 그리는 동안만 북서울 자료(VEH · PPL · DRIVE …)를 그 지사 자료로 잠깐 바꿔 끼움 */
+var BRSW = 0;
+function brCell(t,a,r){ return (t==null&&a==null&&r==null) ? {t:NaN,a:NaN,r:NaN,pad:1} : {t:+t,a:+a,r:+r}; }
+function brView(t){ var r=brData(), d=(r&&r.d)||{};
+  if(r&&r.busy) return '<div class="sec"><div class="card brw"><p>불러오는 중…</p></div></div>';
+  var V=d.veh&&d.veh.data, Pp=d.ppl&&d.ppl.data, Dv=d.drv&&d.drv.data;
+  if(t==="drv" && Dv && Dv.rows && Dv.rows.length){ var o=DRIVE.snaps, on=DRIVE.notes, ov=state.vd; DRIVE.snaps={}; DRIVE.snaps[Dv.d||"2026-01-01"]=Dv.rows; DRIVE.notes={}; state.vd=null; BRSW=1;
+    try{ return viewDrive()+brSrc(d.drv); } catch(e){ return brWait(t); } finally{ DRIVE.snaps=o; DRIVE.notes=on; state.vd=ov; BRSW=0; } }
+  if((t==="veh" && V && V.rows && V.rows.length) || (t==="ppl" && Pp && Pp.rows && Pp.rows.length)){
+    var sv={VEH:VEH,PPL:PPL,SD:SD,NMC:NMC,NOTES:NOTES,veh:state.veh,pp:state.pp,pf:state.pf};
+    try{ BRSW=1; NOTES={};
+      VEH=(V&&V.rows||[]).map(function(x){ var m=[]; for(var i=2;i<20;i+=3) m.push(brCell(x[i],x[i+1],x[i+2])); return {no:String(x[0]),lead:x[1]||"",m:PM(m)}; });
+      var pad=function(){ return {t:NaN,a:NaN,r:NaN,pad:1}; };
+      PPL=(Pp&&Pp.rows||[]).map(function(x){ var no=String(parseInt(x[1],10)||x[1]||""), v=VEH.filter(function(q){return q.no===no})[0], m=v?v.m.slice(0,2):[pad(),pad()];
+        for(var i=2;i<14;i+=3) m.push(brCell(x[i],x[i+1],x[i+2])); return {name:x[0], no:no, lead:v?v.lead:"", m:PM(m)}; });
+      PPL.forEach(function(p){p.ok=okc(p); p.cnt=nmc(p); p.avg=Math.round(p.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/Math.max(1,p.cnt)*10)/10;});
+      PPL.sort(function(a,b){return b.ok-a.ok || b.avg-a.avg || a.name.localeCompare(b.name,"ko")});
+      PPL.forEach(function(p){p.rank=1+PPL.filter(function(q){return q.ok>p.ok || (q.ok===p.ok && q.avg>p.avg)}).length; p.tied=PPL.filter(function(q){return q.ok===p.ok && q.avg===p.avg}).length});
+      SD=Object.assign({},SD,{veh:(V&&V.d)||SD.veh, ppl:(Pp&&Pp.d)||SD.ppl}); NMC=VEH.length?nmc(VEH[0]):PPL.length?nmc(PPL[0]):NMC;
+      if(!(state.veh<VEH.length)) state.veh=0; if(state.pf!=="all"&&state.pf!=="miss"&&!VEH.some(function(v){return v.no===state.pf})) state.pf="all";
+      return (t==="veh"?viewVeh():viewPpl())+brSrc(t==="veh"?d.veh:d.ppl);
+    } catch(e){ return brWait(t); }
+    finally{ VEH=sv.VEH; PPL=sv.PPL; SD=sv.SD; NMC=sv.NMC; NOTES=sv.NOTES; state.veh=sv.veh; state.pp=sv.pp; state.pf=sv.pf; BRSW=0; } }
+  return brWait(t); }
+function brSrc(x){ return x ? '<div class="sec"><p class="note" style="text-align:center">📸 '+esc2(MY)+'지사 담당자가 올린 캡처 자료 · '+bdWhen(x.t)+' 올림</p></div>' : ''; }
+/* 발보관리 출동시간 3종 · 25분초과 — 지사가 올린 표로 바꿔 끼운 ALM 항목 */
+function brAlmT(k,a){ var r=brData(), d=(r&&r.d)||{}, x=d[k==="over"?"ov":"tm_"+k], dt=x&&x.data; if(!dt||!dt.rows||!dt.rows.length) return null;
+  var cars={}, rows=dt.rows.map(function(q){ var c=String(q[1]||""); if(c){ (cars[c]=cars[c]||[]).push(q[0]); } return [q[0]].concat(q.slice(2)); });
+  return Object.assign({}, a, {period:dt.period||a.period, rows:rows, cars:cars}); }
 /* 📥 지사가 올린 엑셀 요약 (고객체감 · 다발보) — 서버 bdbr */
 var BRD = {};
 function brData(cb){ var b=MY; if(BRD[b] && (BRD[b].d || BRD[b].busy || Date.now()-BRD[b].at<600000)) return BRD[b];
