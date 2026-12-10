@@ -61,7 +61,6 @@ td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:
 .dimg-pv{display:block;width:100%;max-height:260px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#f7f9fd}
 .rlc summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:15px}.rlc summary::-webkit-details-marker{display:none}.rlc summary small{color:var(--mute);font-size:12.5px;font-weight:600}
 .rlc textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.6;font-family:inherit;resize:vertical}
-.aiext{width:100%;margin-top:10px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:800;font-size:14px;color:var(--navy);display:flex;flex-direction:column;align-items:center;gap:2px}.aiext small{font-weight:600;font-size:12px;color:var(--mute)}
 #extin{width:100%;box-sizing:border-box;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;font-family:inherit}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(15,35,80,.94);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9;max-width:90%}
 </style>
@@ -125,7 +124,7 @@ function readFile(f){
     wb.SheetNames.some(function(n){ var rows=XL.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}); res=multi(rows); return !!res; });
     if(res&&res.err){ S.pv={err:res.err,name:f.name}; draw(); return; }
     if(!res){ var txt=wb.SheetNames.map(function(n){ return "### 시트: "+n+"\n"+XL.utils.sheet_to_csv(wb.Sheets[n],{blankrows:false}).split("\n").filter(function(l){ return l.replace(/,/g,"").trim(); }).join("\n"); }).join("\n\n").slice(0,90000);
-      S.pv=null; if(!gkey()){ S.pv={err:"이 엑셀은 AI가 읽어야 하는 자료예요. 먼저 🔑 AI 열쇠를 넣어 주세요.",name:f.name}; S.gkEdit=true; draw(); return; }
+      S.pv=null; if(!gkey()){ S.pv={err:"이 엑셀은 AI가 읽어야 하는 자료예요. 먼저 🔌 구글 AI를 연결해 주세요.",name:f.name}; S.gkEdit=true; draw(); return; }
       aiJob(f.name, Promise.resolve({text:txt})); draw(); return; }
     else { res.name=f.name; if(MGR && res.branch && res.branch!==S.br && !res.others){ S.pv={err:"이 엑셀은 「"+res.branch+"지사」 자료예요. "+S.br+"지사 자료만 올릴 수 있어요.",name:f.name}; draw(); return; } if(!res.branch||MGR) res.branch=S.br; S.pv=res; S.br=res.branch; if(!MGR) ls("bsr_bd_br",S.br); }
     draw();
@@ -399,7 +398,7 @@ function cspData(rows){ var S0=0,R0=0,ws=0,wn=0,J={}; rows.forEach(function(r){ 
 function aiList(it,name){ var rows=[it.head].concat(it.rows.map(function(r){ return it.head.map(function(_,i){ var v=r[i]; var d=ymd(v); return /일|일자|날짜/.test(it.head[i])&&d?d:(v==null?"":v); }); }));
   var res=multi(rows); if(!res) return name+" — 고객체감 · 다발보 목록 칸(사원명·발송일 / 계약처명·종료처리)을 찾지 못했어요"; if(res.err) return name+" — "+res.err;
   res.name=name+" (캡처)"; res.branch=S.br; delete res.others; S.pv=res; return ""; }
-function aiFiles(fs){ if(!gkey()){ S.gkEdit=true; body(); toast("먼저 🔑 AI 열쇠를 넣어 주세요"); setTimeout(function(){ var k=$("gk"); if(k) k.scrollIntoView({block:"center"}); },50); return; } fs=Array.prototype.slice.call(fs||[]).slice(0,8); if(!fs.length) return;
+function aiFiles(fs){ if(!gkey()){ S.pendFiles=fs; S.gkEdit=true; body(); toast("먼저 🔌 구글 AI를 연결해 주세요 — 연결하면 고른 사진을 바로 읽어요"); setTimeout(function(){ var k=$("gk"); if(k) k.scrollIntoView({block:"center"}); },50); return; } fs=Array.prototype.slice.call(fs||[]).slice(0,8); if(!fs.length) return;
   var imgs=fs.filter(function(f){ return /^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name); });
   if(imgs.length>1 && confirm(imgs.length+"장이 표 하나를 나눠 찍은 캡처인가요?\n\n확인 = 하나의 표로 이어서 읽기\n취소 = 한 장씩 따로 읽기")){
     aiJob(imgs.map(function(f){return f.name}).join(" + "), Promise.all(imgs.map(aiImg)).then(function(a){ return {imgs:a}; })); return; }
@@ -418,37 +417,21 @@ function aiJob(fname, src){ if(!AIP||!AIP.busy) AIP={busy:0, items:(AIP&&AIP.ite
         if(it.kind==="duty" && img0){ it.keepImg=true; dimgMask(img0, it.masks).then(function(u){ it.imgM=u; if(S.tab==="up") body(); }); } });
       if(!n) AIP.errs.push(f.name+" — 아는 표를 찾지 못했어요 (아래 「읽을 수 있는 자료」 확인)"); })
     .catch(function(e){ AIP.errs.push(f.name+" — "+(e.message||e)); }).then(function(){ AIP.busy--; if(S.tab==="up") body(); }); }
-/* 🤖 다른 AI로 읽기 — 관리자가 자기 Claude · ChatGPT · Gemini 앱에 지시문 + 캡처를 보내고, 받은 결과(JSON)를 붙여넣으면 같은 확인 화면으로 */
-function extPrompt(){ var rl=brRules();
-  return AI_PROMPT+(rl?"\n\n이 지사의 고정 규칙(지사 관리자 메모) — 읽은 결과에 반드시 그대로 적용하라:\n"+rl:"")+
-    "\n\n[사용법] 이 지시문 다음에 보내는 캡처 사진(또는 엑셀 내용)을 위 규칙대로 읽어라. 사진이 여러 장이면 items에 모두 넣어라(한 표를 나눠 찍은 사진이면 하나로 이어서). 설명 문장 없이 JSON 하나만, 코드 블록으로 답하라. masks는 빼도 된다.\n(지사: "+S.br+")"; }
-function extCard(){ return '<div class="card" id="extcard"><h2>🤖 다른 AI로 읽기 <small>Claude · ChatGPT · Gemini 앱</small></h2>'+
-  '<ol class="aist"><li><b>지시문 복사</b>를 눌러요</li><li>쓰는 AI 앱에 <b>지시문을 붙여넣고 캡처(또는 엑셀)를 같이 보내요</b></li><li>AI가 준 답(중괄호 { }로 된 글)을 <b>통째로 복사</b>해요</li><li>아래 칸에 붙여넣고 <b>결과 넣기</b> → 확인 화면에서 보고 저장</li></ol>'+
-  '<button type="button" class="go" id="extcp" style="margin-top:4px">📋 지시문 복사</button>'+
-  '<textarea id="extin" rows="5" placeholder="AI가 준 답을 여기에 붙여넣기 (```json … ``` 그대로 붙여도 돼요)"></textarea>'+
-  '<button type="button" class="go" id="extgo" style="margin-top:8px">📥 결과 넣기</button>'+
-  '<p class="note" style="margin:8px 0 0">AI 사용료는 각자 쓰는 AI 계정 기준이에요 (무료 버전도 돼요). 저장 전에 숫자를 꼭 확인해 주세요.</p></div>'; }
-function extTake(txt){ var s=String(txt||"").replace(/```(json)?/gi,"").trim(), a=s.indexOf("{"), b=s.lastIndexOf("}"), a2=s.indexOf("["); if(a2>=0&&(a<0||a2<a)){ a=a2; b=s.lastIndexOf("]"); }
-  if(a<0||b<=a) return "AI 답에서 결과(중괄호 { } 글)를 찾지 못했어요. 답 전체를 복사해 붙여 주세요.";
-  var o; try{ o=JSON.parse(s.slice(a,b+1)); }catch(e){ try{ o=JSON.parse(s.slice(a,b+1).replace(/,\s*([}\]])/g,"$1")); }catch(e2){ return "결과 글이 중간에 잘렸거나 모양이 달라요. AI에게 「JSON만 다시 보내 줘」라고 해 보세요."; } }
-  if(!AIP||!AIP.busy) AIP={busy:0, items:(AIP&&AIP.items)||[], errs:[]};
-  var L=Array.isArray(o)?o:(o&&o.items)?o.items:[o], n=0, nm="다른 AI 결과";
-  L.forEach(function(x){ var it=aiNorm(x); if(!it) return; if(it.kind==="list"){ var e=aiList(it,nm); if(e) AIP.errs.push(e); else n++; return; } if(!it.rows.length) return; it.file=nm; AIP.items.push(aiCheck(it)); n++; });
-  if(!n) return "아는 표를 찾지 못했어요. 「읽을 수 있는 자료」 중 하나인지 확인해 주세요.";
-  return ""; }
 function keyCard(){ var k=gkey();
-  return '<div class="card" id="keycard"><h2>🔑 AI 열쇠 <small>'+(k?'저장됨 · '+esc(k.slice(0,4))+'••••':'처음 한 번')+'</small></h2>'+
-   '<p class="note" style="margin:0 0 8px">캡처 사진을 읽을 때 쓰는 <b>본인의 구글 AI 열쇠</b>예요. 이 폰에만 저장되고, 사용료는 열쇠 주인 계정에서만 나가요.</p>'+
-   '<ol class="aist"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> 에 구글 계정으로 로그인</li><li>「Create API key」(키 만들기) → 나온 열쇠 복사</li><li><b>결제 없이 무료</b>로도 쓸 수 있어요 (하루 무료 사용량 안에서) · 무료일 때는 올린 자료가 구글 AI 개선에 쓰일 수 있어서, 회사 자료가 걱정되면 결제 등록을 권해요</li><li>아래 칸에 붙여넣고 저장</li></ol>'+
-   '<div class="pin"><input id="gk" type="password" autocomplete="off" placeholder="AI 열쇠 붙여넣기 (AIza…)"><button type="button" class="go" id="gkok" style="width:auto;margin:0;padding:9px 16px">저장</button></div>'+(k?'<button type="button" class="aidel" id="gkdel">열쇠 지우기</button>':'')+'</div>'; }
+  if(k) return '<div class="card" id="keycard"><h2>🔌 구글 AI 연결 <small>연결됨 · '+esc(k.slice(0,4))+'••••</small></h2><p class="note" style="margin:0 0 8px">이 폰에만 저장돼요. 사용료가 생겨도 연결한 사람 계정 기준이에요.</p><button type="button" class="aidel" id="gkdel">연결 끊기</button></div>';
+  return '<div class="card" id="keycard"><h2>🔌 구글 AI 연결 <small>무료 · 처음 한 번</small></h2>'+
+   '<ol class="aist"><li><b>① 구글 AI 열기</b>를 눌러 폰의 구글 계정으로 로그인해요</li><li>파란 <b>「API 키 만들기 (Create API key)」</b>를 누르고, 만들어진 키를 <b>복사</b>해요</li><li>돌아와서 <b>② 붙여넣고 연결</b>을 누르면 끝이에요</li></ol>'+
+   '<a class="go" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#1f4fd8;border:1.5px solid #1f4fd8" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">① 구글 AI 열기 ↗</a>'+
+   '<input id="gk" type="password" autocomplete="off" placeholder="복사한 키가 자동으로 들어가요 (AIza…)" style="width:100%;box-sizing:border-box;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px">'+
+   '<button type="button" class="go" id="gkok">② 붙여넣고 연결</button>'+
+   '<p class="note">결제 등록 안 해도 무료로 돼요 (하루 무료 사용량 안에서). 무료일 때는 올린 자료가 구글 AI 개선에 쓰일 수 있어서, 회사 자료가 걱정되면 결제 등록을 권해요.</p></div>'; }
 function CANL(){ return [["📣","VOC","처리율 · 30분 접촉률 · 미처리 · 개인별"],["🚗","서비스 지표","차량별 · 개인별 (지표 6개)"],["🚨","발보관리","총출동 · 고객체감 · 당사일괄 시간 · 25분 초과"],["🛞","운전성향","운전성향 분석표"],["📞","고객체감","개인별 집계 · 발송 목록"],["🔁","다발보","발생 목록"],["🗓️","근무표","월 근무 계획표"],["🏆","사업팀 평가","월별 개인 항목 점수"],["🏅","지사 평가","가감점 · 지사 점수"]]; }
 function aiCard(){ var k=gkey();
   var h='<div class="card"><h2>📥 자료 올리기</h2>'+
     '<button type="button" class="drop" id="aipick"><i>📸</i>캡처 사진 · 엑셀 고르기<small>여러 장을 한 번에 골라도 돼요 (최대 8장)<br>잘려 찍힌 표는 이어서 하나로 읽어요</small></button><input type="file" id="aifile" accept="image/*,.xlsx,.xls,.csv" multiple hidden>'+
-    (k?'<p class="note" style="margin:8px 0 0">저장 전에 읽은 숫자를 꼭 확인해 주세요 · <button type="button" class="aikey" id="gkedit">🔑 AI 열쇠 바꾸기</button></p>':'<div class="warn">🔑 캡처 사진을 읽으려면 <b>본인 AI 열쇠</b>를 넣거나, 아래 <b>🤖 다른 AI로 읽기</b>를 써 주세요 (엑셀은 열쇠 없이 돼요)</div>')+
-    '<button type="button" class="aiext" id="extopen">🤖 다른 AI로 읽기 <small>Claude · ChatGPT · Gemini 앱으로 읽고 결과 붙여넣기</small></button></div>';
-  if(S.ext) h+=extCard();
-  if((!k && !S.ext) || S.gkEdit) h+=keyCard();
+    (k?'<p class="note" style="margin:8px 0 0">저장 전에 읽은 숫자를 꼭 확인해 주세요 · <button type="button" class="aikey" id="gkedit">🔌 AI 연결 관리</button></p>':'<div class="warn">🔌 캡처 사진을 읽으려면 먼저 <b>구글 AI를 연결</b>해 주세요 — 무료 · 1분이면 돼요 (엑셀 중 고객체감 · 다발보는 연결 없이도 돼요)</div>')+
+    '</div>';
+  if(!k || S.gkEdit) h+=keyCard();
   if(AIP) h+=aiPv();
   return h+rulesCard(); }
 function canCard(){ return '<div class="card"><h2>📋 읽을 수 있는 자료</h2><div class="can">'+CANL().map(function(c){ return '<div><i>'+c[0]+'</i><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'; }).join('')+'</div>'+
@@ -469,13 +452,11 @@ function aiPv(){ var h='';
 document.addEventListener("click",function(e){ var t;
   if(e.target.closest("#aipick")){ $("aifile").click(); return; }
   if(e.target.closest("#gkedit")){ S.gkEdit=!S.gkEdit; body(); return; }
-  if(e.target.closest("#gkok")){ var v=($("gk").value||"").trim(); if(v.length<20){ toast("열쇠를 끝까지 복사해 붙여넣어 주세요"); return; } GM_L=null;
-    fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=5&key="+encodeURIComponent(v)).then(function(r){ if(!r.ok) throw 0; ls("bsr_gkey",v); S.gkEdit=false; toast("AI 열쇠를 저장했어요 ✅"); body(); }).catch(function(){ toast("열쇠가 맞지 않아요 — 다시 확인해 주세요"); }); return; }
-  if(e.target.closest("#gkdel")){ if(!confirm("이 폰에서 AI 열쇠를 지울까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} GM_L=null; body(); return; }
-  if(e.target.closest("#extopen")){ S.ext=!S.ext; body(); if(S.ext) setTimeout(function(){ var c=$("extcard"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); },50); return; }
-  if(e.target.closest("#extcp")){ var tx=extPrompt(), ok=function(){ toast("지시문을 복사했어요 — AI 앱에 붙여넣고 캡처를 같이 보내세요"); };
-    try{ navigator.clipboard.writeText(tx).then(ok, function(){ prompt("아래 글을 길게 눌러 복사하세요", tx); }); }catch(_){ prompt("아래 글을 길게 눌러 복사하세요", tx); } return; }
-  if(e.target.closest("#extgo")){ var v=($("extin").value||""); if(!v.trim()){ toast("AI가 준 답을 붙여넣어 주세요"); return; } var er=extTake(v); if(er){ toast(er); alert(er); return; } S.ext=false; body(); toast("읽은 결과를 넣었어요 — 확인하고 저장해 주세요"); setTimeout(function(){ var c=document.querySelector(".aipv"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); },80); return; }
+  if(e.target.closest("#gkok")){ var go=function(v){ v=String(v||"").trim().replace(/\s/g,""); var m=v.match(/AIza[0-9A-Za-z_\-]{20,}/); if(m) v=m[0]; if(v.length<20){ toast("키를 찾지 못했어요 — 구글 AI 화면에서 키를 복사한 뒤 다시 눌러 주세요"); return; } GM_L=null;
+      fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=5&key="+encodeURIComponent(v)).then(function(r){ if(!r.ok) throw 0; ls("bsr_gkey",v); S.gkEdit=false; toast("✅ 구글 AI를 연결했어요"); var pf=S.pendFiles; S.pendFiles=null; body(); if(pf) aiFiles(pf); }).catch(function(){ toast("연결하지 못했어요 — 키를 끝까지 복사했는지 확인해 주세요"); }); };
+    var iv=($("gk").value||"").trim(); if(iv){ go(iv); return; }
+    try{ navigator.clipboard.readText().then(go, function(){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); }); }catch(_){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); } return; }
+  if(e.target.closest("#gkdel")){ if(!confirm("이 폰에서 AI 연결을 끊을까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} GM_L=null; body(); return; }
   if(e.target.closest(".rlc summary")){ S.rlOpen=!e.target.closest(".rlc").open; return; }
   if(e.target.closest("#rlsave")){ var tx=($("rltx").value||"").trim(), pw2=auth(S.br); if(!pw2){ toast("지사 비밀번호가 필요해요"); return; } var bt=$("rlsave"); bt.disabled=true; bt.textContent="저장 중…";
     fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw2,branch:S.br,kind:"rules",period:"",data:{text:tx},name:ME})}).then(function(r){return r.json()}).then(function(j){
