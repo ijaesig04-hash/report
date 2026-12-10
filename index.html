@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210160113">
+<meta name="bsr-ver" content="20261210161536">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -949,6 +949,9 @@ html:not(.prod-on) .dh-prod{display:none!important}
 .ed-ph img{cursor:zoom-in}
 .bna-pick,.bna-ai{width:100%;border:1.5px dashed #93b0ea;background:#f3f7ff;color:#0f2350;border-radius:12px;padding:11px;font-weight:800;font-size:14px;margin-top:4px}.bna-ai{border-style:solid;background:linear-gradient(120deg,#0f2350,#1f4fd8);color:#fff;margin-top:8px}.bna-ai:disabled{opacity:.7}
 .bna-th{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.bna-th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid #e3e9f3}
+.bna-ext{background:#fff;color:#0f2350;border:1.5px solid #c7d6f5;display:flex;flex-direction:column;align-items:center;gap:1px}.bna-ext small{font-weight:600;font-size:11.5px;color:#64748b}
+.bna-exb{margin-top:8px;padding:10px;border-radius:12px;background:#f7f9fd;border:1px solid #e3e9f3}.bna-st{margin:0 0 6px;padding-left:18px;font-size:12.5px;line-height:1.6;word-break:keep-all}#bna-in{width:100%;box-sizing:border-box;margin-top:6px;border:1.5px solid #e3e9f3;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px}
+.bna-nc{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#475569;margin:4px 0 6px;word-break:keep-all}
 .bna-pv{border:1px dashed #cbd5e1;border-radius:14px;padding:8px;max-height:60vh;overflow:auto}
 .acx{border:1px solid #e3e9f3;border-radius:14px;padding:12px 12px 6px;margin-top:12px;background:#fff}.acx h4{margin:0 0 2px;word-break:keep-all}.acx-d{margin:0 0 8px;font-size:12.5px;color:#64748b}
 .acx-f{margin:0 0 8px}.acx-f img{width:100%;display:block;border-radius:10px;border:1px solid #e3e9f3;cursor:zoom-in;background:#0f172a}.acx-f figcaption{font-size:11.5px;color:#64748b;margin-top:3px;text-align:right}
@@ -8631,11 +8634,13 @@ function bnKey2(){ try{ return localStorage.getItem("bsr_gkey")||""; }catch(e){ 
 function bnAttUI(){ var a=NW_ATT, k=bnKey2(), n=a?a.files.length:0;
   var h='<div class="nw-st"><p class="nw-n"><i>📎</i>사진 · 자료 첨부 <small>선택 · 최대 8장</small></p>'+
     '<button type="button" class="bna-pick" data-bnapick="1">📸 사진 고르기'+(n?' · '+n+'장 선택됨':'')+'</button><input type="file" id="ntw-f" accept="image/*" multiple hidden>'+
-    (n? (k ? '<button type="button" class="bna-ai" data-bnaai="1"'+(a.busy?' disabled':'')+'>'+(a.busy?'🤖 AI가 공지 자료로 정리하는 중… (20~60초)':a.doc?'🤖 다시 정리하기':'🤖 AI로 공지 자료 만들기 (사례집처럼 정리)')+'</button>'
-          : '<p class="nw-h">🔑 AI 열쇠를 넣으면 사고 보고서 사진을 「사진 + 경위 + 원인 + 대책」 사례집으로 자동 정리해 줘요 (이름 버튼 → 📥 지사 자료 → 🔑). 지금은 사진만 첨부돼요.</p>') : '')+
+    (n? (k ? '<button type="button" class="bna-ai" data-bnaai="1"'+(a.busy?' disabled':'')+'>'+(a.busy?'🤖 AI가 공지 자료로 정리하는 중… (20~60초)':a.doc?'🤖 앱 AI로 다시 정리하기':'🤖 앱 AI로 공지 자료 만들기 (AI 열쇠)')+'</button>' : '')+
+          '<button type="button" class="bna-ai bna-ext" data-bnaext="1">📋 내 AI 앱으로 만들기 <small>Claude · ChatGPT · Gemini</small></button>'+
+          (a.ext ? '<div class="bna-exb"><ol class="bna-st"><li><b>지시문 복사</b>를 눌러요</li><li>내 AI 앱에 지시문을 붙여넣고, <b>위에 고른 사진 '+n+'장을 같은 순서로</b> 같이 보내요</li><li>AI가 준 답(중괄호 { }로 된 글)을 통째로 복사해서 아래에 붙여넣어요</li><li><b>결과 넣기</b> → 미리보기 확인 → 공지 올리기</li></ol>'+
+            '<button type="button" class="bna-pick" data-bnaecp="1">📋 지시문 복사</button><textarea id="bna-in" rows="4" placeholder="AI가 준 답을 여기에 붙여넣기"></textarea><button type="button" class="bna-ai" data-bnaego="1">📥 결과 넣기</button></div>' : '') : '')+
     (a&&a.err?'<p class="ntw-msg">'+esc2(a.err)+'</p>':'')+
     (n&&!a.doc?'<div class="bna-th">'+a.files.map(function(f,i){ return '<img src="data:image/jpeg;base64,'+f+'" alt="첨부 '+(i+1)+'">'; }).join('')+'</div><p class="nw-h">사진만 첨부할 때는 <b>차량번호 · 이름 · 전화번호</b>가 보이지 않는지 꼭 확인해 주세요.</p>':'')+
-    (a&&a.doc?'<p class="nw-h" style="margin-top:8px">👀 미리보기 — 이대로 첨부돼요 (차량번호 · 얼굴은 AI가 찾아서 흐리게 가렸어요)</p><div class="ed bna-pv">'+bnDocHtml(a.doc,a.imgs)+'</div>':'')+'</div>';
+    (a&&a.doc?'<p class="nw-h" style="margin-top:8px">👀 미리보기 — 이대로 첨부돼요 (차량번호 · 얼굴은 AI가 찾아서 흐리게 가렸어요)</p><label class="bna-nc"><input type="checkbox" data-bnanc="1"'+(a.nocrop?' checked':'')+'> 사진이 이상하게 잘렸으면 — 자르지 않고 보낸 사진 전체 쓰기</label><div class="ed bna-pv">'+bnDocHtml(a.doc,a.imgs)+'</div><p class="nw-h">번호판 · 이름이 보이면 내 AI에게 「가릴 곳(masks)을 다시 찾아 줘」라고 하거나, 가린 사진으로 다시 올려 주세요.</p>':'')+'</div>';
   return h; }
 function bnImg(f, max, q){ return new Promise(function(ok,no){ var u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ var k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",q).split(",")[1]); }; im.onerror=function(){ no(new Error("사진을 열 수 없어요")); }; im.src=u; }); }
 /* 보고서 사진 안의 현장 사진 영역만 잘라 내고, 번호판 · 얼굴은 흐리게 */
@@ -8662,13 +8667,21 @@ function bnGem(parts){ var k=bnKey2(); if(!k) return Promise.reject(new Error("A
     return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{temperature:0.2,responseMimeType:"application/json",maxOutputTokens:16384}})})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok){ last=new Error(r.status===429?"오늘 쓸 수 있는 AI 양을 넘었어요. 잠시 뒤 다시 해 주세요.":r.status===400?"AI 열쇠가 맞지 않아요.":"AI 오류 ("+r.status+")"); if(r.status===400) throw last; return go(); }
         var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||""}).join("").replace(/^```(json)?|```$/g,"").trim(); try{ return JSON.parse(t); }catch(e){ last=new Error("AI 답을 읽지 못했어요"); return go(); } }); }); }); }
+/* AI가 정리한 자료(doc) → 첨부한 사진에서 현장 사진만 잘라 내고 번호판 · 얼굴 가리기 (앱 AI 열쇠 · 내 AI 앱 공통) */
+function bnApplyDoc(doc){ var a=NW_ATT; if(!doc||!Array.isArray(doc.cases)) return Promise.reject(new Error("정리된 자료 모양이 아니에요"));
+  a.raw = JSON.parse(JSON.stringify(doc));
+  return Promise.all(doc.cases.map(function(c){ var ph=c.photo, ii=ph?(+ph.img||0):-1; return (ph && a.files[ii]!=null) ? bnCrop(a.files[ii], a.nocrop?null:ph.box, c.masks) : Promise.resolve(null); })).then(function(imgs){
+    a.imgs=[]; doc.cases.forEach(function(c,i){ delete c.masks; if(imgs[i]){ c.pi=a.imgs.length; a.imgs.push(imgs[i]); } delete c.photo; }); a.doc=doc; }); }
+function bnFillText(){ var a=NW_ATT; if(!a||!a.doc) return; var ti=document.getElementById("ntw-t"), bo=document.getElementById("ntw-b"); if(ti&&!ti.value) ti.value=String(a.doc.title||"").replace(/^\[[^\]]{1,8}\]\s*/,"").slice(0,60); if(bo&&!bo.value) bo.value=String(a.doc.summary||"").slice(0,900); }
 function bnMakeDoc(){ var a=NW_ATT; if(!a||!a.files.length) return; a.busy=1; a.err=""; notiWrite();
-  bnGem([{text:BN_DOC_PROMPT}].concat(a.files.map(function(f,i){ return [{text:"이미지 "+i}, {inline_data:{mime_type:"image/jpeg",data:f}}]; }).reduce(function(x,y){return x.concat(y)},[]))).then(function(doc){
-    if(!doc||!Array.isArray(doc.cases)) throw new Error("정리하지 못했어요");
-    return Promise.all(doc.cases.map(function(c){ var ph=c.photo; return (ph && a.files[ph.img]!=null) ? bnCrop(a.files[ph.img], ph.box, c.masks) : Promise.resolve(null); })).then(function(imgs){
-      a.imgs=[]; doc.cases.forEach(function(c,i){ delete c.masks; if(imgs[i]){ c.pi=a.imgs.length; a.imgs.push(imgs[i]); } delete c.photo; }); a.doc=doc; }); })
-  .catch(function(e){ a.err="⚠️ "+(e.message||e)+" — 사진만 첨부해서 올릴 수도 있어요"; }).then(function(){ a.busy=0; notiWrite();
-    if(a.doc){ var ti=document.getElementById("ntw-t"), bo=document.getElementById("ntw-b"); if(ti&&!ti.value) ti.value=String(a.doc.title||"").replace(/^\[[^\]]{1,8}\]\s*/,"").slice(0,60); if(bo&&!bo.value) bo.value=String(a.doc.summary||"").slice(0,900); } }); }
+  bnGem([{text:BN_DOC_PROMPT}].concat(a.files.map(function(f,i){ return [{text:"이미지 "+i}, {inline_data:{mime_type:"image/jpeg",data:f}}]; }).reduce(function(x,y){return x.concat(y)},[]))).then(bnApplyDoc)
+  .catch(function(e){ a.err="⚠️ "+(e.message||e)+" — 사진만 첨부해서 올릴 수도 있어요"; }).then(function(){ a.busy=0; notiWrite(); bnFillText(); }); }
+/* 🤖 내 AI 앱으로 만들기 — 각자 쓰는 Claude · ChatGPT · Gemini 앱에 지시문 + 같은 사진을 보내고, 받은 답을 붙여넣으면 위와 같은 사례집으로 */
+function bnExtPrompt(){ var n=NW_ATT?NW_ATT.files.length:0;
+  return BN_DOC_PROMPT+"\n\n[사용법] 이 지시문 다음에 보내는 사진 "+n+"장을 보낸 순서대로 이미지 0"+(n>1?", 1":"")+(n>2?", 2 …":"")+" 로 부른다. 위 형식의 JSON 하나만 코드 블록으로 답하라(설명 문장 없이). photo.box와 masks 좌표는 사진을 보고 최대한 정확히 적어라."; }
+function bnExtTake(txt){ var s=String(txt||"").replace(/```(json)?/gi,"").trim(), a=s.indexOf("{"), b=s.lastIndexOf("}"); if(a<0||b<=a) return Promise.reject(new Error("AI 답에서 결과(중괄호 { } 글)를 찾지 못했어요. 답 전체를 복사해 붙여 주세요."));
+  var o; try{ o=JSON.parse(s.slice(a,b+1)); }catch(e){ try{ o=JSON.parse(s.slice(a,b+1).replace(/,\s*([}\]])/g,"$1")); }catch(e2){ return Promise.reject(new Error("결과 글이 잘렸거나 모양이 달라요. AI에게 「JSON만 다시 보내 줘」라고 해 보세요.")); } }
+  if(o && !o.cases && Array.isArray(o.items)) o.cases=o.items; return bnApplyDoc(o); }
 function bnDocHtml(d, imgs){ var e=esc2, h='';
   if(d.summary) h+='<div class="ed-hero"><b>'+(d.cases&&d.cases.length?'사례 '+d.cases.length+'건':'안내')+'</b><span>'+e(d.summary)+'</span></div>';
   (d.cases||[]).forEach(function(c){ h+='<section class="acx"><h4>'+e(c.title||"")+'</h4>'+(c.sub?'<p class="acx-d">'+e(c.sub)+'</p>':'')+
@@ -8689,10 +8702,17 @@ function bnAttLoad(id){ var put=function(x){ var el=document.getElementById("bna
 document.addEventListener("click", function(e){
   if(e.target.closest("[data-bnapick]")){ var f=document.getElementById("ntw-f"); if(f) f.click(); return; }
   if(e.target.closest("[data-bnaai]")){ bnKeepText(); bnMakeDoc(); return; }
+  if(e.target.closest("[data-bnaext]")){ bnKeepText(); NW_ATT.ext=!NW_ATT.ext; notiWrite(); return; }
+  if(e.target.closest("[data-bnaecp]")){ var tx=bnExtPrompt(), ok=function(){ if(typeof nrToast==="function") nrToast("지시문을 복사했어요 — 내 AI 앱에 붙여넣고 사진을 같은 순서로 보내세요"); };
+    try{ navigator.clipboard.writeText(tx).then(ok, function(){ prompt("아래 글을 길게 눌러 복사하세요", tx); }); }catch(_){ prompt("아래 글을 길게 눌러 복사하세요", tx); } return; }
+  if(e.target.closest("[data-bnaego]")){ var v=(document.getElementById("bna-in")||{}).value||""; if(!v.trim()){ alert("AI가 준 답을 붙여넣어 주세요."); return; } bnKeepText();
+    bnExtTake(v).then(function(){ NW_ATT.ext=false; NW_ATT.err=""; notiWrite(); bnFillText(); setTimeout(function(){ var p=document.querySelector(".bna-pv"); if(p) p.scrollIntoView({block:"start",behavior:"smooth"}); },80); })
+      .catch(function(er){ alert(er.message||er); }); return; }
 });
 var BN_KEEP = null;
 function bnKeepText(){ var g=function(i){ var x=document.getElementById(i); return x?x.value:""; }; BN_KEEP={by:g("ntw-by"),t:g("ntw-t"),b:g("ntw-b")}; }
-document.addEventListener("change", function(e){ if(e.target.id!=="ntw-f") return; var fs=Array.prototype.slice.call(e.target.files||[]).slice(0,8); if(!fs.length) return; bnKeepText();
+document.addEventListener("change", function(e){ if(e.target.dataset && e.target.dataset.bnanc){ var a=NW_ATT; if(!a||!a.raw) return; a.nocrop=e.target.checked; bnKeepText(); bnApplyDoc(JSON.parse(JSON.stringify(a.raw))).then(function(){ notiWrite(); }); return; }
+  if(e.target.id!=="ntw-f") return; var fs=Array.prototype.slice.call(e.target.files||[]).slice(0,8); if(!fs.length) return; bnKeepText();
   Promise.all(fs.map(function(f){ return bnImg(f, 1600, 0.82); })).then(function(a){ NW_ATT={files:a, doc:null, imgs:[], busy:0, err:""}; notiWrite(); }).catch(function(){ alert("사진을 열지 못했어요."); }); });
 function notiAckSend(id){ if(bnOn()){ try{ fetch(RP_API+"?action=bnack&br="+encodeURIComponent(MY)+"&id="+encodeURIComponent(id)+"&name="+encodeURIComponent(myName()||"이름없음"),{cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){} return; } apiPing("a=ack&id="+encodeURIComponent(id)+"&name="+encodeURIComponent(myName()||"이름없음")); }
 function apiPing(q){ try{ fetch(apiUrl(q),{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){ (new Image()).src=apiUrl(q); }); }catch(e){ (new Image()).src=apiUrl(q); } }
