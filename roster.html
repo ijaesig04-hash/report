@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10d">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10e">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -183,7 +183,7 @@ td input[type=text]{width:100%}
   .card{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){.prog>div{transition:none}}
-/* v6.3 근무시간 표시 */
+/* v6.4 근무시간 표시 */
 .q-bad{color:var(--bad)!important;font-weight:700;background:var(--bad-soft)}
 .q-warn{color:var(--warn)!important;font-weight:600}
 td.wk{white-space:nowrap}
@@ -853,8 +853,8 @@ function renderSteps(){var nv=$('#steps');nv.textContent='';STEPS.forEach(functi
 function renderCtx(){var c=$('#ctx');c.textContent='';
   c.appendChild(el('span',{class:'pill'},['지사 ',el('b',{text:S.br?S.br.name:'-'})]));
   c.appendChild(el('span',{class:'pill'},['대상 ',el('b',{text:S.y+'년 '+S.m+'월'})]));
-  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.3'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v6.3'}));
-  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.3'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v6.3'}));
+  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.4'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v6.4'}));
+  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.4'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v6.4'}));
   else if(S.dirtyBranch)c.appendChild(el('span',{class:'pill warn',text:'설정 저장 안 됨'}));
   if(S.month&&S.month.status==='final')c.appendChild(el('span',{class:'pill ok',text:'확정'}));}
 function go(n){if(n>=3&&!S.br.people.length){toast('먼저 근무자를 등록해 주세요');n=1;}
@@ -1448,6 +1448,30 @@ function hrMapCard(br){var mp=hrMap(br),keys=[['A','주간(파트장 포함)'],[
     el('td',{},[el('input',{type:'text',value:mp[k[0]],style:'width:90px;text-transform:uppercase',onchange:function(e){br.hrMap=br.hrMap||{};br.hrMap[k[0]]=e.target.value.trim().toUpperCase();S.dirtyBranch=true;}})])]);}))]);
   return el('details',{class:'card'},[el('summary',{style:'font-weight:700;cursor:pointer',text:'HR 코드 대응표 (HR 업로드 파일에 들어갈 회사 코드)'}),
     el('p',{class:'lead',text:'대시보드 코드를 HR 근태 전용 코드로 바꿔 넣어요. HR 업로드에서 받는 코드: '+HR_ALLOWED.filter(function(x){return x!=='FO';}).join(' · ')+'. 연차=TI(사전 휴가), 공가·예비군=TK(사전 공가), 경조=TJ, 교육·출장=TG. 고친 뒤 1단계 “저장”을 누르면 다음부터 그대로 써요.'}),el('div',{class:'tbl-wrap'},[tb])]);}
+/* 회사 양식 제목 도형(북서울지사 근무 계획표) — 엑셀 도형을 직접 넣음 */
+async function rosterTitleShape(JSZ,buf,line1,line2){
+  var z=await JSZ.loadAsync(buf);
+  var fillX='<a:gradFill><a:gsLst><a:gs pos="0"><a:schemeClr val="accent6"><a:shade val="20000"/><a:satMod val="200000"/></a:schemeClr></a:gs><a:gs pos="78000"><a:schemeClr val="accent6"><a:tint val="90000"/><a:shade val="89000"/><a:satMod val="220000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="accent6"><a:tint val="12000"/><a:satMod val="255000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="5400000"/></a:gradFill><a:effectLst><a:innerShdw blurRad="69850" dist="43180" dir="5400000"><a:srgbClr val="000000"><a:alpha val="65000"/></a:srgbClr></a:innerShdw></a:effectLst>';
+  var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  var run=function(t,sz,u,font){return '<a:r><a:rPr lang="ko-KR" altLang="en-US" sz="'+sz+'" b="1" i="0"'+(u?' u="sng"':'')+' strike="noStrike" cap="none" spc="0"><a:ln w="1905"/>'+fillX+(font?'<a:latin typeface="'+font+'" pitchFamily="18" charset="-127"/>':'')+'<a:ea typeface="'+(font||'HY울릉도L')+'"'+(font?' pitchFamily="18" charset="-127"':'')+'/></a:rPr><a:t>'+esc(t)+'</a:t></a:r>';};
+  var para=function(r){return '<a:p><a:pPr algn="ctr" rtl="0"><a:defRPr sz="1000"/></a:pPr>'+r+'</a:p>';};
+  var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:twoCellAnchor><xdr:from><xdr:col>12</xdr:col><xdr:colOff>36427</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>210414</xdr:rowOff></xdr:from><xdr:to><xdr:col>27</xdr:col><xdr:colOff>424570</xdr:colOff><xdr:row>4</xdr:row><xdr:rowOff>280148</xdr:rowOff></xdr:to><xdr:sp macro="" textlink=""><xdr:nvSpPr><xdr:cNvPr id="3" name="AutoShape 23"/><xdr:cNvSpPr><a:spLocks noChangeArrowheads="1"/></xdr:cNvSpPr></xdr:nvSpPr><xdr:spPr bwMode="auto"><a:xfrm><a:off x="6177251" y="210414"/><a:ext cx="6775495" cy="1291175"/></a:xfrm><a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 0"/></a:avLst></a:prstGeom><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:ln w="9525"><a:noFill/><a:round/><a:headEnd/><a:tailEnd/></a:ln><a:effectLst><a:softEdge rad="12700"/></a:effectLst><a:scene3d><a:camera prst="orthographicFront"><a:rot lat="0" lon="0" rev="0"/></a:camera><a:lightRig rig="brightRoom" dir="t"><a:rot lat="0" lon="0" rev="600000"/></a:lightRig></a:scene3d><a:sp3d prstMaterial="metal"><a:bevelT w="38100" h="57150" prst="angle"/></a:sp3d></xdr:spPr><xdr:txBody><a:bodyPr vertOverflow="clip" wrap="square" lIns="64008" tIns="41148" rIns="64008" bIns="41148" anchor="ctr" upright="1"/><a:lstStyle/>'+para(run(line1,3200,true,'HY헤드라인M'))+para(run(line2,2800,false,''))+'</xdr:txBody></xdr:sp><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>';
+  var sp=Object.keys(z.files).filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n);}).sort()[0];
+  if(!sp)throw new Error('sheet');
+  var rp=sp.replace('worksheets/','worksheets/_rels/')+'.rels',dn='xl/drawings/drawing991.xml';
+  var rel='<Relationship Id="rIdTitle1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing991.xml"/>';
+  var rx=z.file(rp)?await z.file(rp).async('string'):'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+  rx=rx.replace('</Relationships>',rel+'</Relationships>');
+  var ct=await z.file('[Content_Types].xml').async('string');
+  ct=ct.replace('</Types>','<Override PartName="/xl/drawings/drawing991.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+  var sx=await z.file(sp).async('string');
+  var tag='<drawing xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rIdTitle1"/>';
+  var m=/<legacyDrawing|<tableParts|<extLst/.exec(sx);
+  sx=m?sx.slice(0,m.index)+tag+sx.slice(m.index):sx.replace('</worksheet>',tag+'</worksheet>');
+  z.file(dn,xml,{createFolders:false});z.file(rp,rx,{createFolders:false});z.file('[Content_Types].xml',ct,{createFolders:false});z.file(sp,sx,{createFolders:false});
+  return await z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
+}
+
 // ================= 주차별 근무시간관리 양식 (주차별_근무계획 탭 채우기) =================
 // 엑셀 파일을 다시 쓰지 않고(ExcelJS 등 X) xlsx 압축 안의 sheet XML 에서 필요한 칸 값만 바꾼다.
 // → 서식·수식·조건부서식·데이터 유효성·메모·인쇄설정·다른 탭이 원본 그대로 유지된다.
@@ -1755,8 +1779,8 @@ async function exportExcel(){
   ws.getCell(1,1).value='근\n\n무\n\n코\n\n드';ws.mergeCells(1,1,5,1);
   for(var r=1;r<=5;r++){ws.mergeCells(r,4,r,r>1?8:9);ws.mergeCells(r,11,r,13);for(var c=1;c<=13;c++){var cl=ws.getCell(r,c);cl.border=B;cl.alignment=ctr;cl.font={name:(c===10&&r>1)?FB:FH,size:13,bold:true};if(r===1||c===1)cl.fill=fill('EEECE1');}}
   box(1,1,5,13,'thin');box(1,1,5,1);box(1,1,5,13);for(var r=1;r<=5;r++){ws.getRow(r).height=r===1?27.75:22.5;}ws.getRow(6).height=12;
-  ws.getCell(2,17).value=br.name+'  근무 계획표';ws.getCell(2,17).font={name:FH,size:20,bold:true,color:{argb:'FFED7D31'},underline:true};
-  var yy=String(M.y).slice(2);ws.getCell(4,17).value="( '"+yy+'年 '+M.m+"月 01日 ~ '"+yy+'年 '+M.m+'月 '+N+'日 )';ws.getCell(4,17).font={name:FH,size:16,bold:true,color:{argb:'FFED7D31'}};
+  
+  var yy=String(M.y).slice(2);var tl1=br.name+'  근무 계획표';var tl2="(  '"+yy+'年 '+String(M.m).padStart(2,'0')+'月 01日 ~ \''+yy+'年 '+String(M.m).padStart(2,'0')+'月 '+N+'日)';
   var R0=7,DC=4,LC=DC+N;
   ws.getCell(R0,1).value='차량';ws.getCell(R0,2).value='성명';ws.getCell(R0,3).value='사번';ws.getCell(R0,LC).value='근무\n시간';
   ws.getCell(R0,DC).value=M.y+' 年 '+M.m+'月 근무표';ws.mergeCells(R0,DC,R0,LC-1);
@@ -1806,6 +1830,8 @@ async function exportExcel(){
   w2.addRow([]);w2.addRow(['이름','근무시간','주 최대','주간','야간','휴일근무','휴가류']);C.ppl.forEach(function(p){w2.addRow([p.name,p.hours,p.wmax,p.A,p.B,p.hw,p.leave]);});
   w2.getRow(1).font={bold:true};w2.columns.forEach(function(c,i){c.width=i===3?48:12;});
   var buf=await wb.xlsx.writeBuffer();
+  try{var JSZ0=await wfJSZip();if(!JSZ0)throw new Error('zip');buf=await rosterTitleShape(JSZ0,buf,tl1,tl2);}
+  catch(e){console.warn('제목 도형 실패',e);}
   var fname=br.name.replace(/\s+/g,'')+'_근무계획표_'+M.y+'년'+String(M.m).padStart(2,'0')+'월_'+(M.status==='final'?'확정':'초안')+'.xlsx';
   try{await saveFile(fname,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'roster_'+(S.bid||'branch')+'_'+M.y+String(M.m).padStart(2,'0')+'_'+(M.status==='final'?'final':'draft')+'.xlsx');toast('엑셀을 저장했어요');}
   catch(e){toast(e&&e.code==='declined'?'저장을 취소했어요':'엑셀 저장 실패: '+(e.message||e.code));}
@@ -1814,7 +1840,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10d';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10e';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
