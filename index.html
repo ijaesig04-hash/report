@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210112838">
+<meta name="bsr-ver" content="20261210115346">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4023,11 +4023,20 @@ document.addEventListener("click",function(e){
     var t=document.getElementById("vctoast"); if(!t){ t=document.createElement("div"); t.id="vctoast"; document.body.appendChild(t); } t.textContent=code+" 복사됨"; t.classList.add("on"); setTimeout(function(){t.classList.remove("on")},1000); }
 });
 function vocLast(){ var k=Object.keys(VOCD).sort(); return k.length?{d:k[k.length-1],s:VOCD[k[k.length-1]]}:null; }
+/* 지사 담당자가 캡처 사진을 본인 AI 열쇠로 읽어 올린 VOC 표(서버 voc_p·c·l·m)가 더 새것이면 그것으로 보여 줌 (12/10 시범) */
+function vocMix(L,VMY){ if(MY==="북서울") return L; var r=brData(), d=r&&r.d; if(!d) return L;
+  var kd=function(t){ var x=new Date(t+9*3600000); return x.toISOString().slice(0,10); }, ok=function(rows){ return Array.isArray(rows)&&rows.some(function(q){return q[0]===VMY})&&rows.some(function(q){return q[0]==="계"}); };
+  var s=L?JSON.parse(JSON.stringify(L.s)):{month:"",period:"",proc:[],cont:[],long:[]}, day=L?L.d:"", used=0; s.ppl=null;
+  [["p","proc"],["c","cont"],["l","long"],["m","ppl"]].forEach(function(x){ var v=d["voc_"+x[0]], dt=v&&v.data; if(!dt||!dt.rows||!dt.rows.length) return; var dd=kd(v.t);
+    if(x[0]!=="m" && (!ok(dt.rows) || (L && dd<L.d && s[x[1]].some(function(q){return q[0]===VMY})))) return;
+    s[x[1]]=dt.rows; if(x[0]==="m") s.own=1; used=1; if(dd>day) day=dd;
+    if(dt.month) s.month=dd.slice(0,4)+"-"+("0"+dt.month).slice(-2); if(v.period||dt.period) s.period=v.period||dt.period; });
+  if(!used) return L; s.cap=1; return {d:day, s:s}; }
 function viewVoc(){
   /* VOC 자료는 강북광역 · 성북을 하나로 집계 — 앱 지사 이름을 VOC 표 이름에 맞춤 */
   var VMY = ({"강북광역(중앙)":"강북광역","강북광역(한남)":"강북광역","성북(직할)":"성북","성북(SSFT)":"성북"})[MY] || MY;
   var hero = '<div class="alm-hero voc-hero"><small>VOICE OF CUSTOMER · '+VMY+'지사</small><h3>📣 VOC</h3><p>고객 불만 · 요청(VOC)의 기준시간 내 처리율, 30분 내 접촉률, 장기 미처리를 관리합니다.</p></div>';
-  var L = vocLast();
+  var L = vocMix(vocLast(), VMY);
   if(!L || VMY!=="북서울" && !L.s.proc.some(function(r){return r[0]===VMY})) return hero+'<div class="card" style="margin-top:12px;text-align:center;padding:18px 14px"><div style="font-size:26px">📭</div><b style="display:block;margin:6px 0 4px">VOC 현황 자료 취합 대기 중</b><p class="note" style="margin:0">VOC 자료가 들어오면 이 화면에 반영돼요.</p></div>'+vcBox();
   var S=L.s, br=function(t){return t.filter(function(r){return r[0]!=="계"})}, tot=function(t){return t.filter(function(r){return r[0]==="계"})[0]};
   var P=S.proc.filter(function(r){return r[0]===VMY})[0], C=S.cont.filter(function(r){return r[0]===VMY})[0], G=S.long.filter(function(r){return r[0]===VMY})[0];
@@ -4060,7 +4069,7 @@ function viewVoc(){
       return '<div class="vr-r'+(r.n===VMY?' me':'')+'"><b class="num">'+(1+rows.filter(function(q){return vr==="long"?q.v<r.v:q.v>r.v}).length)+'</b><span>'+r.n+'</span><span class="vr-b"><i style="width:'+Math.round(w)+'%"></i></span><b class="num">'+r.s+'</b><small>'+r.x+'</small></div>'; }).join('')+'</div>';
   /* 개인별 */
   var pc='';
-  if(MY==="북서울" && S.ppl && S.ppl.length){
+  if((MY==="북서울"||S.own) && S.ppl && S.ppl.length){
     var vpk = state.vp||"CS", grp=function(r){return r[1].indexOf("CS")===0?"CS":r[1]}, cntG=function(g){return S.ppl.filter(function(r){return grp(r)===g}).length};
     var pr = S.ppl.filter(function(r){return grp(r)===vpk}).map(function(r){ var pt=r[3]?r[2]/r[3]*100:null, ct=r[7]?r[6]/r[7]*100:null, lo=r[9]+r[10]+r[11]+r[12]+r[13];
       var bad=(pt!=null&&pt<100?1:0)+(ct!=null&&ct<100?1:0)+(r[10]+r[11]+r[12]+r[13]?1:0); return {r:r,pt:pt,ct:ct,lo:lo,bad:bad}; })
@@ -4085,7 +4094,7 @@ function viewVoc(){
   }
   var vs = (state.vs==="code" || !pc) ? "code" : "ppl";
   var vsw = '<div class="dper al3 cv2 vsw'+(pc?'':' one')+'" role="group" aria-label="VOC 보기">'+(pc?[["ppl","👤 개인별 VOC"],["code","🔎 접수코드 검색"]]:[["code","🔎 접수코드 검색"]]).map(function(x){return '<button type="button" data-vs="'+x[0]+'" aria-pressed="'+(x[0]===vs)+'">'+x[1]+'</button>'}).join('')+'</div>';
-  return hero+kp+vsw+(vs==="code" ? vcBox() : pc)+procC+contC+lg+rank+'<p class="note">'+L.d+' 기준 · CS지원그룹 VOC 현황 자료</p>';
+  return hero+kp+vsw+(vs==="code" ? vcBox() : pc)+procC+contC+lg+rank+'<p class="note">'+L.d+' 기준 · '+(S.cap?'지사 담당자가 올린 캡처 자료':'CS지원그룹 VOC 현황 자료')+'</p>';
 }
 function viewCs(){
   var MS = csMonths(), cm = state.cm && MS.indexOf(state.cm)>=0 ? state.cm : MS[MS.length-1], d = csMonthSnap(cm), cur = d.asof, mmN = +cm.slice(5), monthDone = cur.slice(0,7)===cm && Object.keys(CSD).sort().pop().slice(0,7)>cm;
