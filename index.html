@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210143815">
+<meta name="bsr-ver" content="20261210150631">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -7193,9 +7193,30 @@ bigApply();
 
 /* ===== 🌤️ 오늘 날씨 — 기상청(KMA) 예보 모델(Open-Meteo 제공) · 강북·도봉·노원 관할 기준 · 30분 캐시 =====
    특이 날씨(비·눈·한파·폭염·강풍·안개·미세먼지 등)는 맨 앞 카드에 안내 문구로 */
-var WX_LOC = {lat:37.6540, lon:127.0480, name:"강북·도봉·노원"};   /* 북서울지사 관할 3개 구의 중심(도봉구 창동 부근) */
+/* 🌦️ 지사별 날씨 기준 지역 — 지사마다 대표 지역 한 곳 (날씨 카드 · 비 · 눈 효과가 이 지역 날씨로 바뀜). 지사 추가 · 변경은 여기 한 줄 */
+var WX_LOCS = {
+  "북서울":{lat:37.6540, lon:127.0480, name:"강북·도봉·노원"},   /* 관할 3개 구의 중심(도봉구 창동 부근) */
+  "강남광역":{lat:37.5172, lon:127.0473, name:"강남구"},
+  "서초":{lat:37.4837, lon:127.0324, name:"서초구"},
+  "제주":{lat:33.4996, lon:126.5312, name:"제주시"},
+  "서강":{lat:37.5663, lon:126.9019, name:"마포구"},
+  "구로":{lat:37.4954, lon:126.8874, name:"구로구"},
+  "강서":{lat:37.5509, lon:126.8495, name:"강서구"},
+  "영등포":{lat:37.5264, lon:126.8962, name:"영등포구"},
+  "남양주":{lat:37.6360, lon:127.2165, name:"남양주시"},
+  "송파":{lat:37.5145, lon:127.1059, name:"송파구"},
+  "서울동부":{lat:37.5385, lon:127.0823, name:"광진구"},
+  "강동":{lat:37.5301, lon:127.1238, name:"강동구"},
+  "동서울":{lat:37.6063, lon:127.0925, name:"중랑구"},
+  "서서울":{lat:37.6027, lon:126.9291, name:"은평구"},
+  "강북광역(중앙)":{lat:37.5640, lon:126.9975, name:"중구"},
+  "강북광역(한남)":{lat:37.5326, lon:126.9905, name:"용산구"},
+  "성북(직할)":{lat:37.5894, lon:127.0167, name:"성북구"},
+  "성북(SSFT)":{lat:37.5894, lon:127.0167, name:"성북구"}
+};
+var WX_LOC = WX_LOCS[(typeof MY!=="undefined"&&MY)||"북서울"] || WX_LOCS[String(MY||"").replace(/\(.*\)/,"")] || WX_LOCS["북서울"];
 var WX = null, WX_BUSY = false, WX_ERR = false, WX_ERRAT = 0;
-try{ WX = JSON.parse(localStorage.getItem("bsr_wx")||"null"); if(WX && (WX.v!==2)) WX = null; }catch(e){}
+try{ WX = JSON.parse(localStorage.getItem("bsr_wx")||"null"); if(WX && (WX.v!==2 || (WX.loc||"강북·도봉·노원")!==WX_LOC.name)) WX = null; }catch(e){}   /* 지사를 바꾸면 그 지역 날씨로 다시 받음 */
 var WX_CODE = {0:["☀️","맑음"],1:["🌤️","대체로 맑음"],2:["⛅","구름 조금"],3:["☁️","흐림"],45:["🌫️","안개"],48:["🌫️","짙은 안개"],51:["🌦️","약한 이슬비"],53:["🌦️","이슬비"],55:["🌧️","강한 이슬비"],56:["🌧️","어는 이슬비"],57:["🌧️","어는 이슬비"],61:["🌧️","약한 비"],63:["🌧️","비"],65:["🌧️","강한 비"],66:["🌧️","어는 비"],67:["🌧️","강한 어는 비"],71:["🌨️","약한 눈"],73:["🌨️","눈"],75:["❄️","많은 눈"],77:["🌨️","싸락눈"],80:["🌦️","소나기"],81:["🌧️","소나기"],82:["⛈️","강한 소나기"],85:["🌨️","눈 소나기"],86:["❄️","강한 눈 소나기"],95:["⛈️","뇌우"],96:["⛈️","뇌우·우박"],99:["⛈️","강한 뇌우·우박"]};
 function wxC(c){ return WX_CODE[c] || WX_CODE[Math.floor(c/10)*10] || ["🌡️","-"]; }
 function wxUrl(model){
@@ -7222,7 +7243,7 @@ function wxLoad(force){
     get("https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+WX_LOC.lat+"&longitude="+WX_LOC.lon+"&current=pm10,pm2_5&timezone=Asia%2FSeoul")])
   .then(function(r){ WX_BUSY = false; var d = wxMerge(r[0]&&r[0].current?r[0]:null, r[1]&&r[1].current?r[1]:null);
     if(!d){ var was = WX_ERR; WX_ERR = true; WX_ERRAT = Date.now(); if(!was && window.state && state.tab==="home") renderQuiet(); return; } WX_ERR = false;
-    WX = {v:2, at:Date.now(), kma:!!(r[0]&&r[0].current), d:d, aq:r[2]&&r[2].current||null};
+    WX = {v:2, loc:WX_LOC.name, at:Date.now(), kma:!!(r[0]&&r[0].current), d:d, aq:r[2]&&r[2].current||null};
     try{ localStorage.setItem("bsr_wx", JSON.stringify(WX)); }catch(e){}
     if(window.state && state.tab==="home") renderQuiet(); });
 }
@@ -7611,7 +7632,7 @@ function tabOrderFix(){ try{ if(typeof notiRefilter==="function") notiRefilter()
   var svcN = (window.BSR_ALL||[]).filter(function(x){ return x!=="지사장"; }).concat(["그룹장"]).concat(CSG), isSvc = svcN.indexOf(mn)>=0;
   var at = document.querySelector('[role=tab][data-tab="ai"]'); if(at){ if(!isSvc){ if(hm.nextElementSibling!==at) hm.parentNode.insertBefore(at, hm.nextElementSibling); } else { var rp = document.querySelector('[role=tab][data-tab="rep"]'); if(rp && rp.nextElementSibling!==at) rp.parentNode.insertBefore(at, rp.nextElementSibling); } }
   document.documentElement.classList.toggle("dept-sal", d==="영업" || (typeof mgrIs==="function" && mgrIs()));   /* 개시 방문 체크리스트는 서비스만 */ }catch(e){} }
-function render(){ tabOrderFix();
+function render(){ tabOrderFix(); if(MY!=="북서울" && typeof wxAuto==="function") setTimeout(wxAuto, 900);   /* 다른 지사도 그 지역 날씨로 비 · 눈 효과 (북서울은 브리핑 화면에서 시작) */
   var v = (MY!=="북서울" && state.tab==="cs") ? csSeg()+(state.cv==="voc" ? viewVoc() : brCs()) : (MY!=="북서울" && ["cmp","mgt","ai","sal","alm"].indexOf(state.tab)<0) ? brView(state.tab) : state.tab==="home" ? bdayCard()+przBanner()+'<div class="brt">'+viewHome()+'</div>' : state.tab==="sal" ? viewSal() : state.tab==="veh" ? viewVeh() : state.tab==="cmp" ? viewCmp() : state.tab==="mgt" ? viewMgt() : state.tab==="ppl" ? viewPpl() : state.tab==="eval" ? viewEval() : state.tab==="cs" ? csSeg()+(state.cv==="voc" ? viewVoc() : viewCs()) : state.tab==="duty" ? viewDuty() : state.tab==="drv" ? viewDrive() : state.tab==="alm" ? viewAlm() : state.tab==="ai" ? viewAi() : viewRep();
   var nft = newsFor(state.tab); if(nft) markSeen("bsr_tab_"+state.tab, nft.id); nseenAdd(NEWS.slice(0,40).filter(function(n){return n.tabs.indexOf(state.tab)>=0}).map(function(n){return n.id}));
   var VW0 = document.getElementById("view"), dk = function(d){ var sm = d.querySelector('summary'); return (d.className||'')+'|'+(sm?sm.textContent.replace(/[\d\s▾▴]/g,'').slice(0,24):''); }, op = [];
