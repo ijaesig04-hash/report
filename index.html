@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210120335">
+<meta name="bsr-ver" content="20261210121543">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2327,7 +2327,7 @@ function renderHero(){
     '<div class="himg" role="img" aria-label="오늘도 고객의 안전을 지키는 에스원"></div>'+
     '<div class="htop"><div class="eyebrow"><i></i>에스원 서울사업팀 · 기준일 '+DATE+(SD.br!==DATE?' (지표 '+md(SD.br)+')':'')+'</div>'+
     '<div class="dsel" role="group" aria-label="기준일 선택">'+DATES.map(function(x){return '<button type="button" data-date="'+x.d+'" aria-pressed="'+(x.d===DATE)+'">'+x.d.slice(5).replace("-","/")+'</button>'}).join("")+'</div>'+'<h1>'+MY+' 서비스 Report</h1>'+'</div>'+
-    '<div class="hbody"><div class="score"><div class="big">'+n+'<small>/'+nmc(me)+'</small></div><p><b>차량지표</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
+    '<div class="hbody"><div class="score"><div class="big">'+n+'<small>/'+nmc(me)+'</small></div><p><b>'+(MY==="북서울"?'차량지표':'지사지표')+'</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
     '<div class="hchips">'+chips+'</div></div>';
 }
 
@@ -2622,22 +2622,25 @@ function patrolSection(per, ym, prevYm, perLabel){
 function addDays(d,n){var t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 /* 🤖 AI 탭 — AI 응대 롤플레잉 · AI 현장 진단 바로가기 (메뉴를 늘릴 때는 AIMENU에 한 줄 추가) */
 var AIMENU = [
-  {ic:"🎧", t:"AI 고객 응대 롤플레잉", s:"AI 고객과 응대 연습 → 점수 · 코칭", tags:["서비스","영업","📝 월 평가"], a:'data-rpopen="1"', c:"rp"},
-  {ic:"📸", t:"AI 현장 진단", s:"사진 · 글 · 말로 질문하면<br>매뉴얼 근거로 원인 · 조치 · 멘트", tags:["시범 운영","매뉴얼·사례 150종+"], href:"diag.html", c:"dg"},
+  {ic:"🎧", t:"AI 고객 응대 롤플레잉", s:"AI 고객과 응대 연습 → 점수 · 코칭", tags:["서비스","영업","📝 월 평가"], a:'data-rpopen="1"', c:"rp", ai:1},
+  {ic:"📸", t:"AI 현장 진단", s:"사진 · 글 · 말로 질문하면<br>매뉴얼 근거로 원인 · 조치 · 멘트", tags:["시범 운영","매뉴얼·사례 150종+"], href:"diag.html", c:"dg", ai:1},
   {ic:"🛍️", t:"에스원 다이렉트몰", s:"고객에게 보낼 홍보 메일 · 카톡<br>상품 추천 · 사번 10% 추가 할인", tags:["홍보 스튜디오","소개영업"], href:"directmall.html#kakao", c:"dm"},
-  {ic:"🌏", t:"외국인 고객 통역", s:"말하면 바로 통역 · 읽어 주기<br>중국어 · 베트남어 · 영어 등 9개 언어", tags:["NEW","🎤 음성"], href:"interp.html", c:"it"},
-  {ic:"📊", t:"AI 활용 성과 리포트", s:"사용 현황 · AI 해결률 · 지표 변화<br>업무시간 절감 · 본사 보고 문구", tags:["NEW","관리자"], a:'data-aiperf="1"', c:"kpc", mgr:1},
-  {ic:"📈", t:"AI 지표 예측 코치", s:"월말 예상 · 남은 기간 필요 수치<br>차량별 코칭 · 아침 단톡 메시지", tags:["NEW","파트장"], a:'data-kpicoach="1"', c:"kpc", mgr:1}
+  {ic:"🌏", t:"외국인 고객 통역", s:"말하면 바로 통역 · 읽어 주기<br>중국어 · 베트남어 · 영어 등 9개 언어", tags:["NEW","🎤 음성"], href:"interp.html", c:"it", ai:1},
+  {ic:"📊", t:"AI 활용 성과 리포트", s:"사용 현황 · AI 해결률 · 지표 변화<br>업무시간 절감 · 본사 보고 문구", tags:["NEW","관리자"], a:'data-aiperf="1"', c:"kpc", mgr:1, own:1},
+  {ic:"📈", t:"AI 지표 예측 코치", s:"월말 예상 · 남은 기간 필요 수치<br>차량별 코칭 · 아침 단톡 메시지", tags:["NEW","파트장"], a:'data-kpicoach="1"', c:"kpc", mgr:1, ai:1}
 ];
 function viewAi(){
   var h = '<div class="aiv-hd"><small>'+(MY==="북서울"?"NORTH SEOUL":esc2(MY)+"지사")+' · AI</small><h3>🤖 AI세코미</h3><p>현장 업무를 돕는 AI 메뉴를 한곳에 모았어요.</p></div>' + aibHtml();
   var isMgr = (typeof CS_MGR!=="undefined") && CS_MGR.indexOf(myName())>=0;
-  h += AIMENU.filter(function(m){ return !m.mgr || isMgr; }).map(function(m){
+  /* 다른 지사: AI 사용료가 북서울(개발자) 계정에서 나가지 않게 서버 AI 메뉴는 닫음 · 나만 쓰는 메뉴(own)는 개발자만 */
+  var BR0 = MY!=="북서울";
+  h += AIMENU.filter(function(m){ return (!m.mgr || isMgr) && (!m.own || brDev()) && !(BR0 && m.ai); }).map(function(m){
     var inner = '<span class="aiv-ic">'+m.ic+'</span><span class="aiv-t"><b>'+m.t+'</b><small>'+m.s+'</small><span class="aiv-tg">'+m.tags.map(function(t){return '<em>'+t+'</em>';}).join('')+'</span></span><i class="aiv-go">›</i>';
     return m.href ? '<a class="aiv-c '+m.c+'" href="'+m.href+'">'+inner+'</a>' : '<button type="button" class="aiv-c '+m.c+'" '+m.a+'>'+inner+'</button>';
   }).join('');
   /* 🧪 Gemini ↔ Claude 비교 시험 — 이재식만 (서버도 파트장 비밀번호 확인) */
-  if((typeof myName==="function"?myName():"")==="이재식" || (function(){ try{ return localStorage.getItem("bsr_me")==="이재식"; }catch(e){ return false; } })())
+  if(BR0) h += '<div class="card brw" style="margin-top:4px"><div class="brw-i" aria-hidden="true">🤖</div><b>'+esc2(MY)+'지사 AI 메뉴 준비 중</b><p>AI 응대 롤플레잉 · 현장 진단 · 통역 · 지표 코치는<br>지사별로 AI 사용료를 따로 결제하도록 연결한 뒤 열려요.</p></div>';
+  if(brDev() && !BR0)
     h += '<a class="aiv-ts" href="aitest.html"><span>🧪</span><b>AI 비교 시험<small>Gemini vs Claude · 파트장만</small></b><i>›</i></a>';
   if(!window.AIKB_T){ window.AIKB_T=1; try{ fetch(RP_API+"?action=kbinfo",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){ if(j&&j.docs){ AIMENU[1].tags[1]="매뉴얼·사례 "+j.docs+"종"; var es=document.querySelectorAll(".aiv-c.dg .aiv-tg em"); if(es[1]) es[1].textContent=AIMENU[1].tags[1]; } }).catch(function(){}); }catch(e){} }
   return '<div class="sec aiv">'+h+'<p class="aiv-ft">AI 답과 점수는 참고용이에요. 이상한 답은 화면의 👎로 알려 주세요.</p></div>';
@@ -2759,7 +2762,7 @@ function apOpen(){
 }
 document.addEventListener("input",function(e){ var i=e.target.closest&&e.target.closest("[data-sv]"); if(!i) return; var p=i.dataset.sv.split("_"), R=apSave(); R[+p[0]][+p[1]]=+i.value||0; try{ localStorage.setItem("bsr_tsave",JSON.stringify(R)); }catch(x){} var el=document.getElementById("ap-tot"); if(el) el.textContent=Math.round(apSaveMin(R)/6)/10; });
 document.addEventListener("click",function(e){
-  if(e.target.closest("[data-aiperf]")){ var m=document.getElementById("vlmenu"); if(m) m.hidden=true; apOpen(); return; }
+  if(e.target.closest("[data-aiperf]")){ if(!brDev()) return; var m=document.getElementById("vlmenu"); if(m) m.hidden=true; apOpen(); return; }
   var c=e.target.closest("[data-apcp]"); if(c&&window.AP_TXT){ var t=window.AP_TXT(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ c.textContent="복사됨 ✓ 카톡·메일에 붙여 넣으세요"; }).catch(function(){ prompt("복사해서 쓰세요",t); }); }
 });
 /* 접속 기록 서버 주소 만들기 — 아래쪽 코드 묶음 안에만 있어서 관리자 화면(누가 봤나 등)에서 못 찾던 문제 보완 */
@@ -3690,7 +3693,7 @@ function viewSal(){
   return '<div class="sec"><div class="sal-h"><span style="font-size:30px">💼</span><span><b>영업 메뉴</b><small>영업에 필요한 메뉴를 한곳에 모았어요</small></span></div>'+
     '<a class="dh-sales bso" href="'+SALES_URL+'" target="_blank" rel="noopener"><i>📈</i><span><b>북서울 영업일보</b><small>지사장님 운영 · 전화번호로 로그인</small></span><em>열기 ›</em></a>'+refLink()+
     '<div class="sal-g">'+c("directmall.html#kakao","💬","카톡으로 상품 홍보","카드 20종 · 버튼 하나로 바로 보내기")+c("directmall.html","✉️","메일로 상품 홍보","메일형 20종 + 카드형 20종")+
-    c("https://s1directmall.co.kr/","🛒","에스원 다이렉트몰","상품 · 가격 바로 보기")+'<button type="button" class="sal-c" data-goto="cs"><i>📞</i><b>내 고객체감</b><small>해피콜 발송 · 응답 · 만족도</small></button><button type="button" class="sal-c bso" data-ptopen="1"><i>🗺️</i><b>담당구역 출동차량 조회</b><small>우리 구역에 누가 출동하나</small></button><button type="button" class="sal-c sal-rp" data-rpopen="sales"><i>🎧</i><b>AI 영업 상담 연습</b><small>AI 고객과 말로 연습 · 점수 받기</small></button></div>'+
+    c("https://s1directmall.co.kr/","🛒","에스원 다이렉트몰","상품 · 가격 바로 보기")+'<button type="button" class="sal-c" data-goto="cs"><i>📞</i><b>내 고객체감</b><small>해피콜 발송 · 응답 · 만족도</small></button><button type="button" class="sal-c bso" data-ptopen="1"><i>🗺️</i><b>담당구역 출동차량 조회</b><small>우리 구역에 누가 출동하나</small></button><button type="button" class="sal-c sal-rp bso" data-rpopen="sales"><i>🎧</i><b>AI 영업 상담 연습</b><small>AI 고객과 말로 연습 · 점수 받기</small></button></div>'+
     '<div class="sal-tip"><span style="font-size:22px">🎁</span><span>고객이 다이렉트몰에서 구매할 때 담당자 <b>사원번호</b>를 입력하면 <b>10% 추가 할인</b>이 돼요</span></div></div>';
 }
 function prodLink(){ return '<a class="dh-prod" href="'+PROD_URL+'"><i>🛡️</i><span>에스원 상품 추천 <small style="font-weight:600;color:#8a5a66;font-size:11px">카톡 · 메일 홍보</small></span><em>열기 ›</em></a>'; }   /* 지사 영업일보 (지사장님 운영 · 로그인 필요) */
@@ -3713,7 +3716,9 @@ function deptGreet(d){ var k=new Date(Date.now()+9*3600000), t=k.getUTCHours()+k
     t<19?['오늘도 수고 많으셨어요','🌇','오늘 작업 마무리와 정리 부탁드려요']:
          ['편안한 저녁 보내세요','🌙','내일 작업 일정도 미리 확인해 보세요'];
 }
-function deptOf(n){ n = n||myName(); for(var k in DEPTS){ if(DEPTS[k].indexOf(n)>=0) return k; } return "서비스"; }
+function deptOf(n){ n = n||myName();
+  if(typeof MY!=="undefined" && MY!=="북서울" && typeof bnRoster==="function"){ var p=bnRoster(); if(p){ if((p.sal||[]).indexOf(n)>=0) return "영업"; if((p.tec||[]).indexOf(n)>=0) return "기술"; } return "서비스"; }
+  for(var k in DEPTS){ if(DEPTS[k].indexOf(n)>=0) return k; } return "서비스"; }
 
 var CS_JOBS = ["서비스","영업","기술","미지정"], CS_JC = {"서비스":"#2563eb","영업":"#ea580c","기술":"#059669","미지정":"#64748b"};
 var CS_RC = ["#2563eb","#ea580c","#10b981","#f59e0b","#ec4899","#8b5cf6"];
@@ -5059,7 +5064,7 @@ function newsBanner(){
 }
 function newsDots(){
   document.querySelectorAll("#tabs [data-tab]").forEach(function(b){
-    var t=b.dataset.tab, n = newsFor(t), on = n && newsFresh(n) && newsSeen("bsr_tab_"+t)!==n.id;
+    var t=b.dataset.tab, n = newsFor(t), on = n && newsFresh(n) && newsSeen("bsr_tab_"+t)!==n.id && (MY==="북서울" || t==="cmp" || t==="mgt");   /* 다른 지사: 북서울 소식으로 N 표시 안 함 (사업팀 공통 탭만) */
     b.classList.toggle("nwdot", !!on);
   });
 }
@@ -5450,6 +5455,7 @@ document.addEventListener("click", function(e){
 
 /* ===== 🧾 월말 결산 보고서 (말일 자료면 '확정', 아니면 '중간') ===== */
 function showMonthReport(){
+  if(MY!=="북서울"){ brReport("mrep"); return; }
   var e = dataME(), fin = isFinal(), t = kstDate(0), ck = csLatest(), cs = CSD[ck];
   var full = PPL.filter(function(p){return p.ok===p.cnt}), near = PPL.filter(function(p){return p.ok===p.cnt-1});
   var vfull = VEH.filter(function(v){return okc(v)===nmc(v)}), vnear = VEH.filter(function(v){return okc(v)===nmc(v)-1});
@@ -6328,7 +6334,7 @@ function aibLoad(force){
   }).catch(function(){});
 }
 function aibHtml(noLoad){
-  if(myName()!=="이재식") return '';   /* 파트장(이재식)만 보임 */
+  if(!brDev() || MY!=="북서울") return '';   /* 파트장(이재식)만 보임 */
   if(!noLoad) setTimeout(aibLoad,0);
   var a = AIB, me = myName()==="이재식";
   if(!a) return '<div id="aibal" class="aib"><span class="aib-i">💳</span><div class="aib-t"><b>AI 충전 잔액</b><small>불러오는 중…</small></div></div>';
@@ -6423,7 +6429,7 @@ document.addEventListener('click', function(e){
 /* 🎉 MVP 당선 축하 — 뽑힌 직원이 앱을 열면 폭죽 + 당선 메시지, '확인'을 누를 때까지 매번 ('mvpack|월|이름' 기록) */
 var MX_CG = false;
 function mxCongrats(){
-  if(MX_CG) return; var n = myName(); if(!n || typeof mxWin!=="function") return;
+  if(MX_CG || MY!=="북서울") return;   /* MVP는 북서울 제도 */ var n = myName(); if(!n || typeof mxWin!=="function") return;
   var ms = mxMonths(), w = null;
   for(var i=ms.length-1;i>=0;i--){ var x = mxWin(ms[i]); if(x && x.t>0 && x.n===n && !lsGet('bsr_mvpok_'+ms[i]+'_'+n) && !actsFor('mvpack|'+ms[i]+'|'+n).length){ w = x; break; } }
   if(!w) return; MX_CG = true;
@@ -6482,6 +6488,7 @@ function bdNm(n){ return n==="지사장" ? "지사장님" : n+"님"; }
 function bdayCard(){ var T = bdToday(); if(!T.length) return ''; var me = myName(), mine = T.indexOf(me)>=0;
   return '<div class="bdc'+(mine?' me':'')+'"><span class="bdc-i">🎂</span><div><b>'+(mine?esc2(bdNm(me))+', 생일 축하드려요! 🎉':'오늘은 '+T.map(function(n){return esc2(bdNm(n))}).join(' · ')+' 생일이에요!')+'</b><small>'+(mine?'북서울지사 모두가 진심으로 축하해요 💐':'만나면 따뜻한 축하 한마디 건네 주세요 🎉')+'</small></div></div>'; }
 function bdayGate(){
+  if(MY!=="북서울") return;   /* 생일 명단은 북서울 직원 */
   try{
     var T = bdToday(); if(!T.length || document.getElementById("bday") || document.getElementById("ngate") || document.getElementById("mxc")) return;
     var me = myName(), mine = T.indexOf(me)>=0, k = "bsr_bd_"+kstDate(0)+"_"+(mine?"me":"all"); if(lsGet(k)) return;
@@ -6562,7 +6569,7 @@ document.addEventListener("click", function(e){
 
 /* ===== ✅ 관리자 오늘 할 일 — 공지 미확인 · 다발보 미조치 · 미응답 미연락 · 앱 미설치 ===== */
 var MGR_LOG = null;
-function mgrIs(){ var n=myName(); return CS_MGR.indexOf(n)>=0; }
+function mgrIs(){ var n=myName(); if(MY!=="북서울"){ var p=(typeof bnRoster==="function")&&bnRoster(); return brMgr() || brDev() || !!(p && (p.mgr||[]).indexOf(n)>=0); } return CS_MGR.indexOf(n)>=0; }
 function mgrStaff(){ var lm=Object.keys(DUTY.months).sort().filter(function(m){return m<=kstDate(0).slice(0,7)}).pop()||Object.keys(DUTY.months).sort().pop(); return DUTY.months[lm].filter(function(r){return r[0]!=="CS파트장"}).map(function(r){return r[1]}); }
 /* 매일 확인 항목 — 확인 완료는 모든 관리자 폰에 공유 (조치 입력과 같은 시트에 'chk|날짜|항목' 키) */
 var MGR_CHK = [["loop","🔄 루핑 건 확인","루핑 발생·처리 건 확인"],["prev","📝 전일 특이사항 확인","전일 근무 특이사항 확인 · 메모 가능"],["health","💪 건강체크 확인","근무자 건강 상태 확인"]];
@@ -7516,7 +7523,7 @@ function nhKind(n){ return (n.tabs||[]).some(function(t){return NH_DATA[t]}) ? "
 var SH_TABS = { find:[["find","🔍 고객처 한눈에"],["risk","⚠️ 불만 위험 고객처"]], one:[["one","🖨️ 한 장 요약"],["mrep","🧾 월말 결산"],["vb","🎬 AI 영상"]], hist:[["push","📲 알림 받기"],["hist","📜 업데이트 이력"]] };
 function shTabs(h, grp, cur){
   var i = h.indexOf('<div class="xs-h'), j = i<0 ? -1 : h.indexOf('</div>', i); if(j<0) return h;
-  var t = '<div class="oj-tabs noprint" role="tablist">'+SH_TABS[grp].map(function(x){ return '<button type="button" role="tab" data-shtab="'+x[0]+'" aria-selected="'+(x[0]===cur)+'">'+x[1]+'</button>'; }).join('')+'</div>';
+  var t = '<div class="oj-tabs noprint" role="tablist">'+SH_TABS[grp].filter(function(x){ return MY==="북서울" || x[0]!=="vb"; }).map(function(x){ return '<button type="button" role="tab" data-shtab="'+x[0]+'" aria-selected="'+(x[0]===cur)+'">'+x[1]+'</button>'; }).join('')+'</div>';
   var hd = h.slice(i, j+6), act = "", cl = '<button type="button" data-xs="close">✕</button>', m = /<span>([\s\S]*)<\/span>/.exec(hd);
   if(m && m[1].indexOf(cl)>=0 && m[1].replace(cl,"").trim()){ act = '<div class="sh-act noprint">'+m[1].replace(cl,"")+'</div>'; hd = hd.replace(m[0], cl); }
   return h.slice(0, i) + hd + t + act + h.slice(j+6);
@@ -7537,6 +7544,7 @@ function showHistory(f, more){
 }
 document.addEventListener("click", function(e){ var b=e.target.closest("[data-nhf]"); if(b){ showHistory(b.dataset.nhf); return; } if(e.target.closest("[data-nhmore]")) showHistory(null,1); });
 function showOnePage(){
+  if(MY!=="북서울"){ brReport("one"); return; }
   var t = kstDate(0), ck = csLatest(), cs = CSD[ck];
   var mg0 = (typeof MGN!=="undefined") ? MGN.filter(function(b){return b.name===MY})[0] : null;
   var dk = Object.keys(DRIVE.snaps).sort().pop(), dl = DRIVE.snaps[dk];
@@ -7698,6 +7706,35 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
     } catch(e){ return brWait(t); }
     finally{ VEH=sv.VEH; PPL=sv.PPL; SD=sv.SD; NMC=sv.NMC; NOTES=sv.NOTES; state.veh=sv.veh; state.pp=sv.pp; state.pf=sv.pf; BRSW=0; } }
   return brWait(t); }
+/* 🖨️ 한 장 요약 · 🧾 월말 결산 — 다른 지사는 그 지사 자료만으로 (지사별 · 관리지표 시트 + 지사 담당자가 올린 자료) */
+function brReport(kind){
+  var r=brData(), d=(r&&r.d)||{}, t=kstDate(0), nm=MY.replace(/\(.*\)/,""), VMY=({"강북광역(중앙)":"강북광역","강북광역(한남)":"강북광역","성북(직할)":"성북","성북(SSFT)":"성북"})[MY]||MY;
+  var B=BR.filter(function(b){return b.name===MY})[0], G=(typeof MGN!=="undefined")?MGN.filter(function(b){return b.name===nm||b.name===MY})[0]:null;
+  var mo=+SD.br.slice(5,7), nd=function(s){ return '<tr><td colspan="5" style="color:#64748b">'+s+' — 📥 지사 자료에서 캡처를 올리면 나와요</td></tr>'; };
+  var cl=function(c){ return '<td class="'+lvl(c.r)+'">'+(isNaN(c.r)?'-':fr(c.r))+'</td>'; };
+  var h='<div class="xs-h noprint"><b>'+(kind==="one"?'🖨️ 한 장 요약':'🧾 '+mo+'월 결산')+'</b><span><button type="button" data-xs="print">PDF 저장 · 인쇄</button><button type="button" data-xs="close">✕</button></span></div>'+
+    '<div class="op"><div class="op-t"><b>'+esc2(MY)+'지사 서비스 '+(kind==="one"?'Report':mo+'월 '+(isFinal()?'결산 보고 (확정)':'중간 보고'))+'</b><span>출력 '+t+' · 지표 기준일 '+SD.br+'</span></div>';
+  h+='<h4>① 지사 지표 (사업팀 '+BR.length+'곳 중)</h4><table><tr><th>지표</th><th>목표</th><th>실적</th><th>달성률</th><th>순위</th></tr>'+
+    (B?B.m.filter(function(c){return !c.pad}).map(function(c,i){return '<tr><td>'+M[i].name+'</td><td>'+c.t.toFixed(1)+'</td><td>'+fa(c.a)+'</td>'+cl(c)+'<td>'+rank(i,c.r)+'위</td></tr>'}).join(''):nd('지사별 지표'))+'</table>';
+  var V=d.veh&&d.veh.data, Pp=d.ppl&&d.ppl.data;
+  h+='<h4>② 차량별 달성'+(V&&V.d?' ('+md(V.d)+')':'')+'</h4><table><tr><th>차량</th>'+M.map(function(m){return '<th>'+m.short+'</th>'}).join('')+'<th>달성</th></tr>'+
+    (V&&V.rows&&V.rows.length?V.rows.map(function(x){ var m=[]; for(var i=2;i<20;i+=3) m.push(brCell(x[i],x[i+1],x[i+2])); var o={m:m}; return '<tr><td>'+esc2(x[0])+'호</td>'+m.map(function(c){return c.pad?'<td>-</td>':cl(c)}).join('')+'<td>'+okc(o)+'/'+nmc(o)+'</td></tr>'; }).join(''):nd('차량별 지표'))+'</table>';
+  var PL=(Pp&&Pp.rows||[]).map(function(x){ var m=[]; for(var i=2;i<14;i+=3) m.push(brCell(x[i],x[i+1],x[i+2])); var o={name:x[0],no:x[1],m:m}; o.ok=okc(o); o.cnt=nmc(o); o.avg=o.m.reduce(function(a,c){return a+(isNaN(c.r)?0:Math.max(0,Math.min(200,c.r)))},0)/Math.max(1,o.cnt); return o; }).sort(function(a,b){return b.ok-a.ok||b.avg-a.avg});
+  h+='<h4>③ 개인별 '+(kind==="one"?'순위':'달성')+(Pp&&Pp.d?' ('+md(Pp.d)+')':'')+'</h4><table><tr><th>순위</th><th>이름</th><th>차량</th><th>달성</th><th>평균</th></tr>'+
+    (PL.length?PL.map(function(p,i){return '<tr><td>'+(i+1)+'</td><td>'+esc2(p.name)+'</td><td>'+esc2(p.no)+'호</td><td class="'+(p.ok===p.cnt?'good':'')+'">'+p.ok+'/'+p.cnt+'</td><td>'+Math.round(p.avg)+'%</td></tr>'}).join(''):nd('개인별 지표'))+'</table>';
+  var rows=[], cs=d.cs&&d.cs.data, al=d.alm&&d.alm.data, dv=d.drv&&d.drv.data, tt=d.tm_total&&d.tm_total.data, ov=d.ov&&d.ov.data, L=vocMix(vocLast(),VMY);
+  if(cs) rows.push(['고객체감 ('+esc2(d.cs.period||'')+')','발송 '+cs.sent+' · 응답 '+cs.resp+' · 응답률 '+(cs.sent?(cs.resp/cs.sent*100).toFixed(1):0)+'% · 만족도 '+(cs.sat==null?'-':cs.sat)]);
+  if(L){ var vp=L.s.proc.filter(function(q){return q[0]===VMY})[0], vc=L.s.cont.filter(function(q){return q[0]===VMY})[0], vl=L.s.long.filter(function(q){return q[0]===VMY})[0];
+    if(vp||vc||vl) rows.push(['VOC ('+L.d.slice(5).replace("-","/")+')',(vp?'기준시간 처리율 '+vp[10]+'%':'')+(vc?' · 30분 접촉률 '+vc[13]+'%':'')+(vl?' · 미처리 '+vl[6]+'건':'')]); }
+  if(tt&&tt.rows){ var n=tt.rows.reduce(function(a,q){return a+(+q[2]||0)},0), s=tt.rows.reduce(function(a,q){return a+(+q[3]||0)},0); rows.push(['총출동시간 ('+esc2(tt.period||'')+')','평균 '+(n?(s/n).toFixed(1):'-')+'분 · 출동 '+n+'건']); }
+  if(ov&&ov.rows){ var o25=ov.rows.reduce(function(a,q){return a+(+q[2]||0)},0), on=ov.rows.reduce(function(a,q){return a+(+q[3]||0)},0); rows.push(['25분 초과','출동 '+on+'건 중 '+o25+'건 ('+(on?(o25/on*100).toFixed(1):0)+'%)']); }
+  if(al) rows.push(['다발보','다발 고객처 '+al.places+'곳 · 발보 '+al.alarms+'건 · 조치 '+al.done+'곳']);
+  if(dv&&dv.rows){ var c3=function(k){return dv.rows.filter(function(q){return q[3]===k}).length}; rows.push(['운전성향 ('+md(dv.d)+')','양호 '+c3("양호")+' · 주의 '+c3("주의")+' · 위험 '+c3("위험")]); }
+  if(G) rows.push(['무사고','차량 '+G.carDays+'일 · 안전 '+G.safeDays+'일 ('+t.slice(5)+' 기준)']);
+  h+='<h4>④ 고객체감 · VOC · 발보관리 · 운전성향</h4><table>'+(rows.length?rows.map(function(x){return '<tr><td>'+x[0]+'</td><td colspan="4">'+x[1]+'</td></tr>'}).join(''):nd('기타 자료'))+'</table>';
+  h+='<p class="note" style="margin-top:8px">지사별 · 관리지표는 사업팀 시트, 나머지는 '+esc2(MY)+'지사 담당자가 올린 자료 기준이에요.</p></div>';
+  openSheet(shTabs(h,"one",kind));
+}
 function brSrc(x){ return x ? '<div class="sec"><p class="note" style="text-align:center">📸 '+esc2(MY)+'지사 담당자가 올린 캡처 자료 · '+bdWhen(x.t)+' 올림</p></div>' : ''; }
 /* 발보관리 출동시간 3종 · 25분초과 — 지사가 올린 표로 바꿔 끼운 ALM 항목 */
 function brAlmT(k,a){ var r=brData(), d=(r&&r.d)||{}, x=d[k==="over"?"ov":"tm_"+k], dt=x&&x.data; if(!dt||!dt.rows||!dt.rows.length) return null;
@@ -7952,7 +7989,7 @@ document.addEventListener("click", function(e){ if(e.target.closest('[data-rpsyn
 .vl-menu button.vl-adm{background:#fffbef;color:#5a4300}.vl-menu button.vl-adm:active{background:#fff1c4}
 </style>
 <button type="button" id="mechip" hidden></button>
-<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="devback" class="vl-devb" hidden>👨‍💻 이재식(개발자)으로 돌아가기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc">👤 개인 카드</button><button type="button" data-vl="sug">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
+<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="devback" class="vl-devb" hidden>👨‍💻 이재식(개발자)으로 돌아가기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find" class="bso">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc" class="bso">👤 개인 카드</button><button type="button" data-vl="sug" class="bso">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist" class="bso">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm bso">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm bso">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm bso">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm bso">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm bso">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm vl-own">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
 <div class="vl-ov" id="vlov" hidden role="dialog" aria-modal="true"><div class="vl-in" id="vlin"></div></div>
 <script>
 (function(){
@@ -8001,6 +8038,7 @@ function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {"&":"&am
 function ro(w){ var c=w.charCodeAt(w.length-1)-0xAC00; if(c<0||c>11171) return "로"; var j=c%28; return (j===0||j===8)?"로":"으로"; }
 /* 🏢 이름 · 지사 바꾸기 — PB: 고르는 중인 지사. 북서울 명단은 앱 안(STAFF·DEPTS), 다른 지사는 서버 명단(지사 관리자가 「지사 명단 관리」에서 입력) */
 var PB = MY, RO = {};
+window.RO = RO; window.roLoad = roLoad;   /* 지사 공지(대상 · 부서 · 관리자)가 지사 명단을 씀 */
 function brList(){ var L = BR.map(function(b){return b.name}); var i=L.indexOf("북서울"); if(i>0){ L.splice(i,1); L.unshift("북서울"); } return L; }
 function roParse(t){ var o={mgr:[],cars:[],sal:[],tec:[],salLead:"",tecLead:""};
   String(t||"").split(/\n/).forEach(function(line){ var m=line.match(/^\s*([^:：]+)[:：](.*)$/); if(!m) return; var k=m[1].trim(), ns=m[2].split(/[,，、]/).map(function(x){return x.trim()}).filter(Boolean), out=[];
@@ -8309,7 +8347,7 @@ function vlPushWho(){
       '<p class="note" style="margin:8px 2px 0">못 받는 직원은 설치한 앱에서 이름 버튼 → 「알림 받기 · 업데이트 이력」 → 알림 켜기를 해야 해요. 폰을 바꾸거나 앱을 지우면 받음으로 보여도 실제로는 안 갈 수 있어요.</p>';
   }).catch(function(){ var el=document.getElementById("vlpush"); if(el) el.innerHTML='<h3>🔔 알림 받는 직원</h3><div class="vl-row">목록을 불러오지 못했어요.</div>'; });
 }
-chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MGRS.indexOf(me)>=0;   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && me!=="이재식"); }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !(brCan() || brMgr()); }); menu.querySelectorAll(".vl-devb").forEach(function(x){ x.hidden = !(devOk() && me!=="이재식"); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
+chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MY==="북서울" ? MGRS.indexOf(me)>=0 : (brMgr() || brDev());   /* 다른 지사 = 그 지사 담당자 · 북서울 전용 관리 메뉴(class bso)는 자동으로 숨김 */   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && !(me==="이재식" && devOk()));   /* vl-own = 개발자(이재식, 비밀번호 확인)만 */ }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !(brCan() || brMgr()); }); menu.querySelectorAll(".vl-devb").forEach(function(x){ x.hidden = !(devOk() && me!=="이재식"); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기"; var bn0=MY!=="북서울", nv0=menu.querySelector('[data-vl="noti"]'), nw0=menu.querySelector('[data-vl="notiw"]'); if(nv0) nv0.textContent = bn0?"📢 "+MY+"지사 공지 보기":"📢 공지 · 경조사 · 매뉴얼 보기"; if(nw0) nw0.textContent = bn0?"✏️ "+MY+"지사 공지 올리기 · 관리":"✏️ 공지 · 교육 올리기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
 document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
 menu.addEventListener("click", function(e){
   var b = e.target.closest("[data-vl]"); if(!b) return; menu.hidden = true;
@@ -8317,7 +8355,7 @@ menu.addEventListener("click", function(e){
   if(a==="pc"){ pcView(); return; } if(a==="sug"){ SUG_TAB="write"; sugView(); return; } if(a==="edu"){ eduView(); return; }
   if(a==="diag"){ location.href="diag.html"; return; }
   if(a==="bd"){ location.href="branch.html"; return; }
-  if(a==="pick"){ pick = me; PB = MY; pickView(); if(PB!=="북서울") roLoad(PB, function(){ if(!ov.hidden) pickView(); }); } else if(a==="roster"){ roEdit(); } else if(a==="hist"){ pushView(); } else if(a==="guide"){ guideView(); } else if(a==="fresh"){ var go=function(){ location.replace("./?t="+Date.now()); }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){return caches.delete(k)})); }).then(go,go); }catch(er){ go(); } setTimeout(go,3000); } else if(a==="bdg"){ badgeCheck(); } else if(a==="push"){ pushView(); } else if(a==="brf"){ var tb=document.querySelector('#tabs [data-tab="home"]'); if(tb) tb.click(); } else if(a==="one"){ showOnePage(); } else if(a==="notice"){ copyNotice(); } else if(a==="share"){ sxCopy('톡방 지표 요약', shareText()); } else if(a==="admin"){ if(me!=="이재식") return; pin ? loadAdmin(pin) : pinView(); } else if(a==="noti"){ NL_T==="edu" ? eduTab() : NL_T==="man" ? manTab() : notiList(); } else if(a==="sales"){ window.open(SALES_URL, "_blank"); } else if(a==="ref"){ window.open(REF_URL, "_blank"); } else if(a==="prod"){ location.href = PROD_URL; }   /* 같은 앱 화면에서 열기(주소창 없음) · 상품 추천의 ‹ 버튼으로 돌아옴 */ else if(a==="find"){ findView(""); } else if(a==="praise"){ praiseView(""); } else if(a==="risk"){ riskView(); } else if(a==="help"){ helpView(""); } else if(a==="big"){ bigToggle(); } else if(a==="week"){ weeklyView(); } else if(a==="mgr"){ mgrView(); mgrLoad(function(){ var o=document.getElementById("xsheet"); if(o && !o.hidden) mgrView(); }); } else if(a==="mrep"){ showMonthReport(); } else if(a==="mvp"){ MX_SEL=null; mxView(); } else if(a==="notiw"){ pin ? notiWrite() : pinView("공지를 쓰려면 먼저 관리자 PIN을 입력하세요."); }
+  if(a==="pick"){ pick = me; PB = MY; pickView(); if(PB!=="북서울") roLoad(PB, function(){ if(!ov.hidden) pickView(); }); } else if(a==="roster"){ roEdit(); } else if(a==="hist"){ pushView(); } else if(a==="guide"){ guideView(); } else if(a==="fresh"){ var go=function(){ location.replace("./?t="+Date.now()); }; try{ caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){return caches.delete(k)})); }).then(go,go); }catch(er){ go(); } setTimeout(go,3000); } else if(a==="bdg"){ badgeCheck(); } else if(a==="push"){ pushView(); } else if(a==="brf"){ var tb=document.querySelector('#tabs [data-tab="home"]'); if(tb) tb.click(); } else if(a==="one"){ showOnePage(); } else if(a==="notice"){ copyNotice(); } else if(a==="share"){ sxCopy('톡방 지표 요약', shareText()); } else if(a==="admin"){ if(!(me==="이재식" && devOk())) return; pin ? loadAdmin(pin) : pinView(); } else if(a==="noti"){ NL_T==="edu" ? eduTab() : NL_T==="man" ? manTab() : notiList(); } else if(a==="sales"){ window.open(SALES_URL, "_blank"); } else if(a==="ref"){ window.open(REF_URL, "_blank"); } else if(a==="prod"){ location.href = PROD_URL; }   /* 같은 앱 화면에서 열기(주소창 없음) · 상품 추천의 ‹ 버튼으로 돌아옴 */ else if(a==="find"){ findView(""); } else if(a==="praise"){ praiseView(""); } else if(a==="risk"){ riskView(); } else if(a==="help"){ helpView(""); } else if(a==="big"){ bigToggle(); } else if(a==="week"){ weeklyView(); } else if(a==="mgr"){ mgrView(); mgrLoad(function(){ var o=document.getElementById("xsheet"); if(o && !o.hidden) mgrView(); }); } else if(a==="mrep"){ showMonthReport(); } else if(a==="mvp"){ MX_SEL=null; mxView(); } else if(a==="notiw"){ (pin || MY!=="북서울") ? notiWrite() : pinView("공지를 쓰려면 먼저 관리자 PIN을 입력하세요."); }
 });
 ov.addEventListener("click", function(e){
   var n = e.target.closest("[data-nm]");
@@ -8391,7 +8429,7 @@ else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cm
   function mark(){ try{ localStorage.setItem(KEY,"1"); }catch(e){} }
   var tries=0;
   function show(){
-    if(seen()) return;
+    if(seen() || (typeof MY!=="undefined" && MY!=="북서울")) return;   /* 롤플레잉은 지금 북서울만 */
     try{ if(!localStorage.getItem("bsr_me")) return retry(); }catch(e){ return; }
     if(document.getElementById("ngate")||document.getElementById("mxc")||document.getElementById("bday")||document.getElementById("rpnew")) return retry();
     var o=document.createElement("div"); o.id="rpnew";
@@ -8462,13 +8500,24 @@ else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cm
 <script>
 /* ===== 📢 공지 (관리자가 앱에서 작성 → 구글 시트 Notice) · ✅ 확인 기록 (Ack) · 다발보 조치 입력 (Act) ===== */
 var NOTI = {items:[], acks:null};
-try{ NOTI.raw = JSON.parse(localStorage.getItem("bsr_noti")||"[]"); NOTI.items = NOTI.raw.slice(); }catch(e){ NOTI.raw = []; }
+/* 🏢 지사 공지 — 북서울은 기존 공지 서버, 다른 지사는 그 지사 공지만 (RP 서버 「지사공지」 · 지사 담당자가 지사 비밀번호로 올림) */
+function bnOn(){ return MY!=="북서울"; }
+function bnKey(){ return bnOn() ? "bsr_noti_"+MY : "bsr_noti"; }
+function bnPw(ask){ var p=""; try{ p=localStorage.getItem("bsr_brpw_"+MY)||""; }catch(e){} if(!p && ask){ p=prompt(MY+"지사 비밀번호를 입력하세요")||""; } return p; }
+function bnRoster(){ return (typeof RO!=="undefined" && RO[MY] && RO[MY].p) || null; }
+try{ NOTI.raw = JSON.parse(localStorage.getItem(bnKey())||"[]"); NOTI.items = NOTI.raw.slice(); }catch(e){ NOTI.raw = []; }
 /* 공지는 원본(raw)을 두고, 화면 그릴 때마다 지금 이름의 부서로 다시 거름 — 이름을 바꿔도 바로 맞게 보임 */
 function notiRefilter(){ try{ NOTI.items = (NOTI.raw||[]).filter(notiMine); }catch(e){} }
 setTimeout(notiRefilter,0);
 function apiUrl(q){ return BSR_API+(BSR_API.indexOf("?")<0?"?":"&")+q+"&t="+Date.now(); }
+function notiAckSend(id){ if(bnOn()){ try{ fetch(RP_API+"?action=bnack&br="+encodeURIComponent(MY)+"&id="+encodeURIComponent(id)+"&name="+encodeURIComponent(myName()||"이름없음"),{cache:"no-store",keepalive:true}).catch(function(){}); }catch(e){} return; } apiPing("a=ack&id="+encodeURIComponent(id)+"&name="+encodeURIComponent(myName()||"이름없음")); }
 function apiPing(q){ try{ fetch(apiUrl(q),{mode:"no-cors",cache:"no-store",keepalive:true}).catch(function(){ (new Image()).src=apiUrl(q); }); }catch(e){ (new Image()).src=apiUrl(q); } }
 function notiLoad(){
+  if(bnOn()){ if(typeof roLoad==="function") roLoad(MY, function(){ notiRefilter(); });
+    var pw=bnPw(false); fetch(RP_API+"?action=bnlist&br="+encodeURIComponent(MY)+(pw?"&pw="+encodeURIComponent(pw):"")+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+      if(!j || !j.ok) return; var raw = j.items||[]; NOTI.raw = raw; NOTI.items = raw.filter(notiMine); NOTI.acks = j.acks||null;
+      try{ localStorage.setItem(bnKey(), JSON.stringify(raw)); }catch(e){} renderQuiet(); setTimeout(function(){ if(window.state && state.tab==="home") notiGate(); }, 800); }).catch(function(){});
+    return; }
   if(!window.BSR_API) return;
   var pn = BSR_PIN();
   fetch(apiUrl("a=notices"+(pn?"&pin="+encodeURIComponent(pn):"")),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
@@ -8749,7 +8798,9 @@ function ncParse(x){
 }
 function staffOnly(){ return (window.BSR_ALL||[]).filter(function(n){return CS_MGR.indexOf(n)<0}); }
 /* 공지 대상 — 표시 없음(예전 공지)은 서비스 직원 기준으로 확인 집계, 화면은 모두에게 보임 */
-function notiAud(x){ var tg = notiTg(x); var nl = function(L){ return L.filter(function(n){return !isLead(n)}); };
+function notiAud(x){ var tg = notiTg(x);
+  if(MY!=="북서울"){ var p=bnRoster(); if(!p) return []; var mg=p.mgr||[], nm=function(L){ return L.filter(function(n){return mg.indexOf(n)<0}); }, sv=nm([].concat.apply([], (p.cars||[]).map(function(c){return c[1]})));
+    if(tg==="영업") return nm(p.sal||[]); if(tg==="기술") return nm(p.tec||[]); if(tg==="전체") return sv.concat(nm(p.sal||[]),nm(p.tec||[])); return sv; } var nl = function(L){ return L.filter(function(n){return !isLead(n)}); };
   if(tg==="영업"||tg==="기술") return nl(DEPTS[tg]); if(tg==="전체") return staffOnly().concat(nl(DEPTS["영업"]),nl(DEPTS["기술"])); return staffOnly(); }
 /* 공지 부서 — 표시 없는 예전 공지는 경조사 = 전 부서, 그 외(차량사고 · 업무공지 등) = 서비스 */
 var NOTI_ALL = /SMAT|자격증|영상기기 비밀번호/;   /* 서버 글은 그대로 두고 앱에서 전 부서 공지로 바꿔 보여줌 */
@@ -8774,7 +8825,7 @@ function notiBanner(){
 var NL_F = "";
 var NL_D = "전체", NL_T = "noti";
 /* ===== 맨 위 3개 탭 — 📢 공지 · 📚 교육 · 📖 매뉴얼(PIN) ===== */
-function ntTop(k){ return '<div class="ntt" role="tablist">'+[["noti","📢 공지"],["edu","💐 경조사"],["man","📖 매뉴얼"]].map(function(t){ return '<button type="button" role="tab" data-ntt="'+t[0]+'" aria-selected="'+(t[0]===k)+'">'+t[1]+(t[0]==="man"&&!manOpen()?' 🔒':'')+'</button>'; }).join('')+'</div>'; }
+function ntTop(k){ return '<div class="ntt" role="tablist"'+(MY!=="북서울"?' style="grid-template-columns:1fr"':'')+'>'+[["noti","📢 공지"],["edu","💐 경조사"],["man","📖 매뉴얼"]].filter(function(t){ return MY==="북서울" || t[0]==="noti"; }).map(function(t){ return '<button type="button" role="tab" data-ntt="'+t[0]+'" aria-selected="'+(t[0]===k)+'">'+t[1]+(t[0]==="man"&&!manOpen()?' 🔒':'')+'</button>'; }).join('')+'</div>'; }
 /* 💐 지난 경조사 이력 — 공지·알림 없이 경조사 탭에만 보이고 until 날짜가 지나면 자동으로 사라짐 */
 var EVT_ARCH = [
  {id:"arch-wed-261101", d:"2026-10-31", edu:"wed-261101", title:"이명섭 프로 결혼 (11/1 일 12:30 · 라비니움)"}
@@ -8849,13 +8900,13 @@ document.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target
 function notiList(f){
   if(f!==undefined) NL_F = f;
   var my = deptOf(), DT = mgrIs() ? ["전체","서비스","영업","기술",""] : ["전체", my];
-  var NI = NOTI.items.filter(function(x){ return !isEvtK(x); });
+  var NI = NOTI.items.filter(function(x){ return MY!=="북서울" || !isEvtK(x); });   /* 다른 지사는 경조사 탭이 없어서 공지 목록에 함께 */
   var cnt = function(k){ return NI.filter(function(x){ return !k || notiTg(x)===k; }).length; };
   if(DT.indexOf(NL_D)<0) NL_D = "전체";
   var me = myName(), items = NI.filter(function(x){ return (!NL_D || notiTg(x)===NL_D) && (!NL_F || ncParse(x).cat.k===NL_F); });
   var used = NCAT.filter(function(c){ return NI.some(function(x){return (!NL_D || notiTg(x)===NL_D) && ncParse(x).cat.k===c.k}); });   /* 고른 부서 탭에 있는 분류만 */
   if(NL_F && !used.some(function(c){return c.k===NL_F})){ NL_F = ""; items = NI.filter(function(x){ return !NL_D || notiTg(x)===NL_D; }); }
-  var h = '<div class="xs-h"><b>📢 공지 · 경조사 · 매뉴얼</b><button type="button" data-xs="close">✕</button></div>'+ntTop("noti");
+  var h = '<div class="xs-h"><b>📢 '+(MY!=="북서울"?esc2(MY)+'지사 공지':'공지 · 경조사 · 매뉴얼')+'</b><button type="button" data-xs="close">✕</button></div>'+(MY!=="북서울"?'':ntTop("noti"));
   h += '<div class="ndt" role="tablist">'+DT.map(function(k){ return '<button type="button" role="tab" data-ntd="'+k+'" aria-selected="'+(NL_D===k)+'">'+({"":"모두","전체":"🏢 전체 공지","서비스":"🚗 서비스","영업":"💼 영업","기술":"💻 기술"})[k]+' <small>'+cnt(k)+'</small></button>'; }).join('')+'</div>';
   if(used.length>1) h += '<div class="ncf"><button type="button" data-ntf="" aria-pressed="'+(!NL_F)+'">전체</button>'+used.map(function(c){return '<button type="button" style="--nc:'+c.c+'" data-ntf="'+c.k+'" aria-pressed="'+(NL_F===c.k)+'">'+c.ic+' '+c.k+'</button>'}).join('')+'</div>';
   h += items.length ? items.map(function(x){ var p = ncParse(x), v = lsGet(notiAckKey(x.id)), ak = NOTI.acks && mgrIs() ? (NOTI.acks[x.id]||[]) : null, all = notiAud(x);
@@ -8895,7 +8946,7 @@ function notiView(id){
   var o = document.getElementById("xsheet"); if(o) o.scrollTop = 0;
 }
 /* 새 공지 · 교육 → 대상 직원 폰에 알림 (보관함 요청 → GitHub이 발송) */
-function notiPush(x){ try{ if(!window.PUSH_URL) return; var names = notiAud(x).filter(function(n){ return n!==myName(); }); if(!names.length) return; var p = ncParse(x);
+function notiPush(x){ try{ if(!window.PUSH_URL || MY!=="북서울") return; var names = notiAud(x).filter(function(n){ return n!==myName(); }); if(!names.length) return; var p = ncParse(x);
   fetch(PUSH_URL+"?action=req&pin="+encodeURIComponent(BSR_PIN())+"&names="+encodeURIComponent(names.join(","))+"&title="+encodeURIComponent(p.cat.k==="교육"?"📚 새 교육 자료":"📢 새 공지 · "+p.cat.k)+"&body="+encodeURIComponent(p.title)+"&tag="+encodeURIComponent("noti-"+x.id)+"&t="+Date.now(),{cache:"no-store"}).then(pushKick).catch(function(){}); }catch(e){} }
 function pushKick(){ try{ fetch(PUSH_URL+"?pin="+encodeURIComponent(BSR_PIN()),{method:"POST",mode:"no-cors",body:"kick"}).catch(function(){}); }catch(e){} }
 function ntwPick(){ var b = document.querySelector('.ncw [data-ncw][aria-pressed="true"]'); return b ? b.dataset.ncw : "업무공지"; }
@@ -8903,16 +8954,17 @@ var NW_D = "전체", NW_K = "noti";
 function eduTg(k){ var E = EDU[k]||{}; return E.tg || (E.cat==="경조사" ? "전체" : "서비스"); }
 function notiWrite(msg){
   var DL = {"전체":"🏢 전 부서","서비스":"🚗 서비스","영업":"💼 영업","기술":"💻 기술"};
+  if(bnOn()) NW_K = "noti";   /* 다른 지사: 그 지사 공지만 (교육 자료 · 매뉴얼은 북서울 자료라 빼요) */
   var ED = NW_K==="edu", sn = ED ? 0 : 1;
-  var h = '<div class="xs-h"><b>✏️ 공지 · 교육 올리기</b><button type="button" data-xs="close">✕</button></div>'+
-    '<div class="ntt" role="tablist" style="grid-template-columns:1fr 1fr"><button type="button" role="tab" data-nwk="noti" aria-selected="'+!ED+'">📢 공지 올리기</button><button type="button" role="tab" data-nwk="edu" aria-selected="'+ED+'">📚 교육 배포</button></div><div class="ntw">'+
+  var h = '<div class="xs-h"><b>✏️ '+(bnOn()?esc2(MY)+'지사 공지 올리기':'공지 · 교육 올리기')+'</b><button type="button" data-xs="close">✕</button></div>'+
+    (bnOn() ? '<div>' : '<div class="ntt" role="tablist" style="grid-template-columns:1fr 1fr">')+(bnOn()?'':'<button type="button" role="tab" data-nwk="noti" aria-selected="'+!ED+'">📢 공지 올리기</button><button type="button" role="tab" data-nwk="edu" aria-selected="'+ED+'">📚 교육 배포</button>')+'</div><div class="ntw">'+
     (ED ? '<p class="nw-h" style="margin:0 2px">📢 공지 탭에 올라가요. 교육 자료를 첨부해서 배포하세요.</p>' :
     '<div class="nw-st"><p class="nw-n"><i>1</i>분류</p><div class="ncw">'+NCAT.filter(function(c){return c.k!=="교육"}).map(function(c){return '<button type="button" style="--nc:'+c.c+'" data-ncw="'+c.k+'" aria-pressed="'+(c.k==="업무공지")+'">'+c.ic+' '+c.k+'</button>'}).join('')+'</div></div>')+
-    '<div class="nw-st"><p class="nw-n"><i>'+(sn+1)+'</i>보낼 부서</p><div class="ncw ntg-w">'+["전체","서비스","영업","기술"].map(function(k){return '<button type="button" data-ntg="'+k+'" aria-pressed="'+(k==="전체")+'">'+DL[k]+'</button>'}).join('')+'</div><p class="nw-h">'+(ED?'고른 부서 직원의 📢 공지 탭에 보여요.':'🚗 차량사고는 서비스만, 💐 경조사는 전 부서로 자동 지정 · 💐 경조사 탭에 보여요. 고른 부서 직원에게만 보여요.')+'</p></div>'+
-    '<div class="nw-st"><p class="nw-n"><i>'+(sn+2)+'</i>'+(ED?'교육 자료':'자료 첨부 <small>선택</small>')+'</p><select id="ntw-e"><option value="">첨부 안 함</option>'+Object.keys(EDU).map(function(k){return '<option value="'+k+'">'+esc2((EDU[k].ic?EDU[k].ic+' ':'')+EDU[k].cat+' · '+EDU[k].title)+'</option>'}).join('')+'</select><p class="nw-h">'+(ED?'고르면 부서 · 제목이 자료에 맞게 채워져요.':'첨부하면 분류 · 부서 · 제목이 자료에 맞게 채워져요.')+'</p></div>'+
-    '<div class="nw-st"><p class="nw-n"><i>'+(sn+3)+'</i>제목 · 내용</p><input id="ntw-by" maxlength="12" placeholder="보내는 이름 (비우면 '+esc2(myName()||'관리자')+')" style="margin-bottom:6px"><input id="ntw-t" maxlength="60" placeholder="예) 11월 근무표 변경 안내"><textarea id="ntw-b" rows="4" maxlength="900" placeholder="직원들에게 전할 내용 (자료만 보낼 때는 비워도 돼요)"></textarea></div>'+
+    '<div class="nw-st"><p class="nw-n"><i>'+(sn+1)+'</i>보낼 부서</p><div class="ncw ntg-w">'+["전체","서비스","영업","기술"].map(function(k){return '<button type="button" data-ntg="'+k+'" aria-pressed="'+(k==="전체")+'">'+DL[k]+'</button>'}).join('')+'</div><p class="nw-h">'+(ED?'고른 부서 직원의 📢 공지 탭에 보여요.':(bnOn()?'🚗 차량사고는 서비스만, 💐 경조사는 전 부서로 자동 지정돼요. 고른 부서 직원에게만 보여요.':'🚗 차량사고는 서비스만, 💐 경조사는 전 부서로 자동 지정 · 💐 경조사 탭에 보여요. 고른 부서 직원에게만 보여요.'))+'</p></div>'+
+    (bnOn()?'':'<div class="nw-st"><p class="nw-n"><i>'+(sn+2)+'</i>'+(ED?'교육 자료':'자료 첨부 <small>선택</small>')+'</p><select id="ntw-e"><option value="">첨부 안 함</option>'+Object.keys(EDU).map(function(k){return '<option value="'+k+'">'+esc2((EDU[k].ic?EDU[k].ic+' ':'')+EDU[k].cat+' · '+EDU[k].title)+'</option>'}).join('')+'</select><p class="nw-h">'+(ED?'고르면 부서 · 제목이 자료에 맞게 채워져요.':'첨부하면 분류 · 부서 · 제목이 자료에 맞게 채워져요.')+'</p></div>')+
+    '<div class="nw-st"><p class="nw-n"><i>'+(sn+(bnOn()?2:3))+'</i>제목 · 내용</p><input id="ntw-by" maxlength="12" placeholder="보내는 이름 (비우면 '+esc2(myName()||'관리자')+')" style="margin-bottom:6px"><input id="ntw-t" maxlength="60" placeholder="예) 11월 근무표 변경 안내"><textarea id="ntw-b" rows="4" maxlength="900" placeholder="직원들에게 전할 내용 (자료만 보낼 때는 비워도 돼요)"></textarea></div>'+
     '<button type="button" class="ntw-go" data-ntpost="1">'+(ED?'📚 교육 배포하기':'📢 공지 올리기')+'</button>'+(msg?'<p class="ntw-msg">'+msg+'</p>':'')+
-    '<p class="nw-h">📖 매뉴얼은 보안 자료라 앱에서 바로 올리지 않아요. 사진을 Claude에게 보내면 PIN 잠금 매뉴얼로 넣어 드려요.</p></div>';
+    (bnOn()?'<p class="nw-h">'+esc2(MY)+'지사 직원에게만 보여요. 북서울 등 다른 지사에는 보이지 않아요.</p>':'<p class="nw-h">📖 매뉴얼은 보안 자료라 앱에서 바로 올리지 않아요. 사진을 Claude에게 보내면 PIN 잠금 매뉴얼로 넣어 드려요.</p>')+'</div>';
   var KI = NOTI.items.filter(function(x){ return isEduK(x)===ED; }), L = KI.filter(function(x){ return !NW_D || notiTg(x)===NW_D; });
   h += '<div class="xs-h" style="margin-top:16px"><b>'+(ED?'배포한 교육':'올린 공지')+' · 확인 현황</b></div><div class="nw-f">'+["전체","서비스","영업","기술",""].map(function(k){ var n = KI.filter(function(x){return !k || notiTg(x)===k}).length; return '<button type="button" data-nwd="'+k+'" aria-pressed="'+(NW_D===k)+'">'+(k?DL[k]:'모두')+' '+n+'</button>'; }).join('')+'</div>';
   h += L.length ? L.map(function(x){ var all = notiAud(x), ak = (NOTI.acks&&NOTI.acks[x.id])||[], ok = all.filter(function(n){return ak.indexOf(n)>=0}), miss = all.filter(function(n){return ak.indexOf(n)<0}), pq = ncParse(x), pc = all.length?Math.round(ok.length/all.length*100):0;
@@ -8927,7 +8979,7 @@ function notiWrite(msg){
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-nwd]"); if(b){ NW_D = b.dataset.nwd; notiWrite(); } var k = e.target.closest("[data-nwk]"); if(k){ NW_K = k.dataset.nwk; NW_D = "전체"; notiWrite(); } });
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-ntack]");
-  if(a){ var id=a.dataset.ntack; lsSet(notiAckKey(id),String(Date.now())); try{ pushClear(); }catch(_){} apiPing("a=ack&id="+encodeURIComponent(id)+"&name="+encodeURIComponent(myName()||"이름없음")); render(); if(a.dataset.ntv2){ notiView(id); nrToast("✅ 확인 완료 — 관리자에게 전달됐어요"); } else if(a.closest("#xsheet")) notiList(); else nrToast("✅ 공지 확인 완료 — 관리자에게 전달됐어요"); return; }
+  if(a){ var id=a.dataset.ntack; lsSet(notiAckKey(id),String(Date.now())); try{ pushClear(); }catch(_){} notiAckSend(id); render(); if(a.dataset.ntv2){ notiView(id); nrToast("✅ 확인 완료 — 관리자에게 전달됐어요"); } else if(a.closest("#xsheet")) notiList(); else nrToast("✅ 공지 확인 완료 — 관리자에게 전달됐어요"); return; }
   var nv = e.target.closest("[data-ntv]"); if(nv){ notiView(nv.dataset.ntv); return; }
   if(e.target.closest("[data-ntl]")){ if(NL_T==="edu") eduTab(); else notiList(); return; }
   var nf = e.target.closest("[data-ntf]"); if(nf){ notiList(nf.dataset.ntf); return; }
@@ -8956,13 +9008,21 @@ document.addEventListener("click", function(e){
     if(!t.trim()){ notiWrite("제목을 입력해 주세요."); return; }
     t = "["+ck+"] "+t.trim().replace(/^\[[^\]]{1,8}\]\s*/,""); var tgb = document.querySelector('[data-ntg][aria-pressed="true"]'), tgv = tgb ? tgb.dataset.ntg : "전체";
     b = b.trim(); b = b+(b?"\n":"")+"#대상:"+tgv; b = b+(ek?"\n#교육:"+ek:"");
-    var btn=e.target.closest("[data-ntpost]"); btn.disabled=true; btn.textContent="올리는 중…";
+    var btn=e.target.closest("[data-ntpost]");
+    if(bnOn()){ var bpw=bnPw(true); if(!bpw) return; btn.disabled=true; btn.textContent="올리는 중…";
+      fetch(RP_API,{method:"POST",body:JSON.stringify({act:"bnpost",branch:MY,pin:bpw,title:t.trim(),body:b.trim(),by:nby})}).then(function(r){return r.json()}).then(function(j){
+        if(j&&j.ok){ try{ localStorage.setItem("bsr_brpw_"+MY,bpw); }catch(_){} (NOTI.raw=NOTI.raw||[]).unshift({id:j.id,t:Date.now(),title:t.trim(),body:b.trim(),by:nby}); notiRefilter(); notiWrite("✅ "+MY+"지사 공지를 올렸어요. 직원들이 앱을 열면 보여요."); notiLoad(); }
+        else notiWrite(j&&j.err==="pin"?"지사 비밀번호가 맞지 않아요.":"올리지 못했어요. 잠시 뒤 다시 해 주세요."); }).catch(function(){ notiWrite("인터넷 연결을 확인해 주세요."); });
+      return; }
+    btn.disabled=true; btn.textContent="올리는 중…";
     fetch(apiUrl("a=post&pin="+encodeURIComponent(BSR_PIN())+"&title="+encodeURIComponent(t.trim())+"&body="+encodeURIComponent(b.trim())+"&by="+encodeURIComponent(nby)),{cache:"no-store"})
       .then(function(r){return r.json()}).then(function(j){ if(j&&j.ok){ (NOTI.raw=NOTI.raw||[]).unshift({id:j.id,t:Date.now(),title:t.trim(),body:b.trim(),by:nby}); notiRefilter(); notiPush({id:j.id,title:t.trim(),body:b.trim()}); notiWrite(NW_K==="edu"?"✅ 교육 자료를 배포했어요. 📢 공지 탭에 보여요.":"✅ 공지를 올렸습니다. 직원들이 앱을 열면 맨 위에 보입니다."); notiLoad(); } else notiWrite("PIN이 맞지 않거나 서버(Apps Script)가 아직 업데이트되지 않았습니다."); })
       .catch(function(){ notiWrite("올리지 못했습니다. 구글 Apps Script 업데이트가 필요할 수 있습니다."); });
     return;
   }
   var hd = e.target.closest("[data-nthide]");
+  if(hd && bnOn()){ var hid2=hd.dataset.nthide, bpw2=bnPw(true); if(!bpw2) return; hd.disabled=true;
+    fetch(RP_API,{method:"POST",body:JSON.stringify({act:"bndel",branch:MY,pin:bpw2,id:hid2})}).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok){ NOTI.raw=(NOTI.raw||[]).filter(function(x){return x.id!==hid2}); notiRefilter(); try{ localStorage.setItem(bnKey(), JSON.stringify(NOTI.raw)); }catch(_){} notiWrite("공지를 내렸어요."); render(); } else { hd.disabled=false; alert("내리지 못했어요."); } }).catch(function(){ hd.disabled=false; }); return; }
   if(hd){ var hid=hd.dataset.nthide; hd.disabled=true; fetch(apiUrl("a=hide&pin="+encodeURIComponent(BSR_PIN())+"&id="+encodeURIComponent(hid)),{cache:"no-store"}).then(function(){ NOTI.raw=(NOTI.raw||[]).filter(function(x){return x.id!==hid}); notiRefilter(); notiWrite("공지를 내렸습니다."); render(); }).catch(function(){}); return; }
 });
 document.addEventListener("change", function(e){ if(e.target.id!=="ntw-e") return; var k=e.target.value; if(!k||!EDU[k]) return;

@@ -23,6 +23,8 @@ function doPost(e) {
     if (d.act === 'cmp') return out(aiCompare(d));                         // 🧪 Gemini ↔ Claude 비교 시험 — 파트장만 (비밀번호)                            // 📸 AI 현장 진단 — 사진 → 기기·원인·조치
     if (d.act === 'diagfb') return out(diagFb(d));                        // 📸 진단 결과 도움 여부 / 실제 조치 남기기
     if (d.act === 'bdput') return out(bdPut(d));
+    if (d.act === 'bnpost') return out(bnPost(d));                        // 📢 지사 공지 올리기 — 지사 비밀번호 (12/10 시범)
+    if (d.act === 'bndel') return out(bnDel(d));                          // 📢 지사 공지 지우기
   if (d.act === 'brpw') return out(brPwSet(d));
   if (d.act === 'brpw2') return out(brPwMine(d));
   if (d.act === 'rosterput') {   // 지사 비밀번호 또는 관리자 PIN
@@ -41,7 +43,9 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   evCleanOnce(); evCleanOnce2();
   if (p.action === 'ping') { if (p.kb) { try { kbLoad(); } catch (err) {} } return out({ ok: true }); }   // 앱을 열 때 미리 깨워 두기 (kb=1 이면 현장진단 자료도 미리 풀어 둠)
-  if (p.action === 'kbinfo') return out(kbInfo());                      // 📚 현장진단 자료 연결 상태
+  if (p.action === 'kbinfo') return out(kbInfo());
+  if (p.action === 'bnlist') return out(bnList(String(p.br || ''), String(p.pw || '')));   // 📢 지사 공지 목록 (확인 명단은 지사 비밀번호가 있을 때만)
+  if (p.action === 'bnack') return out(bnAck(String(p.br || ''), String(p.id || ''), String(p.name || '')));                      // 📚 현장진단 자료 연결 상태
   if (p.action === 'board') return out(board());                       // 이달 순위 (이름·평균·횟수만)
   if (p.action === 'me') return out(mine(String(p.name || '').slice(0, 10)));   // 내 항목별 평균 (약한 항목 추천용)
   if (p.action === 'rows') {
@@ -896,6 +900,39 @@ function brPwMine(d) {   // 지사 담당자가 지금 비밀번호로 새 비�
   if (!b || !w || w.length < 4) return { ok: false, err: 'short' };
   if (!brOk(b, d.old) && !isAdm(d.old)) return { ok: false, err: 'pw' };
   var m = brPw(); m[b] = w; P.setProperty('BR_PW', JSON.stringify(m)); return { ok: true };
+}
+/* ───── 📢 지사 공지 (북서울 외 지사 — 그 지사 담당자가 직접 올리고 관리) ───── */
+const BN_HEAD = ['시각', '지사', 'id', '제목', '내용', '보낸 이', '지움'];
+const BNA_HEAD = ['시각', '지사', 'id', '이름'];
+function bnBr(b) { return String(b || '').replace(/\s/g, '').slice(0, 20); }
+function bnPost(d) {
+  const br = bnBr(d.branch); if (!br || br === '북서울') return { ok: false, err: 'branch' };
+  if (!brOk(br, d.pin) && !isAdm(d.pin)) return { ok: false, err: 'pin' };
+  const t = String(d.title || '').trim().slice(0, 80); if (!t) return { ok: false, err: 'title' };
+  const id = 'b' + Date.now().toString(36);
+  evSh('지사공지', BN_HEAD).appendRow([new Date(), br, id, t, String(d.body || '').slice(0, 1200), String(d.by || '').slice(0, 12), '']);
+  return { ok: true, id: id };
+}
+function bnDel(d) {
+  const br = bnBr(d.branch); if (!brOk(br, d.pin) && !isAdm(d.pin)) return { ok: false, err: 'pin' };
+  const sh = evSh('지사공지', BN_HEAD), n = sh.getLastRow(); if (n < 2) return { ok: false, err: 'none' };
+  const v = sh.getRange(2, 2, n - 1, 2).getValues();
+  for (let i = 0; i < v.length; i++) if (String(v[i][0]) === br && String(v[i][1]) === String(d.id)) { sh.getRange(i + 2, 7).setValue('Y'); return { ok: true }; }
+  return { ok: false, err: 'none' };
+}
+function bnList(br, pw) {
+  br = bnBr(br); if (!br || br === '북서울') return { ok: true, items: [] };
+  const sh = evSh('지사공지', BN_HEAD), n = sh.getLastRow(), items = [];
+  if (n > 1) sh.getRange(2, 1, n - 1, 7).getValues().forEach(function (r) { if (String(r[1]) === br && String(r[6]) !== 'Y') items.push({ id: String(r[2]), t: new Date(r[0]).getTime(), title: String(r[3]), body: String(r[4]), by: String(r[5]) }); });
+  items.sort(function (a, b) { return b.t - a.t; });
+  let acks = null;
+  if (brOk(br, pw) || isAdm(pw)) { acks = {}; const sa = evSh('지사공지확인', BNA_HEAD), m = sa.getLastRow();
+    if (m > 1) sa.getRange(2, 1, m - 1, 4).getValues().forEach(function (r) { if (String(r[1]) !== br) return; const k = String(r[2]), nm = String(r[3]); (acks[k] = acks[k] || []); if (acks[k].indexOf(nm) < 0) acks[k].push(nm); }); }
+  return { ok: true, items: items.slice(0, 80), acks: acks };
+}
+function bnAck(br, id, name) {
+  br = bnBr(br); name = String(name || '').trim().slice(0, 12); if (!br || !id || !name) return { ok: false };
+  evSh('지사공지확인', BNA_HEAD).appendRow([new Date(), br, String(id).slice(0, 20), name]); return { ok: true };
 }
 function bdGet() {
   const sh = evSh('지사데이터', BD_HEAD), n = sh.getLastRow(), o = {};
