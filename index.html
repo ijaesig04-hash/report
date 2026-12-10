@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210111125">
+<meta name="bsr-ver" content="20261210111645">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2623,14 +2623,14 @@ function addDays(d,n){var t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()
 /* 🤖 AI 탭 — AI 응대 롤플레잉 · AI 현장 진단 바로가기 (메뉴를 늘릴 때는 AIMENU에 한 줄 추가) */
 var AIMENU = [
   {ic:"🎧", t:"AI 고객 응대 롤플레잉", s:"AI 고객과 응대 연습 → 점수 · 코칭", tags:["서비스","영업","📝 월 평가"], a:'data-rpopen="1"', c:"rp"},
-  {ic:"📸", t:"AI 현장 진단", s:"사진 · 글 · 말로 질문하면<br>매뉴얼 근거로 원인 · 조치 · 멘트", tags:["시범 운영","매뉴얼·사례 95종"], href:"diag.html", c:"dg"},
+  {ic:"📸", t:"AI 현장 진단", s:"사진 · 글 · 말로 질문하면<br>매뉴얼 근거로 원인 · 조치 · 멘트", tags:["시범 운영","매뉴얼·사례 150종+"], href:"diag.html", c:"dg"},
   {ic:"🛍️", t:"에스원 다이렉트몰", s:"고객에게 보낼 홍보 메일 · 카톡<br>상품 추천 · 사번 10% 추가 할인", tags:["홍보 스튜디오","소개영업"], href:"directmall.html#kakao", c:"dm"},
   {ic:"🌏", t:"외국인 고객 통역", s:"말하면 바로 통역 · 읽어 주기<br>중국어 · 베트남어 · 영어 등 9개 언어", tags:["NEW","🎤 음성"], href:"interp.html", c:"it"},
   {ic:"📊", t:"AI 활용 성과 리포트", s:"사용 현황 · AI 해결률 · 지표 변화<br>업무시간 절감 · 본사 보고 문구", tags:["NEW","관리자"], a:'data-aiperf="1"', c:"kpc", mgr:1},
   {ic:"📈", t:"AI 지표 예측 코치", s:"월말 예상 · 남은 기간 필요 수치<br>차량별 코칭 · 아침 단톡 메시지", tags:["NEW","파트장"], a:'data-kpicoach="1"', c:"kpc", mgr:1}
 ];
 function viewAi(){
-  var h = '<div class="aiv-hd"><small>NORTH SEOUL · AI</small><h3>🤖 AI세코미</h3><p>현장 업무를 돕는 AI 메뉴를 한곳에 모았어요.</p></div>' + aibHtml();
+  var h = '<div class="aiv-hd"><small>'+(MY==="북서울"?"NORTH SEOUL":esc2(MY)+"지사")+' · AI</small><h3>🤖 AI세코미</h3><p>현장 업무를 돕는 AI 메뉴를 한곳에 모았어요.</p></div>' + aibHtml();
   var isMgr = (typeof CS_MGR!=="undefined") && CS_MGR.indexOf(myName())>=0;
   h += AIMENU.filter(function(m){ return !m.mgr || isMgr; }).map(function(m){
     var inner = '<span class="aiv-ic">'+m.ic+'</span><span class="aiv-t"><b>'+m.t+'</b><small>'+m.s+'</small><span class="aiv-tg">'+m.tags.map(function(t){return '<em>'+t+'</em>';}).join('')+'</span></span><i class="aiv-go">›</i>';
@@ -4850,6 +4850,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+  {id:"2026-12-10e", date:"12/10", title:"nopush:🧪 지사 담당자 시범 — 사용 편의 보완", tabs:["home"], items:["개발자로 돌아가기 버튼 · 지사 담당자 명단 관리 · 담당자 자동 등록 · 초대 안내문 정리"]},
   {id:"2026-12-10d", date:"12/10", title:"nopush:🛠️ 지사 현황 — 자료 올림 현황 메뉴 삭제", tabs:["home"], items:["고객체감 · 다발보만 보이던 「자료 올림 현황」 표를 지웠어요"]},
   {id:"2026-12-10c", date:"12/10", title:"nopush:🧪 지사 담당자 시범 운영 (강북광역 중앙)", tabs:["home"], items:["강북광역(중앙) 김동현 파트장에게 시범으로 지사 자료 올리기 권한 · 초대 카톡 보내기 버튼 정리"]},
   {id:"2026-12-10b", date:"12/10", title:"nopush:🚗 타지사 차량사고 사례 공지 첨부 준비", tabs:["home"], items:["12월 타지사 사고 5건 · 무과실 3건 · 원인 · 겨울 안전수칙 — 공지 올리기에서 첨부로 고를 수 있어요"]},
@@ -7657,7 +7658,7 @@ function brWait(t){
   var nm = {home:"브리핑",veh:"차량별",ppl:"개인별",eval:"월별 평가",cs:"고객체감",duty:"근무표",drv:"운전성향",alm:"다발보",rep:"취합건 연동"}[t]||"이 탭";
   return '<div class="sec"><div class="card brw"><div class="brw-i" aria-hidden="true">🏢</div><b>'+esc2(MY)+'지사 · '+nm+'</b><p>이 지사의 '+nm+' 자료는 아직 없어요.<br>지사에서 엑셀을 올리면 여기에 나와요.</p>'+
     '<div class="brw-go"><button type="button" data-brgo="cmp">📊 지사별 지표 보기</button><button type="button" data-brgo="mgt">🛡️ 관리지표 보기</button></div>'+
-    '<button type="button" class="brw-back" data-brset="북서울">↩ 북서울지사로 돌아가기</button></div></div>';
+    (brDev()?'<button type="button" class="brw-back" data-brset="북서울">↩ 북서울지사로 돌아가기</button>':'')+'</div></div>';
 }
 /* 📥 지사가 올린 엑셀 요약 (고객체감 · 다발보) — 서버 bdbr */
 var BRD = {};
@@ -7908,7 +7909,7 @@ document.addEventListener("click", function(e){ if(e.target.closest('[data-rpsyn
 .vl-menu button.vl-adm{background:#fffbef;color:#5a4300}.vl-menu button.vl-adm:active{background:#fff1c4}
 </style>
 <button type="button" id="mechip" hidden></button>
-<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc">👤 개인 카드</button><button type="button" data-vl="sug">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
+<div class="vl-menu" id="vlmenu" hidden><button type="button" data-vl="pick">👤 이름 바꾸기</button><button type="button" data-vl="devback" class="vl-devb" hidden>👨‍💻 이재식(개발자)으로 돌아가기</button><button type="button" data-vl="roster" class="vl-brm">📋 지사 명단 관리</button><button type="button" data-vl="help">📖 사용 안내 · 도움말</button><button type="button" data-vl="noti">📢 공지 · 경조사 · 매뉴얼 보기</button><button type="button" data-ptopen="1" class="bso">🗺️ 담당구역 출동차량 조회</button><button type="button" data-vl="find">🔍 고객처 한눈에 · 불만 위험</button><button type="button" data-vl="pc">👤 개인 카드</button><button type="button" data-vl="sug">💬 건의 · 질문함</button><button type="button" data-vl="big">🔠 글자 크게 / 원래대로</button><button type="button" data-vl="fresh">🔄 최신 버전 받기</button><button type="button" data-vl="hist">📲 알림 받기 · 업데이트 이력</button><button type="button" data-vl="one">🖨️ 한 장 요약 · 월말 결산</button><div class="vl-sep vl-adm">🔒 관리자 메뉴</div><button type="button" data-vl="week" class="vl-adm">📋 주간 보고 문구</button><button type="button" data-vl="share" class="vl-adm">📊 톡방 지표 요약 복사</button><button type="button" data-vl="notice" class="vl-adm">📋 카톡 공지 문구 복사</button><button type="button" data-vl="mgr" class="vl-adm">✅ 관리자 오늘 할 일</button><button type="button" data-vl="mvp" class="vl-adm">🏆 이달의 MVP</button><button type="button" data-aiperf="1" class="vl-adm">📊 AI 활용 성과 리포트</button><button type="button" data-vl="bd" class="vl-bdm">📥 지사 자료 올리기 · 현황</button><button type="button" data-vl="notiw" class="vl-adm">✏️ 공지 · 교육 올리기</button><button type="button" data-vl="admin" class="vl-adm vl-own">🔒 접속 현황</button></div>
 <div class="vl-ov" id="vlov" hidden role="dialog" aria-modal="true"><div class="vl-in" id="vlin"></div></div>
 <script>
 (function(){
@@ -8016,6 +8017,7 @@ function pickView(){
   }
   var listed = ALL.concat(["그룹장","타부서"]).concat(CSG).concat(DEPTS["영업"]).concat(DEPTS["기술"]).concat(roNames(PB)), typed = pick && listed.indexOf(pick)<0 ? pick : "";
   /* 타부서 버튼은 11/28 삭제 (기존에 타부서로 고른 폰은 그대로 동작) */
+  if(devOk() && (PB!=="북서울" || me!=="이재식")) h += '<button type="button" class="vl-btn" data-vl="devback" style="margin:10px 0 0;background:#334155">👨‍💻 이재식(개발자)으로 돌아가기</button>';
   h += '<div class="vl-div"><span>목록에 이름이 없으면</span></div><div class="vl-in-row"><label for="vlname">직접 입력</label><input id="vlname" type="text" maxlength="10" autocomplete="off" placeholder="이름을 입력하세요" value="'+esc(typed)+'" aria-label="이름 직접 입력"></div></div>';
   if(PB!=="북서울" && me==="이재식" && devOk() && !pick) pick="이재식";
   h += '<button type="button" class="vl-btn" data-vl="start"'+(pick?'':' disabled')+'>'+(pick==="이재식"&&PB!=="북서울"?'👨‍💻 개발자(이재식)로 '+esc(PB)+'지사 보기':pick?esc(dnm(pick))+ro(dnm(pick))+' 시작하기':'이름을 선택해 주세요')+'</button>';
@@ -8264,7 +8266,7 @@ function vlPushWho(){
       '<p class="note" style="margin:8px 2px 0">못 받는 직원은 설치한 앱에서 이름 버튼 → 「알림 받기 · 업데이트 이력」 → 알림 켜기를 해야 해요. 폰을 바꾸거나 앱을 지우면 받음으로 보여도 실제로는 안 갈 수 있어요.</p>';
   }).catch(function(){ var el=document.getElementById("vlpush"); if(el) el.innerHTML='<h3>🔔 알림 받는 직원</h3><div class="vl-row">목록을 불러오지 못했어요.</div>'; });
 }
-chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MGRS.indexOf(me)>=0;   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && me!=="이재식"); }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !(brCan() || (x.classList.contains("vl-bdm") && brMgr())); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
+chip.addEventListener("click", function(e){ e.stopPropagation(); var adm = MGRS.indexOf(me)>=0;   /* 관리자 메뉴는 관리자 이름을 고른 경우에만 (PIN이 저장된 폰이라도 직원 이름이면 숨김) */ menu.querySelectorAll(".vl-adm").forEach(function(x){ x.hidden = !adm || (x.classList.contains("vl-own") && me!=="이재식"); }); menu.querySelectorAll(".vl-brm,.vl-bdm").forEach(function(x){ x.hidden = !(brCan() || brMgr()); }); menu.querySelectorAll(".vl-devb").forEach(function(x){ x.hidden = !(devOk() && me!=="이재식"); }); var pk0=menu.querySelector('[data-vl="pick"]'); if(pk0) pk0.textContent = brCan()?"👤 이름 · 지사 바꾸기":"👤 이름 바꾸기";   /* 접속 현황은 이재식만 */ menu.hidden = !menu.hidden; });
 document.addEventListener("click", function(e){ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
 menu.addEventListener("click", function(e){
   var b = e.target.closest("[data-vl]"); if(!b) return; menu.hidden = true;
@@ -8282,10 +8284,11 @@ ov.addEventListener("click", function(e){
   if(a==="close") close();
   else if(a==="rosave") roSave();
   else if(a==="devok") devCheck();
+  else if(a==="devback"){ var back=function(){ try{ localStorage.setItem("bsr_me","이재식"); localStorage.setItem("bsr_br","북서울"); localStorage.removeItem("bsr_brmgr"); }catch(_){} location.reload(); }; if(devOk()) back(); else { devNext=back; devView(); } }
   else if(a==="devno"){ devNext=null; if(me==="이재식" && !devOk()){ me=null; try{ localStorage.removeItem("bsr_me"); }catch(_){} showChip(); } pick=null; PB=MY; pickView(); }
   else if(a==="start" && pick==="이재식" && !devOk()){ devNext=function(){ var st=box.querySelector('[data-vl="start"]'); pickView(); var b2=box.querySelector('[data-vl="start"]'); if(b2) b2.click(); }; devView(); }
   else if(a==="start" && pick && PB!==MY){ var first=false, rm=RO[PB]&&RO[PB].p;
-    try{ if(PB!=="북서울" && brPilot(PB, pick)) localStorage.setItem("bsr_brmgr", PB);
+    try{ if(PB!=="북서울" && brPilot(PB, pick)){ localStorage.setItem("bsr_brmgr", PB); if(rm && rm.mgr.indexOf(pick)<0) first=true; }
       else if(PB!=="북서울" && rm && rm.mgr.indexOf(pick)>=0 && pick!=="지사장") localStorage.setItem("bsr_brmgr", PB);
       else if(PB!=="북서울" && rm && !rm.mgr.length && ["그룹장","이재식","타부서"].indexOf(pick)<0 && roNames(PB).indexOf(pick)<0){ localStorage.setItem("bsr_brmgr", PB); first=true; }
       else localStorage.removeItem("bsr_brmgr"); }catch(_){}
