@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210132706">
+<meta name="bsr-ver" content="20261210133313">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -7705,6 +7705,21 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
       return (t==="veh"?viewVeh():viewPpl())+brSrc(t==="veh"?d.veh:d.ppl);
     } catch(e){ return brWait(t); }
     finally{ VEH=sv.VEH; PPL=sv.PPL; SD=sv.SD; NMC=sv.NMC; NOTES=sv.NOTES; state.veh=sv.veh; state.pp=sv.pp; state.pf=sv.pf; BRSW=0; } }
+  if(t==="duty"){ var DK=Object.keys(d).filter(function(k){return /^duty_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort();
+    if(DK.length){ var so={m:DUTY.months,o:DUTY.ojt,n:DUTY.notes,c:DUTY.cars,img:DUTY_IMG,dm:state.dm,pc:DUTY.perCar}, mm={}, cs={}, pcm=0;
+      DK.forEach(function(k){ mm[k.slice(5)]=d[k].data.rows.map(function(r){ var c0=String(r[0]||""); if(/^\d+$/.test(c0)) c0=c0+"호"; cs[c0]=(cs[c0]||0)+1; return [c0, r[1], r.slice(2).map(function(c){return c||"-"}).join(" ")]; }); });
+      try{ BRSW=1; DUTY.months=mm; DUTY.ojt=[]; DUTY.notes={}; DUTY.cars=Object.keys(cs).filter(function(c){return /호$/.test(c)}); DUTY.cars.forEach(function(c){ pcm=Math.max(pcm, Math.ceil(cs[c]/DK.length)); }); DUTY.perCar=pcm||3; DUTY_IMG={};   /* 차량당 정원 = 그 지사 근무표에서 가장 많은 인원 */ if(state.dm&&!mm[state.dm]) state.dm=null;
+        return viewDuty()+brSrc(d[DK[DK.length-1]]); } catch(e){ return brWait(t); }
+      finally{ DUTY.months=so.m; DUTY.ojt=so.o; DUTY.notes=so.n; DUTY.cars=so.c; DUTY_IMG=so.img; DUTY.perCar=so.pc; if(state.dm&&!DUTY.months[state.dm]) state.dm=null; BRSW=0; } } }
+  if(t==="eval"){ var TK=Object.keys(d).filter(function(k){return /^tev_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort(), BK=Object.keys(d).filter(function(k){return /^bev_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort();
+    if(TK.length||BK.length){ var sv2={T:TEVAL,B:BEVAL,H:BHO,es:state.es,tm:state.tm,bm:state.bm,mx:window.mxHist,rk:window.rpKingFold,hb:window.halfBanner}, T={}, Bv={}, grp={};
+      TK.forEach(function(k){ var rs={}; d[k].data.rows.forEach(function(r){ rs[r[0]]=[+r[1]||0, +r[2]||0, r.slice(3,19).map(function(v){return +v||0})]; }); T[k.slice(4)]={max:{}, rows:rs}; });
+      BK.forEach(function(k){ var rs={}; d[k].data.rows.forEach(function(r){ rs[r[0]]=[+r[2]||0, +r[3]||0, +r[4]||0, r[5]||"", +r[6]||0]; var c=String(r[1]||"").replace(/호$/,""); c=c?c+"호":"기타"; (grp[c]=grp[c]||[]).push(r[0]); }); Bv[k.slice(4)]={rows:rs, log:[]}; });
+      try{ BRSW=1; TEVAL=T; BEVAL=Bv; BHO=Object.keys(grp).map(function(c){return [c,grp[c]]}); if(!BHO.length) BHO=[["전체",[]]];
+        if(!TK.length) state.es="branch"; else if(!BK.length && (state.es==="total"||state.es==="branch"||!state.es)) state.es="team";
+        state.tm=null; state.bm=null; window.mxHist=function(){return ""}; window.rpKingFold=function(){return ""}; window.halfBanner=function(){return ""};
+        return viewEval0()+brSrc(d[(TK.length?TK:BK).slice(-1)[0]]); } catch(e){ return brWait(t); }
+      finally{ TEVAL=sv2.T; BEVAL=sv2.B; BHO=sv2.H; state.es=sv2.es; state.tm=sv2.tm; state.bm=sv2.bm; window.mxHist=sv2.mx; window.rpKingFold=sv2.rk; window.halfBanner=sv2.hb; BRSW=0; } } }
   return brWait(t); }
 /* 🖨️ 한 장 요약 · 🧾 월말 결산 — 다른 지사는 그 지사 자료만으로 (지사별 · 관리지표 시트 + 지사 담당자가 올린 자료) */
 function brReport(kind){
