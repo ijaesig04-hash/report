@@ -25,7 +25,8 @@ function doPost(e) {
     if (d.act === 'diagfb') return out(diagFb(d));                        // 📸 진단 결과 도움 여부 / 실제 조치 남기기
     if (d.act === 'bdput') return out(bdPut(d));
     if (d.act === 'bnpost') return out(bnPost(d));                        // 📢 지사 공지 올리기 — 지사 비밀번호 (12/10 시범)
-    if (d.act === 'bndel') return out(bnDel(d));                          // 📢 지사 공지 지우기
+    if (d.act === 'bndel') return out(bnDel(d));
+    if (d.act === 'dimgput') return out(dimgPut(d));                      // 🗂️ 지사 근무표 원본 사진 (사번 가림 처리 후)                          // 📢 지사 공지 지우기
   if (d.act === 'brpw') return out(brPwSet(d));
   if (d.act === 'brpw2') return out(brPwMine(d));
   if (d.act === 'rosterput') {   // 지사 비밀번호 또는 관리자 PIN
@@ -46,6 +47,7 @@ function doGet(e) {
   if (p.action === 'ping') { if (p.kb) { try { kbLoad(); } catch (err) {} } return out({ ok: true }); }   // 앱을 열 때 미리 깨워 두기 (kb=1 이면 현장진단 자료도 미리 풀어 둠)
   if (p.action === 'kbinfo') return out(kbInfo());
   if (p.action === 'bnlist') return out(bnList(String(p.br || ''), String(p.pw || '')));   // 📢 지사 공지 목록 (확인 명단은 지사 비밀번호가 있을 때만)
+  if (p.action === 'dimg') return out(dimgGet(String(p.br || ''), String(p.m || '')));   // 🗂️ 지사 근무표 원본 사진 (볼 때만 불러옴)
   if (p.action === 'bnack') return out(bnAck(String(p.br || ''), String(p.id || ''), String(p.name || '')));                      // 📚 현장진단 자료 연결 상태
   if (p.action === 'board') return out(board());                       // 이달 순위 (이름·평균·횟수만)
   if (p.action === 'me') return out(mine(String(p.name || '').slice(0, 10)));   // 내 항목별 평균 (약한 항목 추천용)
@@ -922,6 +924,22 @@ function tryHit(d) {
     if (n >= MAX) return { ok: false, err: '오늘 무료 체험 1번을 이미 썼어요. AI는 유료라 더 사용하려면 결제가 필요해요.', limit: 1 };
     o.m[k] = n + 1; P.setProperty('TRY_CNT', JSON.stringify(o)); return { ok: true };
   } finally { try { lock.releaseLock(); } catch (e) {} }
+}
+/* ───── 🗂️ 지사 근무표 원본 사진 — 시트 칸 하나에 다 안 들어가서 여러 줄로 나눠 저장 (지사 · 월마다 최신 1장) ───── */
+const DIMG_HEAD = ['시각', '지사', '월', '순서', '사진'];
+function dimgPut(d) {
+  const br = bnBr(d.branch), m = String(d.month || ''); if (!br || br === '북서울' || !/^\d{4}-\d{2}$/.test(m)) return { ok: false, err: 'bad' };
+  if (!brOk(br, d.pin) && !isAdm(d.pin)) return { ok: false, err: 'pin' };
+  const s = String(d.data || ''); if (!/^data:image\/jpeg;base64,/.test(s) || s.length > 1500000) return { ok: false, err: 'size' };
+  const sh = evSh('지사근무표사진', DIMG_HEAD), n = sh.getLastRow();
+  if (n > 1) { const v = sh.getRange(2, 2, n - 1, 2).getValues(); for (let i = v.length - 1; i >= 0; i--) if (String(v[i][0]) === br && String(v[i][1]) === 'm' + m) sh.deleteRow(i + 2); }
+  const now = new Date(), rows = []; for (let i = 0, k = 0; i < s.length; i += 45000, k++) rows.push([now, br, 'm' + m, k, s.slice(i, i + 45000)]);   // 월 앞에 m — 시트가 날짜로 바꾸지 않게
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setValues(rows); return { ok: true, n: rows.length };
+}
+function dimgGet(br, m) {
+  br = bnBr(br); const sh = evSh('지사근무표사진', DIMG_HEAD), n = sh.getLastRow(), parts = [];
+  if (n > 1) sh.getRange(2, 1, n - 1, 5).getValues().forEach(function (r) { if (String(r[1]) === br && String(r[2]) === 'm' + m) parts.push([Number(r[3]), String(r[4])]); });
+  parts.sort(function (a, b) { return a[0] - b[0]; }); return { ok: parts.length > 0, img: parts.map(function (x) { return x[1]; }).join('') };
 }
 /* ───── 📢 지사 공지 (북서울 외 지사 — 그 지사 담당자가 직접 올리고 관리) ───── */
 const BN_HEAD = ['시각', '지사', 'id', '제목', '내용', '보낸 이', '지움'];

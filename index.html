@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210133313">
+<meta name="bsr-ver" content="20261210134555">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4725,7 +4725,11 @@ function dimgFit(){
   if(t){ t.style.zoom = 1; if(!zoom){ var k = Math.min((bx.clientWidth-4)/t.scrollWidth, (bx.clientHeight-4)/t.scrollHeight, 1.6); t.style.zoom = k.toFixed(3); } }
 }
 window.addEventListener("resize", function(){ setTimeout(dimgFit, 150); });
+var BR_DIMG = {};
+function brDimg(m, cb){ var k=MY+"|"+m; if(BR_DIMG[k]){ cb(BR_DIMG[k]); return; }
+  fetch(RP_API+"?action=dimg&br="+encodeURIComponent(MY)+"&m="+encodeURIComponent(m)+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok&&j.img){ BR_DIMG[k]=j.img; cb(j.img); } else alert("원본 사진을 찾지 못했어요."); }).catch(function(){ alert("원본 사진을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }); }
 function dutyImgView(m, rot){
+  if(MY!=="북서울"){ brDimg(m, function(src){ dimgOpen('🗂️ '+(+m.slice(5))+'월 근무 계획표 원본', '<img src="'+src+'" alt="'+(+m.slice(5))+'월 근무 계획표 원본">', MY+'지사 담당자가 올린 사진 · 사번은 가려서 표시합니다 · ⬇ 저장을 누르면 사진 파일로 내려받아요', rot, m); }); return; }
   var src = DUTY_IMG[m]; if(!src) return;
   dimgOpen('🗂️ '+(+m.slice(5))+'월 근무 계획표 원본', '<img src="'+src+'" alt="'+(+m.slice(5))+'월 근무 계획표 원본">', '사번은 가려서 표시합니다 · ⬇ 저장을 누르면 사진 파일로 내려받아요', rot, m);
 }
@@ -4736,7 +4740,7 @@ function dutyTblView(rot){
 }
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-dimg]"); if(b){ dutyImgView(b.dataset.dimg); return; }
-  var dd = e.target.closest("[data-dimgd]"); if(dd){ var mm=dd.dataset.dimgd, src=DUTY_IMG[mm]; if(!src) return; var fn='bukseoul_duty_'+mm+'.jpg';
+  var dd = e.target.closest("[data-dimgd]"); if(dd){ var mm=dd.dataset.dimgd, src=MY!=="북서울" ? BR_DIMG[MY+"|"+mm] : DUTY_IMG[mm]; if(!src) return; var fn=(MY==='북서울'?'bukseoul':'branch')+'_duty_'+mm+'.jpg';
     try{ var bs=atob(src.split(",")[1]), u8=new Uint8Array(bs.length); for(var q=0;q<bs.length;q++) u8[q]=bs.charCodeAt(q); var bl=new Blob([u8],{type:"image/jpeg"}), url=URL.createObjectURL(bl), a=document.createElement("a"); a.href=url; a.download=fn; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); },3000); }
     catch(er){ window.open(src,"_blank"); } return; }
   if(e.target.closest("[data-dtbl]")){ dutyTblView(true); return; }
@@ -7708,7 +7712,7 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
   if(t==="duty"){ var DK=Object.keys(d).filter(function(k){return /^duty_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort();
     if(DK.length){ var so={m:DUTY.months,o:DUTY.ojt,n:DUTY.notes,c:DUTY.cars,img:DUTY_IMG,dm:state.dm,pc:DUTY.perCar}, mm={}, cs={}, pcm=0;
       DK.forEach(function(k){ mm[k.slice(5)]=d[k].data.rows.map(function(r){ var c0=String(r[0]||""); if(/^\d+$/.test(c0)) c0=c0+"호"; cs[c0]=(cs[c0]||0)+1; return [c0, r[1], r.slice(2).map(function(c){return c||"-"}).join(" ")]; }); });
-      try{ BRSW=1; DUTY.months=mm; DUTY.ojt=[]; DUTY.notes={}; DUTY.cars=Object.keys(cs).filter(function(c){return /호$/.test(c)}); DUTY.cars.forEach(function(c){ pcm=Math.max(pcm, Math.ceil(cs[c]/DK.length)); }); DUTY.perCar=pcm||3; DUTY_IMG={};   /* 차량당 정원 = 그 지사 근무표에서 가장 많은 인원 */ if(state.dm&&!mm[state.dm]) state.dm=null;
+      try{ BRSW=1; DUTY.months=mm; DUTY.ojt=[]; DUTY.notes={}; DUTY.cars=Object.keys(cs).filter(function(c){return /호$/.test(c)}); DUTY.cars.forEach(function(c){ pcm=Math.max(pcm, Math.ceil(cs[c]/DK.length)); }); DUTY.perCar=pcm||3; DUTY_IMG={}; DK.forEach(function(k){ if(d[k].data.img) DUTY_IMG[k.slice(5)]="br"; });   /* 지사 원본 사진은 「원본」을 누를 때 서버에서 불러옴 */   /* 차량당 정원 = 그 지사 근무표에서 가장 많은 인원 */ if(state.dm&&!mm[state.dm]) state.dm=null;
         return viewDuty()+brSrc(d[DK[DK.length-1]]); } catch(e){ return brWait(t); }
       finally{ DUTY.months=so.m; DUTY.ojt=so.o; DUTY.notes=so.n; DUTY.cars=so.c; DUTY_IMG=so.img; DUTY.perCar=so.pc; if(state.dm&&!DUTY.months[state.dm]) state.dm=null; BRSW=0; } } }
   if(t==="eval"){ var TK=Object.keys(d).filter(function(k){return /^tev_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort(), BK=Object.keys(d).filter(function(k){return /^bev_\d{4}-\d{2}$/.test(k)&&d[k].data&&d[k].data.rows&&d[k].data.rows.length}).sort();
@@ -7725,7 +7729,7 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
 function brReport(kind){
   var r=brData(), d=(r&&r.d)||{}, t=kstDate(0), nm=MY.replace(/\(.*\)/,""), VMY=({"강북광역(중앙)":"강북광역","강북광역(한남)":"강북광역","성북(직할)":"성북","성북(SSFT)":"성북"})[MY]||MY;
   var B=BR.filter(function(b){return b.name===MY})[0], G=(typeof MGN!=="undefined")?MGN.filter(function(b){return b.name===nm||b.name===MY})[0]:null;
-  var mo=+SD.br.slice(5,7), nd=function(s){ return '<tr><td colspan="5" style="color:#64748b">'+s+' — 📥 지사 자료에서 캡처를 올리면 나와요</td></tr>'; };
+  var mo=+SD.br.slice(5,7), nd=function(s){ return '<tr><td colspan="9" style="color:#64748b">'+s+' — 📥 지사 자료에서 캡처를 올리면 나와요</td></tr>'; };
   var cl=function(c){ return '<td class="'+lvl(c.r)+'">'+(isNaN(c.r)?'-':fr(c.r))+'</td>'; };
   var h='<div class="xs-h noprint"><b>'+(kind==="one"?'🖨️ 한 장 요약':'🧾 '+mo+'월 결산')+'</b><span><button type="button" data-xs="print">PDF 저장 · 인쇄</button><button type="button" data-xs="close">✕</button></span></div>'+
     '<div class="op"><div class="op-t"><b>'+esc2(MY)+'지사 서비스 '+(kind==="one"?'Report':mo+'월 '+(isFinal()?'결산 보고 (확정)':'중간 보고'))+'</b><span>출력 '+t+' · 지표 기준일 '+SD.br+'</span></div>';
@@ -7746,7 +7750,17 @@ function brReport(kind){
   if(al) rows.push(['다발보','다발 고객처 '+al.places+'곳 · 발보 '+al.alarms+'건 · 조치 '+al.done+'곳']);
   if(dv&&dv.rows){ var c3=function(k){return dv.rows.filter(function(q){return q[3]===k}).length}; rows.push(['운전성향 ('+md(dv.d)+')','양호 '+c3("양호")+' · 주의 '+c3("주의")+' · 위험 '+c3("위험")]); }
   if(G) rows.push(['무사고','차량 '+G.carDays+'일 · 안전 '+G.safeDays+'일 ('+t.slice(5)+' 기준)']);
+  /* 근무표 · 평가 — 지사 담당자가 올린 최신 달 */
+  var lastK=function(re){ return Object.keys(d).filter(function(k){ return re.test(k) && d[k].data && d[k].data.rows && d[k].data.rows.length; }).sort().pop(); };
+  var dk2=lastK(/^duty_\d{4}-\d{2}$/), tk2=lastK(/^tev_\d{4}-\d{2}$/), bk2=lastK(/^bev_\d{4}-\d{2}$/), rows2=[];
+  if(dk2){ var dr=d[dk2].data.rows.filter(function(r){ return !/파트장|팀장|관리/.test(r[0]); }), cars={}, oc={}; dr.forEach(function(r){ cars[r[0]]=1; r.slice(2).forEach(function(c){ c=String(c||"").replace("*",""); if(c) oc[c]=(oc[c]||0)+1; }); });
+    rows2.push(['근무표 ('+(+dk2.slice(10))+'월)','근무 인원 '+dr.length+'명 · 차량 '+Object.keys(cars).length+'대 · 주간 '+(oc.A||0)+' · 야간 '+(oc.B||0)+' · 조석회 '+(oc.AJ||0)+' · 휴가 '+((oc["/"]||0)+(oc.I||0))+' (근무 일수 합계)']); }
+  if(tk2){ var tr=d[tk2].data.rows.slice().sort(function(a,b){ return (+b[2]||0)-(+a[2]||0); }), tav=tr.reduce(function(a,r){return a+(+r[2]||0)},0)/tr.length;
+    rows2.push(['사업팀 평가 ('+(+tk2.slice(9))+'월)','평균 '+tav.toFixed(1)+'점 · 1위 '+esc2(tr[0][0])+' '+tr[0][2]+'점'+(tr.length>1?' · 최저 '+esc2(tr[tr.length-1][0])+' '+tr[tr.length-1][2]+'점':'')]); }
+  if(bk2){ var br2=d[bk2].data.rows, bav=br2.reduce(function(a,r){return a+(+r[6]||0)},0)/br2.length, b20=br2.filter(function(r){return +r[6]>=20}).length;
+    rows2.push(['지사 평가 ('+(+bk2.slice(9))+'월)','평균 '+bav.toFixed(1)+'점 · 20점 이상 '+b20+'명 / '+br2.length+'명']); }
   h+='<h4>④ 고객체감 · VOC · 발보관리 · 운전성향</h4><table>'+(rows.length?rows.map(function(x){return '<tr><td>'+x[0]+'</td><td colspan="4">'+x[1]+'</td></tr>'}).join(''):nd('기타 자료'))+'</table>';
+  h+='<h4>⑤ 근무표 · 평가</h4><table>'+(rows2.length?rows2.map(function(x){return '<tr><td>'+x[0]+'</td><td colspan="4">'+x[1]+'</td></tr>'}).join(''):nd('근무표 · 평가'))+'</table>';
   h+='<p class="note" style="margin-top:8px">지사별 · 관리지표는 사업팀 시트, 나머지는 '+esc2(MY)+'지사 담당자가 올린 자료 기준이에요.</p></div>';
   openSheet(shTabs(h,"one",kind));
 }

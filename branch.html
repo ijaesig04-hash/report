@@ -57,6 +57,8 @@ td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:
 .aidr{border:0;background:none;color:#94a3b8;font-size:13px;padding:4px 6px}
 .aibtn{display:flex;gap:8px;align-items:center}.aibtn .go{flex:1}.aibtn .aidel{margin-top:10px;white-space:nowrap}
 .can{display:grid;grid-template-columns:1fr 1fr;gap:6px}.can div{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:8px 9px;display:grid;grid-template-columns:24px 1fr;column-gap:4px;align-items:center}.can i{font-style:normal;font-size:17px;grid-row:span 2}.can b{font-size:13.5px;color:var(--navy)}.can span{font-size:11.5px;color:var(--mute);line-height:1.35;word-break:keep-all}
+.dimg-k{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--navy);margin:8px 0 6px}.dimg-k small{font-weight:600;color:var(--mute)}.dimg-k input{width:18px;height:18px}
+.dimg-pv{display:block;width:100%;max-height:260px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#f7f9fd}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(15,35,80,.94);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9;max-width:90%}
 </style>
 </head>
@@ -318,7 +320,7 @@ var AI_PROMPT = [
  " ov = 「25분 초과」 개인별 표: [이름, 차량번호(없으면 \"\"), 25분초과 건수, 전체 건수, 출동소요시간 합(분), 15분초과, 20분이상]. 합계 줄은 뺀다.",
  " drv = 「운전성향 분석표」: [이름, 총발생 건수, 근무일수, 판정(양호/주의/위험 — 화면 글자 그대로)].",
  " list = 건별 원본 목록(고객체감 발송 목록 또는 다발보 발생 목록처럼 한 줄이 한 건인 표). head = 화면 첫 줄 칸 이름들 그대로(예: 사원명, 직무, 발송일, 답변일, 접수경로, 종합만족도 / 계약처명, 발생일자, 종료처리 …), rows = 각 줄을 head 순서대로 글자 그대로. 날짜는 YYYY-MM-DD.",
- " duty = 월 「근무표」(근무 계획표 · 사람별 줄, 날짜별 칸). 줄 = [구분(차량 번호 예: \"26호\" 또는 \"CS파트장\" 등 맨 앞 칸), 이름, 1일 코드, 2일 코드, … 마지막 날 코드]. 코드는 칸 글자 그대로(A, B, AJ, D, G, /, J, K, P, 별표 * 포함). 빈칸은 \"\". 사번 칸 · 아래쪽 인원 합계 줄은 뺀다. month = \"YYYY-MM\".",
+ " duty = 월 「근무표」(근무 계획표 · 사람별 줄, 날짜별 칸). 줄 = [구분(차량 번호 예: \"26호\" 또는 \"CS파트장\" 등 맨 앞 칸), 이름, 1일 코드, 2일 코드, … 마지막 날 코드]. 코드는 칸 글자 그대로(A, B, AJ, D, G, /, J, K, P, 별표 * 포함). 빈칸은 \"\". 사번 칸 · 아래쪽 인원 합계 줄은 뺀다. month = \"YYYY-MM\". 그리고 masks = 이미지에서 사번(직원 번호) 칸 전체 · 전화번호가 보이는 영역의 사각형 목록 [[ymin,xmin,ymax,xmax], …] (0~1000 비율 좌표, 원본 사진을 공개할 때 흰색으로 가릴 곳). 없으면 [].",
  " tev = 「사업팀 평가」(CS 월별 평가 · 사람별 항목 점수) 표: [이름, 사업팀 순위, 사업팀 총점, 불필요출동률, 서비스출동 발보율, 25분 초과율, 고객체감 출동시간, 금융사 출동시간, 출동료 청구, 고객체감(만족도), 응답률, 클레임, VOC 30분내 접촉률, 24시간 초과, 기한내 처리율, 잠재불만 VOC, 차량사고, 안전사고, 가감점] — 각 항목은 '점수' 칸 값(달성률이 아니라 배점 점수). 없는 항목은 null. month = 평가 대상 월 \"YYYY-MM\".",
  " bev = 「지사 평가」(근무자 가점/감점 · 지사 점수) 표: [이름, 차량번호, 가감점 합, 위험예지 건수, 스티커/판넬 건수, 운전성향(양호/주의/위험), 지사 점수(총점)]. month = \"YYYY-MM\".",
  " csp = 「고객체감(만족도) 개인별 집계」 표(사람별 발송·응답 건수): [이름, 직무(서비스/영업/기술), 발송 건수, 응답 건수, 만족도 평균(없으면 null)]. 합계 줄과 공사 직무는 뺀다.",
@@ -355,7 +357,7 @@ function aiNorm(o){ var k=o&&o.kind; if(k==="tm") k="tm_"+(["total","cs","batch"
   if(!VK[k]) return null; var n=VK[k].cols.length;
   if(k==="duty"){ var mo=ymon(o.month)||ymon(o.period), nd=mo?new Date(+mo.slice(0,4),+mo.slice(5),0).getDate():31;
     var dr=(o.rows||[]).filter(function(r){ return Array.isArray(r)&&r.length>=3&&String(r[1]||"").trim()&&!/합계|인원|주간|야간/.test(String(r[0])+String(r[1])); }).map(function(r){ var x=[String(r[0]||"").replace(/\s/g,""), String(r[1]||"").replace(/\s/g,"")], c=r.slice(2,2+nd).map(function(v){ return String(v==null?"":v).replace(/\s/g,"").toUpperCase(); }); while(c.length<nd) c.push(""); return x.concat(c); });
-    return {kind:k, month:mo, period:String(o.period||""), d:"", nd:nd, rows:dr}; }
+    return {kind:k, month:mo, period:String(o.period||""), d:"", nd:nd, rows:dr, masks:Array.isArray(o.masks)?o.masks.filter(function(b){ return Array.isArray(b)&&b.length===4; }):[]}; }
   var rows=(o.rows||[]).filter(function(r){ return Array.isArray(r)&&r.length>=2&&String(r[0]==null?"":r[0]).trim(); }).map(function(r){ var x=r.slice(0,n); while(x.length<n) x.push(null);
     return x.map(function(v,i){ if(i===0) return (k==="p"||k==="c"||k==="l")?bfix(v):k==="veh"?String(v||"").replace(/\s/g,"").replace(/호$/,"").replace(/^0+(?=\d)/,""):String(v||"").replace(/\s/g,""); if(isTxt(k,i)){ v=String(v==null?"":v).replace(/\s/g,""); if(k==="m") v=v.replace(/\(직\)/,""); if(i===1&&(k==="veh"||k==="ppl"||/^tm_|^ov$/.test(k))) v=v.replace(/호$/,"").replace(/^0+(?=\d)/,""); return v; } return v==null&&(k==="veh"||k==="ppl")?null:nnum(v); }); });
   if(/^tm_|^ov$/.test(k)) rows=rows.filter(function(r){ return !/^(합계|계|소계|전체)$/.test(r[0]); });
@@ -381,6 +383,10 @@ function aiCheck(it){ var R=it.rows, k=it.kind, bad={}, b=function(r,c){ bad[r+"
   var miss = (k==="p"||k==="c"||k==="l") ? VBR.filter(function(x){ return x!=="계" && !R.some(function(r){return r[0]===x}); }) : [];
   it.bad=bad; it.miss=miss; return it; }
 /* 건별 목록 캡처(고객체감 · 다발보) → 엑셀과 같은 읽기(공사팀 빼기 · 고객처 가리기 그대로) */
+/* 🗂️ 근무표 원본 사진 — AI가 찾은 사번 · 전화번호 칸을 흰색으로 가리고 크기를 줄여 보관 */
+function dimgMask(b64, masks){ return new Promise(function(ok){ var im=new Image(); im.onload=function(){ var k=Math.min(1,1500/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
+  var x=c.getContext("2d"); x.drawImage(im,0,0,c.width,c.height); x.fillStyle="#fff"; (masks||[]).forEach(function(b){ var y0=b[0]/1000*c.height, x0=b[1]/1000*c.width, y1=b[2]/1000*c.height, x1=b[3]/1000*c.width, p=4; x.fillRect(Math.max(0,x0-p), Math.max(0,y0-p), (x1-x0)+2*p, (y1-y0)+2*p); });
+  var q=0.8, u=c.toDataURL("image/jpeg",q); while(u.length>1400000 && q>0.4){ q-=0.15; u=c.toDataURL("image/jpeg",q); } ok(u); }; im.onerror=function(){ ok(null); }; im.src="data:image/jpeg;base64,"+b64; }); }
 function cspData(rows){ var S0=0,R0=0,ws=0,wn=0,J={}; rows.forEach(function(r){ var s=+r[2]||0, a=+r[3]||0, v=r[4]; S0+=s; R0+=a; if(v!=null&&v!==""&&a){ ws+=(+v)*a; wn+=a; } var j=r[1]||"서비스"; J[j]=J[j]||[j,0,0,null]; J[j][1]+=s; J[j][2]+=a; });
   return {sent:S0, resp:R0, sat:wn?Math.round(ws/wn*100)/100:null, ten:0, low:0, job:Object.keys(J).map(function(k){return J[k]}), route:[], p:rows.map(function(r){ return [r[0], r[1]||"서비스", +r[2]||0, +r[3]||0, r[4]==null||r[4]===""?null:+r[4]]; }).sort(function(a,b){return b[2]-a[2]}), cm:[], src:"capture"}; }
 function aiList(it,name){ var rows=[it.head].concat(it.rows.map(function(r){ return it.head.map(function(_,i){ var v=r[i]; var d=ymd(v); return /일|일자|날짜/.test(it.head[i])&&d?d:(v==null?"":v); }); }));
@@ -390,8 +396,9 @@ function aiFiles(fs){ if(!gkey()){ S.gkEdit=true; body(); toast("먼저 🔑 AI 
   fs.forEach(function(f){ aiJob(f.name, aiImg(f)); }); }
 /* 사진 · 엑셀 한 건을 AI로 읽어 확인 화면에 넣기 (src = 사진 base64 또는 {text:엑셀 CSV}) */
 function aiJob(fname, src){ if(!AIP||!AIP.busy) AIP={busy:0, items:(AIP&&AIP.items)||[], errs:[]}; AIP.busy++; if(S.tab==="up") body(); var f={name:fname};
-  src.then(aiRead).then(function(o){ var L=Array.isArray(o)?o:(o&&o.items)?o.items:[o], n=0;
-      L.forEach(function(x){ var it=aiNorm(x); if(!it) return; if(it.kind==="list"){ var e=aiList(it,f.name); if(e) AIP.errs.push(e); else n++; return; } if(!it.rows.length) return; it.file=f.name; AIP.items.push(aiCheck(it)); n++; });
+  var img0=null; src.then(function(x){ if(typeof x==="string") img0=x; return aiRead(x); }).then(function(o){ var L=Array.isArray(o)?o:(o&&o.items)?o.items:[o], n=0;
+      L.forEach(function(x){ var it=aiNorm(x); if(!it) return; if(it.kind==="list"){ var e=aiList(it,f.name); if(e) AIP.errs.push(e); else n++; return; } if(!it.rows.length) return; it.file=f.name; AIP.items.push(aiCheck(it)); n++;
+        if(it.kind==="duty" && img0){ it.keepImg=true; dimgMask(img0, it.masks).then(function(u){ it.imgM=u; if(S.tab==="up") body(); }); } });
       if(!n) AIP.errs.push(f.name+" — 아는 표를 찾지 못했어요 (아래 「읽을 수 있는 자료」 확인)"); })
     .catch(function(e){ AIP.errs.push(f.name+" — "+(e.message||e)); }).then(function(){ AIP.busy--; if(S.tab==="up") body(); }); }
 function keyCard(){ var k=gkey();
@@ -415,6 +422,7 @@ function aiPv(){ var h='';
   AIP.items.forEach(function(it,ix){ var V=VK[it.kind], nb=Object.keys(it.bad).length;
     h+='<div class="card aipv"><h2>'+V.t+' <small>'+esc(it.file)+'</small></h2><p class="note" style="margin:0 0 6px">이렇게 읽었어요 — 원본과 다르면 칸을 눌러 고쳐 주세요</p>'+
       '<div class="aimeta">'+(V.m?'<label>월 <input class="dd" data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" placeholder="2026-12"></label>':V.d?'<label>기준일 <input class="dd" data-aim="'+ix+'" data-f="d" value="'+esc(it.d)+'" placeholder="2026-12-09"></label>':'<label>월 <input data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" inputmode="numeric" maxlength="2"></label>')+'<label>기간 <input data-aim="'+ix+'" data-f="period" value="'+esc(it.period)+'" placeholder="예) 12.01 ~ 12.08"></label></div>'+
+      (it.kind==="duty"&&it.imgM?'<label class="dimg-k"><input type="checkbox" data-aikeep="'+ix+'"'+(it.keepImg?' checked':'')+'> 🗂️ 원본 사진도 함께 보관 <small>(리포트 근무표 「원본」 버튼)</small></label><img class="dimg-pv" src="'+it.imgM+'" alt="가림 처리한 원본 사진"><p class="note" style="margin:4px 0 0">'+(it.masks&&it.masks.length?'사번 · 전화번호 칸 '+it.masks.length+'곳을 흰색으로 가렸어요.':'가릴 칸을 찾지 못했어요.')+' 사번이 보이면 체크를 끄고, 가린 사진으로 다시 올려 주세요.</p>':it.kind==="duty"&&it.keepImg?'<p class="note">🗂️ 원본 사진 준비 중…</p>':'')+
       (nb?'<div class="warn">⚠️ 숫자가 서로 안 맞는 칸 '+nb+'곳 (빨간 칸) — 캡처와 비교해 고쳐 주세요</div>':'<div class="okm">✅ 합계 · 비율 맞춰 봤어요 — 이상 없음</div>')+
       (it.miss&&it.miss.length?'<div class="warn">빠진 지사: '+it.miss.map(esc).join(', ')+' — 캡처가 잘렸는지 확인해 주세요</div>':'')+
       '<div class="aitw"><table class="aitb"><tr>'+V.cols.slice(0, it.kind==="duty"?2+(it.nd||31):V.cols.length).map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'<th></th></tr>'+
@@ -427,6 +435,7 @@ document.addEventListener("click",function(e){ var t;
   if(e.target.closest("#gkok")){ var v=($("gk").value||"").trim(); if(v.length<20){ toast("열쇠를 끝까지 복사해 붙여넣어 주세요"); return; } GM_L=null;
     fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=5&key="+encodeURIComponent(v)).then(function(r){ if(!r.ok) throw 0; ls("bsr_gkey",v); S.gkEdit=false; toast("AI 열쇠를 저장했어요 ✅"); body(); }).catch(function(){ toast("열쇠가 맞지 않아요 — 다시 확인해 주세요"); }); return; }
   if(e.target.closest("#gkdel")){ if(!confirm("이 폰에서 AI 열쇠를 지울까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} GM_L=null; body(); return; }
+  if((t=e.target.closest("[data-aikeep]"))){ AIP.items[+t.dataset.aikeep].keepImg=t.checked; return; }
   if((t=e.target.closest("[data-aidr]"))){ var a=t.dataset.aidr.split(",").map(Number), it=AIP.items[a[0]]; it.rows.splice(a[1],1); aiCheck(it); body(); return; }
   if((t=e.target.closest("[data-aidrop]"))){ AIP.items.splice(+t.dataset.aidrop,1); if(!AIP.items.length&&!AIP.errs.length&&!AIP.busy) AIP=null; body(); return; }
   if((t=e.target.closest("[data-aisave]"))){ var it=AIP.items[+t.dataset.aisave], pw=auth(S.br); if(!pw){ toast("지사 비밀번호(또는 관리자 PIN)가 필요해요"); return; }
@@ -437,7 +446,8 @@ document.addEventListener("click",function(e){ var t;
     var kind=/^[pclm]$/.test(it.kind)?"voc_"+it.kind:VK[it.kind].m?it.kind+"_"+it.month:it.kind, data={month:it.month,period:it.period,d:it.d,rows:rows};
     if(it.kind==="csp"){ kind="cs"; data=cspData(rows); }   /* 고객체감 개인별 집계 → 엑셀 고객체감과 같은 모양으로 */
     t.disabled=true; t.textContent="저장 중…";
-    fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw,branch:S.br,kind:kind,period:it.d||it.period||it.month,data:data,name:ME})}).then(function(r){return r.json()}).then(function(j){
+    var pre = (it.kind==="duty" && it.keepImg && it.imgM) ? fetch(API,{method:"POST",body:JSON.stringify({act:"dimgput",pin:pw,branch:S.br,month:it.month,data:it.imgM})}).then(function(r){return r.json()}).then(function(j){ if(j&&j.ok) data.img=1; else toast("원본 사진은 저장하지 못했어요 — 표만 저장해요"); }).catch(function(){}) : Promise.resolve();
+    pre.then(function(){ return fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw,branch:S.br,kind:kind,period:it.d||it.period||it.month,data:data,name:ME})}); }).then(function(r){return r.json()}).then(function(j){
       if(j&&j.ok){ toast(VK[it.kind].t.replace(/^\S+\s/,"")+" 저장했어요 ✅ 리포트에 바로 나와요"); AIP.items.splice(AIP.items.indexOf(it),1); if(!AIP.items.length&&!AIP.errs.length) AIP=null; delete S.one[S.br]; body(); }
       else { toast("저장하지 못했어요 ("+((j&&j.err)||"오류")+")"); t.disabled=false; t.textContent="💾 다시 저장"; } }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); t.disabled=false; t.textContent="💾 다시 저장"; }); return; }
 });
