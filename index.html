@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210150631">
+<meta name="bsr-ver" content="20261210152229">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -5376,6 +5376,26 @@ function refCelGate(){ try{
         '<button type="button" class="refcel-ok" data-xs="close">고마워요 👍</button></div>');
       return; } }
 }catch(e){} }
+/* 브리핑 인사말 — 시간대 · 부서 · 관리자에 맞춰 (북서울 · 다른 지사 공통) */
+function briefGreet(){ var k=new Date(Date.now()+9*3600000), t=k.getUTCHours()+k.getUTCMinutes()/60;
+      var dd0 = typeof deptOf==="function" ? deptOf() : "서비스"; if(dd0==="영업"||dd0==="기술") return deptGreet(dd0);
+      if(mgrIs()) return t<6?['늦게까지 수고 많으세요','🌙','야간 근무 현황을 한눈에 확인하세요']:
+        t<9?['좋은 아침이에요','☀️','오늘 근무 인원과 관리자 할 일을 먼저 확인하세요']:
+        t<12?['오전도 힘내세요','💼','지표 변화와 다발보 조치 현황을 점검해 보세요']:
+        t<13.5?['점심 맛있게 드세요','🍚','오후엔 공지 확인·해피콜 제출 현황을 챙겨 보세요']:
+        t<17?['오후도 힘내세요','☕','오늘 확인할 일 중 남은 것이 있는지 살펴보세요']:
+        t<19?['오늘도 수고 많으셨어요','🌇','주간 근무 마무리와 해피콜 제출을 확인해 주세요']:
+        t<22?['편안한 저녁 보내세요','🌙','야간 근무 인원과 특이사항을 확인해 보세요']:
+             ['늦게까지 수고 많으세요','🌙','야간 근무 현황을 한눈에 확인하세요'];
+      return t<6?['야간 근무 힘내세요','🌙','늦은 시간까지 정말 고생 많으세요']:
+        t<7?['야간 근무 고생 많으셨어요','🌅','퇴근길 조심히 가시고 푹 쉬세요']:
+        t<10?['상쾌한 아침이에요','☀️','오늘 꼭 볼 것만 한 화면에 모았어요']:
+        t<12?['오늘도 힘내세요','💪','오전 현황을 한눈에 확인하세요']:
+        t<13.5?['점심 맛있게 드세요','🍚','식사 후 오후 일정도 확인해 보세요']:
+        t<17?['오후도 힘내세요','☕','남은 하루도 안전 운행하세요']:
+        t<19?['오늘도 고생 많으셨어요','🌇','퇴근 전 오늘 현황 마무리해 보세요']:
+        t<22?['편안한 저녁 보내세요','🌙','야간 근무자분들은 안전 운행하세요']:
+             ['야간 근무 힘내세요','🌙','늦은 시간까지 정말 고생 많으세요']; }
 function brief(){
   var nm = myName(), h = '';
   var t = kstDate(0), tm = kstDate(1), w = "일월화수목금토";
@@ -5420,25 +5440,7 @@ function brief(){
     (near.length?'<div>'+(fin2?'😢 아깝게 '+(NMC-1)+'/'+NMC+' ':'⚡ 1개만 더! ')+'<b>'+nearTxt.join(', ')+'</b></div>':'')+
     (vnear.length?'<div>🚓 차량 '+(fin2?'아깝게 '+(NMC-1)+'/'+NMC+' ':'1개만 더 ')+'<b>'+vnear.map(function(v){return v.no+'호'}).join(', ')+'</b> (+'+BONUS_V+'점)</div>':'')+'</div></div>';
   h += '</div></details>';
-  var hr = new Date(Date.now()+9*3600000).getUTCHours(), gp = (function(){ var k=new Date(Date.now()+9*3600000), t=k.getUTCHours()+k.getUTCMinutes()/60;
-      var dd0 = typeof deptOf==="function" ? deptOf() : "서비스"; if(dd0==="영업"||dd0==="기술") return deptGreet(dd0);
-      if(mgrIs()) return t<6?['늦게까지 수고 많으세요','🌙','야간 근무 현황을 한눈에 확인하세요']:
-        t<9?['좋은 아침이에요','☀️','오늘 근무 인원과 관리자 할 일을 먼저 확인하세요']:
-        t<12?['오전도 힘내세요','💼','지표 변화와 다발보 조치 현황을 점검해 보세요']:
-        t<13.5?['점심 맛있게 드세요','🍚','오후엔 공지 확인·해피콜 제출 현황을 챙겨 보세요']:
-        t<17?['오후도 힘내세요','☕','오늘 확인할 일 중 남은 것이 있는지 살펴보세요']:
-        t<19?['오늘도 수고 많으셨어요','🌇','주간 근무 마무리와 해피콜 제출을 확인해 주세요']:
-        t<22?['편안한 저녁 보내세요','🌙','야간 근무 인원과 특이사항을 확인해 보세요']:
-             ['늦게까지 수고 많으세요','🌙','야간 근무 현황을 한눈에 확인하세요'];
-      return t<6?['야간 근무 힘내세요','🌙','늦은 시간까지 정말 고생 많으세요']:
-        t<7?['야간 근무 고생 많으셨어요','🌅','퇴근길 조심히 가시고 푹 쉬세요']:
-        t<10?['상쾌한 아침이에요','☀️','오늘 꼭 볼 것만 한 화면에 모았어요']:
-        t<12?['오늘도 힘내세요','💪','오전 현황을 한눈에 확인하세요']:
-        t<13.5?['점심 맛있게 드세요','🍚','식사 후 오후 일정도 확인해 보세요']:
-        t<17?['오후도 힘내세요','☕','남은 하루도 안전 운행하세요']:
-        t<19?['오늘도 고생 많으셨어요','🌇','퇴근 전 오늘 현황 마무리해 보세요']:
-        t<22?['편안한 저녁 보내세요','🌙','야간 근무자분들은 안전 운행하세요']:
-             ['야간 근무 힘내세요','🌙','늦은 시간까지 정말 고생 많으세요']; })(), greet = gp[0];
+  var hr = new Date(Date.now()+9*3600000).getUTCHours(), gp = briefGreet(), greet = gp[0];
   var nm2 = myName(), hero = '<div class="hm-hero"><small>TODAY BRIEFING · '+wd(t)+'</small>'+(typeof sfxChip==="function"?sfxChip():'')+'<b>'+(nm2?'<span class="hm-nm">'+esc2(nm2)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"],["rep","🔗","취합연동"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   setTimeout(safeAuto, 300); setTimeout(wxAuto, 900);
@@ -7207,7 +7209,7 @@ var WX_LOCS = {
   "송파":{lat:37.5145, lon:127.1059, name:"송파구"},
   "서울동부":{lat:37.5385, lon:127.0823, name:"광진구"},
   "강동":{lat:37.5301, lon:127.1238, name:"강동구"},
-  "동서울":{lat:37.6063, lon:127.0925, name:"중랑구"},
+  "동서울":{lat:37.5803, lon:127.0469, name:"청량리"},
   "서서울":{lat:37.6027, lon:126.9291, name:"은평구"},
   "강북광역(중앙)":{lat:37.5640, lon:126.9975, name:"중구"},
   "강북광역(한남)":{lat:37.5326, lon:126.9905, name:"용산구"},
@@ -7717,6 +7719,7 @@ var BRSW = 0;
 function brCell(t,a,r){ return (t==null&&a==null&&r==null) ? {t:NaN,a:NaN,r:NaN,pad:1} : {t:+t,a:+a,r:+r}; }
 function brView(t){ var r=brData(), d=(r&&r.d)||{};
   if(r&&r.busy) return '<div class="sec"><div class="card brw"><p>불러오는 중…</p></div></div>';
+  if(t==="home") return brHome(d);
   var V=d.veh&&d.veh.data, Pp=d.ppl&&d.ppl.data, Dv=d.drv&&d.drv.data;
   if(t==="drv" && Dv && Dv.rows && Dv.rows.length){ var o=DRIVE.snaps, on=DRIVE.notes, ov=state.vd; DRIVE.snaps={}; DRIVE.snaps[Dv.d||"2026-01-01"]=Dv.rows; DRIVE.notes={}; state.vd=null; BRSW=1;
     try{ return viewDrive()+brSrc(d.drv); } catch(e){ return brWait(t); } finally{ DRIVE.snaps=o; DRIVE.notes=on; state.vd=ov; BRSW=0; } }
@@ -7751,6 +7754,59 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
         return viewEval0()+brSrc(d[(TK.length?TK:BK).slice(-1)[0]]); } catch(e){ return brWait(t); }
       finally{ TEVAL=sv2.T; BEVAL=sv2.B; BHO=sv2.H; state.es=sv2.es; state.tm=sv2.tm; state.bm=sv2.bm; window.mxHist=sv2.mx; window.rpKingFold=sv2.rk; window.halfBanner=sv2.hb; BRSW=0; } } }
   return brWait(t); }
+/* 🏠 다른 지사 브리핑 — 인사말 · 오늘 날씨(그 지사 지역) · 근무 현황(지사가 올린 근무표) · 이달의 MVP(지사 자료로 자동 계산) */
+function brHome(d){
+  var nm = myName(), t = kstDate(0), w = "일월화수목금토", wd = function(s){ return (+s.slice(5,7))+'/'+(+s.slice(8))+'('+w[new Date(s+"T00:00:00+09:00").getDay()]+')'; };
+  var gp = briefGreet(), greet = gp[0];
+  var hero = '<div class="hm-hero"><small>TODAY BRIEFING · '+wd(t)+' · '+esc2(MY)+'지사</small>'+(typeof sfxChip==="function"?sfxChip():'')+'<b>'+(nm?'<span class="hm-nm">'+esc2(nm)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
+  setTimeout(wxAuto, 900);
+  var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
+  return '<div class="sec">'+hero+brMvpCard(d)+(typeof wxCard==="function"?wxCard():'')+'<div class="bf">'+brDutyCard(d)+'</div></div>'+
+    '<div class="sec"><h2 style="font-size:14px">🚀 바로가기</h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div>';
+}
+function brDutyCard(d){
+  var DK = Object.keys(d).filter(function(k){ return /^duty_\d{4}-\d{2}$/.test(k) && d[k].data && d[k].data.rows && d[k].data.rows.length; });
+  var t = kstDate(0), tm = kstDate(1), w = "일월화수목금토", wd = function(s){ return (+s.slice(5,7))+'/'+(+s.slice(8))+'('+w[new Date(s+"T00:00:00+09:00").getDay()]+')'; }, nm = myName();
+  if(!DK.length) return '<div class="dt3"><div class="dt3-h"><b>근무 현황</b></div><p class="note" style="margin:6px 2px">'+esc2(MY)+'지사 근무표가 아직 없어요. 지사 담당자가 「📥 지사 자료」에서 근무표 캡처를 올리면 오늘 · 내일 근무 인원이 여기 나와요.</p></div>';
+  var save = DUTY.months, mm = {}; DK.forEach(function(k){ mm[k.slice(5)] = d[k].data.rows.map(function(r){ var c0=String(r[0]||""); if(/파트장|팀장/.test(c0)) c0="CS파트장"; return [c0, r[1], r.slice(2).map(function(c){return c||"-"}).join(" ")]; }); });
+  var d0, d1; try{ DUTY.months = mm; d0 = dutyOn(t); d1 = dutyOn(tm); } finally{ DUTY.months = save; }
+  var drow = function(k,name,arr){ return '<div class="dr3 '+k+'"><span class="dr3-l"><i></i>'+name+'<b class="num">'+arr.length+'</b></span><span class="dr3-n">'+(arr.length?arr.map(function(n){var m=/^(.+?)\((.+)\)$/.exec(n); var nn=m?m[1]:n; return '<em'+(nn===nm?' class="me"':'')+'>'+esc2(nn)+(m?'<small>'+esc2(m[2])+'</small>':'')+'</em>'}).join(''):'<em class="no">없음</em>')+'</span></div>'; };
+  var dpane = function(id,o,on){ return o?'<div class="dp3'+(on?' on':'')+'" data-dpn="'+id+'">'+(o.lead.length?drow('lead','파트장',o.lead):'')+drow('day','주간',o.day)+drow('night','야간',o.night)+drow('off','휴무',o.off)+'</div>':''; };
+  if(!d0) return '<div class="dt3"><div class="dt3-h"><b>근무 현황</b></div><p class="note" style="margin:6px 2px">이번 달 근무표가 아직 없어요 (올라온 달: '+DK.map(function(k){return +k.slice(10)+'월'}).join(', ')+').</p></div>';
+  return '<div class="dt3"><div class="dt3-h"><b>근무 현황</b><div class="dt3-sw"><button type="button" data-dsw="t" class="on">오늘 '+wd(t)+'</button>'+(d1?'<button type="button" data-dsw="m">내일 '+wd(tm)+'</button>':'')+'</div></div>'+dpane('t',d0,1)+dpane('m',d1,0)+'</div>';
+}
+/* 🏆 다른 지사 이달의 MVP — 북서울 MVP와 비슷한 지표 기준으로 지사가 올린 자료에서 자동 계산 (월말 1위가 그달 MVP)
+   개인지표 달성 비율 × 40 · 고객체감 응답률 × 20 · 지사평가 가감점(±15) · 운전성향 위험 −5 · 공지 확인률 × 10 (확인 기록이 있을 때) */
+var BR_MX_W = {kpi:40, cs:20, adj:15, risk:-5, noti:10};
+function brMvpCalc(d){
+  var W = BR_MX_W, P = d.ppl && d.ppl.data && d.ppl.data.rows || [], cs = d.cs && d.cs.data && d.cs.data.p || [], dv = d.drv && d.drv.data && d.drv.data.rows || [];
+  var bk = Object.keys(d).filter(function(k){ return /^bev_\d{4}-\d{2}$/.test(k); }).sort().pop(), B = bk ? d[bk].data.rows : [];
+  var cm = kstDate(0).slice(0,7), nt = (NOTI.items||[]).filter(function(x){ return mxYm(x.t)===cm; }), acks = NOTI.acks;
+  var names = {}; P.forEach(function(r){ names[r[0]] = r[1]; }); if(!P.length){ dv.forEach(function(r){ names[r[0]] = names[r[0]]||""; }); B.forEach(function(r){ names[r[0]] = r[1]||""; }); }
+  var mg = (function(){ var p = (typeof bnRoster==="function") && bnRoster(); return p ? (p.mgr||[]) : []; })();
+  var L = Object.keys(names).filter(function(n){ return mg.indexOf(n)<0; }).map(function(n){
+    var pr = P.filter(function(r){return r[0]===n})[0], ok = 0, cnt = 0, avg = 0;
+    if(pr){ for(var i=2;i+2<pr.length;i+=3){ if(pr[i+2]==null) continue; cnt++; if(+pr[i+2]>=100) ok++; avg += Math.max(0,Math.min(200,+pr[i+2]||0)); } avg = cnt ? avg/cnt : 0; }
+    var a = cnt ? Math.round(ok/cnt*W.kpi*10)/10 : 0;
+    var c = cs.filter(function(r){return r[0]===n})[0], rr = c && c[2] ? Math.min(1, c[3]/c[2]) : null, b = rr==null ? 0 : Math.round(rr*W.cs*10)/10;
+    var br = B.filter(function(r){return r[0]===n})[0], adj = br ? Math.max(-W.adj, Math.min(W.adj, +br[2]||0)) : 0;
+    var dr = dv.filter(function(r){return r[0]===n})[0], risk = !!(dr && dr[3]==="위험");
+    var nr = nt.length && acks ? nt.filter(function(x){ return (acks[x.id]||[]).indexOf(n)>=0; }).length/nt.length : null, e = nr==null ? 0 : Math.round(nr*W.noti*10)/10;
+    var why = []; if(cnt) why.push(ok+'/'+cnt+' 지표 달성'); if(rr!=null) why.push('고객체감 응답 '+Math.round(rr*100)+'%'); if(adj>0) why.push('지사 가점 +'+adj); if(nr===1) why.push('공지 모두 확인');
+    return {n:n, car:names[n] ? String(names[n]).replace(/호$/,"")+'호' : '', t:Math.round((a+b+adj+(risk?W.risk:0)+e)*10)/10, avg:avg, why:why, risk:risk};
+  }).sort(function(x,y){ return y.t-x.t || y.avg-x.avg || x.n.localeCompare(y.n,"ko"); });
+  return L;
+}
+function brMvpCard(d){
+  var L = brMvpCalc(d), mo = +kstDate(0).slice(5,7), last = new Date(Date.UTC(+kstDate(0).slice(0,4), mo, 0)).getUTCDate();
+  var rule = '<details class="mx-rule"><summary>ℹ️ 선정 기준 ›</summary><p>지사가 올린 자료로 매일 자동 계산해요 · 월말('+mo+'/'+last+') 기준 1위가 이달의 MVP<br>개인지표 달성 비율 '+BR_MX_W.kpi+'점 · 고객체감 응답률 '+BR_MX_W.cs+'점 · 지사평가 가감점 ±'+BR_MX_W.adj+'점 · 공지 확인률 '+BR_MX_W.noti+'점 · 운전성향 위험 '+BR_MX_W.risk+'점<br>동점이면 평균 달성률이 높은 순 · 파트장(관리자)은 제외</p></details>';
+  if(!L.length || !(L[0].t>0)) return '<div class="mx mx-only"><div class="mx-k">🏆 '+mo+'월 이달의 MVP · '+esc2(MY)+'지사</div><p class="note" style="margin:6px 0;color:inherit;opacity:.85">개인별 지표 · 고객체감 자료가 올라오면 순위가 자동으로 계산돼요.</p>'+rule+'</div>';
+  var w = L[0], fin = +kstDate(0).slice(8) >= last;
+  return '<div class="mx"><div class="mx-k">'+mo+'월 이달의 MVP · '+(fin?'확정':'현재 1위 · 월말 확정')+'</div>'+
+    '<div class="mx-m"><div class="mx-av">'+esc2(w.n.slice(1))+'</div><div class="mx-n">'+esc2(w.n)+'<small>'+esc2(w.car||MY)+(fin?' · 축하합니다! 🎉':' · 이대로 가면 MVP!')+'</small></div><div class="mx-s"><b class="num">'+w.t+'</b><small>점</small></div></div>'+
+    (w.why.length?'<div class="mx-why">'+w.why.map(function(x){return '<span>'+esc2(x)+'</span>'}).join('')+'</div>':'')+
+    (L.length>1?'<div class="mx-top">'+L.slice(1,3).map(function(x,i){return '<div><span>'+(i===0?'🥈':'🥉')+' '+esc2(x.n)+'</span><em class="num">'+x.t+'</em></div>'}).join('')+'</div>':'')+rule+'</div>';
+}
 /* 🖨️ 한 장 요약 · 🧾 월말 결산 — 다른 지사는 그 지사 자료만으로 (지사별 · 관리지표 시트 + 지사 담당자가 올린 자료) */
 function brReport(kind){
   var r=brData(), d=(r&&r.d)||{}, t=kstDate(0), nm=MY.replace(/\(.*\)/,""), VMY=({"강북광역(중앙)":"강북광역","강북광역(한남)":"강북광역","성북(직할)":"성북","성북(SSFT)":"성북"})[MY]||MY;
@@ -8042,6 +8098,7 @@ document.addEventListener("click", function(e){ if(e.target.closest('[data-rpsyn
 .vl-sep{padding:9px 16px 6px;font:800 11.5px "Noto Sans KR",sans-serif;letter-spacing:.04em;color:#9a6b00;background:#fff7dd;border-top:2px solid #f2d27a}
 .vl-menu [hidden]{display:none!important}
 .vl-menu button.vl-adm{background:#fffbef;color:#5a4300}
+.mx-rule{margin-top:8px;font-size:12px}.mx-rule summary{cursor:pointer;list-style:none;opacity:.9;font-weight:700}.mx-rule summary::-webkit-details-marker{display:none}.mx-rule p{margin:6px 0 0;line-height:1.6;opacity:.9;word-break:keep-all}
 .aitry{margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:#fff7e6;border:1px solid #fcd9a0;color:#7a4b00;font-size:13px;line-height:1.55;text-align:center;word-break:keep-all}.aitry small{font-size:12px}.vl-menu button.vl-adm:active{background:#fff1c4}
 </style>
 <button type="button" id="mechip" hidden></button>
