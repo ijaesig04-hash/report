@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10c">
+<html lang="ko" data-theme="light" style="color-scheme:light"><head><meta name="color-scheme" content="only light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="roster-ver" content="2026-12-10d">
 <meta charset="utf-8">
 <title>지사 근무편성 대시보드</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -183,7 +183,7 @@ td input[type=text]{width:100%}
   .card{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){.prog>div{transition:none}}
-/* v6.2 근무시간 표시 */
+/* v6.3 근무시간 표시 */
 .q-bad{color:var(--bad)!important;font-weight:700;background:var(--bad-soft)}
 .q-warn{color:var(--warn)!important;font-weight:600}
 td.wk{white-space:nowrap}
@@ -853,8 +853,8 @@ function renderSteps(){var nv=$('#steps');nv.textContent='';STEPS.forEach(functi
 function renderCtx(){var c=$('#ctx');c.textContent='';
   c.appendChild(el('span',{class:'pill'},['지사 ',el('b',{text:S.br?S.br.name:'-'})]));
   c.appendChild(el('span',{class:'pill'},['대상 ',el('b',{text:S.y+'년 '+S.m+'월'})]));
-  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.2'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v6.2'}));
-  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.2'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v6.2'}));
+  if(S.db&&!S.db.local&&S.bid&&!canSave(S.bid))c.appendChild(el('span',{class:'pill warn',text:'보기 전용(담당 지사 아님) · v6.3'}));else if(S.db&&!S.db.local&&!S.dirtyBranch)c.appendChild(el('span',{class:'pill ok',text:'저장 연결됨 · v6.3'}));
+  if(S.db&&S.db.local&&!S.db.ro)c.appendChild(el('span',{class:'pill ok',text:'웹 버전 · 이 기기에 저장 · v6.3'}));else if(!S.db)c.appendChild(el('span',{class:'pill warn',text:(S.dbState==='booting'?'저장 연결 중':'저장 불가')+' · v6.3'}));
   else if(S.dirtyBranch)c.appendChild(el('span',{class:'pill warn',text:'설정 저장 안 됨'}));
   if(S.month&&S.month.status==='final')c.appendChild(el('span',{class:'pill ok',text:'확정'}));}
 function go(n){if(n>=3&&!S.br.people.length){toast('먼저 근무자를 등록해 주세요');n=1;}
@@ -1743,37 +1743,63 @@ async function exportExcel(){
   toast('엑셀 만드는 중…');
   try{if(!window.ExcelJS)await loadScript(['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js']);}catch(e){toast('엑셀 도구를 못 불러왔어요. 잠시 후 다시 시도해 주세요');return;}
   var br=S.br,M=S.month,R=S.result,N=dim(M.y,M.m),hol=holArr(M),C=verify(br,M,R);
-  var wb=new ExcelJS.Workbook();var ws=wb.addWorksheet(M.m+'월',{views:[{state:'frozen',xSplit:3,ySplit:8,zoomScale:85}]});
-  var thin={style:'thin',color:{argb:'FF999999'}},B={top:thin,left:thin,bottom:thin,right:thin};
+  var wb=new ExcelJS.Workbook();var ws=wb.addWorksheet(M.m+'월',{views:[{state:'frozen',xSplit:3,ySplit:9,zoomScale:80}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1,margins:{left:0.2,right:0.2,top:0.6,bottom:0.6,header:0.3,footer:0.3}}});
+  var BK={argb:'FF000000'},FH='돋움체',FB='맑은 고딕',hair={style:'hair',color:BK},B={top:hair,left:hair,bottom:hair,right:hair};
+  /* 회사 양식 서식: 돋움체 13 굵게, 안쪽 hair·바깥 medium 검정 테두리 */
+  var edge=function(r1,c1,r2,c2,side,st){for(var r=r1;r<=r2;r++)for(var c=c1;c<=c2;c++){var on=(side==='top'&&r===r1)||(side==='bottom'&&r===r2)||(side==='left'&&c===c1)||(side==='right'&&c===c2);if(!on)continue;var cl=ws.getCell(r,c),b=Object.assign({},cl.border);b[side]={style:st||'medium',color:BK};cl.border=b;}};
+  var box=function(r1,c1,r2,c2,st){['top','bottom','left','right'].forEach(function(sd){edge(r1,c1,r2,c2,sd,st);});};
   var fill=function(c){return {type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}};};var ctr={horizontal:'center',vertical:'middle',wrapText:true};
   var lg=[['A','주    간','07:00 ~ 18:00',10],['AJ','조 석 회','07:00 ~ 19:00',11],['B','야    간','18:00 ~ 07:00',11],['U','유동(평일)','09:00 ~ 18:00',8]],lg2=[['G','교육출장'],['I','연차(휴가)'],['J','경조휴가'],['K','공가·예비군']];
   ws.getCell(1,2).value='코드';ws.getCell(1,3).value='구분';ws.getCell(1,4).value='근무시간';ws.getCell(1,10).value='코드';ws.getCell(1,11).value='구분';
   lg.forEach(function(x,i){var r=i+2;ws.getCell(r,2).value=x[0];ws.getCell(r,3).value=x[1];ws.getCell(r,4).value=x[2];ws.getCell(r,9).value=x[3];ws.getCell(r,10).value=lg2[i][0];ws.getCell(r,11).value=lg2[i][1];});
-  for(var r=1;r<=5;r++){ws.mergeCells(r,4,r,r>1?8:9);ws.mergeCells(r,11,r,13);for(var c=2;c<=13;c++){var cl=ws.getCell(r,c);cl.border=B;cl.alignment=ctr;cl.font={size:9};}}
-  ws.getCell(2,17).value=br.name+'  근무 계획표';ws.getCell(2,17).font={size:18,bold:true,color:{argb:'FFC55A11'},underline:true};
-  var yy=String(M.y).slice(2);ws.getCell(4,17).value="( '"+yy+'年 '+M.m+"月01日 ~ '"+yy+'年 '+M.m+'月'+N+'日 )';ws.getCell(4,17).font={size:13,bold:true,color:{argb:'FFC55A11'}};
-  var R0=7,DC=4;ws.getCell(R0,1).value='차량';ws.getCell(R0,2).value='성명';ws.getCell(R0,3).value='사번';ws.getCell(R0,DC+N).value='근무시간';
-  [1,2,3,DC+N].forEach(function(c){ws.mergeCells(R0,c,R0+1,c);});
-  for(var d=1;d<=N;d++){var c=DC+d-1;ws.getCell(R0,c).value=d;ws.getCell(R0+1,c).value=DOW[dowIdx(M.y,M.m,d)];[R0,R0+1].forEach(function(rr){ws.getCell(rr,c).fill=fill(hol[d-1]?'FFFF00':'DDEBF7');});}
-  var row=R0+2,first=null,sab={};(br.leaders||[]).forEach(function(l){sab[l.name]=l.sabun;});br.people.forEach(function(p){sab[p.name]=p.sabun;});
+  ws.getCell(1,1).value='근\n\n무\n\n코\n\n드';ws.mergeCells(1,1,5,1);
+  for(var r=1;r<=5;r++){ws.mergeCells(r,4,r,r>1?8:9);ws.mergeCells(r,11,r,13);for(var c=1;c<=13;c++){var cl=ws.getCell(r,c);cl.border=B;cl.alignment=ctr;cl.font={name:(c===10&&r>1)?FB:FH,size:13,bold:true};if(r===1||c===1)cl.fill=fill('EEECE1');}}
+  box(1,1,5,13,'thin');box(1,1,5,1);box(1,1,5,13);for(var r=1;r<=5;r++){ws.getRow(r).height=r===1?27.75:22.5;}ws.getRow(6).height=12;
+  ws.getCell(2,17).value=br.name+'  근무 계획표';ws.getCell(2,17).font={name:FH,size:20,bold:true,color:{argb:'FFED7D31'},underline:true};
+  var yy=String(M.y).slice(2);ws.getCell(4,17).value="( '"+yy+'年 '+M.m+"月 01日 ~ '"+yy+'年 '+M.m+'月 '+N+'日 )';ws.getCell(4,17).font={name:FH,size:16,bold:true,color:{argb:'FFED7D31'}};
+  var R0=7,DC=4,LC=DC+N;
+  ws.getCell(R0,1).value='차량';ws.getCell(R0,2).value='성명';ws.getCell(R0,3).value='사번';ws.getCell(R0,LC).value='근무\n시간';
+  ws.getCell(R0,DC).value=M.y+' 年 '+M.m+'月 근무표';ws.mergeCells(R0,DC,R0,LC-1);
+  [1,2,3,LC].forEach(function(c){ws.mergeCells(R0,c,R0+2,c);});
+  for(var d=1;d<=N;d++){var c=DC+d-1;ws.getCell(R0+1,c).value=d;ws.getCell(R0+2,c).value=DOW[dowIdx(M.y,M.m,d)];if(hol[d-1])[R0+1,R0+2].forEach(function(rr){ws.getCell(rr,c).fill=fill('FFFF00');});}
+  var row=R0+3,first=null,sab={};(br.leaders||[]).forEach(function(l){sab[l.name]=l.sabun;});br.people.forEach(function(p){sab[p.name]=p.sabun;});
   var order=(br.leaders||[]).map(function(l){return [l.name,'CS파트장'];}).concat(activePeople(br).map(function(p){return [p.name,p.shadow?'OJT':p.veh+'호'];}));
   order.forEach(function(o){var s=R.sched[o[0]];if(!s)return;if(o[1]!=='CS파트장'&&first===null)first=row;
     ws.getCell(row,1).value=o[1];ws.getCell(row,2).value=o[0];ws.getCell(row,3).value=sab[o[0]]||'';
     for(var d=1;d<=N;d++){var cl=ws.getCell(row,DC+d-1);cl.value=(s[d-1]==='K2'?'K':s[d-1]);/* 우리 근무표 시트는 공가·예비군 모두 K로 표시 (HR 업로드는 별도 TK) */if(hol[d-1])cl.fill=fill('FFFF00');}
     var L1=colL(DC),L2=colL(DC+N-1),rg=L1+row+':'+L2+row;
-    ws.getCell(row,DC+N).value={formula:'COUNTIF('+rg+',"A")*10+COUNTIF('+rg+',"B")*11+COUNTIF('+rg+',"AJ")*11+COUNTIF('+rg+',"G")*8+COUNTIF('+rg+',"U")*8'};row++;});
-  var last=row-1;if(first===null)first=R0+2;
-  ws.getCell(row,1).value='주    간';ws.getCell(row,2).value='A';ws.getCell(row+1,1).value='야    간';ws.getCell(row+1,2).value='B';ws.getCell(row+2,2).value='야간미운영차량';ws.getCell(row+3,2).value='타차량 근무';
-  for(d=1;d<=N;d++){var col=colL(DC+d-1);ws.getCell(row,DC+d-1).value={formula:'COUNTIF('+col+first+':'+col+last+',"A")'};ws.getCell(row+1,DC+d-1).value={formula:'COUNTIF('+col+first+':'+col+last+',"B")'};
+    ws.getCell(row,LC).value={formula:'COUNTIF('+rg+',"A")*10+COUNTIF('+rg+',"B")*11+COUNTIF('+rg+',"AJ")*11+COUNTIF('+rg+',"G")*8+COUNTIF('+rg+',"U")*8'};row++;});
+  var last=row-1;if(first===null)first=R0+3;
+  ws.getCell(row,1).value='주    간';ws.getCell(row,2).value='A';ws.getCell(row+1,1).value='야    간';ws.getCell(row+1,2).value='B';ws.getCell(row+2,1).value='야간미운영차량';ws.getCell(row+3,1).value='계';ws.getCell(row+4,1).value='타차량 근무';
+  for(d=1;d<=N;d++){var col=colL(DC+d-1),rgc=col+first+':'+col+last;
+    ws.getCell(row,DC+d-1).value={formula:'COUNTIF('+rgc+',"A")'};ws.getCell(row+1,DC+d-1).value={formula:'COUNTIF('+rgc+',"B")'};
     ws.getCell(row+2,DC+d-1).value=(R.nightOff[d-1]||'').split(' ').filter(Boolean).map(function(v){return v.replace(/^0+/,'');}).join(' ');
-    var cx=[];fieldPeople(br).forEach(function(p){var c=R.sched[p.name][d-1],v=R.va[p.name]&&R.va[p.name][d-1];if((c==='A'||c==='B')&&v&&v!==p.veh)cx.push(p.name.slice(-2)+v.replace(/^0+/,''));});ws.getCell(row+3,DC+d-1).value=cx.join('\n');}
-  ws.getCell(row,DC+N).value={formula:'SUM('+colL(DC+N)+(R0+2)+':'+colL(DC+N)+last+')'};ws.mergeCells(row,DC+N,row+1,DC+N);
-  for(var rr=R0;rr<=row+3;rr++)for(var cc=1;cc<=DC+N;cc++){var cl=ws.getCell(rr,cc);cl.border=B;cl.alignment=ctr;if(!cl.font||!cl.font.bold)cl.font={size:10};}
-  for(cc=1;cc<=DC+N;cc++){ws.getCell(row,cc).font={size:10,bold:true};ws.getCell(row+1,cc).font={size:10,bold:true,color:{argb:'FFC00000'}};}
-  var rs=R0+2;while(rs<=last){var e=rs;while(e+1<=last&&ws.getCell(e+1,1).value===ws.getCell(rs,1).value)e++;if(e>rs&&ws.getCell(rs,1).value!=='CS파트장')ws.mergeCells(rs,1,e,1);rs=e+1;}
-  ws.addConditionalFormatting({ref:colL(DC+1)+(R0+2)+':'+colL(DC+N-1)+last,rules:[{type:'expression',formulae:['AND('+colL(DC)+(R0+2)+'="B",'+colL(DC+1)+(R0+2)+'<>"",'+colL(DC+1)+(R0+2)+'<>"B",'+colL(DC+1)+(R0+2)+'<>"D",'+colL(DC+1)+(R0+2)+'<>"I",'+colL(DC+1)+(R0+2)+'<>"J")'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFF7C80'}},font:{bold:true}}}]});
-  ws.getCell(row+5,2).value='자동 경고: 빨강 = 야간(B) 다음날 B·D·I·J가 아닌 칸. 셀을 고치면 근무시간·인원 합계가 자동 계산됩니다.';ws.getCell(row+5,2).font={size:9,color:{argb:'FF666666'}};
-  ws.getColumn(1).width=9;ws.getColumn(2).width=8;ws.getColumn(3).width=10;for(d=1;d<=N;d++)ws.getColumn(DC+d-1).width=4.2;ws.getColumn(DC+N).width=8;
+    ws.getCell(row+3,DC+d-1).value={formula:'COUNTA('+rgc+')-COUNTIF('+rgc+',"D")'};
+    var cx=[];fieldPeople(br).forEach(function(p){var c=R.sched[p.name][d-1],v=R.va[p.name]&&R.va[p.name][d-1];if((c==='A'||c==='B')&&v&&v!==p.veh)cx.push(p.name.slice(-2)+v.replace(/^0+/,''));});ws.getCell(row+4,DC+d-1).value=cx.join('\n');}
+  ws.getCell(row,LC).value={formula:'SUM('+colL(LC)+(R0+3)+':'+colL(LC)+last+')'};ws.mergeCells(row,LC,row+1,LC);
+  ws.getCell(row+3,LC).value={formula:'SUM('+colL(DC)+(row+3)+':'+colL(LC-1)+(row+3)+')'};
+  ws.mergeCells(row+3,1,row+3,3);ws.mergeCells(row+2,1,row+2,3);ws.mergeCells(row+4,1,row+4,3);
+  var rs=R0+3;while(rs<=last){var e=rs;while(e+1<=last&&ws.getCell(e+1,1).value===ws.getCell(rs,1).value)e++;if(e>rs&&ws.getCell(rs,1).value!=='CS파트장')ws.mergeCells(rs,1,e,1);rs=e+1;}
+  var vRow=row+4;
+  for(var rr=R0;rr<=vRow;rr++){ws.getRow(rr).height=rr===R0?42.75:rr===R0+1?27.75:rr===R0+2?26.25:rr<row?24:rr<row+2?30:rr===row+2?24:rr===row+3?24:110;
+    for(var cc=1;cc<=LC;cc++){var cl=ws.getCell(rr,cc);cl.border=B;cl.alignment=ctr;
+      var hd=rr<R0+3||rr>=row,nm=(cc<=2&&!hd);cl.font={name:(hd||nm)?FH:FB,size:13,bold:hd};}}
+  var tc=ws.getCell(R0,DC);tc.font={name:FH,size:20,bold:true};tc.fill=fill('DBEEF3');
+  /* 머리글 칸 흰색, 바깥·구분선 medium */
+  box(R0,1,R0+2,LC);edge(R0,DC,R0,LC-1,'bottom');edge(R0+2,1,R0+2,LC,'bottom');
+  edge(R0,1,vRow,1,'left');edge(R0,1,vRow,1,'right');edge(R0,3,vRow,3,'right');edge(R0,3,vRow,3,'left');edge(R0,LC,vRow,LC,'right');edge(R0,LC,vRow,LC,'left');edge(R0,DC,vRow,DC,'left');
+  edge(vRow,1,vRow,LC,'bottom');edge(row,1,row,LC,'top');edge(row+1,1,row+1,LC,'bottom');edge(row+2,1,row+2,LC,'bottom');edge(row+3,1,row+3,LC,'bottom');edge(last,1,last,LC,'bottom');
+  rs=R0+3;while(rs<=last){e=rs;while(e+1<=last&&ws.getCell(e+1,1).value===ws.getCell(rs,1).value)e++;edge(rs,1,rs,LC,'top');if(ws.getCell(rs,1).value==='CS파트장')e=Math.min(last,rs+((br.leaders||[]).length||1)-1);edge(e,1,e,LC,'bottom');rs=e+1;}
+  for(cc=DC;cc<=LC;cc++){ws.getCell(row,cc).font={name:FB,size:13,bold:true};ws.getCell(row+1,cc).font={name:FB,size:13,bold:true};ws.getCell(row+2,cc).font={name:FB,size:13,bold:true};ws.getCell(row+3,cc).font={name:FB,size:13,bold:true};ws.getCell(row+4,cc).font={name:FB,size:9,bold:true};}
+  ws.getCell(row+4,1).font={name:FH,size:9,bold:true};
+  for(var rr2=R0+3;rr2<=last;rr2++){ws.getCell(rr2,3).font={name:FB,size:13};ws.getCell(rr2,LC).font={name:FB,size:13,bold:true};}
+  ws.getCell(R0,LC).font={name:FH,size:13,bold:true};
+  var CF0=colL(DC)+(R0+3),CF1=colL(DC+N-1)+last;
+  ws.addConditionalFormatting({ref:colL(DC+1)+(R0+3)+':'+CF1,rules:[{type:'expression',formulae:['AND('+colL(DC)+(R0+3)+'="B",'+colL(DC+1)+(R0+3)+'<>"",'+colL(DC+1)+(R0+3)+'<>"B",'+colL(DC+1)+(R0+3)+'<>"D",'+colL(DC+1)+(R0+3)+'<>"I",'+colL(DC+1)+(R0+3)+'<>"J")'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFF7C80'}},font:{bold:true}}}]});
+  ws.addConditionalFormatting({ref:CF0+':'+CF1,rules:[{type:'cellIs',operator:'equal',formulae:['"G"'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFC6EFCE'}}}},{type:'cellIs',operator:'equal',formulae:['"U"'],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:'FFFFC7CE'}}}}]});
+  ws.addConditionalFormatting({ref:colL(DC)+(row+1)+':'+colL(DC+N-1)+(row+1),rules:[{type:'cellIs',operator:'equal',formulae:['5'],style:{font:{color:{argb:'FFFF0000'},bold:true}}}]});
+  ws.getCell(vRow+2,2).value='자동 경고: 빨강 = 야간(B) 다음날 B·D·I·J가 아닌 칸. 셀을 고치면 근무시간·인원 합계가 자동 계산됩니다.';ws.getCell(vRow+2,2).font={size:9,color:{argb:'FF666666'}};
+  ws.getColumn(1).width=12;ws.getColumn(2).width=12;ws.getColumn(3).width=15.5;for(d=1;d<=N;d++)ws.getColumn(DC+d-1).width=5.625;ws.getColumn(LC).width=10.4;
   // 점검 시트
   var w2=wb.addWorksheet('점검');w2.addRow(['구분','날짜','이름','내용']);C.iss.forEach(function(x){w2.addRow([x.lv==='hard'?'위반':x.lv==='appr'?'승인필요':'참고',x.d,x.name,x.t]);});
   if(!C.iss.length)w2.addRow(['통과','','','불변 원칙·차량 규칙·요청 모두 통과']);
@@ -1788,7 +1814,7 @@ function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+
 
 // ================= 시작 =================
 // 항상 최신 버전으로: 내려받은 html(file://)은 웹 최신본으로 이동, 웹 버전은 새 버전이 올라오면 자동 새로고침
-var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10c';
+var WEB_URL='https://ijaesig04-hash.github.io/report/roster.html',BUILD='2026-12-10d';
 function autoLatest(){try{
   var here=location.href.split(/[?#]/)[0];
   /* 내려받은 html(회사 PC 등): 인터넷이 되면 바로 웹 최신본으로 이동 */
