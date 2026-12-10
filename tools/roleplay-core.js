@@ -7,7 +7,7 @@ const HEAD = ['시각', '이름', '상황', '난이도', '총점', '공감·사�
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
-    { const lim = tryHit(d); if (!lim.ok) return out(lim); }   // 🎁 다른 지사 무료 체험 하루 5번 (12/10)
+    { const lim = tryHit(d); if (!lim.ok) return out(lim); }   // 🎁 다른 지사 무료 체험 메뉴별 하루 1번 (12/10)
     if (d.act === 'chat') return out(chat(d));
     if (d.act === 'eval') return out(evaluate(d));
     if (d.act === 'tts') return out(tts(d));
@@ -902,7 +902,7 @@ function brPwMine(d) {   // 지사 담당자가 지금 비밀번호로 새 비�
   if (!brOk(b, d.old) && !isAdm(d.old)) return { ok: false, err: 'pw' };
   var m = brPw(); m[b] = w; P.setProperty('BR_PW', JSON.stringify(m)); return { ok: true };
 }
-/* ───── 🎁 다른 지사 홍보용 무료 체험 — 롤플레잉 · 현장 진단 하루 5번 (북서울은 제한 없음)
+/* ───── 🎁 다른 지사 홍보용 무료 체험 — 롤플레잉 · 현장 진단 · 통역 사람마다 메뉴별 하루 1번 (북서울은 제한 없음)
    롤플레잉은 한 판(실시간 통화 시작 또는 글 대화 첫 마디)을 1번으로 셈 · 진단은 질문 1번 = 1번. 앱 쪽 실패·재시도 여유로 서버는 6번까지 */
 function tryHit(d) {
   const br = String(d.br || '').replace(/\s/g, '').slice(0, 20);
@@ -910,14 +910,16 @@ function tryHit(d) {
   let kind = '';
   if (d.act === 'diag') kind = 'dg';
   else if (d.act === 'live' || (d.act === 'chat' && (d.hist || []).length <= 1)) kind = 'rp';
+  else if (d.act === 'interp') kind = 'it';
   if (!kind) return { ok: true };
+  const MAX = kind === 'it' ? 40 : 2;   // 사람마다 메뉴별 하루 1번 — 통역은 한 번 대화 안의 여러 문장, 나머지는 실패·재시도 여유 1번
   const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), lock = LockService.getScriptLock();
   try { lock.waitLock(5000); } catch (e) {}
   try {
     let o = {}; try { o = JSON.parse(P.getProperty('TRY_CNT') || '{}'); } catch (e) {}
     if (o.d !== day) o = { d: day, m: {} };
     const k = br + '|' + String(d.name || '').slice(0, 12) + '|' + kind, n = o.m[k] || 0;
-    if (n >= 6) return { ok: false, err: '오늘 무료 체험 5번을 다 썼어요. AI는 유료라 더 사용하려면 결제가 필요해요.', limit: 1 };
+    if (n >= MAX) return { ok: false, err: '오늘 무료 체험 1번을 이미 썼어요. AI는 유료라 더 사용하려면 결제가 필요해요.', limit: 1 };
     o.m[k] = n + 1; P.setProperty('TRY_CNT', JSON.stringify(o)); return { ok: true };
   } finally { try { lock.releaseLock(); } catch (e) {} }
 }

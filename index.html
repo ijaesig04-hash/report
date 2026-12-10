@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210131536">
+<meta name="bsr-ver" content="20261210132706">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2625,7 +2625,7 @@ var AIMENU = [
   {ic:"🎧", t:"AI 고객 응대 롤플레잉", s:"AI 고객과 응대 연습 → 점수 · 코칭", tags:["서비스","영업","📝 월 평가"], a:'data-rpopen="1"', c:"rp", ai:1, trial:1},
   {ic:"📸", t:"AI 현장 진단", s:"사진 · 글 · 말로 질문하면<br>매뉴얼 근거로 원인 · 조치 · 멘트", tags:["시범 운영","매뉴얼·사례 150종+"], href:"diag.html", c:"dg", ai:1, trial:1},
   {ic:"🛍️", t:"에스원 다이렉트몰", s:"고객에게 보낼 홍보 메일 · 카톡<br>상품 추천 · 사번 10% 추가 할인", tags:["홍보 스튜디오","소개영업"], href:"directmall.html#kakao", c:"dm"},
-  {ic:"🌏", t:"외국인 고객 통역", s:"말하면 바로 통역 · 읽어 주기<br>중국어 · 베트남어 · 영어 등 9개 언어", tags:["NEW","🎤 음성"], href:"interp.html", c:"it", ai:1},
+  {ic:"🌏", t:"외국인 고객 통역", s:"말하면 바로 통역 · 읽어 주기<br>중국어 · 베트남어 · 영어 등 9개 언어", tags:["NEW","🎤 음성"], href:"interp.html", c:"it", ai:1, trial:1},
   {ic:"📊", t:"AI 활용 성과 리포트", s:"사용 현황 · AI 해결률 · 지표 변화<br>업무시간 절감 · 본사 보고 문구", tags:["NEW","관리자"], a:'data-aiperf="1"', c:"kpc", mgr:1, own:1},
   {ic:"📈", t:"AI 지표 예측 코치", s:"월말 예상 · 남은 기간 필요 수치<br>차량별 코칭 · 아침 단톡 메시지", tags:["NEW","파트장"], a:'data-kpicoach="1"', c:"kpc", mgr:1, ai:1}
 ];
@@ -2634,9 +2634,9 @@ function viewAi(){
   var isMgr = (typeof CS_MGR!=="undefined") && CS_MGR.indexOf(myName())>=0;
   /* 다른 지사: AI 사용료가 북서울(개발자) 계정에서 나가지 않게 서버 AI 메뉴는 닫음 · 나만 쓰는 메뉴(own)는 개발자만 */
   var BR0 = MY!=="북서울";
-  if(BR0) h += '<div class="aitry">🎁 <b>무료 체험</b> · <span style="white-space:nowrap">롤플레잉 · 현장 진단</span><br><b style="white-space:nowrap">하루 5번까지 무료</b> · <small style="white-space:nowrap">AI는 유료라 더 쓰려면 결제가 필요해요</small></div>';
+  if(BR0) h += '<div class="aitry">🎁 <b>무료 체험</b> · <span style="white-space:nowrap">롤플레잉 · 현장 진단 · 통역</span><br><b style="white-space:nowrap">메뉴별 하루 1번 무료</b> · <small style="white-space:nowrap">AI는 유료라 더 쓰려면 결제가 필요해요</small></div>';
   h += AIMENU.filter(function(m){ return (!m.mgr || isMgr) && (!m.own || brDev()) && !(BR0 && m.ai && !m.trial); }).map(function(m){
-    var inner = '<span class="aiv-ic">'+m.ic+'</span><span class="aiv-t"><b>'+m.t+'</b><small>'+m.s+'</small><span class="aiv-tg">'+(BR0&&m.trial?['🎁 하루 5번 무료']:m.tags).map(function(t){return '<em>'+t+'</em>';}).join('')+'</span></span><i class="aiv-go">›</i>';
+    var inner = '<span class="aiv-ic">'+m.ic+'</span><span class="aiv-t"><b>'+m.t+'</b><small>'+m.s+'</small><span class="aiv-tg">'+(BR0&&m.trial?['🎁 하루 1번 무료']:m.tags).map(function(t){return '<em>'+t+'</em>';}).join('')+'</span></span><i class="aiv-go">›</i>';
     return m.href ? '<a class="aiv-c '+m.c+'" href="'+m.href+'">'+inner+'</a>' : '<button type="button" class="aiv-c '+m.c+'" '+m.a+'>'+inner+'</button>';
   }).join('');
   /* 🧪 Gemini ↔ Claude 비교 시험 — 이재식만 (서버도 파트장 비밀번호 확인) */
