@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="bsr-ver" content="20261210155251">
+<meta name="bsr-ver" content="20261210160113">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -7762,7 +7762,7 @@ function brHome(d){
   setTimeout(wxAuto, 900);
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   /* 북서울 브리핑과 같은 틀(.brt) — 배경 · 바로가기 크기 · 아래 그림이 똑같이 나옴 */
-  return '<div class="brt"><div class="sec">'+hero+brMvpCard(d)+(typeof wxCard==="function"?wxCard():'')+'<div class="bf">'+brDutyCard(d)+'</div></div>'+
+  return '<div class="brt"><div class="sec">'+(typeof notiBanner==="function"?notiBanner():'')+hero+brMvpCard(d)+(typeof wxCard==="function"?wxCard():'')+'<div class="bf">'+brDutyCard(d)+'</div></div>'+
     '<div class="sec"><h2 style="font-size:14px;display:flex;justify-content:space-between;align-items:center">🚀 바로가기</h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div></div>';
 }
 function brDutyCard(d){
@@ -9189,7 +9189,7 @@ document.addEventListener("click", function(e){
     b = b.trim(); b = b+(b?"\n":"")+"#대상:"+tgv; b = b+(ek?"\n#교육:"+ek:"");
     var btn=e.target.closest("[data-ntpost]");
     if(bnOn()){ var bpw=bnPw(true); if(!bpw) return; btn.disabled=true; btn.textContent="올리는 중…";
-      var hasAtt = NW_ATT && (NW_ATT.doc || NW_ATT.imgs.length); if(NW_ATT && NW_ATT.busy){ alert("AI가 자료를 만드는 중이에요. 잠시 뒤 올려 주세요."); btn.disabled=false; btn.textContent="📢 공지 올리기"; return; }
+      var hasAtt = !!(NW_ATT && (NW_ATT.doc || NW_ATT.imgs.length || NW_ATT.files.length));   /* AI 정리 없이 사진만 골라도 첨부 */ if(NW_ATT && NW_ATT.busy){ alert("AI가 자료를 만드는 중이에요. 잠시 뒤 올려 주세요."); btn.disabled=false; btn.textContent="📢 공지 올리기"; return; }
       if(hasAtt) b = b.replace(/\n?#대상:/, "\n#자료:1\n#대상:").replace(/^\n/,"");
       fetch(RP_API,{method:"POST",body:JSON.stringify({act:"bnpost",branch:MY,pin:bpw,title:t.trim(),body:b.trim(),by:nby})}).then(function(r){return r.json()}).then(function(j){
         if(j&&j.ok&&hasAtt){ btn.textContent="📎 첨부 올리는 중…"; return bnAttSave(j.id, bpw).then(function(){ return j; }); } return j; }).then(function(j){
