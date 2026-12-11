@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261211102004">
+<meta name="bsr-ver" content="20261211102126">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -8607,12 +8607,15 @@ else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cm
     b.setAttribute("style","position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:95;background:#1f4fd8;color:#fff;border-radius:999px;padding:9px 16px;font:700 13px 'Noto Sans KR',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap"+(fn?";cursor:pointer":""));
     b.textContent=txt; b.onclick=fn||null; }
   function goNew(v){ bump(v); pill("🔄 새 업데이트를 불러오는 중…"); location.replace("./?t="+Date.now()+(location.hash||"")); }
+  /* 쓰는 도중엔 갑자기 새로고침하지 않음 (12/11): 앱을 처음 열 때 · 10분 넘게 다른 앱에 있다 돌아올 때만 자동, 그 외엔 「눌러서 받기」 버튼 */
+  var hidAt = 0, autoOK = true;
   function check(){
     var now = Date.now(); if(busy || now-last < 20000) return; busy = true; last = now;
     var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ busy = false; if(ac) ac.abort(); }, 15000);
     fetch("ver.txt?t="+now, ac ? {cache:"no-store", signal:ac.signal} : {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
       clearTimeout(tm); busy = false; var v = (t||"").trim();
       if(!/^\d{14}$/.test(v) || !mine || v === mine){ var b=document.getElementById("updb"); if(b && v===mine) b.remove(); return; }
+      if(!autoOK){ pill("🔄 새 버전이 있어요 · 눌러서 받기", function(){ goNew(v); }); return; }
       if(tries(v) < 3) goNew(v);
       else pill("🔄 새 버전이 있어요 · 눌러서 받기", function(){ try{ sessionStorage.removeItem("bsr_upd"); }catch(er){} goNew(v); });   /* 3번 받아도 안 바뀌면 자동 반복은 멈추고 버튼으로 */
     }).catch(function(){ clearTimeout(tm); busy = false; if(navigator.onLine===false) offBadge(); });
@@ -8622,11 +8625,11 @@ else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cm
   window.addEventListener("offline", offBadge);
   window.addEventListener("online", function(){ var b=document.getElementById("offb"); if(b) b.remove(); last=0; check(); });
   if(navigator.onLine===false) offBadge();
-  check();
+  check(); setTimeout(function(){ autoOK = false; }, 8000);   /* 연 직후 8초 동안만 자동 */
   setInterval(function(){ if(document.visibilityState==="visible") check(); }, 60000);
-  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") check(); });
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden"){ hidAt = Date.now(); return; } autoOK = hidAt && Date.now()-hidAt > 600000; if(autoOK){ last = 0; setTimeout(function(){ autoOK = false; }, 8000); } check(); });
   window.addEventListener("focus", check);
-  window.addEventListener("pageshow", function(e){ if(e.persisted) check(); });
+  window.addEventListener("pageshow", function(e){ if(e.persisted){ autoOK = true; last = 0; setTimeout(function(){ autoOK = false; }, 8000); check(); } });
 })();
 </script>
 
