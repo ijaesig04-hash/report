@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>북서울 Report 열기</title>
+<script>
+(function(){
+  var T = location.origin + "/report/";
+  var ua = navigator.userAgent || "";
+  if(/KAKAOTALK/i.test(ua)){ location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(T); return; }
+  if(/NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(ua) && /Android/i.test(ua)){ location.href = "intent://" + T.replace(/^https?:\/\//,"") + "#Intent;scheme=https;package=com.android.chrome;end"; return; }
+  if(!/KAKAOTALK|NAVER|Line\/|Instagram|FBAN|FBAV|DaumApps/i.test(ua)) location.replace(T);
+})();
+</script>
+<style>
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f1f5f9;color:#0f172a;word-break:keep-all}
+.w{max-width:420px;margin:0 auto;padding:22vh 22px 30px;text-align:center}
+h1{font-size:20px;margin:0 0 8px}p{font-size:14.5px;color:#475569;line-height:1.6;margin:0 0 18px}
+a.b{display:block;background:#1f4fd8;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;font-size:16px}
+small{display:block;margin-top:16px;font-size:12.5px;color:#64748b;line-height:1.6}
+</style></head><body><div class="w">
+<h1>📊 북서울 서비스 Report</h1>
+<p>크롬(인터넷) 앱으로 여는 중이에요…</p>
+<a class="b" href="/report/">바로 열기</a>
+<small>안 열리면 오른쪽 위 <b>⋮</b> 또는 <b>공유</b> 버튼 →<br>「다른 브라우저로 열기」를 눌러 주세요.</small>
+</div></body></html>
