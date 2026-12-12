@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ⓒ 2026 이재식 (에스원 북서울지사 CS파트) · 북서울 서비스 Report 기획·개발 (2026.10~) · 무단 복제·배포·2차 제작 금지 -->
+<!-- ⓒ 2026 이재식 (에스원 북서울지사 CS파트장) · 북서울 서비스 Report 기획·개발 (2026.10~) · 무단 복제·배포·2차 제작 금지 -->
 <html lang="ko" data-theme="light" style="color-scheme:only light">
 <head>
 <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261212224908">
+<meta name="bsr-ver" content="20261212230251">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2206,7 +2206,7 @@ html.bso-x .bso{display:none!important}
   </div></nav>
   <main id="view"></main>
   <footer class="brandband" id="band" role="img" aria-label="에스원 서울사업팀 북서울지사"></footer>
-  <p class="mkby">ⓒ 2026 <b>이재식</b> · 에스원 북서울지사 CS파트<br>북서울 서비스 Report 기획·개발 · 무단 복제 금지</p>
+  <p class="mkby">ⓒ 2026 <b>이재식</b> · 에스원 북서울지사 CS파트장<br>북서울 서비스 Report 기획·개발 · 무단 복제 금지</p>
 </div>
 
 <script>
@@ -6957,7 +6957,7 @@ function helpView(q, msg){
   openSheet('<div class="xs-h"><b>📖 사용 안내 · 도움말</b><button type="button" data-xs="close">✕</button></div>'+
     '<input id="hp-q" class="fd-q" placeholder="궁금한 것 검색 (예: 비밀번호, 청구, 알림)" value="'+esc2(q)+'" autocomplete="off">'+
     '<div class="hp-c"><button type="button" data-hpf="" aria-pressed="'+(!HP_F)+'">전체</button>'+cats.map(function(c){ return '<button type="button" data-hpf="'+c+'" aria-pressed="'+(HP_F===c)+'">'+({"처음":"📖 처음 이용","앱":"📱 앱 사용","현장":"🛠️ 현장 업무","지표":"📊 지표","지사":"🏢 지사 추가"})[c]+'</button>'; }).join('')+'</div><div id="hp-r">'+helpRes(V)+'</div>'+(!HP_F||HP_F==="처음"?'<button type="button" class="mg-b" data-gdcopy="1" style="margin-top:12px">📋 처음 이용 안내 복사 (직원에게 보내기)</button><div id="gdres" class="note"></div>':'')+
-    '<p class="hp-mk">기획·개발 이재식 (북서울지사 CS파트) · 무단 복제 금지</p>'+(mgrIs()?'<div class="xs-h" style="margin-top:14px"><b>✏️ 도움말 추가 (관리자)</b></div><div class="ntw"><input id="hp-nq" maxlength="40" placeholder="질문 (예: 야간 출동 시 차량 키 위치)"><textarea id="hp-na" rows="3" maxlength="250" placeholder="답변"></textarea><button type="button" class="ntw-go" data-hpadd="1">💡 도움말 올리기</button>'+(msg?'<p class="ntw-msg">'+msg+'</p>':'')+'</div>':''));
+    '<p class="hp-mk">기획·개발 이재식 (북서울지사 CS파트장) · 무단 복제 금지</p>'+(mgrIs()?'<div class="xs-h" style="margin-top:14px"><b>✏️ 도움말 추가 (관리자)</b></div><div class="ntw"><input id="hp-nq" maxlength="40" placeholder="질문 (예: 야간 출동 시 차량 키 위치)"><textarea id="hp-na" rows="3" maxlength="250" placeholder="답변"></textarea><button type="button" class="ntw-go" data-hpadd="1">💡 도움말 올리기</button>'+(msg?'<p class="ntw-msg">'+msg+'</p>':'')+'</div>':''));
 }
 function helpRes(V){ return V.length ? V.map(function(h){ var g = h.go && !(h.go[0]==="open" && deptOf()!=="서비스") ? '<button type="button" class="fd-btn" data-hpgo="'+esc2(h.go[0])+'">'+esc2(h.go[1])+' ›</button>' : '';
     return '<details class="hp-i"><summary>'+esc2(h.q)+'<small>'+({"처음":"처음","앱":"앱","현장":"현장","지표":"지표","지사":"지사"})[h.c]+'</small></summary><div class="hp-a">'+esc2(h.a)+(g?'<br>'+g:'')+(h.add?'<br><small style="color:#64748b">✍️ '+esc2(h.by||'')+'</small>'+(mgrIs()?' <button type="button" class="oj-x" data-hpdel="'+esc2(h.id)+'">삭제</button>':''):'')+'</div></details>'; }).join('') : '<p class="xs-p">찾는 내용이 없어요. 관리자에게 물어보면 도움말에 추가해 줄 거예요.</p>'; }
