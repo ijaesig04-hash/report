@@ -2,13 +2,14 @@
 <html lang="ko">
 <head>
 <script>/* 🎁 다른 지사 홍보용 무료 체험 — 사람마다 메뉴별 하루 1번 (AI 유료 · 북서울과 개발자는 제한 없음 · 서버도 같이 막음) */
-var TRY=(function(){ try{ var b=localStorage.getItem("bsr_br")||"북서울", d=localStorage.getItem("bsr_me")==="이재식"&&localStorage.getItem("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"; if(b==="북서울"||d) return null;
-  var k="bsr_try_it_"+new Date(Date.now()+9*3600000).toISOString().slice(0,10), MX=1;
-  return {br:b, max:MX, used:function(){ return +(localStorage.getItem(k)||0); }, left:function(){ return Math.max(0,MX-this.used()); }, use:function(){ if(this.left()<=0) return false; localStorage.setItem(k,String(this.used()+1)); tryUpd(); return true; }};
+/* AI는 유료 — 북서울지사 직원(명단은 리포트가 bsr_free에 저장)은 무제한, 그 외(타지사 · 본사 · 직접 입력 이름)는 메뉴별 하루 2번 */
+var TRY=(function(){ try{ var b=localStorage.getItem("bsr_br")||"북서울", me=localStorage.getItem("bsr_me")||"", d=me==="이재식"&&localStorage.getItem("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d", F=[]; try{ F=JSON.parse(localStorage.getItem("bsr_free")||"[]"); }catch(e){} if(d||(b==="북서울"&&F.indexOf(me)>=0)) return null;
+  var k="bsr_try_it_"+new Date(Date.now()+9*3600000).toISOString().slice(0,10), MX=2;
+  return {br:b, me:me, max:MX, used:function(){ return +(localStorage.getItem(k)||0); }, left:function(){ return Math.max(0,MX-this.used()); }, use:function(){ if(this.left()<=0) return false; localStorage.setItem(k,String(this.used()+1)); tryUpd(); return true; }};
 }catch(e){ return null; } })();
 function tryUpd(){ if(!TRY) return; var el=document.getElementById("trybar"); if(!el){ el=document.createElement("div"); el.id="trybar"; el.setAttribute("style","margin:10px 14px 0;padding:10px 12px;border-radius:14px;background:#fff7e6;border:1px solid #fcd9a0;color:#7a4b00;font:13px/1.55 'Noto Sans KR',sans-serif;word-break:keep-all;text-align:center"); var m=document.querySelector("main"); if(m&&m.parentNode) m.parentNode.insertBefore(el,m); else return; }
-  var n=TRY.left(); el.innerHTML='🎁 <b>'+TRY.br+'지사 무료 체험</b> · <span style="white-space:nowrap">'+(n?'오늘 <b>1번</b> 사용 가능':'오늘 무료 체험 사용 완료')+'</span><br><span style="font-size:12px"><span style="white-space:nowrap">통역 하루 1번 무료</span> · <span style="white-space:nowrap">AI는 유료라 더 쓰려면 결제가 필요해요</span></span>'; }
-function tryMsg(){ alert("오늘 무료 체험 1번을 이미 썼어요.\nAI는 유료라 더 사용하려면 결제가 필요해요.\n(내일 다시 1번 무료)"); }
+  var n=TRY.left(); el.innerHTML='🎁 <b>'+(TRY.br==="북서울"?"무료 체험":TRY.br+"지사 무료 체험")+'</b> · <span style="white-space:nowrap">'+(n?'오늘 <b>'+n+'번</b> 남음':'오늘 2번 모두 사용')+'</span><br><span style="font-size:12px"><span style="white-space:nowrap">통역 하루 2번 무료</span> · <span style="white-space:nowrap">AI는 유료라 하루 2번만 제공해요</span></span>'; }
+function tryMsg(){ alert("오늘 무료 2번을 모두 썼어요.\nAI는 유료라 하루 2번만 제공해요.\n(내일 다시 2번 무료 · 북서울지사 직원은 제한 없음)"); }
 document.addEventListener("DOMContentLoaded", tryUpd);
 </script>
 <meta charset="utf-8">
@@ -117,7 +118,7 @@ var TRY_ON=false;   /* 통역은 이 화면에서 처음 통역할 때 1번으�
 function go(text,dir){
   if(TRY && !TRY_ON){ if(!TRY.use()){ tryMsg(); return; } TRY_ON=true; }
   var fo=LANGS[L], id=add(dir,text), from=dir==="ko"?"한국어":fo.n, to=dir==="ko"?fo.n:"한국어", code=dir==="ko"?fo.c:"ko-KR";
-  fetch(API,{method:"POST",body:JSON.stringify({act:"interp",br:TRY?TRY.br:"",name:ME,text:text,from:from,to:to})}).then(function(r){return r.json()}).then(function(j){
+  fetch(API,{method:"POST",body:JSON.stringify({act:"interp",br:TRY?TRY.br:"",tn:TRY?TRY.me:"",name:ME,text:text,from:from,to:to})}).then(function(r){return r.json()}).then(function(j){
     var el=$(id); if(!el) return;
     if(!j||!j.ok||!j.out){ el.querySelector(".out").innerHTML='<span style="font-size:14px;color:#b91c1c">통역 실패 — 다시 해 주세요</span>'; return; }
     ITEMS[id]={t:j.out,c:code};

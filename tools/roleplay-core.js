@@ -908,22 +908,26 @@ function brPwMine(d) {   // 지사 담당자가 지금 비밀번호로 새 비�
 }
 /* ───── 🎁 다른 지사 홍보용 무료 체험 — 롤플레잉 · 현장 진단 · 통역 사람마다 메뉴별 하루 1번 (북서울은 제한 없음)
    롤플레잉은 한 판(실시간 통화 시작 또는 글 대화 첫 마디)을 1번으로 셈 · 진단은 질문 1번 = 1번. 앱 쪽 실패·재시도 여유로 서버는 6번까지 */
+/* 🎁 AI 사용 한도 — 북서울지사 직원은 무제한, 그 외(타지사 · 본사 · 직접 입력 이름)는 메뉴별 하루 2번.
+   직원이 바뀌면 이 명단도 같이 고친다 (index.html의 STAFF · DEPTS와 같게) */
+const BS_FREE = ['지사장','서비스팀장','최문혁','이재식','용승우','고혁진','김유건','주상덕','유영민','김민석','김태건','양심영','권재원','김민수','김지원','이명섭','남현준','최영국','이수열','임영민','정문재','박광춘','박정훈','김상훈','박수안'];
 function tryHit(d) {
-  const br = String(d.br || '').replace(/\s/g, '').slice(0, 20);
-  if (!br || br === '북서울') return { ok: true };
+  const br = String(d.br || '').replace(/\s/g, '').slice(0, 20), nm = String(d.tn || d.name || '').trim().slice(0, 12);
+  if (!br) return { ok: true };                                      // 한도 대상이 아님(화면이 br을 안 보냄)
+  if (br === '북서울' && BS_FREE.indexOf(nm) >= 0) return { ok: true };
   let kind = '';
   if (d.act === 'diag') kind = 'dg';
   else if (d.act === 'live' || (d.act === 'chat' && (d.hist || []).length <= 1)) kind = 'rp';
   else if (d.act === 'interp') kind = 'it';
   if (!kind) return { ok: true };
-  const MAX = kind === 'it' ? 40 : 2;   // 사람마다 메뉴별 하루 1번 — 통역은 한 번 대화 안의 여러 문장, 나머지는 실패·재시도 여유 1번
+  const MAX = kind === 'it' ? 80 : 3;   // 사람마다 메뉴별 하루 2번 — 통역은 대화 안의 여러 문장, 나머지는 실패·재시도 여유 1번
   const day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd'), lock = LockService.getScriptLock();
   try { lock.waitLock(5000); } catch (e) {}
   try {
     let o = {}; try { o = JSON.parse(P.getProperty('TRY_CNT') || '{}'); } catch (e) {}
     if (o.d !== day) o = { d: day, m: {} };
-    const k = br + '|' + String(d.name || '').slice(0, 12) + '|' + kind, n = o.m[k] || 0;
-    if (n >= MAX) return { ok: false, err: '오늘 무료 체험 1번을 이미 썼어요. AI는 유료라 더 사용하려면 결제가 필요해요.', limit: 1 };
+    const k = br + '|' + (nm || '?') + '|' + kind, n = o.m[k] || 0;
+    if (n >= MAX) return { ok: false, err: '오늘 무료 2번을 모두 썼어요. AI는 유료라 하루 2번만 제공해요. (북서울지사 직원은 제한 없음)', limit: 1 };
     o.m[k] = n + 1; P.setProperty('TRY_CNT', JSON.stringify(o)); return { ok: true };
   } finally { try { lock.releaseLock(); } catch (e) {} }
 }

@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261212230251">
+<meta name="bsr-ver" content="20261213010707">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2655,8 +2655,9 @@ function viewAi(){
   var h = '<div class="aiv-hd"><small>'+(MY==="북서울"?"NORTH SEOUL":esc2(MY)+"지사")+' · AI</small><h3>🤖 AI세코미</h3><p>현장 업무를 돕는 AI 메뉴를 한곳에 모았어요.</p></div>' + aibHtml();
   var isMgr = (typeof CS_MGR!=="undefined") && CS_MGR.indexOf(myName())>=0;
   /* 다른 지사: AI 사용료가 북서울(개발자) 계정에서 나가지 않게 서버 AI 메뉴는 닫음 · 나만 쓰는 메뉴(own)는 개발자만 */
-  var BR0 = MY!=="북서울";
-  if(BR0) h += '<div class="aitry">🎁 <b>무료 체험</b> · <span style="white-space:nowrap">롤플레잉 · 현장 진단 · 통역</span><br><b style="white-space:nowrap">메뉴별 하루 1번 무료</b> · <small style="white-space:nowrap">AI는 유료라 더 쓰려면 결제가 필요해요</small></div>';
+  var FREE0 = []; try{ FREE0 = JSON.parse(localStorage.getItem("bsr_free")||"[]"); }catch(e){}
+  var BR0 = MY!=="북서울" || (FREE0.indexOf(myName())<0 && !(myName()==="이재식" && localStorage.getItem("bsr_dev")==="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"));   /* 북서울 직원 외엔 하루 2번 */
+  if(BR0) h += '<div class="aitry">🎁 <b>무료 체험</b> · <span style="white-space:nowrap">롤플레잉 · 현장 진단 · 통역</span><br><b style="white-space:nowrap">메뉴별 하루 2번 무료</b> · <small style="white-space:nowrap">AI는 유료라 하루 2번만 제공해요</small></div>';
   h += AIMENU.filter(function(m){ return (!m.mgr || isMgr) && (!m.own || brDev()) && !(BR0 && m.ai && !m.trial); }).map(function(m){
     var inner = '<span class="aiv-ic">'+m.ic+'</span><span class="aiv-t"><b>'+m.t+'</b><small>'+m.s+'</small><span class="aiv-tg">'+(BR0&&m.trial?['🎁 하루 1번 무료']:m.tags).map(function(t){return '<em>'+t+'</em>';}).join('')+'</span></span><i class="aiv-go">›</i>';
     return m.href ? '<a class="aiv-c '+m.c+'" href="'+m.href+'">'+inner+'</a>' : '<button type="button" class="aiv-c '+m.c+'" '+m.a+'>'+inner+'</button>';
@@ -8136,6 +8137,9 @@ document.addEventListener("click", function(e){ if(e.target.closest('[data-rpsyn
 (function(){
 var LOG_URL = "https://script.google.com/macros/s/AKfycbxh2WI3i7AdlxSxTkxvoO3aQ1v6auL1o2nAjMRsvyYiuqOrUTXqYZnLPj3DIkYVy6ZKhw/exec"; /*LOG_URL*/
 var STAFF = [["부서장",["지사장"]],["서비스 관리자",["서비스팀장","최문혁","이재식"]],["26호",["용승우","고혁진","김유건"]],["27호",["주상덕","유영민","김민석"]],["28호",["김태건","양심영"]],["127호",["권재원","김민수"]],["160호",["김지원","이명섭","남현준"]]]; window.BSR_STAFF = STAFF;   /* 12/1 차량 편성 변경(근무표 기준) — 김지원 28→160호, 김동현·박광모 지사 이동, 박수안 기술 부서로 이동 · 160호 대포장 김지원 · 127호 대포장 공석 */
+/* 🎁 AI 무제한 명단 = 북서울지사 직원 (STAFF + DEPTS). AI 화면(진단 · 롤플레잉 · 통역)이 읽도록 저장 — 그 외 이름은 메뉴별 하루 2번 */
+var BS_FREE = (function(){ var a=[]; STAFF.forEach(function(g){ a=a.concat(g[1]); }); Object.keys(DEPTS).forEach(function(k){ a=a.concat(DEPTS[k]); }); return a; })();
+try{ localStorage.setItem("bsr_free", JSON.stringify(BS_FREE)); }catch(e){}
 var ALL = []; STAFF.forEach(function(g){ ALL = ALL.concat(g[1]); });
 var MGRS = ["지사장","서비스팀장","최문혁","이재식"]; window.BSR_MGRS = MGRS;
 window.BSR_DEPTS = DEPTS;
