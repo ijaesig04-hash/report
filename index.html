@@ -13,8 +13,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261213010707">
+<meta name="bsr-ver" content="20261213225458">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -8511,7 +8512,7 @@ ov.addEventListener("click", function(e){
   else if(a==="rosave") roSave();
   else if(a==="devok") devCheck();
   else if(a==="devback"){ var back=function(){ try{ localStorage.setItem("bsr_me","이재식"); localStorage.setItem("bsr_br","북서울"); localStorage.removeItem("bsr_brmgr"); }catch(_){} location.reload(); }; if(devOk()) back(); else { devNext=back; devView(); } }
-  else if(a==="devno"){ devNext=null; if(me==="이재식" && !devOk()){ me=null; try{ localStorage.removeItem("bsr_me"); }catch(_){} showChip(); } pick=null; PB=MY; pickView(); }
+  else if(a==="devno"){ devNext=null; try{ localStorage.removeItem("bsr_devwait"); }catch(_){} if(me==="이재식" && !devOk()){ me=null; try{ localStorage.removeItem("bsr_me"); }catch(_){} showChip(); } pick=null; PB=MY; pickView(); }
   else if(a==="start" && pick==="이재식" && !devOk()){ devNext=function(){ var st=box.querySelector('[data-vl="start"]'); pickView(); var b2=box.querySelector('[data-vl="start"]'); if(b2) b2.click(); }; devView(); }
   else if(a==="start" && pick && PB!==MY){ var first=false, rm=RO[PB]&&RO[PB].p;
     try{ if(PB!=="북서울" && brPilot(PB, pick)){ localStorage.setItem("bsr_brmgr", PB); if(rm && rm.mgr.indexOf(pick)<0) first=true; }
@@ -8530,12 +8531,12 @@ ov.addEventListener("input", function(e){
   if(e.target.id!=="vlname") return;
   var v = e.target.value.trim(), b = box.querySelector('[data-vl="start"]');
   box.querySelectorAll('[data-nm]').forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
-  pick = v || null;
+  pick = /이\s*재\s*식/.test(v) ? "이재식" : (v || null);   /* 「이 재식」·「이재식님」 등도 개발자 이름으로 보고 비밀번호 확인 */
   if(b){ b.disabled = !v; b.textContent = v ? dnm(v)+ro(dnm(v))+' 시작하기' : '이름을 선택해 주세요'; }
 });
 ov.addEventListener("keydown", function(e){ if(e.key==="Enter" && e.target.id==="vlpin") loadAdmin(e.target.value.trim()); if(e.key==="Enter" && e.target.id==="vldev") devCheck(); });
 /* 이미 이재식으로 들어와 있는 폰도 처음 한 번 확인 */
-if(me==="이재식" && !devOk()) setTimeout(function(){ devNext=function(){ close(); }; devView(); }, 600);
+if(g("bsr_devwait")) setTimeout(function(){ devNext=function(){ try{ localStorage.setItem("bsr_me","이재식"); localStorage.removeItem("bsr_devwait"); }catch(_){} location.reload(); }; devView(); }, 600);
 document.getElementById("tabs").addEventListener("click", function(e){ var b=e.target.closest("[data-tab]"); if(b) logTab(b.dataset.tab); });
 document.addEventListener("visibilitychange", function(){
   if(document.visibilityState==="hidden") hiddenAt = Date.now();
