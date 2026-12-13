@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214055019">
+<meta name="bsr-ver" content="20261214060429">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -93,6 +93,8 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 .hp-mk{margin-top:12px;text-align:center;font-size:11px;color:#94a3b8}
 .nv-lock{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12.5px;text-align:center;word-break:keep-all}
 .nv-end{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.nv-end button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:12px;padding:11px;font:800 14px "Noto Sans KR",sans-serif;cursor:pointer}.nv-end button[data-xs]{background:#0f2a5c;border-color:#0f2a5c;color:#fff}
+.hc-mini.due{border-style:solid;border-color:#f97316;background:#fff7ed}.hc-mini.due span b{color:#c2410c}.hc-mini.due small{color:#ea580c;font-weight:700}
+.rpb-h{flex-wrap:wrap;row-gap:0}.rpb-h b{white-space:nowrap}.rpb-h small{word-break:keep-all}
 </style>
 <div id="bsl" role="progressbar" aria-label="불러오는 중"><div class="r"><svg viewBox="0 0 156 156"><defs><linearGradient id="bslg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2231a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#6f93ff"/></linearGradient></defs><circle class="tk" cx="78" cy="78" r="68"/><circle class="bar" id="bslb" cx="78" cy="78" r="68"/></svg><div class="pc"><span id="bslp">0</span><small>%</small></div></div><div class="t"><i></i>북서울 서비스 Report</div><div class="s" id="bslm">최신 지표를 불러오는 중…</div></div>
 <script>
@@ -5475,7 +5477,7 @@ function brief(){
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"],["rep","🔗","취합연동"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   setTimeout(safeAuto, 300); setTimeout(wxAuto, 900);
   var salesA = rpProdRow() + '<button type="button" class="dh-sales rpb" data-rpopen="1"><i>🎧</i><span><b>AI 고객 응대 롤플레잉</b><u class="nw">NEW</u><small>AI 고객과 말로 연습 · 점수 · 코칭</small></span><em>연습 ›</em></button>' + aiRow();
-  return '<div class="sec">'+hero+salesA+vwCard()+cheerCard()+mvpDueCard()+safeCard()+(typeof actAlertCard==="function"?actAlertCard():'')+mxCard()+wxCard()+funRow()+(MY==="북서울"?hcCard():'')+'<div class="bf">'+h.replace(/<div class="bf-hi">[\s\S]*?<\/div>/,'')+'</div></div>'+mgrCard()+myBox()+'<div class="sec"><h2 style="font-size:14px;display:flex;justify-content:space-between;align-items:center">🚀 바로가기<span class="pt-bs"><button type="button" class="fd-btn bso" data-ptopen="1">🗺️ 구역 조회</button><button type="button" class="fd-btn" data-find="1">🔍 고객처 검색</button></span></h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div>';
+  return '<div class="sec">'+hero+salesA+vwCard()+cheerCard()+mvpDueCard()+safeCard()+(typeof actAlertCard==="function"?actAlertCard():'')+mxCard()+(MY==="북서울"?rpMini():'')+wxCard()+funRow()+(MY==="북서울"?hcCard():'')+'<div class="bf">'+h.replace(/<div class="bf-hi">[\s\S]*?<\/div>/,'')+'</div></div>'+mgrCard()+myBox()+'<div class="sec"><h2 style="font-size:14px;display:flex;justify-content:space-between;align-items:center">🚀 바로가기<span class="pt-bs"><button type="button" class="fd-btn bso" data-ptopen="1">🗺️ 구역 조회</button><button type="button" class="fd-btn" data-find="1">🔍 고객처 검색</button></span></h2>'+links+'</div><div class="brf-img" role="img" aria-label="오늘의 브리핑"></div>';
 }
 
 /* 미응답 고객 응답 요청 문자 — 예시 문구는 여기만 수정. {이름}은 앱에서 고른 이름으로 자동 입력(없으면 000) */
@@ -7400,9 +7402,10 @@ function hcCard(){
 }
 function hcForm(x, nm){
   var full = Date.now() >= x.b - 3*3600000, endH = x.s==="주간"?18:7;
-  if(!full && !HC_FORM.open) return '<button type="button" class="hc-mini" data-hcop="1"><i class="hcm-ic">📱</i><span class="hcm-tx"><b>퇴근 전 해피콜 문자 발송 체크</b><small>'+x.s+' 근무 · '+('0'+(endH-3)).slice(-2)+'시부터 자동으로 펼쳐져요</small></span><em class="hcm-ar">▾</em></button>';
+  /* 12/14: 브리핑에선 항상 접어서 — 눌러야 펼침 (퇴근 3시간 전부터는 제출 안내만 강조) */
+  if(!HC_FORM.open) return '<button type="button" class="hc-mini'+(full?' due':'')+'" data-hcop="1"><i class="hcm-ic">📱</i><span class="hcm-tx"><b>퇴근 전 해피콜 문자 발송 체크</b><small>'+x.s+' 근무 · '+(full?'지금 눌러서 제출해 주세요':('0'+(endH-3)).slice(-2)+'시부터 제출')+'</small></span><em class="hcm-ar">▾</em></button>';
   var f = HC_FORM;
-  return '<div class="hc"><div class="hc-h"><b>📱 해피콜 문자 보내셨나요?</b>'+(full?'<span class="hc-s">'+x.s+'</span>':'<button type="button" class="hc-s hc-cl" data-hcop="0">접기 ▴</button>')+'</div><small class="hc-d">🕒 '+hcLbl(x)+'</small>'+
+  return '<div class="hc"><div class="hc-h"><b>📱 해피콜 문자 보내셨나요?</b>'+'<button type="button" class="hc-s hc-cl" data-hcop="0">접기 ▴</button>'+'</div><small class="hc-d">🕒 '+hcLbl(x)+'</small>'+
     '<div class="hc-c"><button type="button" data-hcn="-1">−</button><b class="num">'+f.cnt+'</b><button type="button" data-hcn="1">+</button><span>건 발송</span></div>'+
     (f.cnt===0?'<div class="hc-w">'+HC_REASONS.map(function(r){return '<button type="button" class="chip" data-hcw="'+r+'" aria-pressed="'+(f.why===r)+'">'+r.replace(/ 건$/,'')+'</button>'}).join('')+'</div>':'')+
     '<button type="button" class="hc-go" data-hcgo="'+x.d+'"'+(f.cnt===0&&!f.why?' disabled':'')+'>발송 체크 완료</button></div>';
