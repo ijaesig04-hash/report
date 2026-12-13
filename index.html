@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214060429">
+<meta name="bsr-ver" content="20261214060906">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -9226,7 +9226,7 @@ function notiWrite(msg){
 document.addEventListener("click", function(e){ var b = e.target.closest("[data-nwd]"); if(b){ NW_D = b.dataset.nwd; notiWrite(); } var k = e.target.closest("[data-nwk]"); if(k){ NW_K = k.dataset.nwk; NW_D = "전체"; notiWrite(); } });
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-ntack]");
-  if(a){ var id=a.dataset.ntack; lsSet(notiAckKey(id),String(Date.now())); try{ pushClear(); }catch(_){} notiAckSend(id); render(); if(a.dataset.ntv2){ notiView(id); nrToast("✅ 확인 완료 — 관리자에게 전달됐어요"); } else if(a.closest("#xsheet")) notiList(); else nrToast("✅ 공지 확인 완료 — 관리자에게 전달됐어요"); return; }
+  if(a){ var id=a.dataset.ntack; lsSet(notiAckKey(id),String(Date.now())); try{ pushClear(); }catch(_){} notiAckSend(id); render(); if(a.dataset.ntv2){ /* 12/14: 확인하면 바로 닫힘 — 확인 안 한 공지가 더 있으면 다음 공지를 바로 엶 */ var lim=Date.now()-30*86400000, nx=NOTI.items.filter(function(x){ return x.id!==id && x.t>lim && !notiAcked(x.id); })[0]; if(nx){ notiView(nx.id); nrToast("✅ 확인 완료 — 다음 공지예요"); } else { var xo=document.getElementById("xsheet"); if(xo){ xo.hidden=true; document.body.style.overflow=""; } nrToast("✅ 확인 완료 — 관리자에게 전달됐어요"); } } else if(a.closest("#xsheet")) notiList(); else nrToast("✅ 공지 확인 완료 — 관리자에게 전달됐어요"); return; }
   var nv = e.target.closest("[data-ntv]"); if(nv){ notiView(nv.dataset.ntv); return; }
   if(e.target.closest("[data-ntl]")){ if(NL_T==="edu") eduTab(); else notiList(); return; }
   var nf = e.target.closest("[data-ntf]"); if(nf){ notiList(nf.dataset.ntf); return; }
