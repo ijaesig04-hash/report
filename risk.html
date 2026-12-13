@@ -447,6 +447,7 @@ async function pushRecordToServer(r){
     const rows=getRecords().map(row=>row.id===r.id?{...row,synced:true}:row);
     setRecords(rows);
     setSyncStatus('✅ 서버 저장 완료 · '+new Date().toLocaleTimeString('ko-KR'),true);
+    setTimeout(()=>loadRiskSrv(true),4000);
   }catch(e){
     setSyncStatus('⚠️ 서버 저장 실패 — 인터넷 연결되면 자동으로 다시 보냅니다',false);
     toast('⚠️ 서버 전송 실패 — 이 폰에 저장했고, 자동으로 다시 보냅니다');
@@ -533,13 +534,37 @@ function renderStats(){
   $('yearTable').innerHTML=html;
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+/* 📊 내 실적은 '이 폰에 저장된 기록'이 아니라 공용 시트(모든 직원 폰에서 올라간 기록) 기준으로 셈 (12/14)
+   — 시트 + 아직 서버로 못 보낸 이 폰의 기록. 시트를 못 읽으면 예전처럼 이 폰 기록으로 셈 */
+const RISK_CSV='https://docs.google.com/spreadsheets/d/1L7OrYohAY3x1ZnlrQjcsoO0FU5mKO972XFUoiUKoDiA/gviz/tq?tqx=out:csv';
+let RISK_SRV=null, RISK_AT=0;
+function csvRowsR(t){ const out=[]; let row=[], f='', q=false;
+  for(let i=0;i<t.length;i++){ const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===','){row.push(f);f='';}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; row.push(f); out.push(row); row=[]; f=''; }
+    else f+=c; }
+  if(f!==''||row.length){row.push(f); out.push(row);} return out; }
+function normD(s){ const m=String(s||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m? m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2) : ''; }
+async function loadRiskSrv(force){
+  if(!force && Date.now()-RISK_AT<30000) return; RISK_AT=Date.now();
+  try{ const t=await (await fetch(RISK_CSV+'&t='+Date.now(),{cache:'no-store'})).text(); const R=csvRowsR(t); const H=(R[0]||[]).map(x=>x.trim().toLowerCase());
+    const di=H.indexOf('date'), ni=H.indexOf('name'), hi=H.indexOf('ho'), pi=H.indexOf('purpose'), wi=H.indexOf('work'); if(di<0||ni<0) return;
+    RISK_SRV=R.slice(1).filter(r=>r[ni]).map(r=>({date:normD(r[di]),name:(r[ni]||'').trim(),ho:(r[hi]||'').trim(),purpose:(r[pi]||'').trim(),work:(r[wi]||'').trim()}));
+    renderMyStat(); }catch(e){}
+}
 function renderMyStat(){
   const el=$('myStat'); if(!el) return;
   const name=($('f_name').value||'').trim();
   const target=Number(store.get('rk_target'))||20;
   if(!name){ el.className='ai-status'; el.textContent=`이름을 선택하면 이번달 실적을 볼 수 있어요 (월 목표 ${target}건)`; return; }
   const ym=todayISO().slice(0,7);
-  const count=getRecords().filter(r=>(r.name||'').trim()===name && String(r.date||'').slice(0,7)===ym).length;
+  const mine=r=>(r.name||'').trim()===name && String(r.date||'').slice(0,7)===ym;
+  let count;
+  if(RISK_SRV){ const srv=RISK_SRV.filter(mine), keys=new Set(srv.map(r=>[r.date,r.ho,r.purpose,r.work].join('|')));
+    count=srv.length+getRecords().filter(r=>mine(r)&&r.synced===false&&!keys.has([r.date,r.ho,r.purpose,r.work].join('|'))).length; }
+  else count=getRecords().filter(mine).length;
+  setTimeout(()=>loadRiskSrv(false),0);
   const rate=target?Math.round(count/target*100):0;
   el.className='ai-status'+(target&&count>=target?' ok':'');
   el.textContent=`📊 이번달 ${name}님 실적: ${count} / ${target}건 (${rate}%)`;
