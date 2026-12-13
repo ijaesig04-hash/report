@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261213225458">
+<meta name="bsr-ver" content="20261214053505">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -91,6 +91,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 
 .mkby{margin:8px 0 18px;text-align:center;font-size:11.5px;line-height:1.6;color:#94a3b8;word-break:keep-all}.mkby b{color:#64748b}
 .hp-mk{margin-top:12px;text-align:center;font-size:11px;color:#94a3b8}
+.nv-lock{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12.5px;text-align:center;word-break:keep-all}
 </style>
 <div id="bsl" role="progressbar" aria-label="불러오는 중"><div class="r"><svg viewBox="0 0 156 156"><defs><linearGradient id="bslg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2231a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#6f93ff"/></linearGradient></defs><circle class="tk" cx="78" cy="78" r="68"/><circle class="bar" id="bslb" cx="78" cy="78" r="68"/></svg><div class="pc"><span id="bslp">0</span><small>%</small></div></div><div class="t"><i></i>북서울 서비스 Report</div><div class="s" id="bslm">최신 지표를 불러오는 중…</div></div>
 <script>
@@ -7574,9 +7575,9 @@ function csExtra(){
 function openSheet(html){
   var o = document.getElementById("xsheet");
   if(!o){ o=document.createElement("div"); o.id="xsheet"; o.className="xs"; document.body.appendChild(o);
-    o.addEventListener("click",function(e){ if(e.target===o||e.target.closest("[data-xs=close]")){ o.hidden=true; document.body.style.overflow=""; }
+    o.addEventListener("click",function(e){ if((e.target===o && !o.dataset.lock)||e.target.closest("[data-xs=close]")){ o.hidden=true; document.body.style.overflow=""; }
       if(e.target.closest("[data-xs=print]")) window.print(); }); }
-  o.innerHTML = '<div class="xs-in">'+html+'</div>'; o.hidden=false; document.body.style.overflow="hidden";
+  delete o.dataset.lock; o.innerHTML = '<div class="xs-in">'+html+'</div>'; o.hidden=false; document.body.style.overflow="hidden";
 }
 var NH_DATA = {cmp:1,veh:1,ppl:1,mgt:1,eval:1,cs:1,alm:1,drv:1,duty:1}, NH_F = "", NH_N = 20;
 function nhKind(n){ return (n.tabs||[]).some(function(t){return NH_DATA[t]}) ? "data" : "func"; }
@@ -8577,7 +8578,7 @@ else if(!me) pickView(); else { send(openTag()); sent[window.state?state.tab:"cm
   function show(){
     if(seen() || (typeof MY!=="undefined" && MY!=="북서울")) return;   /* 롤플레잉은 지금 북서울만 */
     try{ if(!localStorage.getItem("bsr_me")) return retry(); }catch(e){ return; }
-    if(document.getElementById("ngate")||document.getElementById("mxc")||document.getElementById("bday")||document.getElementById("rpnew")) return retry();
+    var xs0=document.getElementById("xsheet"); if(document.getElementById("ngate")||document.getElementById("mxc")||document.getElementById("bday")||document.getElementById("rpnew")||(xs0&&!xs0.hidden)) return retry();   /* 공지 등 창이 열려 있으면 기다림 */
     var o=document.createElement("div"); o.id="rpnew";
     o.setAttribute("style","position:fixed;inset:0;z-index:300;background:rgba(7,14,34,.72);display:flex;align-items:center;justify-content:center;padding:18px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none");
     o.innerHTML='<div role="dialog" aria-modal="true" style="width:100%;max-width:360px;background:#fff;color:#14213a;border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.45);font-family:\'Noto Sans KR\',sans-serif;text-align:center">'+
@@ -9173,14 +9174,15 @@ function notiView(id){
   var x = NOTI.items.filter(function(i){return i.id===id})[0]; if(!x){ notiList(); return; }
   var p = ncParse(x), v = lsGet(notiAckKey(id)), me = myName();
   rdLog((p.cat.k==="교육"?"📚 교육: ":"📢 공지: ")+p.title, "n"+id);
-  var h = '<div class="xs-h"><button type="button" data-ntl="1" style="margin-left:0">‹ 목록</button><button type="button" data-xs="close">✕</button></div>'+
+  /* 확인 전 공지는 ✕ · 목록 · 바깥 눌러 닫기 없음 — 끝까지 내려 [확인]을 눌러야 닫힘 (12/14) */
+  var h = (v ? '<div class="xs-h"><button type="button" data-ntl="1" style="margin-left:0">‹ 목록</button><button type="button" data-xs="close">✕</button></div>' : '<p class="nv-lock">⬇️ 끝까지 읽고 맨 아래 <b>[확인]</b>을 눌러야 닫혀요</p>')+
     '<div class="nv" style="--nc:'+p.cat.c+'"><span class="nv-k">'+p.cat.ic+' '+p.cat.k+'</span><h3>'+esc2(p.title)+'</h3><p class="nv-m">✍️ '+esc2(x.by||'')+' · '+notiDate(x.t)+'</p>'+
     (p.body?'<div class="nv-b">'+esc2(p.body)+'</div>':'')+(p.att&&bnOn()?'<div class="ed" id="bnatt" data-bnatt="'+esc2(id)+'"><p class="note">📎 첨부 자료 불러오는 중…</p></div>':'')+(p.edu?'<div class="ed">'+EDU[p.edu].html()+'</div>':'')+(p.edu && EDU[p.edu].cmt ? cmtBox(p.edu, id) : '')+
     '<div class="nv-f">'+(v ? '<div class="nv-ok">✓ '+esc2(me||'')+(me?'님 ':'')+'확인 완료'+(+v>1?' · '+notiDate(+v):'')+'</div>'
       : '<button type="button" class="nt2-go" data-ntack="'+esc2(id)+'" data-ntv2="1">✓ '+(p.edu?'교육 내용을 확인했습니다':'내용을 확인했습니다')+'</button>'+(me?'<p class="nv-hint">'+esc2(me)+'님 이름으로 관리자에게 확인이 전달됩니다</p>':'<p class="nv-hint">이름표 메뉴에서 이름을 먼저 고르면 누가 확인했는지 남습니다</p>'))+
     ackLine(id)+'</div></div>';
   openSheet(h);
-  var o = document.getElementById("xsheet"); if(o) o.scrollTop = 0;
+  var o = document.getElementById("xsheet"); if(o){ o.scrollTop = 0; if(v) delete o.dataset.lock; else o.dataset.lock = "1"; }
   if(p.att && bnOn()) bnAttLoad(id);
 }
 /* 새 공지 · 교육 → 대상 직원 폰에 알림 (보관함 요청 → GitHub이 발송) */
