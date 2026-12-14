@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214104535">
+<meta name="bsr-ver" content="20261214104723">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -4111,7 +4111,8 @@ function viewVoc(){
   var rank = '<h2 class="alm-h2">🏁 지사 순위 <span>서울사업팀</span></h2><div class="dper al3 vr3">'+[["proc","처리율"],["cont","30분 접촉"],["long","장기미처리"]].map(function(x){return '<button type="button" data-vr="'+x[0]+'" aria-pressed="'+(x[0]===vr)+'">'+x[1]+'</button>'}).join('')+'</div>'+
     '<div class="card vr-l">'+rows.map(function(r,i){ var w = vr==="long" ? (r.v/mx*100) : Math.max(4,(r.v-Math.min.apply(null,rows.map(function(q){return q.v}))+1)/(top-Math.min.apply(null,rows.map(function(q){return q.v}))+1)*100);
       return '<div class="vr-r'+(r.n===VMY?' me':'')+'"><b class="num">'+(1+rows.filter(function(q){return vr==="long"?q.v<r.v:q.v>r.v}).length)+'</b><span>'+r.n+'</span><span class="vr-b"><i style="width:'+Math.round(w)+'%"></i></span><b class="num">'+r.s+'</b><small>'+r.x+'</small></div>'; }).join('')+'</div>';
-  /* 개인별 */
+  /* 개인별 — 서비스팀장(원종범)은 리스트에서 항상 뺌 (사용자 고정 지시) */
+  if(S.ppl) S.ppl=S.ppl.filter(function(r){ return !/원\s*종\s*범|서비스팀장/.test(r[0]); });
   var pc='';
   if((MY==="북서울"||S.own) && S.ppl && S.ppl.length){
     var vpk = state.vp||"CS", grp=function(r){return r[1].indexOf("CS")===0?"CS":r[1]}, cntG=function(g){return S.ppl.filter(function(r){return grp(r)===g}).length};
