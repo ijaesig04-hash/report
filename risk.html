@@ -550,7 +550,7 @@ async function loadRiskSrv(force){
   if(!force && Date.now()-RISK_AT<30000) return; RISK_AT=Date.now();
   try{ const t=await (await fetch(RISK_CSV+'&t='+Date.now(),{cache:'no-store'})).text(); const R=csvRowsR(t); const H=(R[0]||[]).map(x=>x.trim().toLowerCase());
     const di=H.indexOf('date'), ni=H.indexOf('name'), hi=H.indexOf('ho'), pi=H.indexOf('purpose'), wi=H.indexOf('work'); if(di<0||ni<0) return;
-    RISK_SRV=R.slice(1).filter(r=>r[ni]).map(r=>({date:normD(r[di]),name:(r[ni]||'').trim(),ho:(r[hi]||'').trim(),purpose:(r[pi]||'').trim(),work:(r[wi]||'').trim()}));
+    const li=H.indexOf('place'); RISK_SRV=R.slice(1).filter(r=>r[ni]).map(r=>({date:normD(r[di]),name:(r[ni]||'').trim(),ho:(r[hi]||'').trim(),place:li<0?'':(r[li]||'').trim(),purpose:(r[pi]||'').trim(),work:(r[wi]||'').trim()}));
     renderMyStat(); }catch(e){}
 }
 function renderMyStat(){
@@ -561,8 +561,8 @@ function renderMyStat(){
   const ym=todayISO().slice(0,7);
   const mine=r=>(r.name||'').trim()===name && String(r.date||'').slice(0,7)===ym;
   let count;
-  if(RISK_SRV){ const srv=RISK_SRV.filter(mine), keys=new Set(srv.map(r=>[r.date,r.ho,r.purpose,r.work].join('|')));
-    count=srv.length+getRecords().filter(r=>mine(r)&&r.synced===false&&!keys.has([r.date,r.ho,r.purpose,r.work].join('|'))).length; }
+  if(RISK_SRV){ const srv=RISK_SRV.filter(mine), kf=r=>[r.date,(r.ho||'').trim(),(r.place||'').trim(),(r.purpose||'').trim(),(r.work||'').trim()].join('|'), keys=new Set(srv.map(kf));
+    count=srv.length+getRecords().filter(r=>mine(r)&&r.synced===false&&!keys.has(kf(r))).length; }
   else count=getRecords().filter(mine).length;
   setTimeout(()=>loadRiskSrv(false),0);
   const rate=target?Math.round(count/target*100):0;
