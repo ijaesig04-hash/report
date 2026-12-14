@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214100951">
+<meta name="bsr-ver" content="20261214101810">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -95,6 +95,12 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 .nv-end{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.nv-end button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:12px;padding:11px;font:800 14px "Noto Sans KR",sans-serif;cursor:pointer}.nv-end button[data-xs]{background:#0f2a5c;border-color:#0f2a5c;color:#fff}
 .hc-mini.due{border-style:solid;border-color:#f97316;background:#fff7ed}.hc-mini.due span b{color:#c2410c}.hc-mini.due small{color:#ea580c;font-weight:700}
 .rpb-h{flex-wrap:wrap;row-gap:0}.rpb-h b{white-space:nowrap}.rpb-h small{word-break:keep-all}
+/* 업데이트 알림 머리: 「🔔 12/14 업데이트 …… [확인]」 한 줄 + 제목은 아랫줄 (12/14) */
+div.nw>.nw-h{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:6px;row-gap:3px;margin:0;line-height:1.35}
+div.nw>.nw-h b{white-space:nowrap;font-size:15px}
+div.nw>.nw-h>span:not(.nw-ic){grid-column:1/-1;grid-row:2;font-size:13px;word-break:keep-all;color:#7a5600}
+div.nw>.nw-h .nw-x{grid-column:3;grid-row:1;white-space:nowrap;margin-left:0}
+div.nw ul li{word-break:keep-all}
 </style>
 <div id="bsl" role="progressbar" aria-label="불러오는 중"><div class="r"><svg viewBox="0 0 156 156"><defs><linearGradient id="bslg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2231a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#6f93ff"/></linearGradient></defs><circle class="tk" cx="78" cy="78" r="68"/><circle class="bar" id="bslb" cx="78" cy="78" r="68"/></svg><div class="pc"><span id="bslp">0</span><small>%</small></div></div><div class="t"><i></i>북서울 서비스 Report</div><div class="s" id="bslm">최신 지표를 불러오는 중…</div></div>
 <script>
@@ -5104,7 +5110,7 @@ function newsBanner(){
   if(tn && tn!==n && newsFresh(tn) && newsSeen("bsr_nwt_"+t)!==tn.id){ n = tn; key = "bsr_nwt_"+t; }
   if(!n || newsSeen(key)===n.id) return "";
   return '<div class="nw"><div class="nw-h"><span class="nw-ic">🔔</span><b>'+n.date+' 업데이트</b><span>'+n.title+'</span><button type="button" class="nw-x" data-nwok="'+key+'|'+n.id+'">확인</button></div>'+
-    '<ul>'+n.items.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
+    '<ul>'+n.items.map(function(t){return '<li>'+String(t).replace(/ · /g,'&nbsp;· ')+'</li>'}).join("")+'</ul>'+
     (n.tabs.length?'<div class="nw-t">'+n.tabs.map(function(t){return '<button type="button" data-goto="'+t+'">'+TABNAME[t]+' ›</button>'}).join("")+'</div>':'')+'</div>';
 }
 function newsDots(){
