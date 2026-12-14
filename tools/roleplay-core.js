@@ -51,7 +51,7 @@ function doGet(e) {
   if (p.action === 'dimg') return out(dimgGet(String(p.br || ''), String(p.m || '')));   // 🗂️ 지사 근무표 원본 사진 (볼 때만 불러옴)
   if (p.action === 'bnatt') return out(bnAttGet(String(p.br || ''), String(p.id || '')));
   if (p.action === 'bnack') return out(bnAck(String(p.br || ''), String(p.id || ''), String(p.name || '')));                      // 📚 현장진단 자료 연결 상태
-  if (p.action === 'board') return out(board());                       // 이달 순위 (이름·평균·횟수만)
+  if (p.action === 'board') return out(board(String(p.ym || '')));   // ym 없으면 이달, 있으면 그 달 (MVP 연습왕 가점용)                       // 이달 순위 (이름·평균·횟수만)
   if (p.action === 'me') return out(mine(String(p.name || '').slice(0, 10)));   // 내 항목별 평균 (약한 항목 추천용)
   if (p.action === 'rows') {
     if (!P.getProperty('ADMIN_PIN') || p.pin !== P.getProperty('ADMIN_PIN')) return out({ ok: false, err: 'pin' });
@@ -265,11 +265,12 @@ function evaluate(d) {
 }
 
 /* 이달(한국 시간) 이름별 평균 점수 — 브리핑 '이달의 응대왕'용. 10분 동안 기억해 둠 */
-function board() {
-  const c = CacheService.getScriptCache(), hit = c.get('board');
+function board(ym0) {
+  const cur = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM'), ym = /^\d{4}-\d{2}$/.test(ym0 || '') && ym0 < cur ? ym0 : cur, key = ym === cur ? 'board' : 'board_' + ym;
+  const c = CacheService.getScriptCache(), hit = c.get(key);
   if (hit) return JSON.parse(hit);
-  const ym = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM'), by = {};
-  rows(800).forEach(function (r) {
+  const by = {};
+  rows(ym === cur ? 800 : 3000).forEach(function (r) {
     if (!r.name || Utilities.formatDate(new Date(r.t), 'Asia/Seoul', 'yyyy-MM') !== ym) return;
     const b = by[r.name] || (by[r.name] = { name: r.name, sum: 0, n: 0, best: 0 });
     b.sum += Number(r.total) || 0; b.n++; b.best = Math.max(b.best, Number(r.total) || 0);
@@ -277,7 +278,7 @@ function board() {
   const list = Object.keys(by).map(function (k) { const b = by[k]; return { name: b.name, avg: Math.round(b.sum / b.n), n: b.n, best: b.best }; })
     .sort(function (a, b) { return b.avg - a.avg || b.n - a.n; });
   const o = { ok: true, ym: ym, list: list };
-  c.put('board', JSON.stringify(o), 600);
+  c.put(key, JSON.stringify(o), ym === cur ? 600 : 3600);
   return o;
 }
 /* 한 사람의 최근 10번 항목별 평균 */

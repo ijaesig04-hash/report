@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214104723">
+<meta name="bsr-ver" content="20261214114819">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -5634,8 +5634,9 @@ function mvpInfo(){
 document.addEventListener("click", function(e){ if(e.target.closest("[data-mvpi]")) mvpInfo(); });
 /* ===== 🏆 이달의 MVP — 고과 미반영 · 동기부여/인지도 목적 =====
    개인별 지표 20(달성 1개 4점) + 🎧 AI 응대 평가 20(롤플레잉 평가 최고 점수 × 0.2) + 지사 기여도 25(소개 5 · 인상 3) + 가감점 ±15(지사평가 가감 · 칭찬 +1(최대 3) · 차량 대항전 주간 개선 1위 +2/주(최대 4) · 운전 위험 −3) + 앱 활용 20(공지 확인 8 · 다발보 조치 입력 2/건 최대 6 · 해피콜 제출 6)
+   + 🎧 연습왕 가점(26년 12월부터): AI 응대 「연습」 이달 평균 1·2·3위 +10·7·5 (가감점 ±15 한도와 별도)
    소개·인상 입력: 'mvp|월|이름' (메모 '소개|인상') · 확정 결과: 'mvpwin|월' (메모 '이름|차량|점수|이유,이유|2위:점수,3위:점수') — 조치 입력과 같은 시트 */
-var MX_W = {kpi:4, rp:20, so:5, up:3, cap:25, pr:1, prCap:3, risk:-3, adj:15, noti:8, act:2, actCap:6, hc:6, lg:2, lgCap:4};
+var MX_W = {pk:[0,10,7,5], kpi:4, rp:20, so:5, up:3, cap:25, pr:1, prCap:3, risk:-3, adj:15, noti:8, act:2, actCap:6, hc:6, lg:2, lgCap:4};
 var MX_HC_START = "2026-10-24", MX_DRAFT = {}, MX_SEL = null;
 function mxMonths(){ var cm = kstDate(0).slice(0,7), y = +cm.slice(0,4), mo = +cm.slice(5), sy = mo>=6&&mo<=11 ? y : mo===12 ? y : y-1, sm = mo>=6&&mo<=11 ? 6 : 12, out = [];
   for(var k=0; k<6; k++){ var mm = sm+k, yy = sy + (mm>12?1:0); mm = (mm-1)%12+1; var key = yy+'-'+('0'+mm).slice(-2); if(key>cm) break; out.push(key); } return out; }
@@ -5650,7 +5651,7 @@ function mxCalc(m){
   var B = BEVAL[m], dk = Object.keys(DRIVE.snaps).filter(function(k){return k.slice(0,7)===m}).sort().pop(), drv = dk ? DRIVE.snaps[dk] : [];
   var mo = m.slice(5), nt = (NOTI.items||[]).filter(function(x){ return mxYm(x.t)===m; }), acks = NOTI.acks;
   var me = new Date(+m.slice(0,4), +mo, 0).getDate(), today = kstDate(0), d0 = MX_HC_START > m+"-01" ? MX_HC_START : m+"-01";
-  var LGW = lgWeeks(m);
+  var LGW = lgWeeks(m), PK = rpPk(m, rost.map(function(r){return r[1]}));
   var L = rost.map(function(r){
     var n = r[1], pp = P && P.p[n], tr = T && T.rows[n], br = !P && !T && B ? B.rows[n] : null;
     var ok = pp ? pp.ok : tr ? [0,1,2,3,4].filter(function(i){ return tmax[i]>0 && (+tr[2][i]||0) >= tmax[i]; }).length : 0;
@@ -5668,12 +5669,13 @@ function mxCalc(m){
     var ex = 0, sb = 0; for(var d=1; d<=me; d++){ var ds = m+'-'+('0'+d).slice(-2); if(ds<d0 || ds>today) continue; ["주간","야간"].forEach(function(s){ if(hcRoster(ds,s).indexOf(n)>=0){ ex++; if(hcGet(ds,n)) sb++; } }); }
     var hr = ex ? sb/ex : 1;
     var dd = appOn ? Math.round((nr==null?0:nr)*W.noti + Math.min(W.actCap, ac*W.act) + hr*W.hc) : 0;
-    return {n:n, car:r[0], lgw:lgw, a:kp, e:ee, rs:rs, b:b, c:c, d:dd, t:kp+ee+b+c+dd, bsrc:!!br, app:appOn, tb:br?(+br[1]||0)+(+br[2]||0):0, ok:ok, avg:avg, so:io[0], up:io[1], pr:pr, risk:risk, adj:adj, nr:nr, ac:ac, hr:hr, ex:ex};
+    var pk = PK[n] ? W.pk[PK[n].rk] : 0;
+    return {n:n, car:r[0], lgw:lgw, pk:pk, pkr:PK[n]?PK[n].rk:0, pka:PK[n]?PK[n].avg:0, a:kp, e:ee, rs:rs, b:b, c:c, d:dd, t:kp+ee+b+c+dd+pk, bsrc:!!br, app:appOn, tb:br?(+br[1]||0)+(+br[2]||0):0, ok:ok, avg:avg, so:io[0], up:io[1], pr:pr, risk:risk, adj:adj, nr:nr, ac:ac, hr:hr, ex:ex};
   });
   L.sort(function(x,y){ return y.t-x.t || y.avg-x.avg || y.tb-x.tb || x.n.localeCompare(y.n,"ko"); });   /* 동점: 평균 달성률(지사평가 점수) → 위험예지+판넬 건수 */
   return {m:m, L:L, ppl:P?P.d:null, src:P?'ppl':T?'teval':B?'beval':'', appOn:appOn, acksOk:!appOn || !nt.length || !!acks, nt:nt.length};
 }
-function mxWhy(x){ return [x.bsrc?'지사평가 우수':x.ok+'개 지표 달성'].concat(x.rs!=null&&x.rs>=80?['AI 응대 '+x.rs+'점']:[]).concat(x.so?['소개 '+x.so+'건']:[]).concat(x.up?['인상 '+x.up+'건']:[]).concat(x.pr?['고객 칭찬 '+x.pr+'건']:[]).concat(x.d>=16?['앱 활용 우수']:[]); }
+function mxWhy(x){ return [x.bsrc?'지사평가 우수':x.ok+'개 지표 달성'].concat(x.rs!=null&&x.rs>=80?['AI 응대 '+x.rs+'점']:[]).concat(x.pkr?['연습왕 '+x.pkr+'위']:[]).concat(x.so?['소개 '+x.so+'건']:[]).concat(x.up?['인상 '+x.up+'건']:[]).concat(x.pr?['고객 칭찬 '+x.pr+'건']:[]).concat(x.d>=16?['앱 활용 우수']:[]); }
 /* 확정 결과 */
 /* 게시된 MVP 기록은 폰에도 따로 보관 — 서버 목록에서 빠져도(오래된 기록 정리 등) 그대로 보이게 */
 function mxWinCache(){ try{ return JSON.parse(localStorage.getItem("bsr_mvpwin")||"{}"); }catch(e){ return {}; } }
@@ -5749,6 +5751,7 @@ function mxRule(){
     '<p class="xs-p">매월 말 기준으로 점수를 계산해 관리자가 확정하면 다음 달 브리핑 맨 위에 게시되고, MVP가 될 때마다 이름 옆에 ⭐가 하나씩 붙어요. 관리자(지사장·서비스팀장·파트장)는 대상에서 빠집니다.</p>'+
     '<div class="mx-cr"><p><i style="background:#1f6fd8"></i><b>📊 개인별 지표</b><em>20점</em><small>지표 달성 비율 × 20점 (월말 기준 · 11월까지 5개 = 1개당 4점, 12월부터 6개)</small></p>'+
     '<p><i style="background:#db2777"></i><b>🎧 AI 응대 평가</b><em>20점</em><small>롤플레잉 「평가」 한 달 3번 중 가장 좋은 점수 × 0.2 (100점 → 20점, 미응시 0점)</small></p>'+
+    '<p><i style="background:#0891b2"></i><b>🎧 연습왕 가점</b><em>+10·7·5</em><small>롤플레잉 「연습」 이달 평균 점수 1위&nbsp;+10&nbsp;· 2위&nbsp;+7&nbsp;· 3위&nbsp;+5 (12월부터)</small></p>'+
     '<p><i style="background:#0e9f6e"></i><b>🤝 지사 기여도</b><em>25점</em><small>소개 1건 5점 · 인상 1건 3점 (최대 25점)</small></p>'+
     '<p><i style="background:#c2410c"></i><b>➕➖ 각종 가감점</b><em>±15점</em><small>지사평가 가감점 · 고객 칭찬 1건 +1 (최대 +3) · 🏁 차량 대항전 주간 개선 1위 차량 +2/주 (최대 +4) · 운전성향 위험 −3</small></p>'+
     '<p><i style="background:#7c3aed"></i><b>📱 앱 활용도</b><em>20점</em><small>공지 확인율 8점 · 다발보 조치 입력 1건 2점 (최대 6) · 해피콜 제출률 6점</small></p></div>'+
@@ -6416,6 +6419,25 @@ function rpBtn(){ return '<button type="button" class="rp-mini" data-rpopen="1">
 function rpMini(){ setTimeout(rpBoardLoad,0); return rpBoardHtml(); }   /* 버튼은 영업일보 아래(rpBtn), 여기는 연습 현황판만 */
 /* 🎧 이달의 연습왕 — AI 고객 응대 롤플레잉 '연습' 이달 평균 점수 상위 3명 (칭찬용). 응대왕(평가 기준)과 구분 */
 var RP_API = "https://script.google.com/macros/s/AKfycby7Ggvk7-rHHPYtIia_19uj33TbfJUDefRic63OBz0ifkd7hoOSs1HQ06gkQmNRlTcG/exec", RPB = null, RPB_AT = 0;
+/* 🎧 연습왕 가점용 — 그 달 연습 평균 순위 (이달은 RPB, 지난달은 서버에서 한 번 받아 둠). 직원 명단(rost)만 · 동점은 같은 순위 */
+var RPBM = {}, RPBM_REQ = {};
+function rpPk(m, names){
+  if(m < RPB_FROM) return {};
+  var L = RPB && RPB.ym===m ? RPB.list : RPBM[m];
+  if(!L){ if(m===kstDate(0).slice(0,7)) setTimeout(rpBoardLoad,0); else rpbMonthLoad(m); return {}; }
+  var o = {}, rk = 0, lv = null;
+  L.filter(function(x){ return x.name && names.indexOf(x.name)>=0 && RPB_MGR.indexOf(x.name)<0 && x.n>0; }).forEach(function(x,i){ if(x.avg!==lv){ rk=i+1; lv=x.avg; } if(rk<=3) o[x.name]={rk:rk, avg:x.avg}; });
+  return o;
+}
+function rpbMonthLoad(m){
+  if(RPBM_REQ[m]) return; RPBM_REQ[m]=1;
+  try{ var c=JSON.parse(sessionStorage.getItem("rp_board_"+m)||"null"); if(c){ RPBM[m]=c; return; } }catch(e){}
+  fetch(RP_API+"?action=board&ym="+m+"&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    if(!j||!j.ok||!j.list||j.ym!==m) return; RPBM[m]=j.list; try{ sessionStorage.setItem("rp_board_"+m,JSON.stringify(j.list)); }catch(e){}
+    rpMxRefresh();
+  }).catch(function(){});
+}
+function rpMxRefresh(){ try{ if(document.querySelector('#xsheet .mx-rk') && MX_SEL) mxView(MX_SEL); else if(typeof renderQuiet==="function") renderQuiet(); }catch(e){} }
 function rpBoardHtml(){
   var L = RPB && RPB.list ? RPB.list.filter(function(x){ return x.name && ["이재식","최문혁"].indexOf(x.name)<0; }).slice(0,3) : [];
   if(!L.length) return '<div class="rpb" id="rpb" hidden></div>';
@@ -6430,6 +6452,7 @@ function rpBoardLoad(){
     if(!j||!j.ok||!j.list) return; RPB=j; try{ sessionStorage.setItem("rp_board",JSON.stringify({at:Date.now(),d:j})); }catch(e){}
     var el=document.getElementById("rpb"); if(el){ var t=document.createElement("div"); t.innerHTML=rpBoardHtml(); el.replaceWith(t.firstChild); }
     var k=document.getElementById("mxrk"); if(k){ var t2=document.createElement("div"); t2.innerHTML=rpKing(); k.replaceWith(t2.firstChild); }
+    if(document.querySelector('#xsheet .mx-rk')) rpMxRefresh();
   }).catch(function(){});
 }
 function bdView(){
@@ -6598,11 +6621,11 @@ function mxView(m){
     (!R.src?'<p class="mx-warn">⚠️ '+(+m.slice(5))+'월 지사평가 자료가 아직 없어 확정할 수 없어요. 자료가 들어오면 자동으로 계산됩니다.</p>':'')+
     (!R.appOn?'<p class="mx-info">ℹ️ 앱 활용도(공지 확인·조치 입력·해피콜)는 앱 기록이 시작된 10월부터 반영해요. '+(+m.slice(5))+'월은 0점으로 모두 같아요.</p>':'')+
     (!R.acksOk?'<p class="mx-warn">⚠️ 관리자 PIN을 넣어야 공지 확인율이 계산됩니다 (지금은 0점)</p>':'')+
-    '<div class="mx-leg"><span><i style="background:#1f6fd8"></i>지표</span><span><i style="background:#db2777"></i>응대</span><span><i style="background:#0e9f6e"></i>기여</span><span><i style="background:#c2410c"></i>가감</span><span><i style="background:#7c3aed"></i>앱</span><small>소개·인상은 ＋/− 로 입력</small></div>'+
+    '<div class="mx-leg"><span><i style="background:#1f6fd8"></i>지표</span><span><i style="background:#db2777"></i>응대</span><span><i style="background:#0891b2"></i>연습왕</span><span><i style="background:#0e9f6e"></i>기여</span><span><i style="background:#c2410c"></i>가감</span><span><i style="background:#7c3aed"></i>앱</span><small>소개·인상은 ＋/− 로 입력</small></div>'+
     '<div class="mx-rk">'+R.L.map(function(x,i){
       return '<div class="mx-r'+(i===0?' first':'')+'"><span class="p num">'+(i+1)+'</span><span class="nm">'+(i===0?'🏆 ':'')+x.n+'<small>'+x.car+'</small></span><b class="t num">'+x.t+'</b>'+
-        '<div class="bar">'+seg(x.a,'#1f6fd8')+seg(x.e,'#db2777')+seg(x.b,'#0e9f6e')+seg(Math.max(0,x.c),'#c2410c')+seg(x.d,'#7c3aed')+'</div>'+
-        '<small class="dt">'+(x.bsrc?'지사평가 '+x.a:'지표 '+x.ok+'개 '+x.a)+' · 응대 '+(x.rs==null?'– (미응시)':x.e+' ('+x.rs+'점)')+' · 기여 '+x.b+' · 가감 '+(x.c>0?'+':'')+x.c+(x.pr?' (칭찬 '+x.pr+')':'')+(x.lgw?' (🏁 대항전 '+x.lgw+'주)':'')+(x.risk?' (운전 위험)':'')+(x.app?' · 앱 '+x.d+' (공지 '+(x.nr==null?'-':Math.round(x.nr*100)+'%')+' · 조치 '+x.ac+' · 해피콜 '+Math.round(x.hr*100)+'%)':' · 앱 – (10월부터)')+'</small>'+
+        '<div class="bar">'+seg(x.a,'#1f6fd8')+seg(x.e,'#db2777')+seg(x.pk,'#0891b2')+seg(x.b,'#0e9f6e')+seg(Math.max(0,x.c),'#c2410c')+seg(x.d,'#7c3aed')+'</div>'+
+        '<small class="dt">'+(x.bsrc?'지사평가 '+x.a:'지표 '+x.ok+'개 '+x.a)+' · 응대 '+(x.rs==null?'– (미응시)':x.e+' ('+x.rs+'점)')+(x.pkr?' · 🎧 연습왕 '+x.pkr+'위 +'+x.pk:'')+' · 기여 '+x.b+' · 가감 '+(x.c>0?'+':'')+x.c+(x.pr?' (칭찬 '+x.pr+')':'')+(x.lgw?' (🏁 대항전 '+x.lgw+'주)':'')+(x.risk?' (운전 위험)':'')+(x.app?' · 앱 '+x.d+' (공지 '+(x.nr==null?'-':Math.round(x.nr*100)+'%')+' · 조치 '+x.ac+' · 해피콜 '+Math.round(x.hr*100)+'%)':' · 앱 – (10월부터)')+'</small>'+
         '<div class="mx-io"><span>소개</span><button type="button" data-mxio="'+x.n+'|0|-1">−</button><b class="num">'+x.so+'</b><button type="button" data-mxio="'+x.n+'|0|1">＋</button><span>인상</span><button type="button" data-mxio="'+x.n+'|1|-1">−</button><b class="num">'+x.up+'</b><button type="button" data-mxio="'+x.n+'|1|1">＋</button></div></div>'; }).join('')+'</div>'+
     (dirty?'<button type="button" class="mx-save" data-mxsave="'+m+'">💾 소개·인상 입력 저장</button>':'')+
     (!R.src || !R.L.length || R.L[0].t<=0 ? '<button type="button" class="mx-go" disabled>📢 자료가 없어 확정할 수 없어요</button>' :
