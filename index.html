@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261214103420">
+<meta name="bsr-ver" content="20261214104535">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2208,8 +2208,8 @@ html.bso-x .bso{display:none!important}
     <button type="button" role="tab" data-tab="veh" aria-selected="false">차량별</button>
     <button type="button" role="tab" data-tab="ppl" aria-selected="false">개인별</button>
     <button type="button" role="tab" data-tab="eval" aria-selected="false">월별 평가</button>
-    <button type="button" role="tab" data-tab="cs" aria-selected="false">고객체감</button>
-    <button type="button" role="tab" data-tab="alm" aria-selected="false">발보관리</button>
+    <button type="button" role="tab" data-tab="cs" aria-selected="false">체감/VOC</button>
+    <button type="button" role="tab" data-tab="alm" aria-selected="false">시간/발보관리</button>
     <button type="button" role="tab" data-tab="mgt" aria-selected="false">관리지표</button>
     <button type="button" role="tab" data-tab="duty" aria-selected="false">근무표</button>
     <button type="button" role="tab" data-tab="drv" aria-selected="false">운전성향</button>
@@ -5059,7 +5059,7 @@ var NEWS_ALL = NEWS.slice();
 try{ (function(){ var me = localStorage.getItem("bsr_me")||""; NEWS = NEWS.filter(function(n){ return !n.only || String(n.only).split(",").indexOf(me)>=0; }); })(); }catch(e){ NEWS = NEWS.filter(function(n){ return !n.only; }); }
 /*NEWS_END*/
 NEWS.forEach(function(n){ n.title = String(n.title).replace(/^nopush:\s*/,""); });
-var TABNAME = {home:"브리핑",cmp:"지사별",veh:"차량별",ppl:"개인별",eval:"월별 평가",cs:"고객체감",alm:"발보관리",mgt:"관리지표",duty:"근무표",drv:"운전성향",rep:"취합건 연동",ai:"AI세코미"};
+var TABNAME = {home:"브리핑",cmp:"지사별",veh:"차량별",ppl:"개인별",eval:"월별 평가",cs:"체감/VOC",alm:"시간/발보관리",mgt:"관리지표",duty:"근무표",drv:"운전성향",rep:"취합건 연동",ai:"AI세코미"};
 /* 자료가 새로 들어오면 업데이트 이력·N 표시를 자동으로 만듦 (직접 적은 이력이 있으면 그것을 우선) */
 (function autoNews(){
   function md(k){ return (+k.slice(5,7))+"/"+(+k.slice(8,10)); }
