@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>계약처 재계약 대시보드</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="renew-ver" content="20261215201000">
+<meta name="renew-ver" content="20261215202500">
+<meta name="color-scheme" content="only light">
 <meta name="claude:search" content="보안 계약처의 재계약과 견적서를 매년 반복 작성하는 일을 줄이는 관리 대시보드입니다. 계약처, 계약번호, 금액만 입력하면 견적서가 자동으로 만들어지고, 연도 일괄 갱신과 만료 임박 알림, 엑셀 내보내기를 지원합니다. 밝은 청색 계열의 카드와 표 화면이며 계약 관리 CRM 또는 견적서 생성기와 비슷합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 /* 레이아웃: 상단 요약 → 진행현황/만료임박 → 계약처 표 → 모달(입력/견적서 미리보기) */
-:root{--bg:#eef1f7;--sf:#fff;--sf2:#f6f8fc;--ink:#142036;--mut:#5b6a82;--line:#dbe2ee;--acc:#2447c8;--acc2:#e8edfc;--on-acc:#fff;--ok:#14804a;--ok-bg:#e3f5ea;--warn:#a85d00;--warn-bg:#fff0d9;--bad:#c0262d;--bad-bg:#fde8e9;--info:#2447c8;--info-bg:#e8edfc;--sh:0 1px 2px rgba(20,32,54,.06),0 4px 14px rgba(20,32,54,.05);--ff:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1524;--sf:#162036;--sf2:#1b2742;--ink:#e8edf8;--mut:#98a6c0;--line:#2a3856;--acc:#7a9bff;--acc2:#202f5c;--on-acc:#0e1524;--ok:#5fd08f;--ok-bg:#16382a;--warn:#f0b35c;--warn-bg:#3d2d12;--bad:#ff8b90;--bad-bg:#43191c;--info:#7a9bff;--info-bg:#202f5c;--sh:none}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1524;--sf:#162036;--sf2:#1b2742;--ink:#e8edf8;--mut:#98a6c0;--line:#2a3856;--acc:#7a9bff;--acc2:#202f5c;--on-acc:#0e1524;--ok:#5fd08f;--ok-bg:#16382a;--warn:#f0b35c;--warn-bg:#3d2d12;--bad:#ff8b90;--bad-bg:#43191c;--info:#7a9bff;--info-bg:#202f5c;--sh:none}
+:root{color-scheme:only light;--bg:#eef1f7;--sf:#fff;--sf2:#f6f8fc;--ink:#142036;--mut:#5b6a82;--line:#dbe2ee;--acc:#2447c8;--acc2:#e8edfc;--on-acc:#fff;--ok:#14804a;--ok-bg:#e3f5ea;--warn:#a85d00;--warn-bg:#fff0d9;--bad:#c0262d;--bad-bg:#fde8e9;--info:#2447c8;--info-bg:#e8edfc;--sh:0 1px 2px rgba(20,32,54,.06),0 4px 14px rgba(20,32,54,.05);--ff:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+/* 항상 밝은 화면 */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
