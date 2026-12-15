@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261215082800">
+<meta name="bsr-ver" content="20261215193738">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -391,6 +391,13 @@ button.hrow[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 
 .pl.mid{background:var(--accent-soft);color:var(--accent)}
 .pl.good{background:var(--good-soft);color:var(--good)}
 @media (max-width:380px){.hero h1{font-size:20px}.score .big{font-size:40px}.cell{font-size:10.5px}}
+/* 전 지표 달성(6/6) — PERFECT 표시 */
+.score.perf .big{background:linear-gradient(180deg,#fff6c9 0%,#ffd45a 55%,#f0a91c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,200,70,.55))}
+.score.perf .big small{color:#ffd45a;-webkit-text-fill-color:#ffd45a}
+.score .pf{display:inline-block;vertical-align:3px;margin-left:7px;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#4a3200;white-space:nowrap;text-shadow:none;
+  background:linear-gradient(110deg,#f2b41f 0%,#ffe27a 40%,#fff8d8 50%,#ffe27a 60%,#f2b41f 100%);background-size:250% 100%;box-shadow:0 0 0 1px rgba(255,226,122,.6),0 0 12px rgba(255,200,70,.55);animation:pfShine 2.8s ease-in-out infinite}
+@keyframes pfShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.score .pf{animation:none}}
 
 /* 상단: 포스터 이미지를 위에 온전히 보여주고, 아래에 제목과 요약 */
 .hero{min-height:0;background-image:none;background-color:#0b1630;padding-top:0;gap:14px;justify-content:flex-start}
@@ -2355,7 +2362,7 @@ function renderHero(){
     '<div class="himg" role="img" aria-label="오늘도 고객의 안전을 지키는 에스원"></div>'+
     '<div class="htop"><div class="eyebrow"><i></i>에스원 서울사업팀 · 기준일 '+DATE+(SD.br!==DATE?' (지표 '+md(SD.br)+')':'')+'</div>'+
     '<div class="dsel" role="group" aria-label="기준일 선택">'+DATES.map(function(x){return '<button type="button" data-date="'+x.d+'" aria-pressed="'+(x.d===DATE)+'">'+x.d.slice(5).replace("-","/")+'</button>'}).join("")+'</div>'+'<h1>'+MY+' 서비스 Report</h1>'+'</div>'+
-    '<div class="hbody"><div class="score"><div class="big">'+n+'<small>/'+nmc(me)+'</small></div><p><b>'+(MY==="북서울"?'차량지표':'지사지표')+'</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
+    '<div class="hbody"><div class="score'+(n&&n===nmc(me)?' perf':'')+'"><div class="big">'+n+'<small>/'+nmc(me)+'</small></div><p><b>'+(MY==="북서울"?'차량지표':'지사지표')+(n&&n===nmc(me)?'<span class="pf">★ PERFECT</span>':'')+'</b>달성 현황'+(PREV?'<br><span class="dlnote">▲▼ '+md(PREV.d)+' 대비 %p</span>':'')+'</p></div>'+
     '<div class="hchips">'+chips+'</div></div>';
 }
 
