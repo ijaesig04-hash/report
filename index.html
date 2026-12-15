@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4fd8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261216081810">
+<meta name="bsr-ver" content="20261216082330">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1431,6 +1431,7 @@ button.dh-sales.rpb b,button.dh-sales.rpb small{color:#fff}
 .sf-fw{border:0;background:#b45309;color:#fff;border-radius:999px;padding:7px 14px;font:800 12.5px "Noto Sans KR",sans-serif;cursor:pointer}
 .sf-ov{position:fixed;inset:0;z-index:120;pointer-events:auto}
 .sfx-chip{display:inline-block;margin:6px 0 2px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:800 12.5px "Noto Sans KR",sans-serif;padding:5px 11px;border-radius:999px;cursor:pointer}
+#view,#hero{overflow-x:clip}   /* 화면보다 넓은 요소가 생겨도 폰에서 전체가 작게 축소되지 않게 */
 #sfx{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;transition:opacity .9s ease}
 #sfx .sfx-a{position:absolute;left:0;top:0;opacity:0;will-change:transform}
 #sfx .sfx-a i{font-style:normal;display:inline-block}
@@ -5993,10 +5994,10 @@ function wxStop(){ var o=document.getElementById('wxfx'); if(!o) return; o.style
 function wxFall(kind, label){
   var cur=document.getElementById('wxfx'); if(cur){ if(cur.getAttribute('data-k')===kind) return; cur.remove(); }
   var o = document.createElement('div'); o.id='wxfx'; o.setAttribute('data-k',kind);
-  o.style.cssText='position:fixed;inset:0;z-index:110;pointer-events:none;transition:opacity 1s';
+  o.style.cssText='position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden;transition:opacity 1s';
   var F="font:800 13px 'Noto Sans KR',sans-serif;";
   o.innerHTML='<canvas style="width:100%;height:100%;display:block"></canvas>'
-   +(label?'<div class="wx-lb" style="position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(10,26,58,.88);color:#fff;'+F+'padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .8s">'+label+'</div>':'')
+   +(label?'<div class="wx-lb" style="position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:rgba(10,26,58,.88);color:#fff;'+F+'padding:9px 16px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .8s">'+label+'</div>':'')
    +'<button type="button" class="wx-x" style="position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));pointer-events:auto;border:0;background:rgba(10,26,58,.72);color:#fff;'+F+'padding:8px 12px;border-radius:999px;cursor:pointer">'+(kind==='snow'?'❄️':'🌧️')+' 효과 끄기</button>';
   document.body.appendChild(o);
   o.querySelector('.wx-x').onclick=function(){ try{ localStorage.setItem('bsr_wxoff', wxToday()); }catch(e){} wxStop(); if(typeof nrToast==="function") nrToast('오늘은 비·눈 효과를 껐어요'); };
