@@ -1,0 +1,53 @@
+name: 브리핑 배지 정렬 1회 수정
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/briefing-align-once.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 브리핑 배지 두 곳 수정
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, datetime
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          start = '<div class="hm-hero"><small>TODAY BRIEFING'
+          end = """</small>'+ (typeof sfxChip==="function"?sfxChip():'')+'<b>""".replace("'+ (","'+(")
+          assert s.count(start)==2 and s.count(end)==2 and s.count('.hm-hero>small')==4, 'Unexpected source, stopping without changes'
+          s = s.replace(start, '<div class="hm-hero"><div class="hm-badges"><small>TODAY BRIEFING')
+          s = s.replace(end, end.replace("+'<b>", "+'</div><b>"))
+          s = s.replace('.hm-hero>small', '.hm-hero>.hm-badges>small')
+          css = """
+          /* 브리핑 날짜·시즌 배지 정렬 */
+          .hm-hero>.hm-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin:0 0 8px;min-width:0}
+          .hm-hero>.hm-badges>small,.hm-hero>.hm-badges>.sfx-chip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:25px;max-width:100%;margin:0!important;padding:4px 9px!important;font-size:10.5px!important;line-height:1.25!important;letter-spacing:normal;font-weight:800;white-space:normal;overflow-wrap:anywhere;text-align:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+          .hm-hero>.hm-badges>small{letter-spacing:.055em}
+          """
+          i = s.rfind('</style>')
+          assert i >= 0 and s.count('<div class="hm-badges">')==2
+          s = s[:i]+css+s[i:]
+          v = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s, n = re.subn(r'(<meta name="bsr-ver" content=")\d{14}(")', lambda m: m[1]+v+m[2], s)
+          assert n==1
+          p.write_text(s, encoding='utf-8')
+          PY
+      - run: python3 tools/verify.py
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/screen_check.js index.html /tmp/briefing-shots
+      - name: 검사 통과 후 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "브리핑 날짜·시즌 배지 정렬 개선"
+          git push origin HEAD:main
