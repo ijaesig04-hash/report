@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261218170240">
+<meta name="bsr-ver" content="20261220204651">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1231,11 +1231,11 @@ details.vnote[open]>summary::after,details.fct[open]>summary::after{content:"접
 @media (prefers-reduced-motion:reduce){.mxst{animation:none!important}}
 .mx{padding:22px 18px 16px}.mx .mx-m{margin-top:10px}.mx .mx-note{margin-top:16px;padding-top:10px}
 .hm-hero .sfx-chip{color:#ffd769!important}
-.hm-hero>small{position:relative;overflow:hidden;animation:tbg 3.6s ease-in-out infinite}
-.hm-hero>small::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:tbs 3.6s ease-in-out infinite;pointer-events:none}
+.hm-hero>.hm-badges>small{position:relative;overflow:hidden;animation:tbg 3.6s ease-in-out infinite}
+.hm-hero>.hm-badges>small::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:tbs 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes tbg{0%,100%{text-shadow:0 0 0 rgba(255,255,255,0)}50%{text-shadow:0 0 8px rgba(255,255,255,.95),0 0 14px rgba(147,197,253,.8)}}
 @keyframes tbs{0%{left:-60%}50%,100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.hm-hero>small,.hm-hero>small::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.hm-hero>.hm-badges>small,.hm-hero>.hm-badges>small::after{animation:none}}
 .mx-av{position:relative;overflow:hidden}.mx-av::before{content:"";position:absolute;top:-10%;left:-80%;width:50%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:mxav 4s ease-in-out infinite 1s;pointer-events:none}
 @keyframes mxav{0%{left:-80%}45%,100%{left:140%}}
 @media (prefers-reduced-motion:reduce){.mx-av::before{animation:none;display:none}}
@@ -5570,7 +5570,7 @@ function brief(){
     (vnear.length?'<div>🚓 차량 '+(fin2?'아깝게 '+(NMC-1)+'/'+NMC+' ':'1개만 더 ')+'<b>'+vnear.map(function(v){return v.no+'호'}).join(', ')+'</b> (+'+BONUS_V+'점)</div>':'')+'</div></div>';
   h += '</div></details>';
   var hr = new Date(Date.now()+9*3600000).getUTCHours(), gp = briefGreet(), greet = gp[0];
-  var nm2 = myName(), hero = '<div class="hm-hero"><small>TODAY BRIEFING · '+wd(t)+'</small>'+(typeof sfxChip==="function"?sfxChip():'')+'<b>'+(nm2?'<span class="hm-nm">'+esc2(nm2)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
+  var nm2 = myName(), hero = '<div class="hm-hero"><div class="hm-badges"><small>TODAY BRIEFING · '+wd(t)+'</small>'+(typeof sfxChip==="function"?sfxChip():'')+'</div><b>'+(nm2?'<span class="hm-nm">'+esc2(nm2)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"],["rep","🔗","취합연동"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   setTimeout(safeAuto, 300); setTimeout(wxAuto, 900);
   var salesA = rpProdRow() + '<button type="button" class="dh-sales rpb" data-rpopen="1"><i>🎧</i><span><b>AI 고객 응대 롤플레잉</b><u class="nw">NEW</u><small>AI 고객과 말로 연습 · 점수 · 코칭</small></span><em>연습 ›</em></button>' + aiRow();
@@ -7912,7 +7912,7 @@ function brView(t){ var r=brData(), d=(r&&r.d)||{};
 function brHome(d){
   var nm = myName(), t = kstDate(0), w = "일월화수목금토", wd = function(s){ return (+s.slice(5,7))+'/'+(+s.slice(8))+'('+w[new Date(s+"T00:00:00+09:00").getDay()]+')'; };
   var gp = briefGreet(), greet = gp[0];
-  var hero = '<div class="hm-hero"><small>TODAY BRIEFING · '+wd(t)+' · '+esc2(MY)+'지사</small>'+(typeof sfxChip==="function"?sfxChip():'')+'<b>'+(nm?'<span class="hm-nm">'+esc2(nm)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
+  var hero = '<div class="hm-hero"><div class="hm-badges"><small>TODAY BRIEFING · '+wd(t)+' · '+esc2(MY)+'지사</small>'+(typeof sfxChip==="function"?sfxChip():'')+'</div><b>'+(nm?'<span class="hm-nm">'+esc2(nm)+'님,</span>':'')+'<span class="hm-gr'+(greet.replace(/ /g,'').length>10?' long':'')+'">'+greet+' <i class="wv">'+gp[1]+'</i></span></b><span>'+gp[2]+'</span></div>';
   setTimeout(wxAuto, 900);
   var links = '<div class="hm-links">'+[["cmp","🏢","지사"],["veh","🚓","차량"],["ppl","👤","개인"],["eval","🏅","월별평가"],["cs","💬","고객체감"],["alm","🔔","발보"],["mgt","📊","관리지표"],["duty","📅","근무표"],["drv","🚗","운전성향"]].map(function(x){return '<button type="button" data-goto="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</div>';
   /* 북서울 브리핑과 같은 틀(.brt) — 배경 · 바로가기 크기 · 아래 그림이 똑같이 나옴 */
@@ -9531,6 +9531,11 @@ document.addEventListener('click', function(e){ if(e.target.closest('[data-ptope
 .ai2 a,.ai2 button{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:18px;padding:14px;color:#fff;text-decoration:none;font-family:"Noto Sans KR",sans-serif;box-shadow:0 8px 20px rgba(15,35,80,.18)}
 .ai2 i{font-style:normal;font-size:26px}.ai2 b{font-size:15px;font-weight:800;word-break:keep-all}.ai2 small{font-size:11.5px;opacity:.85;word-break:keep-all;line-height:1.4}
 .ai2 .v{background:linear-gradient(135deg,#0b1d4a,#1f4fd8 70%,#7c3aed)}.ai2 .d{background:linear-gradient(135deg,#0f2350,#0284c7 70%,#0ea5e9)}
+
+/* 브리핑 날짜·시즌 배지 정렬 */
+.hm-hero>.hm-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin:0 0 8px;min-width:0}
+.hm-hero>.hm-badges>small,.hm-hero>.hm-badges>.sfx-chip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:25px;max-width:100%;margin:0!important;padding:4px 9px!important;font-size:10.5px!important;line-height:1.25!important;letter-spacing:normal;font-weight:800;white-space:normal;overflow-wrap:anywhere;text-align:center;flex:0 0 auto;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.hm-hero>.hm-badges>small{letter-spacing:.055em}
 </style>
 <script>
 /* ===== 🎬 AI 실적 영상 브리핑 — 지표로 장면을 그리고 AI가 원고 · 목소리를 만듦. 사람 손 0 ===== */
