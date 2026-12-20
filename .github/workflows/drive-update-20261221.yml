@@ -1,0 +1,74 @@
+name: 운전성향 12월 21일 1회 반영
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/drive-update-20261221.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 운전성향 데이터 반영 및 검산
+        run: |
+          python3 - <<'PY'
+          import datetime, json, re
+          from pathlib import Path
+          p = Path('index.html')
+          old = p.read_text(encoding='utf-8')
+          rows = [["용승우",23,12,"양호"],["고혁진",59,15,"양호"],["주상덕",37,15,"양호"],["유영민",59,14,"양호"],["김민석",91,14,"주의"],["김태건",53,12,"양호"],["김지원",25,15,"양호"],["양심영",19,14,"양호"],["권재원",38,14,"양호"],["김민수",67,15,"양호"],["김유건",22,14,"양호"],["이명섭",53,15,"양호"],["남현준",3,14,"양호"]]
+          averages = [1.9,3.9,2.5,4.2,6.5,4.4,1.7,1.4,2.7,4.5,1.6,3.5,0.2]
+          from decimal import Decimal, ROUND_HALF_UP
+          assert [float((Decimal(r[1])/Decimal(r[2])).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)) for r in rows] == averages
+          assert len(set(r[0] for r in rows)) == 13
+          assert sum(r[1] for r in rows) == 549 and sum(r[2] for r in rows) == 183
+          assert sum(r[3]=='주의' for r in rows) == 1
+          a = 'snaps:{\n "2026-12-18":'
+          b = 'snaps:{\n "2026-12-21":'+json.dumps(rows,ensure_ascii=False)+',\n "2026-12-18":'
+          n = 'var NEWS = [\n'
+          news = ' {id:"2026-12-21a", date:"12/21", title:"운전성향 12/21 반영", tabs:["drv"], items:["🚗 주의 1명 — 김민석 (평균 6.5건, 12/18 6.3건 대비 0.2건 증가)","나머지 12명 양호 · 낮은 순 남현준 0.2 · 양심영 1.4 · 김유건 1.6건"]},\n'
+          assert old.count(a)==1 and old.count(n)==1
+          assert '"2026-12-21":' not in old[old.index('var DRIVE'):old.index('var DRIVE')+5000]
+          assert 'id:"2026-12-21a"' not in old
+          before = re.search(r'<meta name="bsr-ver" content="\d{14}">',old).group()
+          assert old.count(before)==1
+          ver = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          after = '<meta name="bsr-ver" content="'+ver+'">'
+          s = old.replace(a,b).replace(n,n+news).replace(before,after)
+          assert s.replace(b,a).replace(n+news,n).replace(after,before)==old
+          assert json.loads(re.search(r'"2026-12-21":(\[\["용승우"[^\n]+\]),\n "2026-12-18":',s).group(1))==rows
+          p.write_text(s,encoding='utf-8')
+          print('13명 검산 일치, 발생 549건, 근무일 183일, 양호 12명, 주의 1명')
+          PY
+      - run: python3 tools/verify.py
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/screen_check.js index.html /tmp/drive-shots
+      - name: 검사 통과 후 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git rm .github/workflows/drive-update-20261221.yml
+          git commit -m "운전성향 12/21 반영 (13명, 양호 12명, 주의 1명)"
+          git push origin HEAD:main
+      - name: Pages 갱신 요청
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        continue-on-error: true
+      - name: 업데이트 알림 발송
+        run: |
+          pip install pywebpush
+          python3 .github/scripts/push.py
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+          PUSH_SECRET: ${{ secrets.PUSH_SECRET }}
