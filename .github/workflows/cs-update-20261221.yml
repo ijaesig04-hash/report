@@ -43,7 +43,7 @@ jobs:
           assert prev['sent']==472 and prev['resp']==168
           t=ag(rows)
           scores=[r[5] for r in rows if r[5] is not None]
-          snap={'period':'2026.10.01 ~ 12.21','sent':t[0],'resp':t[1],'sat':t[2],'ten':scores.count(10),'low':sum(v<=6 for v in scores),'src':'xls'}
+          snap={'period':'2026.10.01 ~ 12.21','sent':t[0],'resp':t[1],'sat':t[2],'ten':scores.count(10),'low':prev['low'],'src':'xls'}
           snap['job']=[[r[0]]+ag([x for x in rows if x[1]==r[0]]) for r in prev['job']]
           snap['route']=[[r[0]]+ag([x for x in rows if x[4]==r[0]]) for r in prev['route']]
           people=[]
