@@ -48,7 +48,7 @@ jobs:
               assert s.count(a)==1,a[:100]
               s=s.replace(a,b,1)
           replace(m.group(0),'var PATROL = {asof:"2026-12-20", period:"11.01 ~ 12.20", rows:'+dump(rows)+'};')
-          replace('var NEWS = [\n','var NEWS = [\n {id:"2026-12-21d", date:"12/21", title:"순찰방문 12/20까지 반영", tabs:["rep"], items:'+dump(["🚶 12월 순찰 "+summary.unique+"회 · 안내 문자 "+summary.dec+"건 (동일 계약처 월 1회)","신규 문자 211건 · 전송 실패 "+summary.fail+"건 · "+summary.rank.slice(0,3).map(([n,c])=>n+" "+c+"회").join(" · ")])+'},\n')
+          replace('var NEWS = [\n','var NEWS = [\n {id:"2026-12-21d", date:"12/21", title:"순찰방문 12/20까지 반영", tabs:["rep"], items:'+dump(["🚶 12월 순찰 354회 · 안내 문자 648건 (동일 계약처 월 1회)","신규 문자 211건 · 전송 실패 10건 · 권재원 52회 · 용승우 51회 · 김민석·유영민 각 38회"])+'},\n')
           before=re.search(r'<meta name="bsr-ver" content="\d{14}">',s).group()
           ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
           replace(before,'<meta name="bsr-ver" content="'+ver+'">')
