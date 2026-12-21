@@ -32,6 +32,8 @@ jobs:
           assert next(r for r in D['br'] if r[0]=='북서울')[1]=='12.8,12.7,100|53.1,47.3,111|3.7,1.1,171|11.2,9.3,118|16.9,12.4,127|14.7,14.7,100'
           def dump(o):
               return json.dumps(o,ensure_ascii=False,separators=(',',':'))
+          def newsdump(o):
+              return '{'+','.join(k+':'+dump(v) for k,v in o.items())+'}'
           s=old
           def replace(a,b):
               global s
@@ -51,7 +53,7 @@ jobs:
               b=a.replace('12.01 ~ 12.14','12.01 ~ 12.21').split('    rows:')[0]+'    rows:'+dump(D[k])
               replace(a,b)
           replace('/* 12.01~12.14 — 박수안(12/1 기술부서 이동) 제외 */','/* 12.01~12.21 — 박수안(12/1 기술부서 이동) 및 미배정 제외 */')
-          replace('var NEWS = [\n','var NEWS = [\n '+dump({"id":"2026-12-21b","date":"12/21","title":"서비스 지표 12/21 반영","tabs":["cmp","veh","ppl","mgt","alm"],"items":["📊 북서울 서비스 지표 6/6 달성 · 불필요 100% · 발보율 111% · 25분 171% · 체감 118% · 일괄 127% · 총출동 100%","🚗 차량 26·27호 5/6 · 28·127·160호 4/6 · 개인 6/6 이명섭 · 25분초과 3/275건","🛡️ 차량무사고 143일 · 안전무사고 517일 · Looping 고객 2건, 당사 1건, 기간경과 0건"]})+',\n')
+          replace('var NEWS = [\n','var NEWS = [\n '+newsdump({"id":"2026-12-21b","date":"12/21","title":"서비스 지표 12/21 반영","tabs":["cmp","veh","ppl","mgt","alm"],"items":["📊 북서울 서비스 지표 6/6 달성 · 불필요 100% · 발보율 111% · 25분 171% · 체감 118% · 일괄 127% · 총출동 100%","🚗 차량 26·27호 5/6 · 28·127·160호 4/6 · 개인 6/6 이명섭 · 25분초과 3/275건","🛡️ 차량무사고 143일 · 안전무사고 517일 · Looping 고객 2건, 당사 1건, 기간경과 0건"]})+',\n')
           # NEWS uses JS object keys; JSON object syntax is also valid JS.
           before=re.search(r'<meta name="bsr-ver" content="\d{14}">',s).group()
           ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
