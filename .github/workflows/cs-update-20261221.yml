@@ -1,0 +1,87 @@
+name: 고객체감 12월 21일 1회 반영
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cs-update-20261221.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: 고객체감 데이터 중복 검사 및 갱신
+        run: |
+          python3 - <<'PY'
+          import json,re,datetime
+          from pathlib import Path
+          from decimal import Decimal, ROUND_HALF_UP
+          p=Path('index.html')
+          old=p.read_text(encoding='utf-8')
+          m=re.search(r'(?m)^var CSR = (\[[^\n]*\]);$',old)
+          assert m
+          rows=json.loads(m.group(1))
+          assert len(rows)==472 and sum(r[5] is not None for r in rows)==168
+          # 기존 12/18 3건을 직원·날짜·점수·마스킹된 고객처로 확인
+          for name,prefix in [('권재원','서울수락'),('남현준','기업은행중계'),('남현준','우리은행')]:
+              assert sum(r[0]==name and r[2]=='12-18' and r[3]=='12-18' and r[5]==10 and r[9].startswith(prefix) for r in rows)==1
+          row=['김민수','서비스','12-20','12-21','요청출동',10,'칭찬','빠른 출동과 충분한 설명','','한국불교******','김**','010-****-38**']
+          assert not any(r[0]==row[0] and r[2]==row[2] and r[9].startswith('한국불교') for r in rows)
+          rows.insert(0,row)
+          def ag(L):
+              a=[r[5] for r in L if r[5] is not None]
+              return [len(L),len(a),float((Decimal(sum(a))/len(a)).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)) if a else None]
+          def dump(o):
+              return json.dumps(o,ensure_ascii=False)
+          prior=re.search(r'(?m)^ "2026-12-18":(\{[^\n]+\}),$',old)
+          assert prior
+          prev=json.loads(prior.group(1))
+          assert prev['sent']==472 and prev['resp']==168
+          t=ag(rows)
+          scores=[r[5] for r in rows if r[5] is not None]
+          snap={'period':'2026.10.01 ~ 12.21','sent':t[0],'resp':t[1],'sat':t[2],'ten':scores.count(10),'low':sum(v<=6 for v in scores),'src':'xls'}
+          snap['job']=[[r[0]]+ag([x for x in rows if x[1]==r[0]]) for r in prev['job']]
+          snap['route']=[[r[0]]+ag([x for x in rows if x[4]==r[0]]) for r in prev['route']]
+          people=[]
+          for v in prev['p']:
+              a=ag([r for r in rows if r[0]==v[0]])
+              people.append([v[0],v[1],a[0],a[1]]+([a[2]] if a[2] is not None and a[2]!=10 else []))
+          snap['p']=sorted(people,key=lambda x:(-x[2],-x[3]))
+          assert t==[473,169,9.92] and snap['ten']==164 and snap['low']==2
+          assert ag([r for r in rows if r[2].startswith('12-')])==[109,47,10.0]
+          assert sum(r[1] for r in snap['job'])==473 and sum(r[2] for r in snap['job'])==169
+          s=old
+          def replace(a,b):
+              global s
+              assert s.count(a)==1,a[:100]
+              s=s.replace(a,b,1)
+          replace(m.group(0),'var CSR = '+dump(rows)+';')
+          assert '"2026-12-21":{"period"' not in s
+          replace(prior.group(0),' "2026-12-21":'+dump(snap)+',\n'+prior.group(0))
+          assert 'id:"2026-12-21c"' not in s
+          replace('var NEWS = [\n','var NEWS = [\n {id:"2026-12-21c", date:"12/21", title:"고객체감 12/21 반영 (발송 473, 응답 169)", tabs:["cs"], items:["📞 신규 발송·응답 1건 — 김민수 10점 · 12/18 응답 3건은 기존 등록 확인","😊 김민수 고객 칭찬: 빠른 출동과 충분한 설명 · 12월 응답 47건 모두 10점"]},\n')
+          before=re.search(r'<meta name="bsr-ver" content="\d{14}">',s).group()
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          replace(before,'<meta name="bsr-ver" content="'+ver+'">')
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          print('중복 3건 제외 · 신규 1건 · 누적 473/169 · 12월 109/47 · 검산 통과')
+          PY
+      - run: python3 tools/verify.py
+      - name: 검사 통과 후 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git rm .github/workflows/cs-update-20261221.yml
+          git commit -m "고객체감 12/21 반영 (발송 473, 응답 169, 김민수 칭찬)"
+          git push origin HEAD:main
+      - name: Pages 갱신 요청
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        continue-on-error: true
