@@ -1,27 +1,23 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#143765">
-<title>북서울지사 일일 업무보고</title><meta property="og:title" content="금일 공사일정 사진 보기"><meta property="og:description" content="북서울지사 서비스파트 일일 업무보고">
+<title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고 자세히 보기"><meta property="og:description" content="북서울지사 서비스파트 일일 업무보고">
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#e9eef5;color:#10233d;font:500 16px/1.5 Pret,system-ui,sans-serif;word-break:keep-all}
 main{max-width:640px;margin:auto;position:relative}#img{display:block;width:100%}
-#hot{position:absolute;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}:focus-visible{outline:3px solid #1b57b5;outline-offset:2px}
-.b{display:block;width:calc(100% - 28px);margin:8px 14px 28px;min-height:52px;border:0;border-radius:12px;background:#1b57b5;color:#fff;font:700 17px Pret,system-ui,sans-serif;cursor:pointer}
+.hot{position:absolute;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}:focus-visible{outline:3px solid #1b57b5;outline-offset:2px}
 #msg{padding:80px 24px;text-align:center}
-dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b1322;color:#fff}
-.h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;font-weight:700}.h div{display:flex;gap:8px}.h button{min-height:44px;padding:0 16px;border:1px solid #5d7aa3;border-radius:9px;background:transparent;color:#fff;font:700 15px Pret,system-ui,sans-serif}
-.z{overflow:auto;height:calc(100dvh - 60px)}.z img{display:block;width:100%}.z.big img{width:260%;max-width:none}
-</style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div><img id="img" alt="일일 업무보고 대시보드" hidden><button id="hot" aria-label="금일 공사 사진 보기" hidden></button></main><button id="open" class="b" hidden>공사일정 사진 보기</button>
-<dialog id="dlg"><div class="h"><span>금일 공사일정</span><div><button id="zoom">크게</button><button id="close">닫기</button></div></div><div class="z" id="z"><img id="pic" alt="공사일정 사진"></div></dialog>
+</style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div><img id="img" alt="일일 업무보고 대시보드" hidden></main>
+<script src="lib/daily-sheet.js"></script>
 <script>
 'use strict';const $=i=>document.getElementById(i),API='https://bolidmvzzxdrlaiqkxdb.supabase.co/rest/v1/rpc/daily_get',PUB='sb_publishable_U8ldUXTo4fx_EXUFzJyJrw_dV9XINUh';
-const show=()=>$('dlg').showModal();$('hot').onclick=$('open').onclick=show;$('close').onclick=()=>$('dlg').close();$('zoom').onclick=()=>{$('zoom').textContent=$('z').classList.toggle('big')?'맞춤':'크게'};
 const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u);
 (async()=>{const m=/^#([0-9a-f]{32})([0-9a-f]{32})$/.exec(location.hash);if(!m)return $('msg').textContent='링크가 올바르지 않습니다. 카톡에서 링크를 다시 눌러 주세요.';
  try{const r=await fetch(API,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({p_id:m[1]})});if(!r.ok)throw 0;const b=await r.json();if(!b)return $('msg').textContent='보관 기간 7일이 지나 삭제된 보고입니다.';
   const a=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',Uint8Array.from(m[2].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']),v=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))));
-  if(!okImg(v.img)||!okImg(v.pic))throw 0;$('img').src=v.img;$('pic').src=v.pic;const [l,t,x,y]=v.hit.map(Number),p=n=>n*100+'%';Object.assign($('hot').style,{left:p(l),top:p(t),width:p(x-l),height:p(y-t)});$('msg').hidden=true;$('img').hidden=$('hot').hidden=$('open').hidden=false}
+  if(!okImg(v.img)||!Array.isArray(v.sec))throw 0;$('img').src=v.img;const p=n=>Number(n)*100+'%';
+  v.sec.forEach((c,i)=>{const [l,t,x,y]=v.hits[i],b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',c.n+' 자세히 보기');Object.assign(b.style,{left:p(l),top:p(t),width:p(x-l),height:p(y-t)});if(!okImg(c.pic))c.pic='';b.onclick=()=>dailySheet(c);document.querySelector('main').append(b)});$('msg').hidden=true;$('img').hidden=false}
  catch{$('msg').textContent='보고를 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}})();
 addEventListener('hashchange',()=>location.reload());
 </script></body></html>
