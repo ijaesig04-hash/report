@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223081000">
+<meta name="daily-ver" content="20261223083000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -36,7 +36,7 @@ h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .nums{display:flex;gap:5px}.nums button{flex:1;min-width:0;padding:4px 0}.nums button:first-child{flex:1.7}
 .on{background:var(--sel)!important;border-color:var(--selb)!important;color:var(--selt)!important;font-weight:800}
 .go{background:linear-gradient(100deg,#0033a0,#2a62d6) border-box;border-color:transparent;color:#fff}.go:disabled{background:#c5d0e6}
-.lk{display:flex;gap:8px;align-items:center;margin-top:12px;padding:9px 11px;border-radius:11px;font-size:13px;background:#e9f6ef;color:#1a7348}.lk.off{display:block;background:var(--sel);color:var(--selt);border:1px solid var(--selb)}
+.lk{margin-top:12px;padding:9px 11px;border-radius:11px;font-size:13px;background:#e9f6ef;color:#1a7348}.lk.off{background:var(--sel);color:var(--selt);border:1px solid var(--selb)}
 .lk .days{margin-top:8px}.lk input{font-size:16px;color:var(--ink)}.lk .days button{flex:none}
 #step{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}#step h2{font-size:18px;display:block;margin-bottom:4px}#step p{margin:0 0 14px;font-size:14px;color:var(--muted)}#step button{width:100%;min-height:52px;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px;border-radius:20px}
@@ -83,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-sheet.js?v=20261223081000"></script>
+<script src="lib/daily-sheet.js?v=20261223083000"></script><script src="lib/daily-room.js?v=20261223083000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -176,13 +176,18 @@ function paint(g,d,s,H){
  const ord=[...s.orders.filter(o=>o.text.trim())].sort((a,b)=>(b.to==='전체')-(a.to==='전체'));
  if(ord.length){font(28,700);const pw=Math.max(...ord.map(o=>g.measureText(o.to).width))+40,ls=ord.map(o=>wrap(o.text.trim(),36,500,W-2*M-80-pw-22)),h=92+ls.reduce((a,l)=>a+l.length*50+16,0);card(M,y,W-2*M,h,28,lin(M,y,W-M,y+h,'#fff','#f8faff','#e8effd'));put('전달 사항',M+36,y+56,30,700,BLUE);let yy=y+112;ls.forEach((l,i)=>{box(M+36,yy-35,pw,46,23,lin(M+36,0,M+36+pw,0,'#dbe6fd','#eaf0fe'));put(ord[i].to,M+36+pw/2,yy-2,28,700,BLUE,'center');l.forEach(q=>{put(q,M+36+pw+22,yy,36,500,INK);yy+=50});yy+=16});y+=h+22}
  if(cfg.ack){card(M,y,W-2*M,76,38,lin(M,0,W-M,0,'#fdf7f0','#f8e4cf'),'#ecd7c0');put('확인 후 회신 바랍니다',W/2,y+50,34,700,WARN,'center');y+=98}
- if(prev.length||tileMsg){put(tileMsg==='view'?'칸을 누르면 자세한 내용이 열립니다':tileMsg==='link'?'사진은 바로 아래 링크를 눌러 보세요':'▲▼ 지난 보고와 비교',W/2,y+26,28,500,SUB,'center');y+=44}
+ if(prev.length||tileMsg){put(tileMsg==='view'?'칸을 누르면 자세한 내용이 열립니다':tileMsg==='link'?'사진은 바로 아래 링크를 눌러 보세요':tileMsg==='room'?'사진은 직원용 주소에서 볼 수 있습니다':'▲▼ 지난 보고와 비교',W/2,y+26,28,500,SUB,'center');y+=44}
  return Math.ceil(y+22)}
 let writer='';const useKey=t=>{const m=/(?:^|#k=)([0-9a-f]{32})\s*$/.exec(t.trim());if(!m)return false;writer=m[1];try{localStorage.setItem('s1-daily-k',writer)}catch{}return true};
 try{writer=localStorage.getItem('s1-daily-k')||''}catch{}if(location.hash.startsWith('#k=')&&useKey(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>say('사진 눌러 보기가 켜졌습니다.'),600)}
-function drawLk(){const L=$('lk');L.className='lk'+(writer?'':' off');if(writer)return L.replaceChildren('✓ 사진 눌러 보기 켜짐. 현황판 다음에 링크가 이어집니다.');
- const i=el('input',{placeholder:'받은 주소 붙여넣기',ariaLabel:'링크 기능 켜기 주소'}),b=el('button',{textContent:'켜기'});b.onclick=()=>{if(!useKey(i.value))return say('주소가 맞지 않습니다. “링크 기능 켜기” 주소를 끝까지 복사해 주세요.');drawLk();queueBoard();say('사진 눌러 보기가 켜졌습니다.')};
- L.replaceChildren(el('b',{textContent:'사진 눌러 보기가 꺼져 있습니다'}),el('div',{textContent:'지금 보내면 직원은 사진을 볼 수 없습니다. “링크 기능 켜기” 주소를 붙여넣으면 켜집니다.'}),el('div',{className:'days'},i,b))}
+let room=DailyRoom.load();const VIEW=new URL('daily-view.html',location.href).href;
+const boardMsg=()=>!writer?'':room?'room':'link';
+function drawLk(){const L=$('lk'),row=(ph,lab,btn,fn)=>{const i=el('input',{placeholder:ph,ariaLabel:lab,autocomplete:'off',autocapitalize:'none'}),b=el('button',{textContent:btn});b.onclick=()=>fn(i,b);return el('div',{className:'days'},i,b)};L.className='lk off';
+ if(!writer)return L.replaceChildren(el('b',{textContent:'사진 눌러 보기가 꺼져 있습니다'}),el('div',{textContent:'지금 보내면 직원은 사진을 볼 수 없습니다. “눌러 보기 켜기” 주소를 붙여넣으면 켜집니다.'}),row('받은 주소 붙여넣기','눌러 보기 켜기 주소','켜기',i=>{if(!useKey(i.value))return say('주소가 맞지 않습니다. “눌러 보기 켜기” 주소를 끝까지 복사해 주세요.');drawLk();queueBoard();say('사진 눌러 보기가 켜졌습니다.')}));
+ const form=t=>{L.className='lk off';L.replaceChildren(el('b',{textContent:t}),el('div',{textContent:'직원이 고정 주소를 열 때 넣는 비밀번호입니다. 글자와 숫자를 섞어 8자 이상으로 정하고, 회사 이름이나 전화번호처럼 짐작하기 쉬운 것은 피해 주세요.'}),row('새 비밀번호','직원용 비밀번호','정하기',setRoom))};
+ if(!room)return form('직원용 비밀번호를 정해 주세요');
+ L.className='lk';const a=el('button',{textContent:'주소 보내기'}),u=el('button',{textContent:'지금 내용 올리기'}),c=el('button',{textContent:'비밀번호 바꾸기'});a.onclick=sendAddr;u.onclick=()=>ready()&&prepRoom();c.onclick=()=>form('새 비밀번호로 바꾸기');
+ L.replaceChildren(el('b',{textContent:'✓ 직원용 고정 주소 켜짐'}),el('div',{textContent:'카톡으로 보낼 때 직원 화면도 함께 바뀝니다.'}),el('div',{className:'chips'},a,u,c))}
 let hits=[],picUrl='';
 /* 칸을 눌렀을 때 보여 줄 내용: 호차별 건수와 메모, 그 아래에 원본 사진 (사진은 AI로 보내지 않는다 — 사용자 결정) */
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
@@ -196,7 +201,7 @@ let bTimer=0,bBlob=null,bRev=-1,bUrl='';
 const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('image')),'image/png'));
 function queueBoard(){clearTimeout(bTimer);bBlob=null;bTimer=setTimeout(makeBoard,120)}
 const fonts=Promise.race([Promise.all([500,700,800].map(w=>document.fonts.load(`${w} 40px Pret`,'가1'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
-async function makeBoard(){clearTimeout(bTimer);await fonts;const r=++bRev,b=await toBlob(board(date,S,writer?'link':''));if(r===bRev){bBlob=b;if(bUrl)URL.revokeObjectURL(bUrl);$('board').src=bUrl=URL.createObjectURL(b)}return b}
+async function makeBoard(){clearTimeout(bTimer);await fonts;const r=++bRev,b=await toBlob(board(date,S,boardMsg()));if(r===bRev){bBlob=b;if(bUrl)URL.revokeObjectURL(bUrl);$('board').src=bUrl=URL.createObjectURL(b)}return b}
 async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
 const SEC={secDrive:()=>S.drive,secLoop:()=>S.loop,secWork:()=>S.work,secVoc:()=>S.vocNone||vocSum(S)?1:null};
 function ready(){const bad=Object.keys(SEC).filter(k=>SEC[k]()===null);if(!bad.length)return true;for(const k of bad)$(k).classList.add('miss');$(bad[0]).scrollIntoView({block:'center'});say('빨간 테두리 항목을 눌러 주세요. 없으면 “없음”을 누르세요.');return false}
@@ -205,7 +210,6 @@ const download=(b,n)=>{const u=URL.createObjectURL(b),a=el('a',{href:u,download:
 async function shareFiles(files){if(!navigator.share||!(navigator.canShare&&navigator.canShare({files})))return 'no';try{await navigator.share({files});return 'ok'}catch(e){return e.name==='AbortError'?'cancel':'no'}}
 const pics=()=>S.photos.map((b,i)=>b&&new File([b],`${date}_${SLOT[i]}.${b.type==='image/png'?'png':'jpg'}`,{type:b.type||'image/jpeg'})).filter(Boolean);
 /* 눌러 보는 링크: 내용과 사진을 폰에서 암호화해 올리고, 푸는 열쇠는 링크의 # 뒤에만 둔다 (서버는 내용을 볼 수 없음, 7일 뒤 삭제) */
-const API='https://bolidmvzzxdrlaiqkxdb.supabase.co/rest/v1/rpc/',PUB='sb_publishable_U8ldUXTo4fx_EXUFzJyJrw_dV9XINUh';
 let link=null,stBusy=0;
 /* 카톡에 간 이미지는 눌러도 열리지 않으므로, 이미지 다음에 링크 보내기 창을 반드시 띄운다. 카톡에 다녀오는 사이 화면이 새로 열려도 이어지게 기억한다 */
 const next=v=>{try{v?localStorage.setItem('s1-daily-next',JSON.stringify({...v,at:Date.now()})):localStorage.removeItem('s1-daily-next')}catch{}};
@@ -213,23 +217,28 @@ function stepUI(t,p,go,fn,fail){$('stT').textContent=t;$('stP').textContent=p;$(
 const askLink=()=>stepUI('한 번 더 눌러 주세요','현황판 이미지는 카톡에서 눌러도 사진이 열리지 않습니다. 같은 방에 이 링크까지 보내야 직원이 사진을 볼 수 있습니다.','사진 보는 링크 보내기',sendLink);
 async function prepLink(show,job){const n=++stBusy,d=date;if(show)stepUI('사진 보는 링크 준비 중','사진을 올리고 있습니다. 잠시만 기다려 주세요.','올리는 중',null);
  try{const u=await (job||makeLink());if(n!==stBusy||d!==date)return;link=u;next({date:d,link:u});askLink()}
- catch(e){if(n!==stBusy||d!==date)return;const m=e&&e.message||'';stepUI('사진을 올리지 못했습니다',/upload 4/.test(m)?'켜기 주소가 맞지 않거나 보관함이 받지 않았습니다. ('+m.replace('upload','오류')+')':'인터넷 연결을 확인하고 다시 눌러 주세요.','다시 올리기',()=>prepLink(true),true)}}
+ catch(e){if(n===stBusy&&d===date)upFail(e,()=>prepLink(true))}}
+function upFail(e,again){const m=e&&e.message||'';stepUI('사진을 올리지 못했습니다',/upload 4/.test(m)?'켜기 주소가 맞지 않거나 보관함이 받지 않았습니다. ('+m.replace('upload','오류')+')':'인터넷 연결을 확인하고 다시 눌러 주세요.','다시 올리기',again,true)}
 async function sendLink(){const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고 사진 보기`;try{if(!navigator.share)throw 0;await navigator.share({text:t+'\n'+link});next();$('step').close();say('링크까지 보냈습니다.')}catch(e){if(e&&e.name==='AbortError')return;if(await clip(t+'\n'+link)){next();stepUI('링크를 복사했습니다','카톡방 입력칸을 길게 눌러 붙여넣고 보내 주세요.','다시 복사',sendLink)}else stepUI('링크를 보내지 못했습니다','아래 버튼을 다시 눌러 주세요.','다시 보내기',sendLink)}}
-function resume(){let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.link){link=v.link;askLink()}else prepLink(true)}
+function resume(){let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(room)prepRoom();else if(v.link){link=v.link;askLink()}else prepLink(true)}
 $('stX').onclick=()=>$('step').close();$('step').onclose=()=>{stBusy++;next()};
-const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(''),dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
-async function makeLink(){const s=S,d=date,img=board(d,s,'view').toDataURL('image/jpeg',.9),h=hits.map(x=>[...x]),sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));
- const id=hex(crypto.getRandomValues(new Uint8Array(16))),raw=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
- const body=new TextEncoder().encode(JSON.stringify({v:2,d,img,hits:h,sec})),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt']),enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,body)),all=new Uint8Array(12+enc.length);all.set(iv);all.set(enc,12);
- const b64=(await dataUrl(new Blob([all]))).split(',')[1],q=await fetch(API+'daily_put',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({p_code:writer,p_id:id,p_body:b64})});
- if(!q.ok)throw Error('upload '+q.status);return new URL('daily-view.html',location.href).href+'#'+id+hex(raw)}
+const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+async function content(){await fonts;const s=S,d=date,img=board(d,s,'view').toDataURL('image/jpeg',.9),h=hits.map(x=>[...x]),sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec}}
+async function makeLink(){const rnd=()=>DailyRoom.hex(crypto.getRandomValues(new Uint8Array(16))),id=rnd(),key=rnd();await DailyRoom.rpc('daily_put',{p_code:writer,p_id:id,p_body:await DailyRoom.seal(await content(),key)});return VIEW+'#'+id+key}
+/* 직원용 고정 주소: 보낼 때마다 같은 주소의 내용을 새것으로 바꾼다 */
+const putRoom=async(r,c)=>DailyRoom.rpc('daily_room_put',{p_code:writer,p_id:r.id,p_body:c?await DailyRoom.seal(c,r.key):''});
+async function prepRoom(){const n=++stBusy;next({date,link:''});stepUI('직원 화면에 올리는 중','사진과 건수를 올리고 있습니다. 잠시만 기다려 주세요.','올리는 중',null);
+ try{await putRoom(room,await content());if(n!==stBusy)return;next();$('step').close();say('직원 화면을 새 내용으로 바꿨습니다.')}catch(e){if(n===stBusy)upFail(e,prepRoom)}}
+async function setRoom(i,b){if(DailyRoom.weak(i.value))return say('비밀번호는 글자와 숫자를 섞어 8자 이상으로 정해 주세요.');b.disabled=true;b.textContent='저장 중';try{const r=await DailyRoom.derive(i.value),sent=recs.some(x=>x.date===date)&&Object.values(SEC).every(f=>f()!==null);await putRoom(r,sent?await content():null);room=r;const ok=DailyRoom.save(r);drawLk();queueBoard();say((sent?'비밀번호를 정하고 이 날짜 보고를 올렸습니다.':'비밀번호를 정했습니다. 다음에 보내는 보고부터 직원 화면에 나옵니다.')+(ok?'':' 이 브라우저에는 저장되지 않아 다시 열면 또 정해야 합니다.'))}
+ catch(e){b.disabled=false;b.textContent='정하기';say(/upload 4/.test(e&&e.message)?'보관함이 받지 않았습니다. “눌러 보기 켜기” 주소를 다시 열어 주세요.':'비밀번호를 저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
+async function sendAddr(){const t='일일 업무보고 직원용 주소 (비밀번호는 따로 안내)\n'+VIEW;try{if(!navigator.share)throw 0;await navigator.share({text:t});say('직원용 주소를 넘겼습니다.')}catch(e){if(e&&e.name==='AbortError')return;say(await clip(t)?'직원용 주소를 복사했습니다. 카톡방에 붙여넣으세요.':'주소를 보내지 못했습니다. 다시 눌러 주세요.')}}
 $('saveImg').onclick=async()=>{if(!ready())return;try{download(bBlob||await makeBoard(),`일일보고_${date}.png`);say('대시보드 이미지를 저장했습니다.'+await keep(pack()))}catch{say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}};
 $('send').onclick=async()=>{if(!ready())return;let b;try{b=bBlob||await makeBoard()}catch{return say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}
  const name=`일일보고_${date}.png`,p=pack(),saved=keep(p),d0=date;link=null;$('sendPics').hidden=true;
- const up=writer?makeLink():null;if(up){up.catch(()=>{});next({date,link:''})}const res=await shareFiles([new File([b],name,{type:'image/png'})]);
+ const up=writer&&!room?makeLink():null;if(up)up.catch(()=>{});if(writer)next({date,link:''});const res=await shareFiles([new File([b],name,{type:'image/png'})]);
  if(res==='no')download(b,name);if(res==='cancel'){next();return say('공유를 취소했습니다.'+await saved)}
  const head=res==='ok'?'대시보드를 넘겼습니다. ':'바로 공유가 안 돼 이미지를 저장했습니다. 카톡에서 사진으로 올려 주세요. ',tail=await saved;if(d0!==date)return;
- if(up){say(head+tail);return prepLink(true,up)}
+ if(writer){say(head+tail);return room?prepRoom():prepLink(true,up)}
  const n=pics().length;$('sendPics').hidden=!n;$('sendPics').textContent=`원본 사진 ${n}장 이어서 보내기`;say(head+(n?'사진 눌러 보기가 꺼져 있어, 사진은 아래 버튼으로 따로 보내야 합니다.':'')+tail)};
 $('stPics').textContent='원본 사진으로 보내기';$('stPics').onclick=async()=>{if(await shareFiles(pics())==='ok')$('step').close()};
 $('sendPics').onclick=async()=>{const res=await shareFiles(pics());if(res==='ok')$('sendPics').hidden=true;say({ok:'원본 사진을 넘겼습니다.',cancel:'공유를 취소했습니다.',no:'사진 공유가 막혔습니다. 카톡에서 직접 올려 주세요.'}[res])};

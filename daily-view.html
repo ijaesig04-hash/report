@@ -5,19 +5,42 @@
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#d3dff6;color:#0f1827;font:500 16px/1.5 Pret,system-ui,sans-serif;word-break:keep-all}
-main{max-width:640px;margin:auto;position:relative}#img{display:block;width:100%}
+main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width:100%}
 .hot{position:absolute;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}:focus-visible{outline:3px solid #0033a0;outline-offset:2px}
 #msg{padding:80px 24px;text-align:center}
-</style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div><img id="img" alt="일일 업무보고 대시보드" hidden></main>
-<script src="lib/daily-sheet.js?v=20261223081000"></script>
+#gate{margin:56px 16px 0;padding:26px 20px 20px;border:1px solid #dbe2ef;border-radius:18px;background:radial-gradient(110% 120% at 100% 0,#b9cff8 0,#e3ecfd 38%,#fbfcff 75%);box-shadow:0 8px 26px #0033a01a}
+#gate i{display:block;width:36px;height:4px;border-radius:2px;background:#0033a0;margin-bottom:12px}#gate small{font-size:13px;font-weight:700;color:#0033a0}#gate h1{margin:2px 0 20px;font-size:22px;line-height:1.3}
+#gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #c5d0e6;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
+#gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0033a0,#2a62d6);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
+#info{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;line-height:1.4;color:#56617a;background:#f7f9ff}#info.old{background:#faf0e6;color:#96480f}#info span{flex:1}#info button{flex:none;min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;font:inherit}
+</style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
+<form id="gate" hidden><i></i><small>북서울지사 서비스파트</small><h1>일일 업무보고</h1><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
+<div id="info" hidden><span id="when"></span><button id="out">비밀번호 지우기</button></div>
+<div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div></main>
+<script src="lib/daily-sheet.js?v=20261223083000"></script><script src="lib/daily-room.js?v=20261223083000"></script>
 <script>
-'use strict';const $=i=>document.getElementById(i),API='https://bolidmvzzxdrlaiqkxdb.supabase.co/rest/v1/rpc/daily_get',PUB='sb_publishable_U8ldUXTo4fx_EXUFzJyJrw_dV9XINUh';
-const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u);
-(async()=>{const m=/^#([0-9a-f]{32})([0-9a-f]{32})$/.exec(location.hash);if(!m)return $('msg').textContent='링크가 올바르지 않습니다. 카톡에서 링크를 다시 눌러 주세요.';
- try{const r=await fetch(API,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({p_id:m[1]})});if(!r.ok)throw 0;const b=await r.json();if(!b)return $('msg').textContent='보관 기간 7일이 지나 삭제된 보고입니다.';
-  const a=Uint8Array.from(atob(b),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',Uint8Array.from(m[2].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']),v=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))));
-  if(!okImg(v.img)||!Array.isArray(v.sec))throw 0;$('img').src=v.img;const p=n=>Number(n)*100+'%';
-  v.sec.forEach((c,i)=>{const [l,t,x,y]=v.hits[i],b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',c.n+' 자세히 보기');Object.assign(b.style,{left:p(l),top:p(t),width:p(x-l),height:p(y-t)});if(!okImg(c.pic))c.pic='';b.onclick=()=>dailySheet(c);document.querySelector('main').append(b)});$('msg').hidden=true;$('img').hidden=false}
- catch{$('msg').textContent='보고를 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}})();
+'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u),KO='일월화수목금토';
+const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('info').hidden=$('gate').hidden=true;document.querySelectorAll('.hot').forEach(b=>b.remove())};
+function show(v){if(!okImg(v.img)||!Array.isArray(v.sec))throw 0;$('img').src=v.img;const p=n=>Number(n)*100+'%';document.querySelectorAll('.hot').forEach(b=>b.remove());
+ v.sec.forEach((c,i)=>{const [l,t,x,y]=v.hits[i],b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',c.n+' 자세히 보기');Object.assign(b.style,{left:p(l),top:p(t),width:p(x-l),height:p(y-t)});if(!okImg(c.pic))c.pic='';b.onclick=()=>dailySheet(c);$('pic').append(b)});$('msg').hidden=$('gate').hidden=true;$('img').hidden=false}
+/* 카톡으로 받은 하루치 링크 (#번호+열쇠) */
+async function one(m){try{const b=await DailyRoom.rpc('daily_get',{p_id:m[1]});if(!b)return msg('보관 기간 7일이 지나 삭제된 보고입니다.');show(await DailyRoom.open(b,m[2]))}catch{msg('보고를 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
+/* 직원용 고정 주소: 비밀번호를 한 번 넣으면 언제나 마지막에 올린 보고를 보여 준다 */
+let room=DailyRoom.load(),since=null,shown='',busy=false;
+const gate=t=>{$('msg').hidden=$('img').hidden=$('info').hidden=true;document.querySelectorAll('.hot').forEach(b=>b.remove());$('gate').hidden=false;$('gErr').textContent=t||''};
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),day=d=>{const [,m,n]=d.split('-').map(Number);return `${m}월 ${n}일(${KO[new Date(d+'T00:00:00Z').getUTCDay()]})`};
+function info(){if(!shown)return;const old=shown<today();$('when').textContent=(old?`오늘 보고는 아직입니다. ${day(shown)} 보고를 보여 드립니다. `:'')+`${new Date(since).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}에 올림`;$('info').className=old?'old':'';$('info').hidden=false}
+async function pull(first){if(busy||!room)return;busy=true;try{const q=await DailyRoom.rpc('daily_room_get',{p_id:room.id,p_since:since});
+  if(q.s==='wait')return shown?0:gate('비밀번호가 여러 번 틀려 잠시 막혔습니다. 15분 뒤에 다시 해 주세요.');
+  if(q.s==='no'){room=null;since=null;shown='';DailyRoom.save(null);return gate(first==='pw'?'비밀번호가 맞지 않습니다.':'비밀번호가 바뀌었습니다. 새 비밀번호를 넣어 주세요.')}
+  if(first==='pw')DailyRoom.save(room);
+  if(q.s==='empty'){since=null;shown='';return msg('아직 올라온 보고가 없습니다. 올라오면 자동으로 나타납니다.')}
+  if(q.s==='ok'&&!document.querySelector('dialog[open]')){const v=await DailyRoom.open(q.body,room.key);show(v);since=q.at;shown=v.d}info()}
+ catch{if(!shown)first==='pw'?(room=null,gate('인터넷 연결을 확인하고 다시 눌러 주세요.')):msg('보고를 열지 못했습니다. 인터넷 연결을 확인해 주세요. 연결되면 다시 불러옵니다.')}finally{busy=false}}
+$('gate').onsubmit=async e=>{e.preventDefault();const b=$('gate').querySelector('button'),w=$('pw').value;if(!w.trim())return;b.disabled=true;b.textContent='확인 중';$('gErr').textContent='';try{room=await DailyRoom.derive(w);await pull('pw');if(room)$('pw').value=''}finally{b.disabled=false;b.textContent='보고 열기'}};
+$('out').onclick=()=>{DailyRoom.save(null);room=null;since=null;shown='';gate('이 휴대폰에서 비밀번호를 지웠습니다.')};
+const m=/^#([0-9a-f]{32})([0-9a-f]{32})$/.exec(location.hash);
+if(m)one(m);else if(location.hash.length>1)msg('링크가 올바르지 않습니다. 카톡에서 링크를 다시 눌러 주세요.');
+else{room?pull():gate();document.addEventListener('visibilitychange',()=>document.hidden||pull());setInterval(()=>document.hidden||pull(),180000)}
 addEventListener('hashchange',()=>location.reload());
 </script></body></html>
