@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="daily-ver" content="20261223081000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -82,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-sheet.js"></script>
+<script src="lib/daily-sheet.js?v=20261223081000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -247,6 +248,13 @@ $('month').value=today().slice(0,7);$('csv').onclick=()=>{const m=$('month').val
  const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(a=>a.map(q).join(',')).join('\r\n')],{type:'text/csv'})),a=el('a',{href:u,download:`일일보고_${m}.csv`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say(`${m} 보고 ${r.length}일치를 저장했습니다.`)};
 $('openSet').onclick=()=>{$('sSafe').textContent=`무사고는 서비스 리포트의 최근 사고일로 자동 계산합니다. 차량 ${safeBase.car}, 안전 ${safeBase.safe}`;$('sCars').value=cfg.cars.join(', ');$('sAck').checked=cfg.ack;$('sTbm').replaceChildren(...[1,2,3,4,5].map(i=>el('label',{className:'f',textContent:KO[i]+'요일 TBM'},el('input',{value:cfg.tbm[i]}))));$('set').showModal()};$('sX').onclick=()=>$('set').close();
 $('sOK').onclick=()=>{cfg={cars:[...new Set($('sCars').value.split(',').map(x=>x.trim()).filter(Boolean))],ack:$('sAck').checked,tbm:['',...[...$('sTbm').querySelectorAll('input')].map(x=>x.value.trim()),'']};let ok=true;try{localStorage.setItem('s1-daily-cfg',JSON.stringify(cfg))}catch{ok=false}$('set').close();drawWho();drawVoc();drawOrders();render();say(ok?'설정을 저장했습니다.':'설정이 이번 화면에만 적용됩니다.')};
+/* 언제 어디서 열어도 최신 화면: 열 때와 다시 볼 때 올라가 있는 daily-ver와 비교해 다르면 새로 연다. 내려받은 파일로 열면 인터넷이 될 때 주소로 넘어간다 */
+const SITE=/^https?:$/.test(location.protocol)?'':'https://ijaesig04-hash.github.io/report/';
+const busy=()=>document.hidden||pinned||localStorage.getItem('s1-daily-next')||document.querySelector('dialog[open]')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+async function fresh(){try{if(busy())return;const q=await fetch(SITE+'daily.html',{cache:'no-store'}),m=q.ok&&/name="daily-ver" content="(\d{14})"/.exec(await q.text());if(!m||busy())return;
+ if(SITE){if(rev<2)location.replace(SITE+'daily.html');return}
+ if(m[1]===document.querySelector('meta[name="daily-ver"]').content||sessionStorage.getItem('s1-daily-ver')===m[1])return;sessionStorage.setItem('s1-daily-ver',m[1]);await flush();location.replace('daily.html?v='+m[1])}catch{}}
+document.addEventListener('visibilitychange',fresh);fresh();
 drawLk();drawAll();syncSafe();
 const rq=indexedDB.open('s1-daily-v3',1);rq.onupgradeneeded=()=>{for(const s of ['reports','drafts'])rq.result.createObjectStore(s,{keyPath:'date'})};
 rq.onerror=()=>say('이 브라우저에서는 보관이 안 됩니다. 문구 작성과 공유는 됩니다.');
