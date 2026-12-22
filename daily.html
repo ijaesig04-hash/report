@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#143765"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>북서울지사 일일 업무보고 V6</title>
@@ -9,28 +9,33 @@
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:800;src:url(lib/Pretendard-ExtraBold.subset.woff2) format('woff2')}
-:root{--navy:#143765;--ink:#172e47;--muted:#5b6b80;--line:#d7e0ea;--bg:#f1f4f8;--soft:#eaf1fb;--red:#b3261e}
+/* 색은 회사 공식 양식(사건사고 보고체계 화면) 기준: 남파랑 강조, 옅은 테두리, 선택은 살구색 */
+:root{--navy:#0033a0;--ink:#0f1827;--muted:#56617a;--line:#dbe2ef;--bg:#ebeff8;--card:#fbfcff;--soft:#ebeffa;--red:#d92d20;--sel:#faf0e6;--selb:#e3b98f;--selt:#96480f}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font:15px/1.5 Pret,system-ui,-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:9px;font-weight:650;min-height:42px;padding:6px 11px}
-:focus-visible{outline:2px solid #467bc0;outline-offset:2px}
+button{cursor:pointer;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:650;min-height:42px;padding:6px 11px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0;font-size:16px}
-header{background:var(--navy);color:#fff;padding:12px 14px}
+header{padding:10px 10px 0}
 header>div,main,.bar>div{max-width:640px;margin:auto}
+header>div{position:relative;background:radial-gradient(120% 130% at 85% 0,#dfe8f9 0,#fbfcff 62%);border:1px solid var(--line);border-radius:16px;padding:26px 16px 14px;box-shadow:0 6px 20px #0033a012}
+header>div::before{content:'';position:absolute;left:16px;top:14px;width:36px;height:4px;border-radius:2px;background:var(--navy)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{margin:0;font-size:19px;letter-spacing:-.5px}.brand{font-size:12px;color:#d7e6fa}
-header button{background:transparent;color:#fff;border-color:#5d7aa3}
+h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.3}.brand{font-size:13px;font-weight:700;color:var(--navy)}
+header button{border-radius:22px;font-size:14px}
 .days{display:flex;align-items:center;gap:6px;margin-top:10px}
-.days input{background:#fff;color:var(--ink);flex:1}
+.days input{flex:1}
 main{padding:10px}
-section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
-section.miss{border:2px solid var(--red)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0033a00a;padding:13px;margin-bottom:10px}
+section.miss{background:#fef2f2;border-color:#f3b6b0;box-shadow:inset 5px 0 0 var(--red)}
 h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+section>h2{line-height:1.25;border-left:3px solid var(--navy);padding-left:9px}
 h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .nums{display:flex;gap:5px}.nums button{flex:1;min-width:0;padding:4px 0}.nums button:first-child{flex:1.7}
-.on{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px}
+.on{background:var(--sel)!important;border-color:var(--selb)!important;color:var(--selt)!important;font-weight:800}
+.go{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px;border-radius:20px}
 .mt{margin-top:8px}
 .voc{display:grid;grid-template-columns:auto 1fr 1fr;gap:7px;align-items:center}.voc>span{text-align:center;font-size:13px;font-weight:700}.voc>b{font-size:14px;white-space:nowrap;padding-right:4px}
 .v{display:flex;align-items:center;background:var(--soft);border-radius:9px;padding:4px;gap:2px}
@@ -38,21 +43,20 @@ h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .order{display:grid;grid-template-columns:88px 1fr 42px;gap:5px;margin-bottom:6px}.order button{padding:0}
 .order select{padding:6px}
 .photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.slot{position:relative;text-align:center;font-size:12px}.pick{width:100%;height:62px;padding:0;overflow:hidden;border-style:dashed;font-size:22px;color:#6d84a0}
+.slot{position:relative;text-align:center;font-size:12px}.pick{width:100%;height:62px;padding:0;overflow:hidden;border-style:dashed;font-size:22px;color:var(--navy);background:var(--soft);border-color:#b9c6e2}
 .pick img{width:100%;height:100%;object-fit:cover;display:block}
 .del{position:absolute;top:-6px;right:-5px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;color:var(--red)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fef3a8;padding:12px;border-radius:12px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0f1827;color:#fff;padding:12px;border-radius:12px;margin:0}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
 .act{display:grid;grid-template-columns:1fr 2.2fr;gap:7px}.act button{min-height:48px}
-.kakao{background:#fee500;border-color:#fee500;color:#302700}
 #status{font-size:13px;min-height:20px;margin-bottom:4px;color:var(--ink)}
-.who{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.who button{flex:0 0 auto;font-size:13px;min-height:38px}
-.board{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.who{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.who button{flex:0 0 auto;font-size:13px;min-height:38px;border-radius:20px}
+.board{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:4px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}th{color:var(--muted);font-weight:600}
 td button{min-height:36px;padding:3px 9px;font-size:13px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
-dialog{border:0;border-radius:14px;width:min(94vw,560px);max-height:88dvh;overflow:auto;padding:15px;color:var(--ink)}dialog::backdrop{background:#0f1f3399}
+dialog{border:0;border-radius:14px;width:min(94vw,560px);max-height:88dvh;overflow:auto;padding:15px;color:var(--ink)}dialog::backdrop{background:#0f182799}
 label.f{display:block;font-size:13px;font-weight:650;margin-top:10px}
 label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}label.c input{width:22px;height:22px}
 </style></head><body>
@@ -71,9 +75,9 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <section><details id="hist"><summary>지난 보고와 월별 취합</summary><div class="scroll"><table><thead><tr><th>날짜</th><th>주의군</th><th>루핑</th><th>공사</th><th>VOC<br>미처리/처리중</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="days"><input type="month" id="month" aria-label="취합할 달"><button id="csv" style="white-space:nowrap">엑셀용 저장</button></div><p class="hint">이 휴대폰 브라우저에만 저장됩니다. 사진은 30일 뒤 자동 삭제되고 수치와 문구는 남습니다.</p></details></section>
 </main>
-<div class="bar"><div><div id="status" role="status"></div><button id="sendLink" class="on" style="width:100%;margin-bottom:7px" hidden></button><button id="sendPics" class="on" style="width:100%;margin-bottom:7px" hidden></button><div class="act"><button id="saveImg">이미지 저장</button><button id="send" class="kakao">대시보드 카톡 보내기</button></div></div></div>
+<div class="bar"><div><div id="status" role="status"></div><button id="sendLink" class="go" style="width:100%;margin-bottom:7px" hidden></button><button id="sendPics" class="go" style="width:100%;margin-bottom:7px" hidden></button><div class="act"><button id="saveImg">이미지 저장</button><button id="send" class="go">대시보드 카톡 보내기</button></div></div></div>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
-<dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="on">저장</button></div></dialog>
+<dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
 <script src="lib/daily-sheet.js"></script>
 <script>
 'use strict';
@@ -136,36 +140,37 @@ async function list(){recs=(await tx('reports','readonly',s=>s.getAll())).sort((
 async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5&&r.date<lim&&r.data.photos.some(Boolean)){r.data.photos=Array(5).fill(null);await tx('reports','readwrite',s=>s.put(r))}
  for(const k of await tx('drafts','readonly',s=>s.getAllKeys()))if(k<lim)await tx('drafts','readwrite',s=>s.delete(k))}
 /* ===== 카톡방에 도착하는 대시보드 이미지 ===== */
-const W=1080,M=44,F='Pret,system-ui,sans-serif',INK='#10233d',SUB='#4d5f76',OK='#0b7a4b',WARN='#a84300',BLUE='#1b57b5';
+const W=1080,M=44,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0033a0',LINE='#d5deee',CARD='#fbfcff';
 let tileMsg='';
 function board(d,s,msg=''){tileMsg=msg;const c=el('canvas',{width:W,height:10});let h=paint(c.getContext('2d'),d,s,10);c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';return c}
 function paint(g,d,s,H){
  const font=(z,w=700)=>g.font=`${w} ${z}px ${F}`,box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+ const card=(x,y,w,h,r=28,f=CARD,line=LINE,edge)=>{g.save();g.shadowColor='#0033a01a';g.shadowBlur=26;g.shadowOffsetY=8;box(x,y,w,h,r,f);g.restore();if(edge){g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.fillStyle=edge;g.fillRect(x,y,12,h);g.restore()}g.strokeStyle=line;g.lineWidth=2;g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,r-1);g.stroke()};
  const put=(t,x,y,z,w,f,al='left')=>{font(z,w);g.fillStyle=f;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width};
  const wrap=(t,z,w,max)=>{font(z,w);const L=[];for(const para of t.split('\n')){let line='';for(const word of para.split(/\s+/)){const t2=line?line+' '+word:word;if(g.measureText(t2).width<=max){line=t2;continue}if(line)L.push(line);line='';for(const ch of word){if(g.measureText(line+ch).width>max){L.push(line);line=''}line+=ch}}L.push(line)}return L};
- g.textBaseline='alphabetic';g.fillStyle='#e9eef5';g.fillRect(0,0,W,H);
+ g.textBaseline='alphabetic';g.fillStyle='#ebeff8';g.fillRect(0,0,W,H);
  const [,mo,dd]=d.split('-').map(Number),w=dow(d);
- // 머리: 날짜 + 사무실 현황판 모양의 무사고 숫자판
- const hg=g.createLinearGradient(0,0,W,330);hg.addColorStop(0,'#0b2142');hg.addColorStop(1,'#174a92');g.fillStyle=hg;g.fillRect(0,0,W,350);
- put('북서울지사 서비스파트',M,82,36,500,'#c5d6ee');put(`${mo}월 ${dd}일`,M,178,92,800,'#fff');put(`${KO[w]}요일 업무보고`,M,240,44,700,'#fff');
- safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x],k)=>{const t=String(x).padStart(3,'0'),cw=62,gap=7,y0=44+k*108,x0=W-M-50-t.length*(cw+gap)+gap;put(n,x0-22,y0+62,38,700,'#dbe7f8','right');[...t].forEach((ch,i)=>{const x=x0+i*(cw+gap);box(x,y0,cw,92,10,'#0a0d12');put(ch,x+cw/2,y0+73,76,800,'#ffb31f','center')});put('일',W-M,y0+74,40,700,'#fff','right')});
- let y=278;
- // TBM
- const t=cfg.tbm[w];if(t){const L=wrap(t,56,800,W-2*M-80),h=112+L.length*68;box(M,y,W-2*M,h,26,'#ffcf33');put('오늘의 TBM',M+40,y+64,38,700,'#5a4300');L.forEach((l,i)=>put(l,M+40,y+130+i*68,56,800,'#231a00'));y+=h+22}else y=372;
+ // 머리: 회사 양식의 제목 카드 + 무사고 두 가지
+ const hh=478,hg=g.createRadialGradient(W-200,30,20,W-200,30,680);hg.addColorStop(0,'#d9e4f9');hg.addColorStop(1,CARD);card(M,36,W-2*M,hh,36,hg);
+ box(M+44,82,84,9,4,BLUE);put('북서울지사 서비스파트 · 일일 업무보고',M+44,146,36,700,BLUE);const dw=put(`${mo}월 ${dd}일`,M+42,250,98,800,INK);put(`${KO[w]}요일`,M+66+dw,250,54,700,SUB);
+ const sd=safeDays(d,s.safe&&s.safe.car?s.safe:safeBase),sw=(W-2*M-88-20)/2;sd.forEach(([n,x],k)=>{const x0=M+44+k*(sw+20);box(x0,300,sw,170,22,'#fff');g.strokeStyle=LINE;g.lineWidth=2;g.beginPath();g.roundRect(x0+1,301,sw-2,168,21);g.stroke();put(n,x0+30,352,36,700,SUB);const nw=put(String(x),x0+28,444,92,800,BLUE);put('일',x0+40+nw,444,40,700,INK)});
+ let y=36+hh+22;
+ // TBM: 양식의 남파랑 띠
+ const t=cfg.tbm[w];if(t){const L=wrap(t,56,800,W-2*M-80),h=112+L.length*68;box(M,y,W-2*M,h,28,BLUE);put('오늘의 TBM',M+40,y+66,38,700,'#ffe14d');L.forEach((l,i)=>put(l,M+40,y+134+i*68,56,800,'#fff'));y+=h+22}
  // 숫자판 4개
  const prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
  const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M-22)/2,th=226;
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*(tw+22),yy=y+(i>>1)*(th+22),two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,[0,1,2,3][i]),v=f(s),col=v===null?SUB:!bad?BLUE:v?WARN:OK;box(x,yy,tw,th,26,'#fff');box(x+34,yy+38,16,34,8,col);put(n,x+64,yy+68,40,700,INK);
-  if(two)[['미처리',sum(s.vocTodo)],['처리중',sum(s.voc)]].forEach(([l,q],j)=>{const xx=x+34+j*168;put(l,xx,yy+112,34,700,SUB);put(String(q),xx,yy+194,84,800,q&&!j?WARN:INK)});else if(v===null)put('미입력',x+34,yy+162,60,700,SUB);else if(v===0)put(zero,x+34,yy+166,zero.length>3?66:76,800,bad?OK:INK);else{const nw=put(String(v),x+34,yy+182,124,800,INK);put(u,x+42+nw,yy+182,46,700,SUB)}
-  if(pic){box(x+tw-24-116,yy+134,116,58,29,BLUE);put('보기',x+tw-24-58,yy+175,34,700,'#fff','center')}
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*(tw+22),yy=y+(i>>1)*(th+22),two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,[0,1,2,3][i]),v=f(s),red=i===1?v>0:i===3&&sum(s.vocTodo)>0,col=v===null?SUB:!bad?BLUE:red?RED:v?WARN:OK;if(red)card(x,yy,tw,th,28,'#fef2f2','#f6c3be',RED);else if(v&&bad)card(x,yy,tw,th,28,'#faf0e6','#ecd3ba',WARN);else card(x,yy,tw,th);if(!(v&&bad))box(x+34,yy+36,6,38,3,col);put(n,x+(v&&bad?34:54),yy+68,40,700,INK);
+  if(two)[['미처리',sum(s.vocTodo)],['처리중',sum(s.voc)]].forEach(([l,q],j)=>{const xx=x+34+j*168;put(l,xx,yy+112,34,700,SUB);put(String(q),xx,yy+194,84,800,q&&!j?RED:INK)});else if(v===null)put('미입력',x+34,yy+162,60,700,SUB);else if(v===0)put(zero,x+34,yy+166,zero.length>3?66:76,800,bad?OK:INK);else{const nw=put(String(v),x+34,yy+182,124,800,INK);put(u,x+42+nw,yy+182,46,700,SUB)}
+  if(pic){box(x+tw-24-116,yy+138,116,62,31,'#fff');g.strokeStyle='#b9c6e2';g.lineWidth=2;g.beginPath();g.roundRect(x+tw-139,yy+139,114,60,30);g.stroke();put('보기',x+tw-24-58,yy+181,34,700,BLUE,'center')}
   const last=prev.length?f(prev[prev.length-1]):null;if(v!==null&&last!==null){const df=v-last,lab=df?`${df>0?'▲':'▼'} ${Math.abs(df)}`:'변동 없음';put(lab,x+tw-30,yy+66,df?38:32,700,!df||!bad?SUB:df>0?WARN:OK,'right')}
-  const hist=[...prev.map(f),v],kn=hist.filter(q=>q!==null);if(kn.length>=3&&v!==0&&!two&&!pic){const mx=Math.max(1,...kn),bw=17,gp=8,bx=x+tw-30-hist.length*(bw+gp)+gp,by=yy+188;hist.forEach((q,j)=>{if(q===null)return;const bh=q?Math.max(12,q/mx*84):4,lastb=j===hist.length-1;g.fillStyle=lastb?col:'#c3cfde';g.beginPath();g.roundRect(bx+j*(bw+gp),by-bh,bw,bh,[Math.min(5,bh),Math.min(5,bh),0,0]);g.fill()})}});
+  const hist=[...prev.map(f),v],kn=hist.filter(q=>q!==null);if(kn.length>=3&&v!==0&&!two&&!pic){const mx=Math.max(1,...kn),bw=17,gp=8,bx=x+tw-30-hist.length*(bw+gp)+gp,by=yy+188;hist.forEach((q,j)=>{if(q===null)return;const bh=q?Math.max(12,q/mx*84):4,lastb=j===hist.length-1;g.fillStyle=lastb?col:'#c5d0e6';g.beginPath();g.roundRect(bx+j*(bw+gp),by-bh,bw,bh,[Math.min(5,bh),Math.min(5,bh),0,0]);g.fill()})}});
  if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*(tw+22),yy=y+(i>>1)*(th+22);return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
  y+=2*th+44;
  // 전체 전달 + 메모
- const ord=s.orders.filter(o=>o.text.trim()),notes=[...ord].sort((a,b)=>(b.to==='전체')-(a.to==='전체')).map(o=>(o.to==='전체'?'':o.to+'  ')+o.text.trim());
- if(notes.length){const ls=notes.map(n=>wrap(n,44,700,W-2*M-116)),h=106+ls.reduce((a,l)=>a+l.length*58+12,0);box(M,y,W-2*M,h,26,'#10305f');put('전달 사항',M+36,y+62,38,700,'#ffcf33');let yy=y+124;for(const l of ls){box(M+40,yy-24,14,14,7,'#ffcf33');l.forEach(q=>{put(q,M+76,yy,44,700,'#fff');yy+=58});yy+=12}y+=h+22}
- if(cfg.ack){box(M,y,W-2*M,92,26,'#ffcf33');put('확인 후 회신 바랍니다',W/2,y+62,44,800,'#231a00','center');y+=114}
+ const ord=[...s.orders.filter(o=>o.text.trim())].sort((a,b)=>(b.to==='전체')-(a.to==='전체'));
+ if(ord.length){font(34,700);const pw=Math.max(...ord.map(o=>g.measureText(o.to).width))+44,ls=ord.map(o=>wrap(o.text.trim(),44,700,W-2*M-80-pw-24)),h=112+ls.reduce((a,l)=>a+l.length*58+16,0);card(M,y,W-2*M,h);box(M+36,y+36,6,38,3,BLUE);put('전달 사항',M+56,y+68,38,700,BLUE);let yy=y+136;ls.forEach((l,i)=>{box(M+36,yy-43,pw,56,28,'#e4ebfa');put(ord[i].to,M+36+pw/2,yy-3,34,700,BLUE,'center');l.forEach(q=>{put(q,M+36+pw+24,yy,44,700,INK);yy+=58});yy+=16});y+=h+22}
+ if(cfg.ack){card(M,y,W-2*M,92,46,'#faf0e6','#ecd3ba');put('확인 후 회신 바랍니다',W/2,y+61,42,800,WARN,'center');y+=114}
  if(prev.length||tileMsg){put(tileMsg==='view'?'칸을 누르면 자세한 내용이 열립니다':tileMsg==='link'?'자세한 내용은 아래 링크에서 볼 수 있습니다':'▲▼ 지난 보고와 비교',W/2,y+30,32,500,SUB,'center');y+=44}
  return Math.ceil(y+22)}
 let writer='';try{const m=/^#k=([0-9a-f]{32})$/.exec(location.hash);if(m){localStorage.setItem('s1-daily-k',m[1]);history.replaceState(null,'',location.pathname);setTimeout(()=>say('이 휴대폰에서 눌러 보는 링크를 만들 수 있게 됐습니다.'),600)}writer=localStorage.getItem('s1-daily-k')||''}catch{}
