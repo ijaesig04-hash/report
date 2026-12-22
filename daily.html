@@ -1,41 +1,41 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eaf4fb"><meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223084500">
+<meta name="daily-ver" content="20261223090000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:800;src:url(lib/Pretendard-ExtraBold.subset.woff2) format('woff2')}
-/* 색은 에스원 공식 색(빨강 #ef463b 30.5% + 파랑 #0077bf 띠) 기준. 띠의 빨강은 맨 위에만 쓰고, 화면 안의 빨강 #d92d20은 미처리 경고에만 쓴다. 선택은 살구색 */
-:root{--navy:#0077bf;--ink:#0f1827;--muted:#56617a;--line:#d6e3ee;--bg:#eaf4fb;--card:#fbfcff;--soft:#e8f3fb;--red:#d92d20;--sel:#faf0e6;--selb:#e3b98f;--selt:#96480f}
+/* 색은 회사 공식 양식(사건사고 보고체계 화면) 기준: 남파랑 강조, 옅은 테두리, 선택은 살구색 */
+:root{--navy:#0033a0;--ink:#0f1827;--muted:#56617a;--line:#dbe2ef;--bg:#ebeff8;--card:#fbfcff;--soft:#ebeffa;--red:#d92d20;--sel:#faf0e6;--selb:#e3b98f;--selt:#96480f}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:15px/1.5 Pret,system-ui,-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:linear-gradient(170deg,#f6fbfe,#e0f0fa 60%,#d3e9f7) fixed;word-break:keep-all;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-body::before{content:'';display:block;height:7px;background:linear-gradient(90deg,#ef463b 30.5%,#0077bf 30.5%)}
+body{margin:0;font:15px/1.5 Pret,system-ui,-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:650;min-height:42px;padding:6px 11px}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0;font-size:16px}
 header{padding:10px 10px 0}
 header>div,main,.bar>div{max-width:640px;margin:auto}
-header>div{position:relative;background:radial-gradient(110% 150% at 100% 0,#b3dcf7 0,#e1f2fd 38%,#fbfcff 75%);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px #0077bf12}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.3}.brand{font-size:13px;font-weight:700;color:var(--navy)}
+header>div{position:relative;background:radial-gradient(75% 120% at 100% 0,#dbe5f8 0,#fbfcff 100%);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px #0033a014}
+.s1{flex:none;width:40px;height:40px;border-radius:10px;background:#2447c8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.top{display:flex;align-items:center;gap:11px}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.3}.brand{font-size:12.5px;font-weight:700;color:var(--navy)}
 header button{border-radius:22px;font-size:14px}
 .days{display:flex;align-items:center;gap:6px;margin-top:10px}
 .days input{flex:1}
 main{padding:10px}
-section{background:linear-gradient(180deg,#fff,#f8fcff);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0077bf0a;padding:13px;margin-bottom:10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0033a00a;padding:13px;margin-bottom:10px}
 section.miss{background:#fef2f2;border-color:#f3b6b0;box-shadow:inset 5px 0 0 var(--red)}
 h2{font-size:14px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-section>h2{line-height:1.25;border-left:3px solid var(--navy);padding-left:9px}
+section>h2{line-height:1.25;color:var(--navy);border-left:3px solid var(--navy);padding-left:9px}
 h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .nums{display:flex;gap:5px}.nums button{flex:1;min-width:0;padding:4px 0}.nums button:first-child{flex:1.7}
 .on{background:var(--sel)!important;border-color:var(--selb)!important;color:var(--selt)!important;font-weight:800}
-.go{background:linear-gradient(100deg,#0068a8,#0080cc) border-box;border-color:transparent;color:#fff}.go:disabled{background:#bcd3e4}
+.go{background:linear-gradient(100deg,#0033a0,#1a4fc0) border-box;border-color:transparent;color:#fff}.go:disabled{background:#c5d0e6}
 .lk{margin-top:12px;padding:9px 11px;border-radius:11px;font-size:13px;background:#e9f6ef;color:#1a7348}.lk.off{background:var(--sel);color:var(--selt);border:1px solid var(--selb)}
 .lk .days{margin-top:8px}.lk input{font-size:16px;color:var(--ink)}.lk .days button{flex:none}
 #step{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}#step h2{font-size:18px;display:block;margin-bottom:4px}#step p{margin:0 0 14px;font-size:14px;color:var(--muted)}#step button{width:100%;min-height:52px;margin-top:8px}
@@ -47,7 +47,7 @@ h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .order{display:grid;grid-template-columns:88px 1fr 42px;gap:5px;margin-bottom:6px}.order button{padding:0}
 .order select{padding:6px}
 .photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.slot{position:relative;text-align:center;font-size:12px}.pick{width:100%;height:62px;padding:0;overflow:hidden;border-style:dashed;font-size:22px;color:var(--navy);background:var(--soft);border-color:#abcde3}
+.slot{position:relative;text-align:center;font-size:12px}.pick{width:100%;height:62px;padding:0;overflow:hidden;border-style:dashed;font-size:22px;color:var(--navy);background:var(--soft);border-color:#b9c6e2}
 .pick img{width:100%;height:100%;object-fit:cover;display:block}
 .del{position:absolute;top:-6px;right:-5px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;color:var(--red)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#0f1827;color:#fff;padding:12px;border-radius:12px;margin:0}
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:14px;width:min(94vw,560px);max-height:88dvh;overfl
 label.f{display:block;font-size:13px;font-weight:650;margin-top:10px}
 label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}label.c input{width:22px;height:22px}
 </style></head><body>
-<header><div><div class="top"><div><div class="brand">에스원 북서울지사 서비스파트</div><h1>일일 업무보고</h1></div><button id="openSet">설정</button></div>
+<header><div><div class="top"><div class="s1">S1</div><div style="flex:1"><div class="brand">에스원 북서울지사 서비스파트</div><h1>일일 업무보고</h1></div><button id="openSet">설정</button></div>
 <div class="days"><button id="bToday">오늘</button><button id="bNext">다음 근무일</button><input type="date" id="date" aria-label="보고 날짜"></div></div></header>
 <main>
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
@@ -83,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-sheet.js?v=20261223084500"></script><script src="lib/daily-room.js?v=20261223084500"></script>
+<script src="lib/daily-sheet.js?v=20261223090000"></script><script src="lib/daily-room.js?v=20261223090000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -145,40 +145,51 @@ async function list(){recs=(await tx('reports','readonly',s=>s.getAll())).sort((
 async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5&&r.date<lim&&r.data.photos.some(Boolean)){r.data.photos=Array(5).fill(null);await tx('reports','readwrite',s=>s.put(r))}
  for(const k of await tx('drafts','readonly',s=>s.getAllKeys()))if(k<lim)await tx('drafts','readwrite',s=>s.delete(k))}
 /* ===== 카톡방에 도착하는 대시보드 이미지 ===== */
-const W=1080,M=44,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0077bf',LINE='#d0e0ec',CARD='#fbfcff';
+const W=1080,M=36,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0033a0',LINE='#dbe2ef',CARD='#fbfcff',BG='#ebeff8';
 let tileMsg='';
 function board(d,s,msg=''){tileMsg=msg;const c=el('canvas',{width:W,height:10});let h=paint(c.getContext('2d'),d,s,10);c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';return c}
 function paint(g,d,s,H){
- const font=(z,w=700)=>g.font=`${w} ${z}px ${F}`,box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
- const card=(x,y,w,h,r=28,f=CARD,line=LINE,edge)=>{g.save();g.shadowColor='#0077bf1a';g.shadowBlur=26;g.shadowOffsetY=8;box(x,y,w,h,r,f);g.restore();if(edge){g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.fillStyle=edge;g.fillRect(x,y,12,h);g.restore()}g.strokeStyle=line;g.lineWidth=2;g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,r-1);g.stroke()};
+ const font=(z,w=700)=>{g.font=`${w} ${z}px ${F}`;g.letterSpacing=(w>=700&&z>=40?-z*.03:-z*.01).toFixed(1)+'px'},box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+ const line=(x,y,w,h,r,c)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,r-1);g.stroke()};
+ const card=(y,h,f=CARD)=>{g.save();g.shadowColor='#0033a01f';g.shadowBlur=36;g.shadowOffsetY=12;box(M,y,W-2*M,h,30,f);g.restore();line(M,y,W-2*M,h,30,LINE)};
  const put=(t,x,y,z,w,f,al='left')=>{font(z,w);g.fillStyle=f;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width};
+ const wide=(t,z,w)=>{font(z,w);return g.measureText(t).width};
  const wrap=(t,z,w,max)=>{font(z,w);const L=[];for(const para of t.split('\n')){let line='';for(const word of para.split(/\s+/)){const t2=line?line+' '+word:word;if(g.measureText(t2).width<=max){line=t2;continue}if(line)L.push(line);line='';for(const ch of word){if(g.measureText(line+ch).width>max){L.push(line);line=''}line+=ch}}L.push(line)}return L};
- g.textBaseline='alphabetic';const lin=(x0,y0,x1,y1,...c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};g.fillStyle=lin(0,0,W*.6,H,'#f7fcff','#e3f1fb','#cfe6f6');g.fillRect(0,0,W,H);
- if(tileMsg!=='view'){g.fillStyle='#ef463b';g.fillRect(0,0,W*.305,18);g.fillStyle=BLUE;g.fillRect(W*.305,0,W,18);}
+ // 양식의 소제목: 세로줄 + 남파랑 글자
+ const head=(t,y)=>{box(X,y-27,5,34,2,BLUE);put(t,X+20,y,32,700,BLUE)};
+ // 알약 태그. x는 오른쪽 끝
+ const tag=(t,x,y,f,c,b)=>{const w=wide(t,28,700)+36;box(x-w,y,w,48,24,f);if(b)line(x-w,y,w,48,24,b);put(t,x-w/2,y+34,28,700,c,'center')};
+ const X=M+44,XR=W-M-44;
+ g.textBaseline='alphabetic';g.fillStyle=BG;g.fillRect(0,0,W,H);
  const [,mo,dd]=d.split('-').map(Number),w=dow(d);
- // 머리: 회사 양식의 제목 카드 + 무사고 두 가지
- const hh=370,hg=g.createRadialGradient(W-120,20,10,W-120,20,900);[[0,'#9fd3f5'],[.32,'#d3ecfc'],[.75,'#fbfcff']].forEach(q=>hg.addColorStop(...q));card(M,44,W-2*M,hh,36,hg);
- put('북서울지사 서비스파트',M+44,106,30,700,BLUE);const dw=put(`${mo}월 ${dd}일`,M+42,190,76,800,INK);put(`${KO[w]}요일`,M+60+dw,190,38,500,SUB);
- const sd=safeDays(d,s.safe&&s.safe.car?s.safe:safeBase),sw=(W-2*M-88-20)/2;sd.forEach(([n,x],k)=>{const x0=M+44+k*(sw+20);box(x0,236,sw,134,22,'#ffffffcc');g.strokeStyle='#ffffff';g.lineWidth=2;g.stroke();put(n,x0+28,316,30,500,SUB);const uw=put('일',x0+sw-28,324,30,500,SUB,'right');put(String(x),x0+sw-36-uw,326,72,800,lin(0,270,0,330,'#2795dd',BLUE),'right')});
- let y=44+hh+22;
- // TBM: 에스원 파랑 띠
- const t=cfg.tbm[w];if(t){const L=wrap(t,44,700,W-2*M-80),h=94+L.length*56;g.save();g.shadowColor='#0077bf40';g.shadowBlur=30;g.shadowOffsetY=10;box(M,y,W-2*M,h,28,lin(M,y,W-M,y+h,'#005a94','#0077bf','#1f8fd6'));g.restore();put('오늘의 TBM',M+40,y+54,28,700,'#ffe14d');L.forEach((l,i)=>put(l,M+40,y+110+i*56,44,700,'#fff'));y+=h+22}
- // 숫자판 4개
+ // 제목 카드: 에스원 마크(계약 대시보드와 같은 것) + 날짜 + 무사고 두 가지
+ const hg=g.createRadialGradient(W-M,36,10,W-M,36,760);hg.addColorStop(0,'#d6e2f8');hg.addColorStop(1,CARD);card(36,392,hg);
+ box(X,76,84,84,21,'#2447c8');put('S1',X+42,130,33,800,'#fff','center');put('북서울지사 서비스파트',X+106,111,32,700,BLUE);put('일일 업무보고',X+106,152,30,500,SUB);
+ const dw=put(`${mo}월 ${dd}일`,X-3,262,84,800,INK);put(`${KO[w]}요일`,X+14+dw,262,40,500,SUB);
+ let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;box(px,310,pw,76,38,'#fff');line(px,310,pw,76,38,LINE);put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
+ let y=36+392+24;
+ // TBM: 양식의 남파랑 칸
+ const t=cfg.tbm[w];if(t){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
+ // 현황 네 칸: 한 장의 카드를 얇은 선으로 나누고, 색은 태그에만 쓴다
  const prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
- const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M-22)/2,th=196;
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*(tw+22),yy=y+(i>>1)*(th+22),two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,[0,1,2,3][i]),v=f(s),red=i===1?v>0:i===3&&sum(s.vocTodo)>0,col=v===null?SUB:!bad?BLUE:red?RED:v?WARN:OK;if(red)card(x,yy,tw,th,28,lin(x,yy,x+tw,yy+th,'#fff','#fff3f2','#ffdcd8'),'#f6cbc6',lin(0,yy,0,yy+th,'#f0584c',RED));else if(v&&bad)card(x,yy,tw,th,28,lin(x,yy,x+tw,yy+th,'#fff','#fcf4eb','#f6dfc7'),'#ecd7c0',lin(0,yy,0,yy+th,'#d98a45',WARN));else card(x,yy,tw,th,28,lin(x,yy,x+tw,yy+th,'#fff','#f8fcff','#def0fc'));put(n,x+36,yy+56,32,500,SUB);
-  if(two)[['미처리',sum(s.vocTodo)],['처리중',sum(s.voc)]].forEach(([l,q],j)=>{const xx=x+36+j*170,nw=put(String(q),xx,yy+162,j||!q?60:92,800,q&&!j?RED:q?INK:SUB);put(l,xx+nw+8,yy+162,26,500,SUB)});else if(v===null)put('미입력',x+36,yy+150,44,500,SUB);else if(v===0)put(zero,x+36,yy+150,50,700,bad?OK:INK);else{const nw=put(String(v),x+34,yy+164,104,800,red?RED:INK);put(u,x+42+nw,yy+164,30,500,SUB)}
-  if(pic){box(x+tw-124,yy+22,100,50,25,'#fff');g.strokeStyle='#abcde3';g.lineWidth=2;g.beginPath();g.roundRect(x+tw-123,yy+23,98,48,24);g.stroke();put('보기',x+tw-74,yy+57,28,700,BLUE,'center')}
-  const last=prev.length?f(prev[prev.length-1]):null;if(v!==null&&last!==null&&!pic){const df=v-last,lab=df?`${df>0?'▲':'▼'} ${Math.abs(df)}`:'변동 없음';put(lab,x+tw-30,yy+56,28,df?700:500,!df||!bad?SUB:df>0?WARN:OK,'right')}
-  const hist=[...prev.map(f),v],kn=hist.filter(q=>q!==null);if(kn.length>=3&&v!==0&&!two&&!pic){const mx=Math.max(1,...kn),bw=17,gp=8,bx=x+tw-30-hist.length*(bw+gp)+gp,by=yy+164;hist.forEach((q,j)=>{if(q===null)return;const bh=q?Math.max(12,q/mx*76):4,lastb=j===hist.length-1;g.fillStyle=lastb?col:'#bcd3e4';g.beginPath();g.roundRect(bx+j*(bw+gp),by-bh,bw,bh,[Math.min(5,bh),Math.min(5,bh),0,0]);g.fill()})}});
- if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*(tw+22),yy=y+(i>>1)*(th+22);return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
- y+=2*th+44;
- // 전체 전달 + 메모
+ const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236,cmp=!tileMsg||tileMsg==='link'||tileMsg==='room';let anyCmp=false;
+ card(y,2*th);g.fillStyle=LINE;g.fillRect(M+44,y+th-1,W-2*M-88,2);g.fillRect(M+tw-1,y+40,2,th-80);g.fillRect(M+tw-1,y+th+40,2,th-80);
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,i),v=f(s),todo=i===1?v:i===3?sum(s.vocTodo):0;
+  put(n,x,yy+76,34,500,SUB);
+  if(v===null)put('미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x,yy+180,52,700,bad?OK:INK);
+  else if(two){let xx=x-2;for(const [q,l] of [[sum(s.vocTodo),'미처리'],[sum(s.voc),'처리중']]){const red=q&&l==='미처리';xx+=put(String(q),xx,yy+184,84,800,red?RED:q?INK:'#8791a6')+10;xx+=put(l,xx,yy+184,30,500,SUB)+30}}
+  else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
+  if(pic)tag('사진 보기',xr,yy+42,'#fff',BLUE,'#b9c6e2');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
+  const last=prev.length?f(prev[prev.length-1]):null;if(cmp&&v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
+ if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
+ y+=2*th+24;
+ // 전달 사항
  const ord=[...s.orders.filter(o=>o.text.trim())].sort((a,b)=>(b.to==='전체')-(a.to==='전체'));
- if(ord.length){font(28,700);const pw=Math.max(...ord.map(o=>g.measureText(o.to).width))+40,ls=ord.map(o=>wrap(o.text.trim(),36,500,W-2*M-80-pw-22)),h=92+ls.reduce((a,l)=>a+l.length*50+16,0);card(M,y,W-2*M,h,28,lin(M,y,W-M,y+h,'#fff','#f8fcff','#e4f3fd'));put('전달 사항',M+36,y+56,30,700,BLUE);let yy=y+112;ls.forEach((l,i)=>{box(M+36,yy-35,pw,46,23,lin(M+36,0,M+36+pw,0,'#d0eafb','#e6f4fd'));put(ord[i].to,M+36+pw/2,yy-2,28,700,BLUE,'center');l.forEach(q=>{put(q,M+36+pw+22,yy,36,500,INK);yy+=50});yy+=16});y+=h+22}
- if(cfg.ack){card(M,y,W-2*M,76,38,lin(M,0,W-M,0,'#fdf7f0','#f8e4cf'),'#ecd7c0');put('확인 후 회신 바랍니다',W/2,y+50,34,700,WARN,'center');y+=98}
- if(prev.length||tileMsg){put(tileMsg==='view'?'칸을 누르면 자세한 내용이 열립니다':tileMsg==='link'?'사진은 바로 아래 링크를 눌러 보세요':tileMsg==='room'?'사진은 직원용 주소에서 볼 수 있습니다':'▲▼ 지난 보고와 비교',W/2,y+26,28,500,SUB,'center');y+=44}
- return Math.ceil(y+22)}
+ if(ord.length){const pw=Math.max(...ord.map(o=>wide(o.to,30,700)))+44,ls=ord.map(o=>wrap(o.text.trim(),40,500,XR-X-pw-24)),h=128+ls.reduce((a,l)=>a+l.length*54+22,0);card(y,h);head('전달 사항',y+76);let yy=y+148;ls.forEach((l,i)=>{const all=ord[i].to==='전체';box(X,yy-39,pw,54,27,all?'#e4ebfa':'#fff');if(!all)line(X,yy-39,pw,54,27,'#c9d3e6');put(ord[i].to,X+pw/2,yy-1,30,700,all?BLUE:INK,'center');l.forEach(q=>{put(q,X+pw+24,yy,40,500,INK);yy+=54});yy+=22});y+=h+24}
+ if(cfg.ack){box(M,y,W-2*M,84,42,'#faf0e6');line(M,y,W-2*M,84,42,'#ecd3ba');put('확인 후 회신 바랍니다',W/2,y+55,36,700,WARN,'center');y+=108}
+ const foot=[anyCmp?'▲▼ 지난 보고와 비교':'',tileMsg==='view'?'칸을 누르면 사진과 자세한 내용이 열립니다':tileMsg==='link'?'사진은 바로 아래 링크를 눌러 보세요':tileMsg==='room'?'사진은 직원용 주소에서 볼 수 있습니다':''].filter(Boolean).join('   ·   ');
+ if(foot){put(foot,W/2,y+24,30,500,SUB,'center');y+=44}
+ return Math.ceil(y+16)}
 let writer='';const useKey=t=>{const m=/(?:^|#k=)([0-9a-f]{32})\s*$/.exec(t.trim());if(!m)return false;writer=m[1];try{localStorage.setItem('s1-daily-k',writer)}catch{}return true};
 try{writer=localStorage.getItem('s1-daily-k')||''}catch{}if(location.hash.startsWith('#k=')&&useKey(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>say('사진 눌러 보기가 켜졌습니다.'),600)}
 let room=DailyRoom.load();const VIEW=new URL('daily-view.html',location.href).href;

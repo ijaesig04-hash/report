@@ -5,8 +5,8 @@
   "start_url": "daily.html",
   "scope": "daily.html",
   "display": "standalone",
-  "background_color": "#eaf4fb",
-  "theme_color": "#eaf4fb",
+  "background_color": "#ebeff8",
+  "theme_color": "#ebeff8",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}

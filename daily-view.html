@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#eaf4fb">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
 <title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고 사진 보기"><meta property="og:description" content="눌러서 주의군, 루핑, 공사, VOC 사진을 확인하세요"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#cfe6f6;color:#0f1827;font:500 16px/1.5 Pret,system-ui,sans-serif;word-break:keep-all}
-body::before{content:'';display:block;height:7px;background:linear-gradient(90deg,#ef463b 30.5%,#0077bf 30.5%)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#ebeff8;color:#0f1827;font:500 16px/1.5 Pret,system-ui,sans-serif;word-break:keep-all}
 main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width:100%}
-.hot{position:absolute;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}:focus-visible{outline:3px solid #0077bf;outline-offset:2px}
+.hot{position:absolute;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}:focus-visible{outline:3px solid #0033a0;outline-offset:2px}
 #msg{padding:80px 24px;text-align:center}
-#gate{margin:56px 16px 0;padding:26px 20px 20px;border:1px solid #d6e3ee;border-radius:18px;background:radial-gradient(110% 120% at 100% 0,#b3dcf7 0,#e1f2fd 38%,#fbfcff 75%);box-shadow:0 8px 26px #0077bf1a}
-#gate small{font-size:13px;font-weight:700;color:#0077bf}#gate h1{margin:2px 0 20px;font-size:22px;line-height:1.3}
-#gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #bcd3e4;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
-#gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0068a8,#0080cc);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
-#info{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;line-height:1.4;color:#56617a;background:#f7fcff}#info.old{background:#faf0e6;color:#96480f}#info span{flex:1}#info button{flex:none;min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;font:inherit}
+#gate{margin:56px 16px 0;padding:26px 20px 20px;border:1px solid #dbe2ef;border-radius:18px;background:radial-gradient(75% 120% at 100% 0,#dbe5f8 0,#fbfcff 100%);box-shadow:0 8px 26px #0033a01a}
+.s1{flex:none;width:40px;height:40px;border-radius:10px;background:#2447c8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+#gate .s1{margin-bottom:14px}#gate small{font-size:13px;font-weight:700;color:#0033a0}#gate h1{margin:2px 0 20px;font-size:22px;line-height:1.3}
+#gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #c5d0e6;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
+#gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0033a0,#1a4fc0);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
+#info{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;line-height:1.4;color:#56617a;background:#fbfcff;border-bottom:1px solid #dbe2ef}#info.old{background:#faf0e6;color:#96480f}#info span{flex:1}#info button{flex:none;min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;font:inherit}
 </style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
-<form id="gate" hidden><small>북서울지사 서비스파트</small><h1>일일 업무보고</h1><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
+<form id="gate" hidden><div class="s1">S1</div><small>북서울지사 서비스파트</small><h1>일일 업무보고</h1><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
 <div id="info" hidden><span id="when"></span><button id="out">비밀번호 지우기</button></div>
 <div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div></main>
-<script src="lib/daily-sheet.js?v=20261223084500"></script><script src="lib/daily-room.js?v=20261223084500"></script>
+<script src="lib/daily-sheet.js?v=20261223090000"></script><script src="lib/daily-room.js?v=20261223090000"></script>
 <script>
 'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u),KO='일월화수목금토';
 const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('info').hidden=$('gate').hidden=true;document.querySelectorAll('.hot').forEach(b=>b.remove())};
