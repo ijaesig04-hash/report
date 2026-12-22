@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223090000">
+<meta name="daily-ver" content="20261223094500">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -21,9 +21,9 @@ input,select,textarea{background:#fff;border:1px solid var(--line);border-radius
 header{padding:10px 10px 0}
 header>div,main,.bar>div{max-width:640px;margin:auto}
 header>div{position:relative;background:radial-gradient(75% 120% at 100% 0,#dbe5f8 0,#fbfcff 100%);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 8px 24px #0033a014}
-.s1{flex:none;width:40px;height:40px;border-radius:10px;background:#2447c8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
+.s1{flex:none;display:block;width:64px;height:auto;border-radius:5px}
 .top{display:flex;align-items:center;gap:11px}
-h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.3}.brand{font-size:12.5px;font-weight:700;color:var(--navy)}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.3}.brand{font-size:13px;color:var(--muted)}
 header button{border-radius:22px;font-size:14px}
 .days{display:flex;align-items:center;gap:6px;margin-top:10px}
 .days input{flex:1}
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:14px;width:min(94vw,560px);max-height:88dvh;overfl
 label.f{display:block;font-size:13px;font-weight:650;margin-top:10px}
 label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}label.c input{width:22px;height:22px}
 </style></head><body>
-<header><div><div class="top"><div class="s1">S1</div><div style="flex:1"><div class="brand">에스원 북서울지사 서비스파트</div><h1>일일 업무보고</h1></div><button id="openSet">설정</button></div>
+<header><div><div class="top"><img class="s1" data-s1 alt="에스원" width="188" height="123"><div style="flex:1"><h1>일일 업무보고</h1><div class="brand">북서울지사 서비스파트</div></div><button id="openSet">설정</button></div>
 <div class="days"><button id="bToday">오늘</button><button id="bNext">다음 근무일</button><input type="date" id="date" aria-label="보고 날짜"></div></div></header>
 <main>
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
@@ -83,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-sheet.js?v=20261223090000"></script><script src="lib/daily-room.js?v=20261223090000"></script>
+<script src="lib/daily-logo.js?v=20261223094500"></script><script src="lib/daily-sheet.js?v=20261223094500"></script><script src="lib/daily-room.js?v=20261223094500"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -162,9 +162,9 @@ function paint(g,d,s,H){
  const X=M+44,XR=W-M-44;
  g.textBaseline='alphabetic';g.fillStyle=BG;g.fillRect(0,0,W,H);
  const [,mo,dd]=d.split('-').map(Number),w=dow(d);
- // 제목 카드: 에스원 마크(계약 대시보드와 같은 것) + 날짜 + 무사고 두 가지
+ // 제목 카드: 에스원 로고(견적서와 같은 원본) + 날짜 + 무사고 두 가지
  const hg=g.createRadialGradient(W-M,36,10,W-M,36,760);hg.addColorStop(0,'#d6e2f8');hg.addColorStop(1,CARD);card(36,392,hg);
- box(X,76,84,84,21,'#2447c8');put('S1',X+42,130,33,800,'#fff','center');put('북서울지사 서비스파트',X+106,111,32,700,BLUE);put('일일 업무보고',X+106,152,30,500,SUB);
+ g.save();g.beginPath();g.roundRect(X,74,136,89,10);g.clip();g.drawImage(S1LOGO,X,74,136,89);g.restore();put('일일 업무보고',X+158,114,42,800,INK);put('북서울지사 서비스파트',X+158,154,30,500,SUB);
  const dw=put(`${mo}월 ${dd}일`,X-3,262,84,800,INK);put(`${KO[w]}요일`,X+14+dw,262,40,500,SUB);
  let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;box(px,310,pw,76,38,'#fff');line(px,310,pw,76,38,LINE);put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
  let y=36+392+24;
@@ -212,7 +212,7 @@ $('board').onclick=e=>{const b=$('board').getBoundingClientRect(),x=(e.clientX-b
 let bTimer=0,bBlob=null,bRev=-1,bUrl='';
 const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('image')),'image/png'));
 function queueBoard(){clearTimeout(bTimer);bBlob=null;bTimer=setTimeout(makeBoard,120)}
-const fonts=Promise.race([Promise.all([500,700,800].map(w=>document.fonts.load(`${w} 40px Pret`,'가1'))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+const fonts=Promise.race([Promise.all([S1LOGO.decode(),...[500,700,800].map(w=>document.fonts.load(`${w} 40px Pret`,'가1'))]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
 async function makeBoard(){clearTimeout(bTimer);await fonts;const r=++bRev,b=await toBlob(board(date,S,boardMsg()));if(r===bRev){bBlob=b;if(bUrl)URL.revokeObjectURL(bUrl);$('board').src=bUrl=URL.createObjectURL(b)}return b}
 async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
 const SEC={secDrive:()=>S.drive,secLoop:()=>S.loop,secWork:()=>S.work,secVoc:()=>S.vocNone||vocSum(S)?1:null};
