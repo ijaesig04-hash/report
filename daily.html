@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223094500">
+<meta name="daily-ver" content="20261223100000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -83,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223094500"></script><script src="lib/daily-sheet.js?v=20261223094500"></script><script src="lib/daily-room.js?v=20261223094500"></script>
+<script src="lib/daily-logo.js?v=20261223100000"></script><script src="lib/daily-sheet.js?v=20261223100000"></script><script src="lib/daily-room.js?v=20261223100000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -166,7 +166,7 @@ function paint(g,d,s,H){
  const hg=g.createRadialGradient(W-M,36,10,W-M,36,760);hg.addColorStop(0,'#d6e2f8');hg.addColorStop(1,CARD);card(36,392,hg);
  g.save();g.beginPath();g.roundRect(X,74,136,89,10);g.clip();g.drawImage(S1LOGO,X,74,136,89);g.restore();put('일일 업무보고',X+158,114,42,800,INK);put('북서울지사 서비스파트',X+158,154,30,500,SUB);
  const dw=put(`${mo}월 ${dd}일`,X-3,262,84,800,INK);put(`${KO[w]}요일`,X+14+dw,262,40,500,SUB);
- let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;box(px,310,pw,76,38,'#fff');line(px,310,pw,76,38,LINE);put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
+ let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;const pg=g.createLinearGradient(px,310,px+pw,386);pg.addColorStop(0,'#fff');pg.addColorStop(.45,'#eef3fe');pg.addColorStop(1,'#c3d5f9');box(px,310,pw,76,38,pg);line(px,310,pw,76,38,'#c6d4f0');put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
  let y=36+392+24;
  // TBM: 양식의 남파랑 칸
  const t=cfg.tbm[w];if(t){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
@@ -174,12 +174,17 @@ function paint(g,d,s,H){
  const prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
  const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236,cmp=!tileMsg||tileMsg==='link'||tileMsg==='room';let anyCmp=false;
  card(y,2*th);g.fillStyle=LINE;g.fillRect(M+44,y+th-1,W-2*M-88,2);g.fillRect(M+tw-1,y+40,2,th-80);g.fillRect(M+tw-1,y+th+40,2,th-80);
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,i),v=f(s),todo=i===1?v:i===3?sum(s.vocTodo):0;
-  put(n,x,yy+76,34,500,SUB);
-  if(v===null)put('미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x,yy+180,52,700,bad?OK:INK);
+ // 전원 양호: 초록 빛 + 체크 배지 + 반짝임 + "아주 좋아요" 태그
+ const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]])g.quadraticCurveTo(x,y,x+a*r,y+b*r);g.fill()};
+ const great=(x,yy)=>{g.save();g.beginPath();g.roundRect(M+1,yy+1,tw-2,th-2,[29,0,0,0]);g.clip();g.translate(M,yy);g.scale(2,1);const q=g.createRadialGradient(0,0,0,0,0,th);q.addColorStop(0,'#b4eacb');q.addColorStop(.5,'#d6f4e2b0');q.addColorStop(1,'#d6f4e200');g.fillStyle=q;g.fillRect(0,0,tw/2,th);g.restore();
+  const cx=x+38,cy=yy+160,b=g.createLinearGradient(cx-38,cy-38,cx+38,cy+38);b.addColorStop(0,'#34b978');b.addColorStop(1,'#147a47');g.fillStyle=b;g.beginPath();for(let k=0;k<=96;k++){const a=k/96*2*Math.PI,R=36+2.6*Math.cos(a*12);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}g.fill();
+  g.strokeStyle='#fff';g.lineWidth=8;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(cx-15,cy+1);g.lineTo(cx-4,cy+12);g.lineTo(cx+16,cy-11);g.stroke();star(cx+46,cy-38,13,'#34b978');star(cx+66,cy-54,8,'#8fd9b1')};
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,i),v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?sum(s.vocTodo):0;
+  if(best)great(x,yy);put(n,x,yy+76,34,500,SUB);
+  if(v===null)put('미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x+(best?94:0),yy+180,52,700,bad?OK:INK);
   else if(two){let xx=x-2;for(const [q,l] of [[sum(s.vocTodo),'미처리'],[sum(s.voc),'처리중']]){const red=q&&l==='미처리';xx+=put(String(q),xx,yy+184,84,800,red?RED:q?INK:'#8791a6')+10;xx+=put(l,xx,yy+184,30,500,SUB)+30}}
   else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
-  if(pic)tag('사진 보기',xr,yy+42,'#fff',BLUE,'#b9c6e2');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
+  if(pic)tag('사진 보기',xr,yy+42,'#fff',BLUE,'#b9c6e2');else if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
   const last=prev.length?f(prev[prev.length-1]):null;if(cmp&&v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
  if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
  y+=2*th+24;
