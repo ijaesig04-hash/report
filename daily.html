@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143765"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>북서울지사 일일 업무보고 V5</title>
+<style>
+:root{--navy:#143765;--ink:#172e47;--muted:#5b6b80;--line:#d7e0ea;--bg:#f1f4f8;--soft:#eaf1fb;--red:#b3261e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:9px;font-weight:650;min-height:42px;padding:6px 11px}
+:focus-visible{outline:2px solid #467bc0;outline-offset:2px}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0;font-size:16px}
+header{background:var(--navy);color:#fff;padding:12px 14px}
+header>div,main,.bar>div{max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:19px;letter-spacing:-.5px}.brand{font-size:12px;color:#d7e6fa}
+header button{background:transparent;color:#fff;border-color:#5d7aa3}
+.days{display:flex;align-items:center;gap:6px;margin-top:10px}
+.days input{background:#fff;color:var(--ink);flex:1}
+main{padding:10px}
+section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px}
+section.miss{border:2px solid var(--red)}
+h2{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
+.nums{display:flex;gap:5px}.nums button{flex:1;min-width:0;padding:4px 0}.nums button:first-child{flex:1.7}
+.on{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px}
+.mt{margin-top:8px}
+.voc{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.v{display:flex;align-items:center;background:var(--soft);border-radius:9px;padding:4px 4px 4px 9px;gap:2px}
+.v b{flex:1;font-size:13px;white-space:nowrap}.v output{min-width:22px;text-align:center;font-weight:800}.v button{width:38px;padding:0;font-size:18px}
+.order{display:grid;grid-template-columns:88px 1fr 42px;gap:5px;margin-bottom:6px}.order button{padding:0}
+.order select{padding:6px}
+.photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.slot{position:relative;text-align:center;font-size:12px}.pick{width:100%;height:62px;padding:0;overflow:hidden;border-style:dashed;font-size:22px;color:#6d84a0}
+.pick img{width:100%;height:100%;object-fit:cover;display:block}
+.del{position:absolute;top:-6px;right:-5px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;color:var(--red)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fef3a8;padding:12px;border-radius:12px;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.act{display:grid;grid-template-columns:1fr 2.2fr;gap:7px}.act button{min-height:48px}
+.kakao{background:#fee500;border-color:#fee500;color:#302700}
+#status{font-size:13px;min-height:20px;margin-bottom:4px;color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:4px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}th{color:var(--muted);font-weight:600}
+td button{min-height:36px;padding:3px 9px;font-size:13px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+dialog{border:0;border-radius:14px;width:min(94vw,560px);max-height:88dvh;overflow:auto;padding:15px;color:var(--ink)}dialog::backdrop{background:#0f1f3399}
+label.f{display:block;font-size:13px;font-weight:650;margin-top:10px}
+label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}label.c input{width:22px;height:22px}
+</style></head><body>
+<header><div><div class="top"><div><div class="brand">에스원 북서울지사 서비스파트</div><h1>일일 업무보고</h1></div><button id="openSet">설정</button></div>
+<div class="days"><button id="bToday">오늘</button><button id="bNext">다음 근무일</button><input type="date" id="date" aria-label="보고 날짜"></div></div></header>
+<main>
+<noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
+<section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><div class="nums" id="drive"></div><input id="driveMemo" class="mt" placeholder="대상 호차 (선택)" aria-label="주의군 대상"></section>
+<section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><div class="nums" id="loop"></div><input id="loopMemo" class="mt" placeholder="내용 (선택) 예: 26호 공사건" aria-label="루핑 내용"></section>
+<section><h2>금일 공사 <span id="pWork"></span></h2><div class="nums" id="work"></div><input id="workMemo" class="mt" placeholder="내용 (선택)" aria-label="공사 내용"></section>
+<section><h2>처리중 VOC <span id="pVoc"></span></h2><div class="voc" id="voc"></div><button id="vocNone" class="mt">처리중 VOC 없음</button></section>
+<section><h2>지시사항 <span>호차를 골라 입력</span></h2><div id="orders"></div><button id="carry" hidden></button><div class="chips" id="presets"></div></section>
+<section><h2>사진 <button id="multiBtn">여러 장 선택</button></h2><div class="photos" id="photos"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
+<section><h2>카톡 문구 미리보기</h2><pre id="preview"></pre><p class="hint" id="omit" style="margin:7px 0 0"></p></section>
+<section><details id="hist"><summary>지난 보고와 월별 취합</summary><div class="scroll"><table><thead><tr><th>날짜</th><th>주의군</th><th>루핑</th><th>공사</th><th>VOC</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="days"><input type="month" id="month" aria-label="취합할 달"><button id="csv" style="white-space:nowrap">엑셀용 저장</button></div><p class="hint">이 휴대폰 브라우저에만 저장됩니다. 사진은 30일 뒤 자동 삭제되고 수치와 문구는 남습니다.</p></details></section>
+</main>
+<div class="bar"><div><div id="status" role="status"></div><div class="act"><button id="copy">문구만 복사</button><button id="send" class="kakao">카톡으로 보내기</button></div></div></div>
+<dialog id="old"><h2 id="oldT"></h2><pre id="oldP"></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
+<dialog id="set"><h2>설정</h2><label class="f">무사고 시작일 (사고 발생 시 변경)<input type="date" id="sStart"></label><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">문구 끝에 “확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="on">저장</button></div></dialog>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
+const PRE=['처리중 VOC 확인 바랍니다','루핑 조치 후 피드백 바랍니다','차량 SD카드 지참 바랍니다','주유카드명 회신 바랍니다'];
+const DEF={start:'2026-07-31',cars:['26호','27호','28호','127호','160호'],ack:false,tbm:['','위험환경 작업금지 항목 준수','작업금지 환경에서의 고객대응 프로세스','작업 전 위험예지활동 실시','안전사고 예방지침','졸음운전사고 예방 액션플랜','']};
+let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('s1-daily-cfg')||'{}')}}catch{}
+const ms=d=>Date.parse(d+'T00:00:00Z'),dow=d=>new Date(ms(d)).getUTCDay(),add=(d,n)=>new Date(ms(d)+n*864e5).toISOString().slice(0,10);
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const blank=()=>({drive:null,driveMemo:'',loop:null,loopMemo:'',work:null,workMemo:'',voc:{},vocNone:false,orders:[],photos:Array(5).fill(null)});
+let date=today(),S=blank(),db=null,recs=[],rev=0,urls=[],timer=0,oldRec=null,pinned=false;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const say=t=>{$('status').textContent=t};
+const vocSum=v=>Object.values(v.voc||{}).reduce((a,b)=>a+b,0);
+// V4.1 보관 자료도 같은 형태로 읽는다
+function norm(r){if(r.v===5)return r.data;const o=r.data||{},b=blank(),p=r.photos||[],m=/주의군\s*(\d+)/.exec(o.drive||'');
+ b.drive=m?+m[1]:o.drive==='전원양호'?0:null;b.driveMemo=b.drive===null?o.drive||'':'';b.loop=/^\d+$/.test(o.loop||'')?+o.loop:null;b.loopMemo=o.loopMemo||'';
+ b.work=o.construction==='없음'?0:null;b.workMemo=b.work===0?'':o.construction||'';b.photos=[p[0]||null,p[3]||null,p[1]||null,null,p[2]||null];return b}
+function text(d,s){const [,m,n]=d.split('-').map(Number),w=dow(d),memo=x=>x.trim()?'  '+x.trim():'',L=[`☆${m}월 ${n}일 (${HAN[w]}) 주간업무☆`,''];
+ if(cfg.start&&d>=cfg.start)L.push(`—무사고 : ${(ms(d)-ms(cfg.start))/864e5+1}일째`);
+ L.push(`—日운전성향 : ${s.drive===null?'(미입력)':s.drive?`주의군${s.drive}명`:'전원양호'}${memo(s.driveMemo)}`);
+ L.push(`—루핑미처리 : ${s.loop===null?'(미입력)':s.loop+'件'}${memo(s.loopMemo)}`);
+ if(s.work!==null||s.workMemo.trim()||s.photos[2])L.push('—금일공사일정 : '+[s.work===0?'없음':s.work?s.work+'件':'',s.workMemo.trim(),s.photos[2]?'(사진 참조)':''].filter(Boolean).join('  '));
+ const t=vocSum(s);if(t){L.push(`—처리중VOC : ${t}件`,'  '+Object.entries(s.voc).filter(x=>x[1]).map(([c,x])=>`${c} ${x}건`).join(', '))}else if(s.vocNone)L.push('—처리중VOC : 없음');
+ if(cfg.tbm[w])L.push('','—TBM활동',cfg.tbm[w]);
+ const o=s.orders.filter(x=>x.text.trim());if(o.length)L.push('','—지시사항',...o.map(x=>`${x.to} : ${x.text.trim()}`));
+ if(cfg.ack)L.push('','확인 후 회신 바랍니다');return L.join('\n')}
+function render(){$('date').value=date;$('preview').textContent=text(date,S);
+ for(const k of ['drive','loop','work'])[...$(k).children].forEach((b,i)=>{const on=i<6?S[k]===i:S[k]>5;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(i===6)b.textContent=S[k]>5?S[k]:'6+'});
+ if(S.drive!==null)$('secDrive').classList.remove('miss');if(S.loop!==null)$('secLoop').classList.remove('miss');
+ $('vocNone').classList.toggle('on',S.vocNone);
+ const om=[];if(S.work===null&&!S.workMemo.trim()&&!S.photos[2])om.push('금일 공사');if(!S.vocNone&&!vocSum(S))om.push('처리중 VOC');
+ $('omit').textContent=om.length?`${om.join(', ')} 항목은 입력하지 않아 문구에서 빠졌습니다.`:'';
+ const p=recs.find(r=>r.date<date),q=p&&norm(p),f=(x,u)=>q&&x!==null?`지난 보고 ${x}${u}`:'';
+ $('pDrive').textContent=q?f(q.drive,'명'):'';$('pLoop').textContent=q?f(q.loop,'건'):'';$('pWork').textContent=q?f(q.work,'건'):'';$('pVoc').textContent=(vocSum(S)?`합계 ${vocSum(S)}건 `:'')+(q&&(q.vocNone||vocSum(q))?`지난 보고 ${vocSum(q)}건`:'');
+ const c=q?q.orders.filter(o=>o.text.trim()&&!S.orders.some(x=>x.to===o.to&&x.text===o.text)):[];$('carry').hidden=!c.length;$('carry').textContent=`지난 지시 ${c.length}건 이어서 넣기`;$('carry').onclick=()=>{S.orders.push(...c.map(o=>({...o})));drawOrders();changed()}}
+function changed(){rev++;render();clearTimeout(timer);timer=setTimeout(flush,400)}
+function nums(k){for(let i=0;i<7;i++){const b=el('button',{textContent:i===0?(k==='drive'?'전원양호':'없음'):i<6?i:'6+'});b.onclick=()=>{S[k]=i<6?(S[k]===i?null:i):Math.max(6,(S[k]||5)+1);changed()};$(k).append(b)}}
+function drawVoc(){const cars=[...new Set([...cfg.cars,...Object.keys(S.voc)])];$('voc').replaceChildren(...cars.map(c=>{const o=el('output',{textContent:S.voc[c]||0}),st=(t,n)=>{const b=el('button',{textContent:t});b.setAttribute('aria-label',`${c} ${n>0?'추가':'빼기'}`);b.onclick=()=>{const x=Math.max(0,(S.voc[c]||0)+n);if(x)S.voc[c]=x;else delete S.voc[c];if(x)S.vocNone=false;o.textContent=x;changed()};return b};return el('div',{className:'v'},el('b',{textContent:c}),st('−',-1),o,st('+',1))}))}
+function drawOrders(){$('orders').replaceChildren(...S.orders.map(o=>{const s=el('select',{ariaLabel:'지시 대상'});for(const c of new Set(['전체',...cfg.cars,o.to]))s.append(el('option',{textContent:c,value:c}));s.value=o.to;s.onchange=()=>{o.to=s.value;changed()};
+ const i=el('input',{value:o.text,placeholder:'지시 내용',ariaLabel:'지시 내용'});i.oninput=()=>{o.text=i.value;changed()};const x=el('button',{textContent:'×',ariaLabel:'지시 삭제'});x.onclick=()=>{S.orders.splice(S.orders.indexOf(o),1);drawOrders();changed()};return el('div',{className:'order'},s,i,x)}))}
+async function shrink(f){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2200/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);b.close();const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return o||f}catch{return f}}
+async function put(list){const s=S;say('사진 준비 중');for(const [i,f] of list)s.photos[i]=await shrink(f);if(s!==S)return;drawPhotos();changed();say('사진 추가 완료')}
+function drawPhotos(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('photos').replaceChildren(...SLOT.map((n,i)=>{const f=el('input',{type:'file',accept:'image/*',hidden:true}),b=el('button',{className:'pick',ariaLabel:n+' 사진 선택'}),d=el('div',{className:'slot'},b,f,n);b.onclick=()=>f.click();f.onchange=()=>f.files[0]&&put([[i,f.files[0]]]);
+ if(S.photos[i]){const u=URL.createObjectURL(S.photos[i]);urls.push(u);b.append(el('img',{src:u,alt:n}));const x=el('button',{className:'del',textContent:'×',ariaLabel:n+' 사진 삭제'});x.onclick=()=>{S.photos[i]=null;drawPhotos();changed()};d.append(x)}else b.textContent='+';return d}))}
+function drawAll(){for(const k of ['driveMemo','loopMemo','workMemo'])$(k).value=S[k];for(const k of ['secDrive','secLoop'])$(k).classList.remove('miss');drawVoc();drawOrders();drawPhotos();render()}
+const tx=(st,mode,fn)=>new Promise((ok,no)=>{if(!db)return no(Error('no db'));const t=db.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
+const pack=()=>({v:5,date,data:{...S,voc:{...S.voc},orders:S.orders.map(o=>({...o})),photos:[...S.photos]},report:text(date,S),savedAt:new Date().toISOString()});
+let dirty=0;
+async function flush(){clearTimeout(timer);if(rev===dirty||!db)return;dirty=rev;const p=pack();try{await tx('drafts','readwrite',s=>s.put(p))}catch{say('임시 저장 실패. 저장 공간을 확인하세요.')}}
+async function load(d){await flush();date=d;const r=++rev;dirty=rev;S=blank();drawAll();if(!db)return;const x=await tx('drafts','readonly',s=>s.get(d))||await tx('reports','readonly',s=>s.get(d));if(r===rev&&x){S={...blank(),...norm(x)};drawAll()}}
+async function list(){recs=(await tx('reports','readonly',s=>s.getAll())).sort((a,b)=>b.date.localeCompare(a.date));const z=x=>x===null?'-':x;
+ $('rows').replaceChildren(...recs.slice(0,40).map(r=>{const q=norm(r),b=el('button',{textContent:'보기'});b.onclick=()=>{oldRec=r;$('oldT').textContent=r.date+' 보고';$('oldP').textContent=r.report;$('old').showModal()};return el('tr',{},...[`${r.date.slice(5).replace('-','/')} ${KO[dow(r.date)]}`,z(q.drive),z(q.loop),z(q.work),q.vocNone||vocSum(q)?vocSum(q):'-'].map(t=>el('td',{textContent:t})),el('td',{},b))}));render()}
+async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5&&r.date<lim&&r.data.photos.some(Boolean)){r.data.photos=Array(5).fill(null);await tx('reports','readwrite',s=>s.put(r))}
+ for(const k of await tx('drafts','readonly',s=>s.getAllKeys()))if(k<lim)await tx('drafts','readwrite',s=>s.delete(k))}
+async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=el('textarea',{value:t});a.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+function ready(){const bad=['drive','loop'].filter(k=>S[k]===null);if(!bad.length)return true;for(const k of bad)$(k==='drive'?'secDrive':'secLoop').classList.add('miss');$(bad[0]==='drive'?'secDrive':'secLoop').scrollIntoView({block:'center'});say('빨간 테두리 항목을 눌러 주세요.');return false}
+async function keep(p){try{await tx('reports','readwrite',s=>s.put(p));await list();return ''}catch{return ' (보관은 실패했습니다)'}}
+$('copy').onclick=async()=>{if(!ready())return;const p=pack(),ok=await clip(p.report),k=await keep(p);say((ok?'문구를 복사했습니다. 카톡방에 붙여넣으세요.':'자동 복사가 막혔습니다. 미리보기 문구를 길게 눌러 복사하세요.')+k)};
+$('send').onclick=async()=>{if(!ready())return;const p=pack(),files=p.data.photos.map((b,i)=>b&&new File([b],`${date}_${i+1}_${SLOT[i]}.${b.type==='image/png'?'png':'jpg'}`,{type:b.type||'image/jpeg'})).filter(Boolean);
+ // 카톡은 사진과 글을 함께 받으면 글을 빠뜨릴 수 있어, 글은 복사해 두고 사진만 공유한다
+ const ok=await clip(p.report),saved=keep(p),paste=ok?'문구는 복사돼 있으니 카톡방에 붙여넣으세요.':'문구는 미리보기에서 길게 눌러 복사하세요.';let msg;
+ const pay=files.length?{files}:{text:p.report};
+ if(!navigator.share||(files.length&&!(navigator.canShare&&navigator.canShare(pay))))msg=(files.length?'이 브라우저는 사진 공유가 안 됩니다. 사진은 카톡에서 직접 올리세요. ':'')+paste;
+ else try{await navigator.share(pay);msg=files.length?'사진 전달 완료. '+paste:'카톡으로 넘겼습니다.'}catch(e){msg=(e.name==='AbortError'?'공유를 취소했습니다. ':'공유가 막혔습니다. ')+paste}
+ say(msg+await saved)};
+for(const k of ['drive','loop','work'])nums(k);
+for(const k of ['driveMemo','loopMemo','workMemo'])$(k).oninput=()=>{S[k]=$(k).value;changed()};
+$('vocNone').onclick=()=>{S.vocNone=!S.vocNone;if(S.vocNone)S.voc={};drawVoc();changed()};
+$('presets').append(...['직접 입력',...PRE].map((t,i)=>{const b=el('button',{textContent:'+ '+t});b.onclick=()=>{S.orders.push({to:'전체',text:i?t:''});drawOrders();changed();if(!i)$('orders').lastChild.querySelector('input').focus()};return b}));
+$('multiBtn').onclick=()=>$('multi').click();$('multi').onchange=async()=>{const fs=[...$('multi').files],free=S.photos.map((p,i)=>p?-1:i).filter(i=>i>=0);$('multi').value='';await put(fs.slice(0,free.length).map((f,j)=>[free[j],f]));if(fs.length>free.length)say(`사진은 5장까지입니다. ${fs.length-free.length}장은 넣지 못했습니다.`)};
+$('bToday').onclick=()=>{pinned=false;load(today())};$('bNext').onclick=()=>{let d=add(today(),1);while([0,6].includes(dow(d)))d=add(d,1);pinned=true;load(d)};$('date').onchange=()=>{if($('date').value){pinned=true;load($('date').value)}else render()};
+const roll=()=>{if((!pinned||date<today())&&date!==today()&&!document.querySelector('dialog[open]')&&!document.hidden){if(pinned&&date<today())return;load(today())}};
+document.addEventListener('visibilitychange',()=>document.hidden?flush():roll());setInterval(roll,30000);
+$('oldX').onclick=()=>$('old').close();$('oldC').onclick=async()=>{$('oldC').textContent=await clip(oldRec.report)?'복사했습니다':'복사 실패';setTimeout(()=>$('oldC').textContent='문구 복사',1500)};$('oldE').onclick=()=>{$('old').close();pinned=true;load(oldRec.date);scrollTo(0,0)};
+$('month').value=today().slice(0,7);$('csv').onclick=()=>{const m=$('month').value,r=recs.filter(x=>x.date.startsWith(m)).reverse();if(!m||!r.length)return say('해당 월에 저장된 보고가 없습니다.');
+ const cars=[...new Set(r.flatMap(x=>Object.keys(norm(x).voc)))],q=x=>{let t=String(x??'');if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+ const rows=[['날짜','요일','주의군(명)','주의군 메모','루핑(건)','루핑 메모','공사(건)','공사 메모','VOC 합계',...cars.map(c=>'VOC '+c),'지시사항'],...r.map(x=>{const n=norm(x),v=n.vocNone||vocSum(n)>0;return [x.date,KO[dow(x.date)],n.drive,n.driveMemo,n.loop,n.loopMemo,n.work,n.workMemo,v?vocSum(n):'',...cars.map(c=>v?n.voc[c]||0:''),n.orders.filter(o=>o.text.trim()).map(o=>`${o.to}: ${o.text}`).join(' / ')]})];
+ const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(a=>a.map(q).join(',')).join('\r\n')],{type:'text/csv'})),a=el('a',{href:u,download:`일일보고_${m}.csv`});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say(`${m} 보고 ${r.length}일치를 저장했습니다.`)};
+$('openSet').onclick=()=>{$('sStart').value=cfg.start;$('sCars').value=cfg.cars.join(', ');$('sAck').checked=cfg.ack;$('sTbm').replaceChildren(...[1,2,3,4,5].map(i=>el('label',{className:'f',textContent:KO[i]+'요일 TBM'},el('input',{value:cfg.tbm[i]}))));$('set').showModal()};$('sX').onclick=()=>$('set').close();
+$('sOK').onclick=()=>{cfg={start:$('sStart').value,cars:[...new Set($('sCars').value.split(',').map(x=>x.trim()).filter(Boolean))],ack:$('sAck').checked,tbm:['',...[...$('sTbm').querySelectorAll('input')].map(x=>x.value.trim()),'']};let ok=true;try{localStorage.setItem('s1-daily-cfg',JSON.stringify(cfg))}catch{ok=false}$('set').close();drawVoc();drawOrders();render();say(ok?'설정을 저장했습니다.':'설정이 이번 화면에만 적용됩니다.')};
+drawAll();
+const rq=indexedDB.open('s1-daily-v3',1);rq.onupgradeneeded=()=>{for(const s of ['reports','drafts'])rq.result.createObjectStore(s,{keyPath:'date'})};
+rq.onerror=()=>say('이 브라우저에서는 보관이 안 됩니다. 문구 작성과 공유는 됩니다.');
+rq.onsuccess=async()=>{db=rq.result;try{await list();if(rev===dirty)await load(date);else flush();await prune()}catch{say('지난 보고를 불러오지 못했습니다.')}};
+</script></body></html>

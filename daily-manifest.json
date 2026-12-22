@@ -1,0 +1,14 @@
+{
+  "id": "daily.html",
+  "name": "북서울 일일 업무보고",
+  "short_name": "일일보고",
+  "start_url": "daily.html",
+  "scope": "daily.html",
+  "display": "standalone",
+  "background_color": "#f1f4f8",
+  "theme_color": "#143765",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
