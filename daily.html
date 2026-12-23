@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223230000">
+<meta name="daily-ver" content="20261223233000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223230000"></script><script src="lib/daily-sheet.js?v=20261223230000"></script><script src="lib/daily-room.js?v=20261223230000"></script><script src="lib/daily-read.js?v=20261223230000"></script><script src="lib/daily-kakao.js?v=20261223230000"></script>
+<script src="lib/daily-logo.js?v=20261223233000"></script><script src="lib/daily-sheet.js?v=20261223233000"></script><script src="lib/daily-room.js?v=20261223233000"></script><script src="lib/daily-read.js?v=20261223233000"></script><script src="lib/daily-kakao.js?v=20261223233000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -204,9 +204,9 @@ async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5
  for(const k of await tx('drafts','readonly',s=>s.getAllKeys()))if(k<lim)await tx('drafts','readwrite',s=>s.delete(k))}
 /* ===== 카톡방에 도착하는 대시보드 이미지 ===== */
 let W=1080;const M=36,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0033a0',LINE='#dbe2ef',CARD='#fbfcff',BG='#ebeff8';
-let tileMsg='',urgBox=null;
-/* 카카오톡 말풍선은 세로가 가로의 4/3을 넘으면 위아래를 자른다. 내용이 길면 가로를 넓혀 비율을 지킨다 */
-function board(d,s,msg=''){tileMsg=msg;W=1080;const c=el('canvas',{width:W,height:10}),g=c.getContext('2d');let h=paint(g,d,s,10);for(let i=0;i<40&&h*3>W*4;i++){W=Math.min(W+36,Math.ceil(h*.75));h=paint(g,d,s,10)}c.width=W;c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';W=1080;return c}
+let tileMsg='',urgBox=null,slack=0;
+/* 카카오톡 말풍선은 정해진 비율 밖을 자른다. 늘 가로 3 : 세로 4로 그린다: 내용이 길면 가로를 넓히고, 짧으면 현황 네 칸을 늘린다(slack) */
+function board(d,s,msg=''){tileMsg=msg;W=1080;slack=0;const c=el('canvas',{width:W,height:10}),g=c.getContext('2d');let h=paint(g,d,s,10);for(let i=0;i<40&&h*3>W*4;i++){W=Math.min(W+36,Math.ceil(h*.75));h=paint(g,d,s,10)}const H=Math.round(W*4/3);if(h<H){slack=H-h;h=H}c.width=W;c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';W=1080;slack=0;return c}
 function paint(g,d,s,H){
  const font=(z,w=700)=>{g.font=`${w} ${z}px ${F}`;g.letterSpacing=(w>=700&&z>=40?-z*.03:-z*.01).toFixed(1)+'px'},box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
  const line=(x,y,w,h,r,c)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,r-1);g.stroke()};
@@ -231,15 +231,15 @@ function paint(g,d,s,H){
  const t=cfg.tbm[w];if(t){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
  // 현황 네 칸: 한 장의 카드를 얇은 선으로 나누고, 색은 태그에만 쓴다
  const now=s.asOf?new Date(s.asOf):new Date(),VL=vocFrom(s),C=dailyVoc.count(VL,now),prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
- const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236;let anyCmp=false;
+ const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236+slack/2;let anyCmp=false;
  card(y,2*th);g.fillStyle=LINE;g.fillRect(M+44,y+th-1,W-2*M-88,2);g.fillRect(M+tw-1,y+40,2,th-80);g.fillRect(M+tw-1,y+th+40,2,th-80);
  // 전원 양호: 초록 빛 + 체크 배지 + 반짝임 + "아주 좋아요" 태그
  const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]])g.quadraticCurveTo(x,y,x+a*r,y+b*r);g.fill()};
  const great=(x,yy)=>{g.save();g.beginPath();g.roundRect(M+1,yy+1,tw-2,th-2,[29,0,0,0]);g.clip();g.translate(M,yy);g.scale(2,1);const q=g.createRadialGradient(0,0,0,0,0,th);q.addColorStop(0,'#b4eacb');q.addColorStop(.5,'#d6f4e2b0');q.addColorStop(1,'#d6f4e200');g.fillStyle=q;g.fillRect(0,0,tw/2,th);g.restore();
-  const cx=x+38,cy=yy+160,b=g.createLinearGradient(cx-38,cy-38,cx+38,cy+38);b.addColorStop(0,'#34b978');b.addColorStop(1,'#147a47');g.fillStyle=b;g.beginPath();for(let k=0;k<=96;k++){const a=k/96*2*Math.PI,R=36+2.6*Math.cos(a*12);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}g.fill();
+  const cx=x+38,cy=yy+160+slack/4,b=g.createLinearGradient(cx-38,cy-38,cx+38,cy+38);b.addColorStop(0,'#34b978');b.addColorStop(1,'#147a47');g.fillStyle=b;g.beginPath();for(let k=0;k<=96;k++){const a=k/96*2*Math.PI,R=36+2.6*Math.cos(a*12);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}g.fill();
   g.strokeStyle='#fff';g.lineWidth=8;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(cx-15,cy+1);g.lineTo(cx-4,cy+12);g.lineTo(cx+16,cy-11);g.stroke();star(cx+46,cy-38,13,'#34b978');star(cx+66,cy-54,8,'#8fd9b1')};
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?C.late+C.todo:0;
-  if(best)great(x,yy);put(n,x,yy+76,34,500,SUB);
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,y0=y+(i>>1)*th,yy=y0+slack/4,two=n==='VOC'&&vocSum(s)>0,v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?C.late+C.todo:0;
+  if(best)great(x,y0);put(n,x,yy+76,34,500,SUB);
   if(v===null)put(s===S&&reading&&i!==1?'읽는 중':'미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x+(best?94:0),yy+180,52,700,bad?OK:INK);
   else if(two){const A=[[C.ing,'처리중'],[C.late,'지연'],[C.todo,'미처리']].filter(a=>a[0]),z=A.length>2?64:84;let xx=x-2;for(const [q,l] of A){const red=l!=='처리중';xx+=put(String(q),xx,yy+184,z,800,red?RED:INK)+8;xx+=put(l,xx,yy+184,A.length>2?26:30,red?700:500,red?RED:SUB)+(A.length>2?20:28)}}
   else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
