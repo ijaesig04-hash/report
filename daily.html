@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223221000">
+<meta name="daily-ver" content="20261223223000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223221000"></script><script src="lib/daily-sheet.js?v=20261223221000"></script><script src="lib/daily-room.js?v=20261223221000"></script><script src="lib/daily-read.js?v=20261223221000"></script><script src="lib/daily-kakao.js?v=20261223221000"></script>
+<script src="lib/daily-logo.js?v=20261223223000"></script><script src="lib/daily-sheet.js?v=20261223223000"></script><script src="lib/daily-room.js?v=20261223223000"></script><script src="lib/daily-read.js?v=20261223223000"></script><script src="lib/daily-kakao.js?v=20261223223000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -304,7 +304,12 @@ async function prepLink(show,job){const n=++stBusy,d=date;if(show)stepUI('사진
  catch(e){if(n===stBusy&&d===date)upFail(e,()=>prepLink(true))}}
 function upFail(e,again){const m=e&&e.message||'';stepUI('사진을 올리지 못했습니다',/upload 4/.test(m)?'켜기 주소가 맞지 않거나 보관함이 받지 않았습니다. ('+m.replace('upload','오류')+')':'인터넷 연결을 확인하고 다시 눌러 주세요.','다시 올리기',again,true)}
 async function sendLink(){const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고, 눌러서 사진 보기`;try{if(!navigator.share)throw 0;await navigator.share({text:t+'\n'+link});next();$('step').close();say('카드까지 보냈습니다.')}catch(e){if(e&&e.name==='AbortError')return;if(await clip(t+'\n'+link)){next();stepUI('링크를 복사했습니다','카톡방 입력칸을 길게 눌러 붙여넣고 보내 주세요.','다시 복사',sendLink)}else stepUI('링크를 보내지 못했습니다','아래 버튼을 다시 눌러 주세요.','다시 보내기',sendLink)}}
-function resume(){let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===3&&DailyKakao.on)sendOne();else if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
+/* 카카오 시작 링크를 누른 직후 한 번: 연결이 되는지 바로 알려 준다 */
+async function kakaoCheck(){const n=++stBusy;stepUI('카카오 연결 확인 중','잠시만 기다려 주세요.','확인 중',null);let bad='';try{await DailyKakao.check()}catch(e){bad=DailyKakao.why(e)}if(n!==stBusy)return;try{localStorage.removeItem('s1-daily-jnew')}catch{}
+ if(!bad)return stepUI('카카오 연결됐습니다','이제 누르면 열리는 현황판 한 장으로 보내집니다. 첫 번째는 나와의 채팅으로 보내서 눌러 보세요.','확인',()=>$('step').close());
+ stepUI('카카오 연결이 안 됩니다',/sdk|timeout/.test(bad)?`인터넷 연결을 확인하고 다시 눌러 주세요. (${bad})`:`카카오디벨로퍼스의 JavaScript SDK 도메인에 https://ijaesig04-hash.github.io 가 들어 있는지 확인해 주세요. 이 화면을 찍어 보내 주셔도 됩니다. (${bad})`,'다시 확인',kakaoCheck)}
+const kakaoNew=()=>{try{return DailyKakao.on&&!!localStorage.getItem('s1-daily-jnew')}catch{return false}};
+function resume(){if(kakaoNew())return kakaoCheck();let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===3&&DailyKakao.on)sendOne();else if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
 $('stX').onclick=()=>$('step').close();$('step').onclose=()=>{stBusy++;next()};
 const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 async function content(){await fonts;const s=S,d=date,img=board(d,s,'view').toDataURL('image/jpeg',.9),h=hits.map(x=>[...x]),sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec}}
@@ -319,7 +324,7 @@ function upRoom(){upP=(async()=>putRoom(room,await content()))();upP.catch(()=>{
 /* 카카오 공식 공유가 켜져 있으면: 누르면 열리는 현황판 한 장 */
 async function sendOne(){const n=++stBusy,d=date;next({date,step:3});stepUI('보낼 준비 중','사진과 현황판을 올리고 있습니다. 잠시만 기다려 주세요.','준비 중',null);
  try{if(!upP)upRoom();await upP}catch(e){upP=null;if(n===stBusy)upFail(e,sendOne);return}
- let image;try{await fonts;image=await DailyKakao.upload(await toBlob(board(d,S,'card')))}catch(e){if(n!==stBusy)return;sendCard();$('stP').textContent=`카카오 공유가 열리지 않아 두 번 나눠 보냅니다. (${String(e&&e.message||e&&e.code||e).slice(0,40)}) ① 카드, ② 현황판 이미지 순서입니다.`;return}
+ let image;try{await fonts;image=await DailyKakao.upload(await toBlob(board(d,S,'card')))}catch(e){if(n!==stBusy)return;sendCard();$('stP').textContent=`카카오 공유가 열리지 않아 두 번 나눠 보냅니다. (${DailyKakao.why(e)}) ① 카드, ② 현황판 이미지 순서입니다.`;return}
  if(n!==stBusy||d!==date)return;const [,m,q]=d.split('-').map(Number),U=dailyVoc.urgent(vocFrom(S)),tbm=cfg.tbm[dow(d)],text=[U.length?'긴급 '+U.map(u=>`${u.c} ${u.k} ${u.n}건`).join(', '):'',tbm?'TBM '+tbm:''].filter(Boolean).join('\n');
  stepUI('준비됐습니다','카톡방을 고르면 현황판 한 장이 갑니다. 받은 사람이 누르면 첨부사진까지 열립니다.','카톡방 고르기',()=>{try{DailyKakao.send({image,size:1080,title:`${m}월 ${q}일(${KO[dow(d)]}) 일일 업무보고`,text,url:VIEW+'#room',button:'현황판 · 사진 보기'});$('stP').textContent='카톡에서 방을 골라 보내 주세요. 카톡이 안 열렸으면 다시 눌러 주세요.';next()}catch(e){sendCard()}})}
 function sendCard(){next({date,step:1});stepUI('같은 방에 두 번 보냅니다','① 누르면 사진이 열리는 카드, ② 현황판 이미지 순서입니다. 카드를 보낸 뒤 이 화면으로 돌아와 이미지를 보내 주세요.','① 누르는 카드 보내기',async()=>{const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고, 눌러서 사진 보기\n${VIEW}#room`;next({date,step:2});
