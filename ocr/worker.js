@@ -50,7 +50,7 @@ function boxes(p, w, h) {
 }
 async function read(bmp, wide, max = 1600) {
   const M = await (ready ||= load().catch(e => { ready = null; throw e; }));
-  const s = Math.min(1, max / Math.max(bmp.width, bmp.height)) * (Math.max(bmp.width, bmp.height) < 1000 ? 1.6 : 1), w = Math.max(32, Math.round(bmp.width * s / 32) * 32), h = Math.max(32, Math.round(bmp.height * s / 32) * 32);
+  const s = Math.min(max > 1600 ? 2 : 1, max / Math.max(bmp.width, bmp.height)) * (Math.max(bmp.width, bmp.height) < 1000 ? 1.6 : 1), w = Math.max(32, Math.round(bmp.width * s / 32) * 32), h = Math.max(32, Math.round(bmp.height * s / 32) * 32);
   const [, g] = canvas(w, h); g.drawImage(bmp, 0, 0, w, h);
   const o = await M.det.run({ [M.det.inputNames[0]]: tensor(g, w, h, [.406, .456, .485], [.225, .224, .229]) }), list = boxes(o[M.det.outputNames[0]].data, w, h), out = [], fx = bmp.width / w, fy = bmp.height / h;
   for (const b of list) {
