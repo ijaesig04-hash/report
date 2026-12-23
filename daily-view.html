@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
-<meta name="view-ver" content="20261223212000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+<meta name="view-ver" content="20261223214000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash)</script>
 <title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고, 눌러서 보기"><meta property="og:description" content="현황판에서 칸을 누르면 첨부사진이 열립니다"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
 <style>
@@ -21,7 +21,7 @@ main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width
 <form id="gate" hidden><img class="s1" data-s1 alt="에스원" width="188" height="123"><h1>일일 업무보고</h1><small>북서울지사 서비스파트</small><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
 <div id="info" hidden><span id="when"></span><button id="out">비밀번호 지우기</button></div>
 <div id="sos" role="alert"></div><div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div></main>
-<script src="lib/daily-logo.js?v=20261223212000"></script><script src="lib/daily-sheet.js?v=20261223212000"></script><script src="lib/daily-room.js?v=20261223212000"></script>
+<script src="lib/daily-logo.js?v=20261223214000"></script><script src="lib/daily-sheet.js?v=20261223214000"></script><script src="lib/daily-room.js?v=20261223214000"></script>
 <script>
 'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u),KO='일월화수목금토';
 /* 처리 지연과 미처리는 열어 둔 동안에도 지금 시각으로 다시 따진다. 지난 날짜 보고에는 울리지 않는다 */

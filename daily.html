@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223212000">
+<meta name="daily-ver" content="20261223214000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223212000"></script><script src="lib/daily-sheet.js?v=20261223212000"></script><script src="lib/daily-room.js?v=20261223212000"></script><script src="lib/daily-read.js?v=20261223212000"></script>
+<script src="lib/daily-logo.js?v=20261223214000"></script><script src="lib/daily-sheet.js?v=20261223214000"></script><script src="lib/daily-room.js?v=20261223214000"></script><script src="lib/daily-read.js?v=20261223214000"></script><script src="lib/daily-kakao.js?v=20261223214000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -227,7 +227,7 @@ function paint(g,d,s,H){
  let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;const pg=g.createLinearGradient(px,310,px+pw,386);pg.addColorStop(0,'#fff');pg.addColorStop(.45,'#eef3fe');pg.addColorStop(1,'#c3d5f9');box(px,310,pw,76,38,pg);line(px,310,pw,76,38,'#c6d4f0');put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
  let y=36+392+24;
  // TBM: 양식의 남파랑 칸
- const t=cfg.tbm[w];if(t){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
+ const one=tileMsg==='card',t=cfg.tbm[w];if(t&&!one){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
  // 현황 네 칸: 한 장의 카드를 얇은 선으로 나누고, 색은 태그에만 쓴다
  const now=s.asOf?new Date(s.asOf):new Date(),VL=vocFrom(s),C=dailyVoc.count(VL,now),prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
  const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236,cmp=!tileMsg||tileMsg==='link'||tileMsg==='room';let anyCmp=false;
@@ -244,9 +244,11 @@ function paint(g,d,s,H){
   else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
   if(pic)tag('사진 보기',xr,yy+42,'#fff',BLUE,'#b9c6e2');else if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo&&i===3)tag(`긴급 ${todo}건`,xr,yy+42,RED,'#fff');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
   const last=prev.length?f(prev[prev.length-1]):null;if(cmp&&v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
- if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
+ if(s===S&&!one)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
  y+=2*th+24;
  // 긴급 처리: 처리 지연과 미처리를 차량별로, 빨간 경광등과 함께
+ /* 카톡 말풍선용 정사각형: 큰 숫자만 두고 자세한 것은 누르면 나온다 */
+ if(one){box(M,y,W-2*M,H>10?H-y-M:92,26,BLUE);put('눌러서 현황판과 첨부사진 보기',W/2,y+(H>10?(H-y-M)/2:46)+13,36,700,'#fff','center');return 1080}
  const U=dailyVoc.urgent(VL,now);if(U.length){const h=138+U.length*68,pw=Math.max(...U.map(u=>wide(u.c,34,800)))+40;box(M,y,W-2*M,h,30,'#fff1ef');g.strokeStyle=RED;g.lineWidth=5;g.beginPath();g.roundRect(M+2.5,y+2.5,W-2*M-5,h-5,28);g.stroke();
   g.save();const gl=g.createRadialGradient(X+34,y+62,6,X+34,y+62,54);gl.addColorStop(0,'#ff6b5e99');gl.addColorStop(1,'#ff6b5e00');g.fillStyle=gl;g.fillRect(X-30,y+8,130,110);g.translate(X,y+26);g.scale(2.8,2.8);g.fillStyle=RED;for(const p of dailyVoc.SIREN)g.fill(new Path2D(p));g.restore();
   put(`긴급 처리 ${C.late+C.todo}건`,X+88,y+76,42,800,RED);put('바로 확인해 주세요',XR,y+74,30,500,SUB,'right');
@@ -302,7 +304,7 @@ async function prepLink(show,job){const n=++stBusy,d=date;if(show)stepUI('사진
  catch(e){if(n===stBusy&&d===date)upFail(e,()=>prepLink(true))}}
 function upFail(e,again){const m=e&&e.message||'';stepUI('사진을 올리지 못했습니다',/upload 4/.test(m)?'켜기 주소가 맞지 않거나 보관함이 받지 않았습니다. ('+m.replace('upload','오류')+')':'인터넷 연결을 확인하고 다시 눌러 주세요.','다시 올리기',again,true)}
 async function sendLink(){const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고, 눌러서 사진 보기`;try{if(!navigator.share)throw 0;await navigator.share({text:t+'\n'+link});next();$('step').close();say('카드까지 보냈습니다.')}catch(e){if(e&&e.name==='AbortError')return;if(await clip(t+'\n'+link)){next();stepUI('링크를 복사했습니다','카톡방 입력칸을 길게 눌러 붙여넣고 보내 주세요.','다시 복사',sendLink)}else stepUI('링크를 보내지 못했습니다','아래 버튼을 다시 눌러 주세요.','다시 보내기',sendLink)}}
-function resume(){let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
+function resume(){let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===3&&DailyKakao.on)sendOne();else if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
 $('stX').onclick=()=>$('step').close();$('step').onclose=()=>{stBusy++;next()};
 const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 async function content(){await fonts;const s=S,d=date,img=board(d,s,'view').toDataURL('image/jpeg',.9),h=hits.map(x=>[...x]),sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec}}
@@ -314,6 +316,12 @@ async function prepRoom(){const n=++stBusy;next({date,link:''});stepUI('직원 �
 /* 카톡 사진은 눌러도 안 열린다. 누르는 카드를 먼저, 현황판 이미지를 다음에 보낸다: 이미지를 먼저 보내면 카톡으로 넘어간 채 카드를 빠뜨린다(실제로 두 번 빠짐) */
 let upP=null;
 function upRoom(){upP=(async()=>putRoom(room,await content()))();upP.catch(()=>{})}
+/* 카카오 공식 공유가 켜져 있으면: 누르면 열리는 현황판 한 장 */
+async function sendOne(){const n=++stBusy,d=date;next({date,step:3});stepUI('보낼 준비 중','사진과 현황판을 올리고 있습니다. 잠시만 기다려 주세요.','준비 중',null);
+ try{if(!upP)upRoom();await upP}catch(e){upP=null;if(n===stBusy)upFail(e,sendOne);return}
+ let image;try{await fonts;image=await DailyKakao.upload(await toBlob(board(d,S,'card')))}catch(e){if(n!==stBusy)return;sendCard();$('stP').textContent=`카카오 공유가 열리지 않아 두 번 나눠 보냅니다. (${String(e&&e.message||e&&e.code||e).slice(0,40)}) ① 카드, ② 현황판 이미지 순서입니다.`;return}
+ if(n!==stBusy||d!==date)return;const [,m,q]=d.split('-').map(Number),U=dailyVoc.urgent(vocFrom(S)),tbm=cfg.tbm[dow(d)],text=[U.length?'긴급 '+U.map(u=>`${u.c} ${u.k} ${u.n}건`).join(', '):'',tbm?'TBM '+tbm:''].filter(Boolean).join('\n');
+ stepUI('준비됐습니다','카톡방을 고르면 현황판 한 장이 갑니다. 받은 사람이 누르면 첨부사진까지 열립니다.','카톡방 고르기',()=>{try{DailyKakao.send({image,size:1080,title:`${m}월 ${q}일(${KO[dow(d)]}) 일일 업무보고`,text,url:VIEW+'#room',button:'현황판 · 사진 보기'});$('stP').textContent='카톡에서 방을 골라 보내 주세요. 카톡이 안 열렸으면 다시 눌러 주세요.';next()}catch(e){sendCard()}})}
 function sendCard(){next({date,step:1});stepUI('같은 방에 두 번 보냅니다','① 누르면 사진이 열리는 카드, ② 현황판 이미지 순서입니다. 카드를 보낸 뒤 이 화면으로 돌아와 이미지를 보내 주세요.','① 누르는 카드 보내기',async()=>{const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고, 눌러서 사진 보기\n${VIEW}#room`;next({date,step:2});
  try{if(!navigator.share)throw 0;await navigator.share({text:t})}catch(e){if(e&&e.name==='AbortError')return next({date,step:1});if(!await clip(t)){next({date,step:1});return void($('stP').textContent='카드를 보내지 못했습니다. 다시 눌러 주세요.')}$('stP').textContent='카드 글을 복사했습니다. 카톡방 입력칸을 길게 눌러 붙여넣어 주세요.'}
  carded=true;sendImage()});
@@ -325,7 +333,7 @@ async function setRoom(i,b){if(DailyRoom.weak(i.value))return say('비밀번호�
  catch(e){b.disabled=false;b.textContent='정하기';say(/upload 4/.test(e&&e.message)?'보관함이 받지 않았습니다. 파트장용 시작 링크를 다시 한 번 눌러 주세요.':'비밀번호를 저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
 async function sendAddr(){const t='일일 업무보고 앱입니다. 아래 주소를 누르고 [앱 설치]를 눌러 주세요. 비밀번호는 따로 안내합니다.\n'+APP;try{if(!navigator.share)throw 0;await navigator.share({text:t});say('직원용 주소를 넘겼습니다.')}catch(e){if(e&&e.name==='AbortError')return;say(await clip(t)?'직원용 주소를 복사했습니다. 카톡방에 붙여넣으세요.':'주소를 보내지 못했습니다. 다시 눌러 주세요.')}}
 $('saveImg').onclick=async()=>{if(!ready())return;try{download(bBlob||await makeBoard(),`일일보고_${date}.png`);say('대시보드 이미지를 저장했습니다.'+await keep(pack()))}catch{say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}};
-$('send').onclick=async()=>{if(!ready())return;if(writer&&room){carded=false;queueBoard();keep(pack());upRoom();return sendCard()}let b;try{b=bBlob||await makeBoard()}catch{return say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}
+$('send').onclick=async()=>{if(!ready())return;if(writer&&room){carded=false;queueBoard();keep(pack());upRoom();return DailyKakao.on?sendOne():sendCard()}let b;try{b=bBlob||await makeBoard()}catch{return say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}
  const name=`일일보고_${date}.png`,p=pack(),saved=keep(p),d0=date;link=null;$('sendPics').hidden=true;
  const up=writer?makeLink():null;if(up)up.catch(()=>{});if(writer)next({date,link:''});const res=await shareFiles([new File([b],name,{type:'image/png'})]);
  if(res==='no')download(b,name);if(res==='cancel'){next();return say('공유를 취소했습니다.'+await saved)}
