@@ -48,9 +48,9 @@ function boxes(p, w, h) {
   }
   return out;
 }
-async function read(bmp, wide) {
+async function read(bmp, wide, max = 1600) {
   const M = await (ready ||= load().catch(e => { ready = null; throw e; }));
-  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)) * (Math.max(bmp.width, bmp.height) < 1000 ? 1.6 : 1), w = Math.max(32, Math.round(bmp.width * s / 32) * 32), h = Math.max(32, Math.round(bmp.height * s / 32) * 32);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height)) * (Math.max(bmp.width, bmp.height) < 1000 ? 1.6 : 1), w = Math.max(32, Math.round(bmp.width * s / 32) * 32), h = Math.max(32, Math.round(bmp.height * s / 32) * 32);
   const [, g] = canvas(w, h); g.drawImage(bmp, 0, 0, w, h);
   const o = await M.det.run({ [M.det.inputNames[0]]: tensor(g, w, h, [.406, .456, .485], [.225, .224, .229]) }), list = boxes(o[M.det.outputNames[0]].data, w, h), out = [], fx = bmp.width / w, fy = bmp.height / h;
   for (const b of list) {
@@ -65,4 +65,4 @@ async function read(bmp, wide) {
   }
   return { w, h, list: out };
 }
-onmessage = async e => { const { id, bmp, wide } = e.data; try { postMessage({ id, ok: await read(bmp, wide) }); } catch (x) { postMessage({ id, err: String(x && x.message || x) }); } finally { bmp.close?.(); } };
+onmessage = async e => { const { id, bmp, wide, max } = e.data; try { postMessage({ id, ok: await read(bmp, wide, max) }); } catch (x) { postMessage({ id, err: String(x && x.message || x) }); } finally { bmp.close?.(); } };
