@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223223000">
+<meta name="daily-ver" content="20261223230000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223223000"></script><script src="lib/daily-sheet.js?v=20261223223000"></script><script src="lib/daily-room.js?v=20261223223000"></script><script src="lib/daily-read.js?v=20261223223000"></script><script src="lib/daily-kakao.js?v=20261223223000"></script>
+<script src="lib/daily-logo.js?v=20261223230000"></script><script src="lib/daily-sheet.js?v=20261223230000"></script><script src="lib/daily-room.js?v=20261223230000"></script><script src="lib/daily-read.js?v=20261223230000"></script><script src="lib/daily-kakao.js?v=20261223230000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -203,9 +203,10 @@ async function list(){recs=(await tx('reports','readonly',s=>s.getAll())).sort((
 async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5&&r.date<lim&&r.data.photos.some(Boolean)){r.data.photos=Array(5).fill(null);await tx('reports','readwrite',s=>s.put(r))}
  for(const k of await tx('drafts','readonly',s=>s.getAllKeys()))if(k<lim)await tx('drafts','readwrite',s=>s.delete(k))}
 /* ===== 카톡방에 도착하는 대시보드 이미지 ===== */
-const W=1080,M=36,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0033a0',LINE='#dbe2ef',CARD='#fbfcff',BG='#ebeff8';
-let tileMsg='';
-function board(d,s,msg=''){tileMsg=msg;const c=el('canvas',{width:W,height:10});let h=paint(c.getContext('2d'),d,s,10);c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';return c}
+let W=1080;const M=36,F='Pret,system-ui,sans-serif',INK='#0f1827',SUB='#56617a',OK='#1a7348',WARN='#a04f12',RED='#d92d20',BLUE='#0033a0',LINE='#dbe2ef',CARD='#fbfcff',BG='#ebeff8';
+let tileMsg='',urgBox=null;
+/* 카카오톡 말풍선은 세로가 가로의 4/3을 넘으면 위아래를 자른다. 내용이 길면 가로를 넓혀 비율을 지킨다 */
+function board(d,s,msg=''){tileMsg=msg;W=1080;const c=el('canvas',{width:W,height:10}),g=c.getContext('2d');let h=paint(g,d,s,10);for(let i=0;i<40&&h*3>W*4;i++){W=Math.min(W+36,Math.ceil(h*.75));h=paint(g,d,s,10)}c.width=W;c.height=h;paint(c.getContext('2d'),d,s,h);tileMsg='';W=1080;return c}
 function paint(g,d,s,H){
  const font=(z,w=700)=>{g.font=`${w} ${z}px ${F}`;g.letterSpacing=(w>=700&&z>=40?-z*.03:-z*.01).toFixed(1)+'px'},box=(x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
  const line=(x,y,w,h,r,c)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,r-1);g.stroke()};
@@ -227,29 +228,27 @@ function paint(g,d,s,H){
  let px=X;safeDays(d,s.safe&&s.safe.car?s.safe:safeBase).forEach(([n,x])=>{const a=wide(n,32,500),b=wide(x+'일',40,800),pw=a+b+76;const pg=g.createLinearGradient(px,310,px+pw,386);pg.addColorStop(0,'#fff');pg.addColorStop(.45,'#eef3fe');pg.addColorStop(1,'#c3d5f9');box(px,310,pw,76,38,pg);line(px,310,pw,76,38,'#c6d4f0');put(n,px+32,360,32,500,SUB);put(x+'일',px+a+46,363,40,800,BLUE);px+=pw+16});
  let y=36+392+24;
  // TBM: 양식의 남파랑 칸
- const one=tileMsg==='card',t=cfg.tbm[w];if(t&&!one){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
+ const t=cfg.tbm[w];if(t){const L=wrap(t,46,700,W-2*X),h=108+L.length*58,q=g.createLinearGradient(M,y,W-M,y);q.addColorStop(0,BLUE);q.addColorStop(1,'#1a4fc0');box(M,y,W-2*M,h,30,q);put('오늘의 TBM',X,y+62,30,700,'#ffe04a');L.forEach((l,i)=>put(l,X,y+122+i*58,46,700,'#fff'));y+=h+24}
  // 현황 네 칸: 한 장의 카드를 얇은 선으로 나누고, 색은 태그에만 쓴다
  const now=s.asOf?new Date(s.asOf):new Date(),VL=vocFrom(s),C=dailyVoc.count(VL,now),prev=recs.filter(r=>r.date<d).slice(0,6).map(norm).reverse(),vs=x=>!x.oldVoc&&(x.vocNone||vocSum(x))?vocSum(x):null;
- const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236,cmp=!tileMsg||tileMsg==='link'||tileMsg==='room';let anyCmp=false;
+ const K=[['운전 주의군','명',x=>x.drive,'전원 양호',1],['루핑 미처리','건',x=>x.loop,'없음',1],['금일 공사','건',x=>x.work,'없음',0],['VOC','건',vs,'없음',1]],tw=(W-2*M)/2,th=236;let anyCmp=false;
  card(y,2*th);g.fillStyle=LINE;g.fillRect(M+44,y+th-1,W-2*M-88,2);g.fillRect(M+tw-1,y+40,2,th-80);g.fillRect(M+tw-1,y+th+40,2,th-80);
  // 전원 양호: 초록 빛 + 체크 배지 + 반짝임 + "아주 좋아요" 태그
  const star=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]])g.quadraticCurveTo(x,y,x+a*r,y+b*r);g.fill()};
  const great=(x,yy)=>{g.save();g.beginPath();g.roundRect(M+1,yy+1,tw-2,th-2,[29,0,0,0]);g.clip();g.translate(M,yy);g.scale(2,1);const q=g.createRadialGradient(0,0,0,0,0,th);q.addColorStop(0,'#b4eacb');q.addColorStop(.5,'#d6f4e2b0');q.addColorStop(1,'#d6f4e200');g.fillStyle=q;g.fillRect(0,0,tw/2,th);g.restore();
   const cx=x+38,cy=yy+160,b=g.createLinearGradient(cx-38,cy-38,cx+38,cy+38);b.addColorStop(0,'#34b978');b.addColorStop(1,'#147a47');g.fillStyle=b;g.beginPath();for(let k=0;k<=96;k++){const a=k/96*2*Math.PI,R=36+2.6*Math.cos(a*12);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}g.fill();
   g.strokeStyle='#fff';g.lineWidth=8;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(cx-15,cy+1);g.lineTo(cx-4,cy+12);g.lineTo(cx+16,cy-11);g.stroke();star(cx+46,cy-38,13,'#34b978');star(cx+66,cy-54,8,'#8fd9b1')};
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,pic=tileMsg==='view'&&filled(s,i),v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?C.late+C.todo:0;
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,yy=y+(i>>1)*th,two=n==='VOC'&&vocSum(s)>0,v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?C.late+C.todo:0;
   if(best)great(x,yy);put(n,x,yy+76,34,500,SUB);
   if(v===null)put(s===S&&reading&&i!==1?'읽는 중':'미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x+(best?94:0),yy+180,52,700,bad?OK:INK);
   else if(two){const A=[[C.ing,'처리중'],[C.late,'지연'],[C.todo,'미처리']].filter(a=>a[0]),z=A.length>2?64:84;let xx=x-2;for(const [q,l] of A){const red=l!=='처리중';xx+=put(String(q),xx,yy+184,z,800,red?RED:INK)+8;xx+=put(l,xx,yy+184,A.length>2?26:30,red?700:500,red?RED:SUB)+(A.length>2?20:28)}}
   else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
-  if(pic)tag('사진 보기',xr,yy+42,'#fff',BLUE,'#b9c6e2');else if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo&&i===3)tag(`긴급 ${todo}건`,xr,yy+42,RED,'#fff');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
-  const last=prev.length?f(prev[prev.length-1]):null;if(cmp&&v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
- if(s===S&&!one)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
+  if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo&&i===3)tag(`긴급 ${todo}건`,xr,yy+42,RED,'#fff');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
+  const last=prev.length?f(prev[prev.length-1]):null;if(v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
+ if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
  y+=2*th+24;
  // 긴급 처리: 처리 지연과 미처리를 차량별로, 빨간 경광등과 함께
- /* 카톡 말풍선용 정사각형: 큰 숫자만 두고 자세한 것은 누르면 나온다 */
- if(one){box(M,y,W-2*M,H>10?H-y-M:92,26,BLUE);put('눌러서 현황판과 첨부사진 보기',W/2,y+(H>10?(H-y-M)/2:46)+13,36,700,'#fff','center');return 1080}
- const U=dailyVoc.urgent(VL,now);if(U.length){const h=138+U.length*68,pw=Math.max(...U.map(u=>wide(u.c,34,800)))+40;box(M,y,W-2*M,h,30,'#fff1ef');g.strokeStyle=RED;g.lineWidth=5;g.beginPath();g.roundRect(M+2.5,y+2.5,W-2*M-5,h-5,28);g.stroke();
+ const U=dailyVoc.urgent(VL,now);urgBox=null;if(U.length){const h=138+U.length*68;if(s===S)urgBox=[M/W,y/H,(W-M)/W,(y+h)/H];const pw=Math.max(...U.map(u=>wide(u.c,34,800)))+40;box(M,y,W-2*M,h,30,'#fff1ef');g.strokeStyle=RED;g.lineWidth=5;g.beginPath();g.roundRect(M+2.5,y+2.5,W-2*M-5,h-5,28);g.stroke();
   g.save();const gl=g.createRadialGradient(X+34,y+62,6,X+34,y+62,54);gl.addColorStop(0,'#ff6b5e99');gl.addColorStop(1,'#ff6b5e00');g.fillStyle=gl;g.fillRect(X-30,y+8,130,110);g.translate(X,y+26);g.scale(2.8,2.8);g.fillStyle=RED;for(const p of dailyVoc.SIREN)g.fill(new Path2D(p));g.restore();
   put(`긴급 처리 ${C.late+C.todo}건`,X+88,y+76,42,800,RED);put('바로 확인해 주세요',XR,y+74,30,500,SUB,'right');
   U.forEach((u,i)=>{const yy=y+160+i*68,cw=pw;box(X,yy-38,cw,54,27,'#fff');line(X,yy-38,cw,54,27,'#f3b9b3');put(u.c,X+cw/2,yy+1,34,800,INK,'center');const a=put(`${u.k} ${u.n}건`,X+cw+22,yy+2,38,700,RED);if(u.at.length){let t=u.at.join(', ')+' 예정';if(X+cw+44+a+wide(t,30,500)>XR)t=u.at[0]+` 외 ${u.at.length-1}건`;put(t,X+cw+44+a,yy,30,500,SUB)}});y+=h+24}
@@ -257,7 +256,7 @@ function paint(g,d,s,H){
  const ord=[...s.orders.filter(o=>o.text.trim())].sort((a,b)=>(b.to==='전체')-(a.to==='전체'));
  if(ord.length){const pw=Math.max(...ord.map(o=>wide(o.to,30,700)))+44,ls=ord.map(o=>wrap(o.text.trim(),40,500,XR-X-pw-24)),h=128+ls.reduce((a,l)=>a+l.length*54+22,0);card(y,h);head('전달 사항',y+76);let yy=y+148;ls.forEach((l,i)=>{const all=ord[i].to==='전체';box(X,yy-39,pw,54,27,all?'#e4ebfa':'#fff');if(!all)line(X,yy-39,pw,54,27,'#c9d3e6');put(ord[i].to,X+pw/2,yy-1,30,700,all?BLUE:INK,'center');l.forEach(q=>{put(q,X+pw+24,yy,40,500,INK);yy+=54});yy+=22});y+=h+24}
  if(cfg.ack){box(M,y,W-2*M,84,42,'#faf0e6');line(M,y,W-2*M,84,42,'#ecd3ba');put('확인 후 회신 바랍니다',W/2,y+55,36,700,WARN,'center');y+=108}
- const foot=[anyCmp?'▲▼ 지난 보고와 비교':'',tileMsg==='view'?'칸을 누르면 사진과 자세한 내용이 열립니다':tileMsg==='link'?'':tileMsg==='room'?'함께 온 카드를 누르면 사진이 열립니다':''].filter(Boolean).join('   ·   ');
+ const foot=[anyCmp?'▲▼ 지난 보고와 비교':'',tileMsg==='room'?'함께 온 카드를 누르면 사진이 열립니다':''].filter(Boolean).join('   ·   ');
  if(foot){put(foot,W/2,y+24,30,500,SUB,'center');y+=44}
  return Math.ceil(y+16)}
 const SITE=/^https?:$/.test(location.protocol)?'':'https://ijaesig04-hash.github.io/report/';
@@ -279,7 +278,6 @@ function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}
  {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:car('loopWho','루핑'),note:s.loopMemo},
  {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:[],note:''},
  {n:'VOC',count:vocSum(s)?dailyVoc.count(vocFrom(s)).t:s.vocNone?'없음':'',groups:[],note:'',voc:vocFrom(s)}]}
-const filled=(s,i)=>!!s.photos[i]||details(s)[i].groups.some(g=>g.items.length)||!!details(s)[i].note;
 $('board').onclick=e=>{const b=$('board').getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,i=hits.findIndex(h=>x>=h[0]&&y>=h[1]&&x<=h[2]&&y<=h[3]);if(i<0)return;if(picUrl)URL.revokeObjectURL(picUrl);picUrl=S.photos[i]?URL.createObjectURL(S.photos[i]):'';dailySheet({...details(S)[i],pic:picUrl})};
 let bTimer=0,bBlob=null,bRev=-1,bUrl='';
 const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('image')),'image/png'));
@@ -312,7 +310,7 @@ const kakaoNew=()=>{try{return DailyKakao.on&&!!localStorage.getItem('s1-daily-j
 function resume(){if(kakaoNew())return kakaoCheck();let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===3&&DailyKakao.on)sendOne();else if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
 $('stX').onclick=()=>$('step').close();$('step').onclose=()=>{stBusy++;next()};
 const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
-async function content(){await fonts;const s=S,d=date,img=board(d,s,'view').toDataURL('image/jpeg',.9),h=hits.map(x=>[...x]),sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec}}
+async function content(){await fonts;const s=S,d=date,img=board(d,s).toDataURL('image/jpeg',.92),h=hits.map(x=>[...x]),u=urgBox,a=u&&dailyVoc.alarm(vocFrom(s)),ut=a?a.textContent:'',sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec,u,ut}}
 async function makeLink(){const rnd=()=>DailyRoom.hex(crypto.getRandomValues(new Uint8Array(16))),id=rnd(),key=rnd();await DailyRoom.rpc('daily_put',{p_code:writer,p_id:id,p_body:await DailyRoom.seal(await content(),key)});return VIEW+'#'+id+key}
 /* 직원용 고정 주소: 보낼 때마다 같은 주소의 내용을 새것으로 바꾼다 */
 const putRoom=async(r,c)=>DailyRoom.rpc('daily_room_put',{p_code:writer,p_id:r.id,p_body:c?await DailyRoom.seal(c,r.key):''});
@@ -324,9 +322,9 @@ function upRoom(){upP=(async()=>putRoom(room,await content()))();upP.catch(()=>{
 /* 카카오 공식 공유가 켜져 있으면: 누르면 열리는 현황판 한 장 */
 async function sendOne(){const n=++stBusy,d=date;next({date,step:3});stepUI('보낼 준비 중','사진과 현황판을 올리고 있습니다. 잠시만 기다려 주세요.','준비 중',null);
  try{if(!upP)upRoom();await upP}catch(e){upP=null;if(n===stBusy)upFail(e,sendOne);return}
- let image;try{await fonts;image=await DailyKakao.upload(await toBlob(board(d,S,'card')))}catch(e){if(n!==stBusy)return;sendCard();$('stP').textContent=`카카오 공유가 열리지 않아 두 번 나눠 보냅니다. (${DailyKakao.why(e)}) ① 카드, ② 현황판 이미지 순서입니다.`;return}
- if(n!==stBusy||d!==date)return;const [,m,q]=d.split('-').map(Number),U=dailyVoc.urgent(vocFrom(S)),tbm=cfg.tbm[dow(d)],text=[U.length?'긴급 '+U.map(u=>`${u.c} ${u.k} ${u.n}건`).join(', '):'',tbm?'TBM '+tbm:''].filter(Boolean).join('\n');
- stepUI('준비됐습니다','카톡방을 고르면 현황판 한 장이 갑니다. 받은 사람이 누르면 첨부사진까지 열립니다.','카톡방 고르기',()=>{try{DailyKakao.send({image,size:1080,title:`${m}월 ${q}일(${KO[dow(d)]}) 일일 업무보고`,text,url:VIEW+'#room',button:'현황판 · 사진 보기'});$('stP').textContent='카톡에서 방을 골라 보내 주세요. 카톡이 안 열렸으면 다시 눌러 주세요.';next()}catch(e){sendCard()}})}
+ let image,c;try{await fonts;c=board(d,S);image=await DailyKakao.upload(await toBlob(c))}catch(e){if(n!==stBusy)return;sendCard();$('stP').textContent=`카카오 공유가 열리지 않아 두 번 나눠 보냅니다. (${DailyKakao.why(e)}) ① 카드, ② 현황판 이미지 순서입니다.`;return}
+ if(n!==stBusy||d!==date)return;const [,m,q]=d.split('-').map(Number);
+ stepUI('준비됐습니다','카톡방을 고르면 현황판 이미지가 갑니다. 받은 사람이 누르면 똑같은 현황판이 열리고, 칸을 누르면 사진과 내용이 뜹니다.','카톡방 고르기',()=>{try{DailyKakao.send({image,width:c.width,height:c.height,name:`${m}월 ${q}일 일일 업무보고`,url:VIEW+'#room'});$('stP').textContent='카톡에서 방을 골라 보내 주세요. 카톡이 안 열렸으면 다시 눌러 주세요.';next()}catch(e){sendCard()}})}
 function sendCard(){next({date,step:1});stepUI('같은 방에 두 번 보냅니다','① 누르면 사진이 열리는 카드, ② 현황판 이미지 순서입니다. 카드를 보낸 뒤 이 화면으로 돌아와 이미지를 보내 주세요.','① 누르는 카드 보내기',async()=>{const [,m,n]=date.split('-').map(Number),t=`${m}월 ${n}일 업무보고, 눌러서 사진 보기\n${VIEW}#room`;next({date,step:2});
  try{if(!navigator.share)throw 0;await navigator.share({text:t})}catch(e){if(e&&e.name==='AbortError')return next({date,step:1});if(!await clip(t)){next({date,step:1});return void($('stP').textContent='카드를 보내지 못했습니다. 다시 눌러 주세요.')}$('stP').textContent='카드 글을 복사했습니다. 카톡방 입력칸을 길게 눌러 붙여넣어 주세요.'}
  carded=true;sendImage()});
