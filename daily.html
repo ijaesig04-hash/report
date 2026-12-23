@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223110000">
+<meta name="daily-ver" content="20261223143000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -39,6 +39,9 @@ h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .go{background:linear-gradient(100deg,#0033a0,#1a4fc0) border-box;border-color:transparent;color:#fff}.go:disabled{background:#c5d0e6}
 .lk{margin-top:12px;padding:9px 11px;border-radius:11px;font-size:13px;background:#e9f6ef;color:#1a7348}.lk.off{background:var(--sel);color:var(--selt);border:1px solid var(--selb)}
 .lk .days{margin-top:8px}.lk input{font-size:16px;color:var(--ink)}.lk .days button{flex:none}
+.drv{display:flex;gap:6px}.drv button{min-height:46px}#drvOk{flex:none}#drvPick{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left}#drvPick span{flex:1;overflow-wrap:anywhere}#drvPick::after{content:'';flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sheet{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom))}.sheet[open]{display:flex;flex-direction:column;overflow:hidden}.sheet h2{font-size:18px;display:block;margin-bottom:2px}.sheet p{margin:0 0 10px;font-size:13px;color:var(--muted)}.sheet .go{width:100%;min-height:50px;margin-top:12px;flex:none}
+#pplL{overflow-y:auto;overscroll-behavior:contain;min-height:0;border:1px solid var(--line);border-radius:12px;background:#fff}#pplL label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer}#pplL label+label{border-top:1px solid var(--line)}#pplL label:has(:checked){background:var(--sel);color:var(--selt)}#pplL input{width:22px;height:22px;flex:none;accent-color:var(--navy)}#pplL small{margin-left:auto;font-size:12px;font-weight:700;color:var(--selt);background:var(--sel);border:1px solid var(--selb);border-radius:20px;padding:2px 9px}#pplL:empty{display:none}
 #step{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}#step h2{font-size:18px;display:block;margin-bottom:4px}#step p{margin:0 0 14px;font-size:14px;color:var(--muted)}#step button{width:100%;min-height:52px;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px;border-radius:20px}
 .mt{margin-top:8px}
@@ -70,7 +73,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <main>
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
 <section><h2>사진 넣기 <span id="picHint">칸을 누르면 볼 자료</span></h2><button id="multiBtn">여러 장 선택</button><div class="photos mt" id="photos"></div><div id="lk"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
-<section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><div class="nums" id="drive"></div><div class="who" id="driveWho"></div></section>
+<section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><div class="drv" id="drive"><button id="drvOk">전원양호</button><button id="drvPick" aria-haspopup="dialog"><span id="drvT"></span></button></div></section>
 <section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><div class="nums" id="loop"></div><div class="who" id="loopWho"></div><input id="loopMemo" class="mt" placeholder="내용 (선택)" aria-label="루핑 내용"></section>
 <section id="secWork"><h2>금일 공사 <span id="pWork"></span></h2><div class="nums" id="work"></div><p class="hint" style="margin:8px 0 0">첨부한 공사일정의 전체 건수만 누르세요.</p></section>
 <section id="secVoc"><h2>호차별 VOC <span id="pVoc"></span></h2><div class="voc" id="voc"></div><button id="vocNone" class="mt">VOC 없음</button></section>
@@ -83,8 +86,9 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <div class="bar"><div><div id="status" role="status"></div><button id="sendPics" class="go" style="width:100%;margin-bottom:7px" hidden></button><div class="act"><button id="saveImg">이미지 저장</button><button id="send" class="go">대시보드 카톡 보내기</button></div></div></div>
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
+<dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223110000"></script><script src="lib/daily-sheet.js?v=20261223110000"></script><script src="lib/daily-room.js?v=20261223110000"></script>
+<script src="lib/daily-logo.js?v=20261223143000"></script><script src="lib/daily-sheet.js?v=20261223143000"></script><script src="lib/daily-room.js?v=20261223143000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -100,9 +104,17 @@ const say=t=>{$('status').textContent=t};
 // 무사고 일수는 서비스 리포트(index.html)의 최근 사고일과 계산식을 그대로 따른다
 let safeBase={car:'2026-07-31',safe:'2025-07-22',ver:''};try{safeBase={...safeBase,...JSON.parse(localStorage.getItem('s1-daily-safe')||'{}')}}catch{}
 const safeDays=(d,c=safeBase)=>[['차량 무사고',c.car],['안전 무사고',c.safe]].filter(x=>x[1]&&d>=x[1]).map(([n,x])=>[n,Math.round((ms(d)-ms(x))/864e5)]);
-async function syncSafe(){try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{14}$/.test(v)||v===safeBase.ver)return;
+async function syncSafe(){try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{14}$/.test(v)||v===safeBase.ver&&safeBase.ppl)return;
  const t=await (await fetch('./?t='+Date.now())).text(),x=[...t.matchAll(/\["북서울",\s*[\d.]+,\s*\d+,\s*"(\d\d-\d\d-\d\d)",\s*(\d+),\s*"(\d\d-\d\d-\d\d)",\s*(\d+)/g)].map(m=>({car:'20'+m[1],safe:'20'+m[3],at:ms('20'+m[3])+m[4]*864e5})).sort((a,b)=>b.at-a.at)[0];
- if(!x)return;safeBase={car:x.car,safe:x.safe,ver:v};try{localStorage.setItem('s1-daily-safe',JSON.stringify(safeBase))}catch{}render()}catch{}}
+ if(!x)return;safeBase={car:x.car,safe:x.safe,ver:v,...roster(t)};try{localStorage.setItem('s1-daily-safe',JSON.stringify(safeBase))}catch{}render();if($('ppl').open)drawPpl()}catch{}}
+/* 개인 명단은 이 파일에 적지 않고 리포트의 STAFF(차량별 근무자)에서 읽는다. 인원이 바뀌면 리포트만 고치면 된다. warn은 운전성향 최신 집계에서 '주의'인 사람 */
+function roster(t){const s=/var STAFF = (\[\[.*?\]\]\]);/.exec(t),d=/var DRIVE = [\s\S]*?snaps:\{\s*"(\d{4}-\d\d-\d\d)":(\[\[.*?\]\])/.exec(t),snap=d?JSON.parse(d[2]):[];
+ const ppl=s?JSON.parse(s[1]).filter(g=>/호$/.test(g[0])).flatMap(g=>g[1]):snap.map(x=>x[0]);return {ppl:[...new Set(ppl)],warn:snap.filter(x=>x[3]!=='양호').map(x=>x[0]),at:d?d[1]:''}}
+const people=s=>s.driveWho.filter(x=>!/호$/.test(x));
+function drawPpl(){const L=safeBase.ppl||[],w=safeBase.warn||[],all=[...new Set([...L,...people(S)])];
+ $('pplP').textContent=!L.length?'서비스 리포트에서 명단을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.':w.length?`여러 명 고를 수 있습니다. '리포트 주의'는 ${+safeBase.at.slice(5,7)}월 ${+safeBase.at.slice(8)}일 집계 기준입니다.`:'여러 명 고를 수 있습니다.';
+ $('pplL').replaceChildren(...all.map(n=>{const c=el('input',{type:'checkbox',checked:S.driveWho.includes(n)});c.onchange=()=>{const on=new Set(people(S));c.checked?on.add(n):on.delete(n);S.driveWho=[...all].filter(x=>on.has(x));S.drive=on.size||null;S.driveMemo='';done();changed()};return el('label',{},c,el('span',{textContent:n}),...(w.includes(n)?[el('small',{textContent:'리포트 주의'})]:[]))}));
+ const done=()=>{const k=people(S).length;$('pplX').textContent=k?`선택 완료 (${k}명)`:'닫기'};done()}
 const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),vocSum=v=>sum(v.voc)+sum(v.vocTodo),vocCars=v=>[...new Set([...cfg.cars,...Object.keys(v.vocTodo||{}),...Object.keys(v.voc||{})])].filter(c=>v.vocTodo[c]||v.voc[c]);
 // V4.1 보관 자료도 같은 형태로 읽는다
 function norm(r){if(r.v===5)return {...blank(),...r.data,oldVoc:!r.data.vocTodo};const o=r.data||{},b=blank(),p=r.photos||[],m=/주의군\s*(\d+)/.exec(o.drive||'');
@@ -110,7 +122,7 @@ function norm(r){if(r.v===5)return {...blank(),...r.data,oldVoc:!r.data.vocTodo}
  b.work=o.construction==='없음'?0:null;b.workMemo=b.work===0?'':o.construction||'';b.photos=[p[0]||null,p[3]||null,p[1]||null,null,p[2]||null];return b}
 function text(d,s){const [,m,n]=d.split('-').map(Number),w=dow(d),memo=x=>x.trim()?'  '+x.trim():'',L=[`☆${m}월 ${n}일 (${HAN[w]}) 주간업무☆`,''];
  for(const [n,x] of safeDays(d))L.push(`—${n} : ${x}일째`);
- L.push(`—日운전성향 : ${s.drive===null?'(미입력)':s.drive?`주의군${s.drive}명`:'전원양호'}${memo([s.driveWho.join(', '),s.driveMemo].filter(Boolean).join(' '))}`);
+ L.push(`—日운전성향 : ${s.drive===null?'(미입력)':s.drive?`주의군${s.drive}명`:'전원양호'}${memo(s.driveMemo)}`);
  L.push(`—루핑미처리 : ${s.loop===null?'(미입력)':s.loop+'件'}${memo([s.loopWho.join(', '),s.loopMemo].filter(Boolean).join(' '))}`);
  if(s.work!==null||s.photos[2])L.push('—금일공사일정 : '+[s.work===0?'없음':s.work?s.work+'件':'',s.photos[2]?'(사진 참조)':''].filter(Boolean).join('  '));
  if(vocSum(s))L.push(`—VOC : 미처리 ${sum(s.vocTodo)}件, 처리중 ${sum(s.voc)}件`,...vocCars(s).map(c=>`  ${c} : 미처리 ${s.vocTodo[c]||0}건, 처리중 ${s.voc[c]||0}건`));else if(s.vocNone)L.push('—VOC : 없음');
@@ -118,15 +130,16 @@ function text(d,s){const [,m,n]=d.split('-').map(Number),w=dow(d),memo=x=>x.trim
  const o=s.orders.filter(x=>x.text.trim());if(o.length)L.push('','—지시사항',...o.map(x=>`${x.to} : ${x.text.trim()}`));
  if(cfg.ack)L.push('','확인 후 회신 바랍니다');return L.join('\n')}
 function render(){$('date').value=date;$('preview').textContent=text(date,S);queueBoard();
- for(const k of ['drive','loop','work'])[...$(k).children].forEach((b,i)=>{const on=i<6?S[k]===i:S[k]>5;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(i===6)b.textContent=S[k]>5?S[k]:'6+'});
+ const who=people(S);$('drvOk').classList.toggle('on',S.drive===0);$('drvOk').setAttribute('aria-pressed',S.drive===0);$('drvPick').classList.toggle('on',S.drive>0);$('drvT').textContent=S.drive>0?`${S.drive}명${who.length?'  '+who.join(', '):' (이름을 골라 주세요)'}`:'주의군 선택';
+ for(const k of ['loop','work'])[...$(k).children].forEach((b,i)=>{const on=i<6?S[k]===i:S[k]>5;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(i===6)b.textContent=S[k]>5?S[k]:'6+'});
  let miss=0;for(const k in SEC){if(SEC[k]()!==null)$(k).classList.remove('miss');miss+=$(k).classList.contains('miss')}if(!miss&&$('status').textContent.startsWith('빨간'))say('');
  $('vocNone').classList.toggle('on',S.vocNone);
  const p=recs.find(r=>r.date<date),q=p&&norm(p),f=(x,u)=>q&&x!==null?`지난 보고 ${x}${u}`:'';
  $('pDrive').textContent=q?f(q.drive,'명'):'';$('pLoop').textContent=q?f(q.loop,'건'):'';$('pWork').textContent=q?f(q.work,'건'):'';$('pVoc').textContent=(vocSum(S)?`합계 ${vocSum(S)}건${q?' / ':''}`:'')+(q&&!q.oldVoc&&(q.vocNone||vocSum(q))?`지난 보고 ${vocSum(q)}건`:'');
  const c=q?q.orders.filter(o=>o.text.trim()&&!S.orders.some(x=>x.to===o.to&&x.text===o.text)):[];$('carry').hidden=!c.length;$('carry').textContent=`지난 지시 ${c.length}건 이어서 넣기`;$('carry').onclick=()=>{S.orders.push(...c.map(o=>({...o})));drawOrders();changed()}}
 function changed(){rev++;render();clearTimeout(timer);timer=setTimeout(flush,400)}
-function nums(k){for(let i=0;i<7;i++){const b=el('button',{textContent:i===0?(k==='drive'?'전원양호':'없음'):i<6?i:'6+'});b.onclick=()=>{S[k]=i<6?(S[k]===i?null:i):Math.max(6,(S[k]||5)+1);if(S[k]===0&&S[k+'Who']){S[k+'Who']=[];drawWho()}changed()};$(k).append(b)}}
-function drawWho(){for(const k of ['driveWho','loopWho'])$(k).replaceChildren(...[...new Set([...cfg.cars,...S[k]])].map(c=>{const b=el('button',{textContent:c}),f=()=>{const on=S[k].includes(c);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};f();b.onclick=()=>{S[k]=S[k].includes(c)?S[k].filter(x=>x!==c):[...S[k],c];f();changed()};return b}))}
+function nums(k){for(let i=0;i<7;i++){const b=el('button',{textContent:i===0?'없음':i<6?i:'6+'});b.onclick=()=>{S[k]=i<6?(S[k]===i?null:i):Math.max(6,(S[k]||5)+1);if(S[k]===0&&S[k+'Who']){S[k+'Who']=[];drawWho()}changed()};$(k).append(b)}}
+function drawWho(){for(const k of ['loopWho'])$(k).replaceChildren(...[...new Set([...cfg.cars,...S[k]])].map(c=>{const b=el('button',{textContent:c}),f=()=>{const on=S[k].includes(c);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};f();b.onclick=()=>{S[k]=S[k].includes(c)?S[k].filter(x=>x!==c):[...S[k],c];f();changed()};return b}))}
 function drawVoc(){const cars=[...new Set([...cfg.cars,...Object.keys(S.voc),...Object.keys(S.vocTodo)])],step=(k,c,n)=>{const o=el('output',{textContent:S[k][c]||0}),st=(t,q)=>{const b=el('button',{textContent:t});b.setAttribute('aria-label',`${c} ${n} ${q>0?'추가':'빼기'}`);b.onclick=()=>{const x=Math.max(0,(S[k][c]||0)+q);if(x){S[k][c]=x;S.vocNone=false}else delete S[k][c];o.textContent=x;changed()};return b};return el('div',{className:'v'},st('−',-1),o,st('+',1))};
  $('voc').replaceChildren(el('span'),el('span',{textContent:'미처리'}),el('span',{textContent:'처리중'}),...cars.flatMap(c=>[el('b',{textContent:c}),step('vocTodo',c,'미처리'),step('voc',c,'처리중')]))}
 function drawOrders(){$('orders').replaceChildren(...S.orders.map(o=>{const s=el('select',{ariaLabel:'지시 대상'});for(const c of new Set(['전체',...cfg.cars,o.to]))s.append(el('option',{textContent:c,value:c}));s.value=o.to;s.onchange=()=>{o.to=s.value;changed()};
@@ -207,9 +220,9 @@ function drawLk(){const L=$('lk'),row=(ph,lab,btn,fn)=>{const i=el('input',{plac
  L.className='lk';const a=el('button',{textContent:'주소 보내기'}),u=el('button',{textContent:'지금 내용 올리기'}),c=el('button',{textContent:'비밀번호 바꾸기'});a.onclick=sendAddr;u.onclick=()=>ready()&&prepRoom();c.onclick=()=>form('새 비밀번호로 바꾸기');
  L.replaceChildren(el('b',{textContent:'✓ 직원용 고정 주소 켜짐'}),el('div',{textContent:'카톡으로 보낼 때 직원 화면도 함께 바뀝니다.'}),el('div',{className:'chips'},a,u,c))}
 let hits=[],picUrl='';
-/* 칸을 눌렀을 때 보여 줄 내용: 호차별 건수와 메모, 그 아래에 원본 사진 (사진은 AI로 보내지 않는다 — 사용자 결정) */
+/* 칸을 눌렀을 때 보여 줄 내용: 주의군 이름, 호차별 건수와 메모, 그 아래에 원본 사진 (사진은 AI로 보내지 않는다 — 사용자 결정) */
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
- return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:car('driveWho','주의'),note:s.driveMemo},
+ return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:[{h:'',items:people(s).map(c=>({t:c,tag:'주의',hot:1}))}],note:s.driveMemo},
  {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:car('loopWho','루핑'),note:s.loopMemo},
  {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:[],note:''},
  {n:'VOC',count:vocSum(s)?`미처리 ${sum(s.vocTodo)} · 처리중 ${sum(s.voc)}`:s.vocNone?'없음':'',groups:[{h:'',items:vocCars(s).map(c=>({t:c,s:`미처리 ${s.vocTodo[c]||0}건, 처리중 ${s.voc[c]||0}건`}))}],note:''}]}
@@ -260,7 +273,7 @@ $('send').onclick=async()=>{if(!ready())return;let b;try{b=bBlob||await makeBoar
  const n=pics().length;$('sendPics').hidden=!n;$('sendPics').textContent=`원본 사진 ${n}장 이어서 보내기`;say(head+(n?'사진 눌러 보기가 꺼져 있어, 사진은 아래 버튼으로 따로 보내야 합니다.':'')+tail)};
 $('stPics').textContent='원본 사진으로 보내기';$('stPics').onclick=async()=>{if(await shareFiles(pics())==='ok')$('step').close()};
 $('sendPics').onclick=async()=>{const res=await shareFiles(pics());if(res==='ok')$('sendPics').hidden=true;say({ok:'원본 사진을 넘겼습니다.',cancel:'공유를 취소했습니다.',no:'사진 공유가 막혔습니다. 카톡에서 직접 올려 주세요.'}[res])};
-for(const k of ['drive','loop','work'])nums(k);
+for(const k of ['loop','work'])nums(k);
 for(const k of ['loopMemo'])$(k).oninput=()=>{S[k]=$(k).value;changed()};
 $('vocNone').onclick=()=>{S.vocNone=!S.vocNone;if(S.vocNone){S.voc={};S.vocTodo={}}drawVoc();changed()};
 $('presets').append(...['직접 입력',...PRE].map((t,i)=>{const b=el('button',{textContent:'+ '+t});b.onclick=()=>{S.orders.push({to:'전체',text:i?t:''});drawOrders();changed();if(!i)$('orders').lastChild.querySelector('input').focus()};return b}));
@@ -284,6 +297,8 @@ async function fresh(){try{if(busy())return;const q=await fetch(SITE+'daily.html
  if(SITE){if(rev<2)location.replace(SITE+'daily.html');return}
  if(m[1]===document.querySelector('meta[name="daily-ver"]').content||sessionStorage.getItem('s1-daily-ver')===m[1])return;sessionStorage.setItem('s1-daily-ver',m[1]);await flush();location.replace('daily.html?v='+m[1])}catch{}}
 document.addEventListener('visibilitychange',fresh);fresh();
+$('drvOk').onclick=()=>{S.drive=S.drive===0?null:0;S.driveWho=[];S.driveMemo='';changed()};
+$('drvPick').onclick=()=>{drawPpl();$('ppl').showModal();if(!(safeBase.ppl||[]).length)syncSafe()};$('pplX').onclick=()=>$('ppl').close();$('ppl').onclick=e=>{if(e.target===$('ppl'))$('ppl').close()};
 drawLk();drawAll();syncSafe();
 const rq=indexedDB.open('s1-daily-v3',1);rq.onupgradeneeded=()=>{for(const s of ['reports','drafts'])rq.result.createObjectStore(s,{keyPath:'date'})};
 rq.onerror=()=>say('이 브라우저에서는 보관이 안 됩니다. 문구 작성과 공유는 됩니다.');
