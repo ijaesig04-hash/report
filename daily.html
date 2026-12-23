@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223170000">
+<meta name="daily-ver" content="20261223171000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223170000"></script><script src="lib/daily-sheet.js?v=20261223170000"></script><script src="lib/daily-room.js?v=20261223170000"></script><script src="lib/daily-read.js?v=20261223170000"></script>
+<script src="lib/daily-logo.js?v=20261223171000"></script><script src="lib/daily-sheet.js?v=20261223171000"></script><script src="lib/daily-room.js?v=20261223171000"></script><script src="lib/daily-read.js?v=20261223171000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -235,7 +235,7 @@ function paint(g,d,s,H){
  y+=2*th+24;
  // 긴급 처리: 처리 지연과 미처리를 차량별로, 빨간 경광등과 함께
  const U=dailyVoc.urgent(VL,now);if(U.length){const h=138+U.length*68,pw=Math.max(...U.map(u=>wide(u.c,34,800)))+40;box(M,y,W-2*M,h,30,'#fff1ef');g.strokeStyle=RED;g.lineWidth=5;g.beginPath();g.roundRect(M+2.5,y+2.5,W-2*M-5,h-5,28);g.stroke();
-  g.save();const gl=g.createRadialGradient(X+34,y+62,6,X+34,y+62,74);gl.addColorStop(0,'#ff6b5e99');gl.addColorStop(1,'#ff6b5e00');g.fillStyle=gl;g.fillRect(X-30,y+8,130,110);g.translate(X,y+26);g.scale(2.8,2.8);g.fillStyle=RED;for(const p of dailyVoc.SIREN)g.fill(new Path2D(p));g.restore();
+  g.save();const gl=g.createRadialGradient(X+34,y+62,6,X+34,y+62,54);gl.addColorStop(0,'#ff6b5e99');gl.addColorStop(1,'#ff6b5e00');g.fillStyle=gl;g.fillRect(X-30,y+8,130,110);g.translate(X,y+26);g.scale(2.8,2.8);g.fillStyle=RED;for(const p of dailyVoc.SIREN)g.fill(new Path2D(p));g.restore();
   put(`긴급 처리 ${C.late+C.todo}건`,X+88,y+76,42,800,RED);put('바로 확인해 주세요',XR,y+74,30,500,SUB,'right');
   U.forEach((u,i)=>{const yy=y+160+i*68,cw=pw;box(X,yy-38,cw,54,27,'#fff');line(X,yy-38,cw,54,27,'#f3b9b3');put(u.c,X+cw/2,yy+1,34,800,INK,'center');const a=put(`${u.k} ${u.n}건`,X+cw+22,yy+2,38,700,RED);if(u.at.length){let t=u.at.join(', ')+' 예정';if(X+cw+44+a+wide(t,30,500)>XR)t=u.at[0]+` 외 ${u.at.length-1}건`;put(t,X+cw+44+a,yy,30,500,SUB)}});y+=h+24}
  // 전달 사항
