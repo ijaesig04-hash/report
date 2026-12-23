@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
-<meta name="view-ver" content="20261223143000"><title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고 사진 보기"><meta property="og:description" content="눌러서 주의군, 루핑, 공사, VOC 사진을 확인하세요"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
+<meta name="view-ver" content="20261223150000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash)</script>
+<title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고 사진 보기"><meta property="og:description" content="눌러서 주의군, 루핑, 공사, VOC 사진을 확인하세요"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
 @font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2')}
@@ -14,12 +16,11 @@ main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width
 #gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #c5d0e6;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
 #gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0033a0,#1a4fc0);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
 #info{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;line-height:1.4;color:#56617a;background:#fbfcff;border-bottom:1px solid #dbe2ef}#info.old{background:#faf0e6;color:#96480f}#info span{flex:1}#info button{flex:none;min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;font:inherit}
-.inst{display:block;padding:14px;text-align:center;font-size:14px;color:#0033a0}
 </style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
 <form id="gate" hidden><img class="s1" data-s1 alt="에스원" width="188" height="123"><h1>일일 업무보고</h1><small>북서울지사 서비스파트</small><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
 <div id="info" hidden><span id="when"></span><button id="out">비밀번호 지우기</button></div>
-<div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div><a id="inst" class="inst" href="/directmall/daily-view/" hidden>휴대폰에 앱으로 설치하기</a></main>
-<script src="lib/daily-logo.js?v=20261223143000"></script><script src="lib/daily-sheet.js?v=20261223143000"></script><script src="lib/daily-room.js?v=20261223143000"></script>
+<div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div></main>
+<script src="lib/daily-logo.js?v=20261223150000"></script><script src="lib/daily-sheet.js?v=20261223150000"></script><script src="lib/daily-room.js?v=20261223150000"></script>
 <script>
 'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u),KO='일월화수목금토';
 const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('info').hidden=$('gate').hidden=true;document.querySelectorAll('.hot').forEach(b=>b.remove())};
@@ -43,8 +44,6 @@ $('gate').onsubmit=async e=>{e.preventDefault();const b=$('gate').querySelector(
 $('out').onclick=()=>{DailyRoom.save(null);room=null;since=null;shown='';gate('이 휴대폰에서 비밀번호를 지웠습니다.')};
 /* 앱을 며칠씩 켜 두어도 화면 자체가 최신이 되도록 올라가 있는 view-ver와 비교한다 */
 async function fresh(){try{const q=await fetch('daily-view.html',{cache:'no-store'}),v=q.ok&&/name="view-ver" content="(\d{14})"/.exec(await q.text());if(!v||v[1]===document.querySelector('meta[name="view-ver"]').content||sessionStorage.getItem('s1-view-ver')===v[1]||document.hidden||$('pw').value||document.querySelector('dialog[open]'))return;sessionStorage.setItem('s1-view-ver',v[1]);location.replace('daily-view.html?v='+v[1])}catch{}}
-/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 껍데기는 directmall 저장소의 daily/ · daily-view/ */
-if(self===top&&/^https?:$/.test(location.protocol)&&!matchMedia('(display-mode: standalone)').matches&&!location.hash)$('inst').hidden=false;
 const m=/^#([0-9a-f]{32})([0-9a-f]{32})$/.exec(location.hash);
 if(m)one(m);else if(location.hash.length>1)msg('링크가 올바르지 않습니다. 카톡에서 링크를 다시 눌러 주세요.');
 else{room?pull():gate();document.addEventListener('visibilitychange',()=>document.hidden||(pull(),fresh()));fresh();setInterval(()=>document.hidden||pull(),180000)}

@@ -4,7 +4,9 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223143000">
+<meta name="daily-ver" content="20261223150000">
+<script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -27,7 +29,6 @@ h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.7px;line-height:1.3}
 header button{border-radius:22px;font-size:14px}
 .days{display:flex;align-items:center;gap:6px;margin-top:10px}
 .days input{flex:1}
-.inst{display:block;margin:6px 0 -8px;padding:10px 0;text-align:center;font-size:14px;color:var(--navy)}
 main{padding:10px}
 section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0033a00a;padding:13px;margin-bottom:10px}
 section.miss{background:#fef2f2;border-color:#f3b6b0;box-shadow:inset 5px 0 0 var(--red)}
@@ -43,7 +44,7 @@ h2 span,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .sheet{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(16px + env(safe-area-inset-bottom))}.sheet[open]{display:flex;flex-direction:column;overflow:hidden}.sheet h2{font-size:18px;display:block;margin-bottom:2px}.sheet p{margin:0 0 10px;font-size:13px;color:var(--muted)}.sheet .go{width:100%;min-height:50px;margin-top:12px;flex:none}
 #pplL{overflow-y:auto;overscroll-behavior:contain;min-height:0;border:1px solid var(--line);border-radius:12px;background:#fff}#pplL label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;font-size:16px;font-weight:700;cursor:pointer}#pplL label+label{border-top:1px solid var(--line)}#pplL label:has(:checked){background:var(--sel);color:var(--selt)}#pplL input{width:22px;height:22px;flex:none;accent-color:var(--navy)}#pplL small{margin-left:auto;font-size:12px;font-weight:700;color:var(--selt);background:var(--sel);border:1px solid var(--selb);border-radius:20px;padding:2px 9px}#pplL:empty{display:none}
 #step{margin:auto auto 0;max-width:640px;width:100%;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}#step h2{font-size:18px;display:block;margin-bottom:4px}#step p{margin:0 0 14px;font-size:14px;color:var(--muted)}#step button{width:100%;min-height:52px;margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font-size:13px;min-height:38px;border-radius:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips a{display:inline-flex;align-items:center;padding:0 14px;color:var(--navy);background:#fff;border:1px solid var(--line);font-weight:650;text-decoration:none}.chips a,.chips button{font-size:13px;min-height:38px;border-radius:20px}
 .mt{margin-top:8px}
 .voc{display:grid;grid-template-columns:auto 1fr 1fr;gap:7px;align-items:center}.voc>span{text-align:center;font-size:13px;font-weight:700}.voc>b{font-size:14px;white-space:nowrap;padding-right:4px}
 .v{display:flex;align-items:center;background:var(--soft);border-radius:9px;padding:4px;gap:2px}
@@ -69,7 +70,7 @@ label.f{display:block;font-size:13px;font-weight:650;margin-top:10px}
 label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}label.c input{width:22px;height:22px}
 </style></head><body>
 <header><div><div class="top"><img class="s1" data-s1 alt="에스원" width="188" height="123"><div style="flex:1"><h1>일일 업무보고</h1><div class="brand">북서울지사 서비스파트</div></div><button id="openSet">설정</button></div>
-<div class="days"><button id="bToday">오늘</button><button id="bNext">다음 근무일</button><input type="date" id="date" aria-label="보고 날짜"></div><a id="inst" class="inst" href="/directmall/daily/" hidden>휴대폰에 앱으로 설치하기</a></div></header>
+<div class="days"><button id="bToday">오늘</button><button id="bNext">다음 근무일</button><input type="date" id="date" aria-label="보고 날짜"></div></div></header>
 <main>
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
 <section><h2>사진 넣기 <span id="picHint">칸을 누르면 볼 자료</span></h2><button id="multiBtn">여러 장 선택</button><div class="photos mt" id="photos"></div><div id="lk"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
@@ -88,7 +89,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223143000"></script><script src="lib/daily-sheet.js?v=20261223143000"></script><script src="lib/daily-room.js?v=20261223143000"></script>
+<script src="lib/daily-logo.js?v=20261223150000"></script><script src="lib/daily-sheet.js?v=20261223150000"></script><script src="lib/daily-room.js?v=20261223150000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -209,13 +210,14 @@ function paint(g,d,s,H){
  const foot=[anyCmp?'▲▼ 지난 보고와 비교':'',tileMsg==='view'?'칸을 누르면 사진과 자세한 내용이 열립니다':tileMsg==='link'?'사진은 바로 아래 링크를 눌러 보세요':tileMsg==='room'?'사진은 직원용 주소에서 볼 수 있습니다':''].filter(Boolean).join('   ·   ');
  if(foot){put(foot,W/2,y+24,30,500,SUB,'center');y+=44}
  return Math.ceil(y+16)}
+const SITE=/^https?:$/.test(location.protocol)?'':'https://ijaesig04-hash.github.io/report/';
 let writer='';const useKey=t=>{const m=/(?:^|#k=)([0-9a-f]{32})\s*$/.exec(t.trim());if(!m)return false;writer=m[1];try{localStorage.setItem('s1-daily-k',writer)}catch{}return true};
 try{writer=localStorage.getItem('s1-daily-k')||''}catch{}if(location.hash.startsWith('#k=')&&useKey(location.hash)){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>say('사진 눌러 보기가 켜졌습니다.'),600)}
-let room=DailyRoom.load();const VIEW=new URL('daily-view.html',location.href).href;
+let room=DailyRoom.load();const VIEW=new URL('daily-view.html',location.href).href,APP=new URL('/directmall/daily-view/',SITE||location.href).href;
 const boardMsg=()=>!writer?'':room?'room':'link';
 function drawLk(){const L=$('lk'),row=(ph,lab,btn,fn)=>{const i=el('input',{placeholder:ph,ariaLabel:lab,autocomplete:'off',autocapitalize:'none'}),b=el('button',{textContent:btn});b.onclick=()=>fn(i,b);return el('div',{className:'days'},i,b)};L.className='lk off';
- if(!writer)return L.replaceChildren(el('b',{textContent:'사진 눌러 보기가 꺼져 있습니다'}),el('div',{textContent:'지금 보내면 직원은 사진을 볼 수 없습니다. “눌러 보기 켜기” 주소를 붙여넣으면 켜집니다.'}),row('받은 주소 붙여넣기','눌러 보기 켜기 주소','켜기',i=>{if(!useKey(i.value))return say('주소가 맞지 않습니다. “눌러 보기 켜기” 주소를 끝까지 복사해 주세요.');drawLk();queueBoard();say('사진 눌러 보기가 켜졌습니다.')}));
- const form=t=>{L.className='lk off';L.replaceChildren(el('b',{textContent:t}),el('div',{textContent:'직원이 고정 주소를 열 때 넣는 비밀번호입니다. 글자와 숫자를 섞어 8자 이상으로 정하고, 회사 이름이나 전화번호처럼 짐작하기 쉬운 것은 피해 주세요.'}),row('새 비밀번호','직원용 비밀번호','정하기',setRoom))};
+ if(!writer)return L.replaceChildren(el('b',{textContent:'사진 눌러 보기가 꺼져 있습니다'}),el('div',{textContent:'이 휴대폰에서 파트장용 시작 링크를 한 번 누르면 켜지고, 그다음부터는 계속 켜져 있습니다.'}),...(/SamsungBrowser|NAVER|Whale|EdgA|KAKAOTALK/.test(navigator.userAgent)?[el('div',{className:'chips'},el('a',{textContent:'크롬에서 열기',target:'_top',href:'intent://ijaesig04-hash.github.io/directmall/daily/#Intent;scheme=https;package=com.android.chrome;end'}))]:[]));
+ const form=t=>{L.className='lk off';L.replaceChildren(el('b',{textContent:t}),el('div',{textContent:'직원이 고정 주소를 열 때 넣는 비밀번호입니다. 글자와 숫자를 섞어 8자 이상으로 정하고, 회사 이름이나 전화번호처럼 짐작하기 쉬운 것은 피해 주세요. 전에 정한 것이 있으면 같은 비밀번호를 넣으면 됩니다.'}),row('새 비밀번호','직원용 비밀번호','정하기',setRoom))};
  if(!room)return form('직원용 비밀번호를 정해 주세요');
  L.className='lk';const a=el('button',{textContent:'주소 보내기'}),u=el('button',{textContent:'지금 내용 올리기'}),c=el('button',{textContent:'비밀번호 바꾸기'});a.onclick=sendAddr;u.onclick=()=>ready()&&prepRoom();c.onclick=()=>form('새 비밀번호로 바꾸기');
  L.replaceChildren(el('b',{textContent:'✓ 직원용 고정 주소 켜짐'}),el('div',{textContent:'카톡으로 보낼 때 직원 화면도 함께 바뀝니다.'}),el('div',{className:'chips'},a,u,c))}
@@ -261,8 +263,8 @@ const putRoom=async(r,c)=>DailyRoom.rpc('daily_room_put',{p_code:writer,p_id:r.i
 async function prepRoom(){const n=++stBusy;next({date,link:''});stepUI('직원 화면에 올리는 중','사진과 건수를 올리고 있습니다. 잠시만 기다려 주세요.','올리는 중',null);
  try{await putRoom(room,await content());if(n!==stBusy)return;next();$('step').close();say('직원 화면을 새 내용으로 바꿨습니다.')}catch(e){if(n===stBusy)upFail(e,prepRoom)}}
 async function setRoom(i,b){if(DailyRoom.weak(i.value))return say('비밀번호는 글자와 숫자를 섞어 8자 이상으로 정해 주세요.');b.disabled=true;b.textContent='저장 중';try{const r=await DailyRoom.derive(i.value),sent=recs.some(x=>x.date===date)&&Object.values(SEC).every(f=>f()!==null);await putRoom(r,sent?await content():null);room=r;const ok=DailyRoom.save(r);drawLk();queueBoard();say((sent?'비밀번호를 정하고 이 날짜 보고를 올렸습니다.':'비밀번호를 정했습니다. 다음에 보내는 보고부터 직원 화면에 나옵니다.')+(ok?'':' 이 브라우저에는 저장되지 않아 다시 열면 또 정해야 합니다.'))}
- catch(e){b.disabled=false;b.textContent='정하기';say(/upload 4/.test(e&&e.message)?'보관함이 받지 않았습니다. “눌러 보기 켜기” 주소를 다시 열어 주세요.':'비밀번호를 저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
-async function sendAddr(){const t='일일 업무보고 직원용 주소 (비밀번호는 따로 안내)\n'+VIEW;try{if(!navigator.share)throw 0;await navigator.share({text:t});say('직원용 주소를 넘겼습니다.')}catch(e){if(e&&e.name==='AbortError')return;say(await clip(t)?'직원용 주소를 복사했습니다. 카톡방에 붙여넣으세요.':'주소를 보내지 못했습니다. 다시 눌러 주세요.')}}
+ catch(e){b.disabled=false;b.textContent='정하기';say(/upload 4/.test(e&&e.message)?'보관함이 받지 않았습니다. 파트장용 시작 링크를 다시 한 번 눌러 주세요.':'비밀번호를 저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
+async function sendAddr(){const t='일일 업무보고 앱입니다. 아래 주소를 누르고 [앱 설치]를 눌러 주세요. 비밀번호는 따로 안내합니다.\n'+APP;try{if(!navigator.share)throw 0;await navigator.share({text:t});say('직원용 주소를 넘겼습니다.')}catch(e){if(e&&e.name==='AbortError')return;say(await clip(t)?'직원용 주소를 복사했습니다. 카톡방에 붙여넣으세요.':'주소를 보내지 못했습니다. 다시 눌러 주세요.')}}
 $('saveImg').onclick=async()=>{if(!ready())return;try{download(bBlob||await makeBoard(),`일일보고_${date}.png`);say('대시보드 이미지를 저장했습니다.'+await keep(pack()))}catch{say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}};
 $('send').onclick=async()=>{if(!ready())return;let b;try{b=bBlob||await makeBoard()}catch{return say('이미지를 만들지 못했습니다. 다시 눌러 주세요.')}
  const name=`일일보고_${date}.png`,p=pack(),saved=keep(p),d0=date;link=null;$('sendPics').hidden=true;
@@ -289,9 +291,6 @@ $('month').value=today().slice(0,7);$('csv').onclick=()=>{const m=$('month').val
 $('openSet').onclick=()=>{$('sSafe').textContent=`무사고는 서비스 리포트의 최근 사고일로 자동 계산합니다. 차량 ${safeBase.car}, 안전 ${safeBase.safe}`;$('sCars').value=cfg.cars.join(', ');$('sAck').checked=cfg.ack;$('sTbm').replaceChildren(...[1,2,3,4,5].map(i=>el('label',{className:'f',textContent:KO[i]+'요일 TBM'},el('input',{value:cfg.tbm[i]}))));$('set').showModal()};$('sX').onclick=()=>$('set').close();
 $('sOK').onclick=()=>{cfg={cars:[...new Set($('sCars').value.split(',').map(x=>x.trim()).filter(Boolean))],ack:$('sAck').checked,tbm:['',...[...$('sTbm').querySelectorAll('input')].map(x=>x.value.trim()),'']};let ok=true;try{localStorage.setItem('s1-daily-cfg',JSON.stringify(cfg))}catch{ok=false}$('set').close();drawWho();drawVoc();drawOrders();render();say(ok?'설정을 저장했습니다.':'설정이 이번 화면에만 적용됩니다.')};
 /* 언제 어디서 열어도 최신 화면: 열 때와 다시 볼 때 올라가 있는 daily-ver와 비교해 다르면 새로 연다. 내려받은 파일로 열면 인터넷이 될 때 주소로 넘어간다 */
-/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 껍데기는 directmall 저장소의 daily/ · daily-view/ */
-if(self===top&&/^https?:$/.test(location.protocol)&&!matchMedia('(display-mode: standalone)').matches)$('inst').hidden=false;
-const SITE=/^https?:$/.test(location.protocol)?'':'https://ijaesig04-hash.github.io/report/';
 const busy=()=>document.hidden||pinned||localStorage.getItem('s1-daily-next')||document.querySelector('dialog[open]')||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
 async function fresh(){try{if(busy())return;const q=await fetch(SITE+'daily.html',{cache:'no-store'}),m=q.ok&&/name="daily-ver" content="(\d{14})"/.exec(await q.text());if(!m||busy())return;
  if(SITE){if(rev<2)location.replace(SITE+'daily.html');return}
