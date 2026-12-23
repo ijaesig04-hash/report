@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="daily-manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261223100000">
+<meta name="daily-ver" content="20261223102000">
 <title>북서울지사 일일 업무보고 V6</title>
 <style>
 @font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2')}
@@ -71,7 +71,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <section><h2>사진 넣기 <span id="picHint">칸을 누르면 볼 자료</span></h2><button id="multiBtn">여러 장 선택</button><div class="photos mt" id="photos"></div><div id="lk"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
 <section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><div class="nums" id="drive"></div><div class="who" id="driveWho"></div></section>
 <section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><div class="nums" id="loop"></div><div class="who" id="loopWho"></div><input id="loopMemo" class="mt" placeholder="내용 (선택)" aria-label="루핑 내용"></section>
-<section id="secWork"><h2>금일 공사 <span id="pWork"></span></h2><div class="nums" id="work"></div><input id="workMemo" class="mt" placeholder="내용 (선택)" aria-label="공사 내용"></section>
+<section id="secWork"><h2>금일 공사 <span id="pWork"></span></h2><div class="nums" id="work"></div><p class="hint" style="margin:8px 0 0">첨부한 공사일정의 전체 건수만 누르세요.</p></section>
 <section id="secVoc"><h2>호차별 VOC <span id="pVoc"></span></h2><div class="voc" id="voc"></div><button id="vocNone" class="mt">VOC 없음</button></section>
 <section><h2>지시사항 <span>호차를 골라 입력</span></h2><div id="orders"></div><button id="carry" hidden></button><div class="chips" id="presets"></div></section>
 
@@ -83,7 +83,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="step"><h2 id="stT"></h2><p id="stP" role="status"></p><button id="stGo" class="go"></button><button id="stPics" hidden></button><button id="stX">닫기</button></dialog>
 <dialog id="old"><h2 id="oldT"></h2><img id="oldI" class="board" alt="지난 보고 대시보드"><pre id="oldP" hidden></pre><div class="act mt"><button id="oldX">닫기</button><button id="oldC">문구 복사</button></div><button id="oldE" class="mt">이 날짜 보고 수정</button></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261223100000"></script><script src="lib/daily-sheet.js?v=20261223100000"></script><script src="lib/daily-room.js?v=20261223100000"></script>
+<script src="lib/daily-logo.js?v=20261223102000"></script><script src="lib/daily-sheet.js?v=20261223102000"></script><script src="lib/daily-room.js?v=20261223102000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -111,7 +111,7 @@ function text(d,s){const [,m,n]=d.split('-').map(Number),w=dow(d),memo=x=>x.trim
  for(const [n,x] of safeDays(d))L.push(`—${n} : ${x}일째`);
  L.push(`—日운전성향 : ${s.drive===null?'(미입력)':s.drive?`주의군${s.drive}명`:'전원양호'}${memo([s.driveWho.join(', '),s.driveMemo].filter(Boolean).join(' '))}`);
  L.push(`—루핑미처리 : ${s.loop===null?'(미입력)':s.loop+'件'}${memo([s.loopWho.join(', '),s.loopMemo].filter(Boolean).join(' '))}`);
- if(s.work!==null||s.workMemo.trim()||s.photos[2])L.push('—금일공사일정 : '+[s.work===0?'없음':s.work?s.work+'件':'',s.workMemo.trim(),s.photos[2]?'(사진 참조)':''].filter(Boolean).join('  '));
+ if(s.work!==null||s.photos[2])L.push('—금일공사일정 : '+[s.work===0?'없음':s.work?s.work+'件':'',s.photos[2]?'(사진 참조)':''].filter(Boolean).join('  '));
  if(vocSum(s))L.push(`—VOC : 미처리 ${sum(s.vocTodo)}件, 처리중 ${sum(s.voc)}件`,...vocCars(s).map(c=>`  ${c} : 미처리 ${s.vocTodo[c]||0}건, 처리중 ${s.voc[c]||0}건`));else if(s.vocNone)L.push('—VOC : 없음');
  if(cfg.tbm[w])L.push('','—TBM활동',cfg.tbm[w]);
  const o=s.orders.filter(x=>x.text.trim());if(o.length)L.push('','—지시사항',...o.map(x=>`${x.to} : ${x.text.trim()}`));
@@ -134,7 +134,7 @@ async function shrink(f,max=2200,ql=.88){try{const b=await createImageBitmap(f,{
 async function put(list){const s=S;say('사진 준비 중');for(const [i,f] of list){const b=await shrink(f);if(s!==S)return;s.photos[i]=b}drawPhotos();changed();say('사진 추가 완료')}
 function drawPhotos(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('photos').replaceChildren(...SLOT.map((n,i)=>{const f=el('input',{type:'file',accept:'image/*',hidden:true}),b=el('button',{className:'pick',ariaLabel:n+' 사진 선택'}),d=el('div',{className:'slot'},b,f,n);b.onclick=()=>f.click();f.onchange=()=>f.files[0]&&put([[i,f.files[0]]]);
  if(S.photos[i]){const u=URL.createObjectURL(S.photos[i]);urls.push(u);b.append(el('img',{src:u,alt:n}));const x=el('button',{className:'del',textContent:'×',ariaLabel:n+' 사진 삭제'});x.onclick=()=>{S.photos[i]=null;drawPhotos();changed()};d.append(x)}else b.textContent='+';return d}))}
-function drawAll(){for(const k of ['loopMemo','workMemo'])$(k).value=S[k];for(const k in SEC)$(k).classList.remove('miss');drawWho();drawVoc();drawOrders();drawPhotos();render()}
+function drawAll(){for(const k of ['loopMemo'])$(k).value=S[k];for(const k in SEC)$(k).classList.remove('miss');drawWho();drawVoc();drawOrders();drawPhotos();render()}
 const tx=(st,mode,fn)=>new Promise((ok,no)=>{if(!db)return no(Error('no db'));const t=db.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
 const pack=()=>({v:5,date,data:{...S,voc:{...S.voc},vocTodo:{...S.vocTodo},driveWho:[...S.driveWho],loopWho:[...S.loopWho],orders:S.orders.map(o=>({...o})),photos:[...S.photos]},report:text(date,S),safe:{car:safeBase.car,safe:safeBase.safe},savedAt:new Date().toISOString()});
 let dirty=0;
@@ -210,7 +210,7 @@ let hits=[],picUrl='';
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
  return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:car('driveWho','주의'),note:s.driveMemo},
  {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:car('loopWho','루핑'),note:s.loopMemo},
- {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:[],note:s.workMemo},
+ {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:[],note:''},
  {n:'VOC',count:vocSum(s)?`미처리 ${sum(s.vocTodo)} · 처리중 ${sum(s.voc)}`:s.vocNone?'없음':'',groups:[{h:'',items:vocCars(s).map(c=>({t:c,s:`미처리 ${s.vocTodo[c]||0}건, 처리중 ${s.voc[c]||0}건`}))}],note:''}]}
 const filled=(s,i)=>!!s.photos[i]||details(s)[i].groups.some(g=>g.items.length)||!!details(s)[i].note;
 $('board').onclick=e=>{const b=$('board').getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,i=hits.findIndex(h=>x>=h[0]&&y>=h[1]&&x<=h[2]&&y<=h[3]);if(i<0)return;if(picUrl)URL.revokeObjectURL(picUrl);picUrl=S.photos[i]?URL.createObjectURL(S.photos[i]):'';dailySheet({...details(S)[i],pic:picUrl})};
@@ -260,7 +260,7 @@ $('send').onclick=async()=>{if(!ready())return;let b;try{b=bBlob||await makeBoar
 $('stPics').textContent='원본 사진으로 보내기';$('stPics').onclick=async()=>{if(await shareFiles(pics())==='ok')$('step').close()};
 $('sendPics').onclick=async()=>{const res=await shareFiles(pics());if(res==='ok')$('sendPics').hidden=true;say({ok:'원본 사진을 넘겼습니다.',cancel:'공유를 취소했습니다.',no:'사진 공유가 막혔습니다. 카톡에서 직접 올려 주세요.'}[res])};
 for(const k of ['drive','loop','work'])nums(k);
-for(const k of ['loopMemo','workMemo'])$(k).oninput=()=>{S[k]=$(k).value;changed()};
+for(const k of ['loopMemo'])$(k).oninput=()=>{S[k]=$(k).value;changed()};
 $('vocNone').onclick=()=>{S.vocNone=!S.vocNone;if(S.vocNone){S.voc={};S.vocTodo={}}drawVoc();changed()};
 $('presets').append(...['직접 입력',...PRE].map((t,i)=>{const b=el('button',{textContent:'+ '+t});b.onclick=()=>{S.orders.push({to:'전체',text:i?t:''});drawOrders();changed();if(!i)$('orders').lastChild.querySelector('input').focus()};return b}));
 $('multiBtn').onclick=()=>$('multi').click();$('multi').onchange=async()=>{const fs=[...$('multi').files],free=S.photos.map((p,i)=>p?-1:i).filter(i=>i>=0);$('multi').value='';await put(fs.slice(0,free.length).map((f,j)=>[free[j],f]));if(fs.length>free.length)say(`사진은 5장까지입니다. ${fs.length-free.length}장은 넣지 못했습니다.`)};
