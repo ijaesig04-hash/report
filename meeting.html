@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>조·석회 보고</title>
+<style>
+:root{--navy:#0033a0;--ink:#0f1827;--muted:#56617a;--line:#dbe2ef;--bg:#ebeff8;--card:#fbfcff;--soft:#ebeffa;--red:#d92d20;--sel:#faf0e6;--selb:#e3b98f;--selt:#96480f;--ok:#1a7348;--oks:#e9f6ef}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;background:#fff;border:1px solid var(--line);border-radius:10px;font-weight:650;min-height:44px;padding:6px 12px}
+input,select,textarea{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-width:0;font-size:16px;min-height:44px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+header,main,.bar>div{max-width:640px;margin:auto}
+header{padding:10px 10px 0}
+.hd,section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0033a00a;padding:14px}
+.top{display:flex;align-items:center;gap:11px}.top img{width:60px;border-radius:5px;flex:none}
+h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.3}
+.row{display:flex;gap:7px;margin-top:10px}.row>*{flex:1;min-width:0}
+#now{flex:none}
+.wx{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px;margin-top:10px}.wx label{font-weight:700}
+.hint{font-size:13px;color:var(--muted);margin:0}.wx .hint{grid-column:1/-1}
+main{padding:10px}section{margin-bottom:10px}
+h2{font-size:15px;line-height:1.3;margin:0;color:var(--navy);border-left:3px solid var(--navy);padding-left:9px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.on{background:var(--sel);border-color:var(--selb);color:var(--selt);font-weight:800}
+.go{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:750}
+.yes{background:var(--oks);border-color:#a9d8bf;color:var(--ok)}
+.bad{background:#fef2f2;border-color:#f3b6b0;color:var(--red)}
+.car{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:7px;align-items:center;margin-top:7px}
+.car b{font-size:16px}.car.off{opacity:.6}.need{border-color:var(--red)}
+.car i{grid-column:2/-1;font-style:normal;font-size:13px;color:var(--selt);margin-top:-4px}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.ck input{grid-column:1/-1}.ck button{padding:4px}
+.f{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted)}.f input,.f textarea,.f select{margin-top:4px;color:var(--ink);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.warn{background:#fef2f2;color:#a3231a;border:1px solid #f3b6b0;border-radius:11px;padding:9px 11px;font-size:14px;margin:0 0 10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);padding:12px;border-radius:12px;margin:10px 0 0;user-select:text}
+summary{cursor:pointer;font-weight:750;color:var(--navy);min-height:32px;display:flex;align-items:center}summary::after{content:'열기';margin-left:auto;font-size:13px;color:var(--muted)}details[open]>summary::after{content:'닫기'}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#left{font-size:13px;text-align:center;margin:0 0 6px;color:var(--selt);font-weight:650}
+.act{display:flex;gap:7px}.act button{flex:1;min-height:50px}.act .go{flex:1.8}.act button:disabled{background:#e4e9f3;border-color:#e4e9f3;color:#7b869c;cursor:default}
+</style></head><body>
+<header><div class="hd">
+ <div class="top"><img data-s1 alt="에스원"><h1 id="ttl">조·석회 보고</h1></div>
+ <div class="row"><button id="sA" type="button">조회 · 주간</button><button id="sB" type="button">석회 · 야간</button></div>
+ <div class="row"><input id="date" type="date" aria-label="근무 날짜"><button id="now" type="button">지금으로</button></div>
+ <div class="wx"><label for="wx" id="wxL">날씨</label><input id="wx" autocomplete="off"><p class="hint" id="wxH" aria-live="polite">날씨를 불러오는 중</p></div>
+</div></header>
+<main>
+ <p class="warn" id="err" hidden></p>
+ <section><div class="sh"><h2 id="carT">근무자</h2><button id="allCar" type="button" class="go">전원 완료</button></div>
+  <div class="row" id="nRow" style="margin:0"><button type="button" data-n="4">야간 4대</button><button type="button" data-n="5">야간 5대</button></div>
+  <div id="cars"></div></section>
+ <section><div class="sh"><h2>건강 · 음주 · 장비 확인</h2><button id="allCk" type="button" class="go">모두 이상 없음</button></div><div id="cks"></div></section>
+ <section><div class="sh"><h2 id="ldT">주관자</h2></div><div class="chips" id="lds"></div>
+  <label class="f">주관자 직접 입력<input id="ldX" autocomplete="off" placeholder="명단에 없을 때만"></label>
+  <label class="f" id="rlF">심야시간 릴레이콜 주관자<select id="relay"></select></label>
+  <label class="f">특이사항<input id="note" autocomplete="off" placeholder="없으면 비워 두세요"></label></section>
+ <section><div class="sh"><h2>카톡에 올라갈 글</h2></div>
+  <div class="row" style="margin:0"><button type="button" data-fmt="s">간단 양식</button><button type="button" data-fmt="o">기존 양식</button></div>
+  <div class="row" id="oRow"><button type="button" data-msg="0">교대 완료 현황</button><button type="button" data-msg="1">완료 보고</button></div>
+  <pre id="out"></pre></section>
+ <section><details><summary>공지 · 신입사원 · 서비스 차량</summary>
+  <label class="f">공지 및 교육 내용 (한 줄에 하나)<textarea id="notices" rows="6"></textarea></label>
+  <p class="hint">간단 양식에서는 ‘우천’, ‘악천후’, ‘강설’이 들어간 줄은 비나 눈이 올 때만 나옵니다.</p>
+  <label class="f">1년 미만 신입사원 (쉼표로 구분)<input id="newbies" autocomplete="off"></label>
+  <label class="f">실시방법<input id="method" autocomplete="off"></label>
+  <label class="f">서비스 차량 대수<input id="svc" type="number" min="0" max="9" inputmode="numeric"></label>
+  <button id="reset" type="button" style="margin-top:12px">공지 · 신입 · 방법을 처음 값으로</button></details></section>
+</main>
+<div class="bar"><div><p id="left" aria-live="polite"></p><div class="act"><button id="copy" type="button">복사</button><button id="share" type="button" class="go">카톡으로 보내기</button></div></div></div>
+<script src="lib/daily-logo.js"></script>
+<script>
+/* 조·석회 보고. 근무표는 duty.json(index.html의 DUTY에서 자동 생성), 지사별 설정은 meeting.json에서 읽는다.
+   확인 결과(완료·이상 없음)는 사람이 눌러야만 들어간다. 자동으로 '양호'를 채우지 않는다. */
+{
+const $=i=>document.getElementById(i),DOW='일월화수목금토',ON=/^(A|AJ|B)$/;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CK=[['health','근무자 건강상태'],['alco','음주측정 상태'],['ear','이어셋 업무폰 페어링'],['box','블랙박스 작동 상태'],['mount','휴대폰 거치대'],['carchk','차량일일점검 체크'],['qr','열쇠QR 실시'],['ready','근무자 준비상태 체크']];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let C,M={},pref=load('s1-meet-pref',{}),st,date,shift,manual=false,msg=0,W=null;
+
+/* 한국 시각 */
+const kst=(t=Date.now())=>new Date(t+9*36e5).toISOString();
+const addDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+/* 04~13시는 오늘 주간 조회, 그 뒤는 오늘 야간 석회, 자정~04시는 어제 야간 */
+function current(){const n=kst(),h=+n.slice(11,13),d=n.slice(0,10);return h<4?[addDay(d,-1),'B']:[d,h<13?'A':'B']}
+const dow=d=>DOW[new Date(d+'T00:00:00Z').getUTCDay()];
+
+/* 근무표 */
+const rows=()=>(M[date.slice(0,7)]||[]).map(r=>({car:r[0],n:r[1],c:(r[2].split(' ')[+date.slice(8)-1]||'').replace('*','')}));
+const isLead=r=>!/호$/.test(r.car);
+function people(){const l=rows().length?rows():(M[Object.keys(M).sort().pop()]||[]).map(r=>({car:r[0],n:r[1]}));return l.filter(r=>!isLead(r)).map(r=>r.n)}
+/* 차량 배정: 신입은 본인 차량 고정, 다음은 최고선임. 차가 겹친 사람은 빈 차량 지원(미운영 가능 차량은 나중에) */
+function assign(need){
+ const on=rows().filter(r=>!isLead(r)&&r.c===shift).map(r=>({n:r.n,car:r.car.replace('호',''),p:C.newbies.includes(r.n)?0:C.seniors.includes(r.n)?1:2})).sort((a,b)=>a.p-b.p);
+ const a=Object.fromEntries(C.cars.map(c=>[c,''])),rest=[],help=[];
+ for(const p of on)a[p.car]===''?a[p.car]=p.n:rest.push(p);
+ const order=C.cars.filter(c=>!C.nightOffCars.includes(c)).concat(C.nightOffCars.slice().reverse());
+ for(const p of rest){const c=order.find(c=>!a[c]);if(c){a[c]=p.n;help.push(c)}}
+ /* 26·27호는 비우지 않는다: 비면 미운영 가능 차량에서 신입이 아닌 가장 후순위가 옮겨 간다 */
+ for(const c of C.cars.filter(c=>!C.nightOffCars.includes(c)&&!a[c])){const p=on.filter(p=>p.p&&C.nightOffCars.some(k=>a[k]===p.n)).pop();if(p){a[C.cars.find(k=>a[k]===p.n)]='';a[c]=p.n;help.push(c)}}
+ if(need===4&&Object.values(a).every(Boolean))a[C.nightOffCars[0]]='';
+ return{a,help,cnt:on.length};
+}
+const key=()=>`s1-meet-${date}-${shift}`;
+function openShift(d,s){
+ date=d;shift=s;st=load(key(),null);
+ if(!st){
+  const cnt=rows().filter(r=>!isLead(r)&&r.c===s).length,n=s==='A'?5:cnt===5?5:4,x=assign(n);
+  st={n,a:x.a,help:x.help,cnt,done:{},ck:{},lead:rows().filter(r=>isLead(r)&&ON.test(r.c)).map(r=>r.n),leadX:'',relay:null,note:'',wx:'',svc:0};
+ }
+ for(const[i,k]of[['ldX','leadX'],['note','note'],['svc','svc']])$(i).value=st[k];
+ msg=0;draw();
+}
+const keep=()=>{save(key(),st);draw()};
+const crew=()=>C.cars.filter(c=>st.a[c]);
+/* 기본 릴레이콜 주관자: 그날 야간 최고선임(둘 이상이면 앞 순서). 화면에서 바꿀 수 있다 */
+const relay=()=>st.relay??(C.seniors.find(n=>crew().some(c=>st.a[c]===n))||'');
+
+/* 날씨 */
+const WORD=[[[0,1],'맑음'],[[2],'구름 조금'],[[3],'흐림'],[[45,48],'안개'],[[51,53,55],'이슬비'],[[56,57,66,67],'어는 비'],[[61,63,80,81],'비'],[[65,82],'강한 비'],[[71,73,77,85],'눈'],[[75,86],'많은 눈'],[[95,96,99],'뇌우']];
+const word=c=>(WORD.find(w=>w[0].includes(c))||[0,''])[1];
+async function getWx(){
+ const u=m=>`https://api.open-meteo.com/v1/forecast?latitude=${C.weather.lat}&longitude=${C.weather.lon}&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&timezone=Asia%2FSeoul&past_days=1&forecast_days=3${m}`;
+ for(const m of['&models=kma_seamless',''])try{
+  const j=await(await fetch(u(m),{cache:'no-store'})).json();
+  if(j.current?.weather_code!=null){W={at:Date.now(),cur:j.current,h:j.hourly};draw();return}
+ }catch{}
+ if(!W)W={err:true};draw();
+}
+/* 지금 근무면 현재 날씨, 다른 날이면 교대 시각(06시·18시) 예보 */
+function wxInfo(){
+ if(!W)return{w:'',h:'날씨를 불러오는 중'};
+ if(W.err)return{w:'',h:'날씨를 불러오지 못했습니다. 직접 적어 주세요.'};
+ const s=`${date}T${shift==='A'?'06':'18'}:00`,i=W.h.time.indexOf(s),[cd,cs]=current(),live=cd===date&&cs===shift;
+ if(!live&&i<0)return{w:'',h:'이 날짜의 예보가 없습니다. 직접 적어 주세요.'};
+ const code=live?W.cur.weather_code:W.h.weather_code[i],t=live?W.cur.temperature_2m:W.h.temperature_2m[i];
+ let h=`${C.weather.name} ${live?'현재':'교대 시각 예보'} ${Math.round(t)}℃`,wet=code>=51;
+ if(i>=0){const now=kst().slice(0,13)+':00',R=[...Array(13).keys()].map(k=>i+k).filter(k=>W.h.time[k]&&W.h.weather_code[k]!=null&&(!live||W.h.time[k]>=now));
+  const T=R.map(k=>W.h.temperature_2m[k]).filter(v=>v!=null),r=R.find(k=>W.h.weather_code[k]>=51);
+  if(T.length)h+=` · 근무 중 최저 ${Math.round(Math.min(...T))}℃`;
+  if(r!=null){wet=true;h+=` · ${+W.h.time[r].slice(11,13)}시경 ${word(W.h.weather_code[r])} 예보`}}
+ return{w:word(code),h,wet};
+}
+const wxText=()=>st.wx||wxInfo().w;
+const isWet=()=>st.wx?/비|눈|뇌우|소나기|진눈/.test(st.wx):!!wxInfo().wet;
+
+/* 글 만들기 */
+const P=k=>pref[k]??({newbies:C.newbies.join(','),method:C.method,notices:C.notices.map(n=>n.t).join('\n')})[k];
+const leads=()=>st.lead.concat(st.leadX.trim()||[]);
+const leadTxt=()=>leads().length?leads().join(',')+(st.leadX.trim()?'':' '+C.leaderTitle):'';
+function val(k,good){const v=st.ck[k];return!v?'':v.ok?good:'이상 있음'+(v.t?` (${v.t})`:'')}
+const carLines=()=>C.cars.filter(c=>shift==='A'||st.n===5||st.a[c]).map(c=>`${c}호 : ${st.a[c]&&st.done[c]?st.a[c]+' 완료':''}`.trimEnd());
+function group(ks,good){const b=ks.filter(k=>st.ck[k]&&!st.ck[k].ok);if(b.length)return b.map(k=>`${CK.find(c=>c[0]===k)[1]} ${val(k)}`).join(', ');return ks.every(k=>st.ck[k])?good:''}
+function texts(){
+ const nm=shift==='A'?'조회':'석회',ju=shift==='A'?'주간':'야간',md=`${+date.slice(5,7)}/${+date.slice(8)}(${dow(date)})`,n=st.n,ns=P('notices').split('\n').map(s=>s.trim()).filter(Boolean),nb=P('newbies').trim();
+ if((pref.fmt||'s')==='s'){
+  const use=ns.filter(s=>isWet()||!/우천|악천후|강설/.test(s));
+  return[[`[${C.branch}지사 ${nm} 완료 보고]`,`■ ${md} ${ju} ${n}명 · 출동 ${n}대, 서비스 ${st.svc}대`,`■ 주관 : ${leadTxt()} (${P('method')})`,`■ 날씨 : ${wxText()}`,'■ 근무자',...carLines(),
+   `■ 건강·음주측정 : ${group(['health','alco'],'양호')}`,`■ 이어셋·블랙박스·거치대 : ${group(['ear','box','mount'],n+'대 이상무')}`,`■ 차량점검·열쇠QR·준비상태 : ${group(['carchk','qr','ready'],'완료')}`,
+   `■ 특이사항 : ${st.note.trim()||'없음'}`,...(use.length?['■ 공지',...use.map(s=>'*'+s)]:[]),...(nb?[`■ 1년미만 신입 : ${nb}`]:[]),...(shift==='B'?[`■ 심야 릴레이콜 : ${relay()?relay()+' '+C.memberTitle:''}`]:[])].map(s=>s.trimEnd()).join('\n')];
+ }
+ const it=(k,label,good)=>{const v=st.ck[k];return label+(v&&!v.ok?' : '+val(k):'')};
+ return[[`${C.branch} 조,석회 실시`,it('carchk','1)차량일일점검 체크'),it('qr','2)열쇠QR실시'),it('ready','3)근무자준비상태체크'),'',`${date.replaceAll('-','.')}일 ${dow(date)}요일 ${ju}`,...carLines()].join('\n'),
+  [`[${C.branch}지사 ${nm} 완료 보고]`,`■ ${md} ${ju} 근무자 ${n}명`,`■ ${nm} 주관자 : ${leadTxt()}`,`■ 실시방법 : ${P('method')}`,'■ 근무차량 현황',`• 출동 ${n}대, 서비스 ${st.svc}대`,
+   `■ 근무자 건강상태 : ${val('health','양호')}`,`■ 음주측정 상태 : ${val('alco','양호')}`,`■ 이어셋 업무폰 페어링: ${val('ear',n+'대 이상무')}`,`■ 블랙박스 작동 상태: ${val('box',n+'대 이상무')}`,`■ 휴대폰 거치대: ${val('mount',n+'대 이상무')}`,
+   `■ 지역날씨 : ${wxText()}`,`■ 특이사항 : ${st.note.trim()}`,'■ 공지 및 교육 내용',...ns.map(s=>'*'+s),'',...(nb?['■ 1년미만 신입사원 :',nb+C.memberTitle]:[]),...(shift==='B'?['■ 심야시간 릴레이콜 주관자',`• 주관자 ${relay()?relay()+' '+C.memberTitle:''}`]:[])].map(s=>s.trimEnd()).join('\n')];
+}
+/* 아직 확인하지 않은 것. 교대 완료 현황은 한 명씩 끝날 때마다 올리므로 점검 항목만 본다 */
+function missing(){
+ const old=pref.fmt==='o',m=[],ck=(ks)=>CK.filter(c=>ks.includes(c[0])&&!st.ck[c[0]]).length;
+ const need=!old?CK.map(c=>c[0]):msg?['health','alco','ear','box','mount']:['carchk','qr','ready'];
+ if(crew().length!==st.n)m.push(`근무자 ${st.n}명 중 ${crew().length}명 배정`);
+ if(!old){const u=crew().filter(c=>!st.done[c]).length;if(u)m.push(`완료 전 ${u}명`)}
+ const c=ck(need);if(c)m.push(`점검 확인 전 ${c}개`);
+ const nt=CK.filter(x=>need.includes(x[0])&&st.ck[x[0]]&&!st.ck[x[0]].ok&&!st.ck[x[0]].t.trim()).length;if(nt)m.push(`이상 내용 입력 ${nt}개`);
+ if(!old||msg){if(!leads().length)m.push('주관자 선택');if(!wxText())m.push('날씨');if(shift==='B'&&!relay())m.push('릴레이콜 주관자')}
+ return m;
+}
+
+/* 화면 */
+function draw(){
+ const nm=shift==='A'?'조회':'석회',W0=wxInfo(),ppl=people(),names=[...new Set(ppl.concat(Object.values(st.a).filter(Boolean)))];
+ $('ttl').textContent=`${C.branch}지사 ${nm} 보고`;$('date').value=date;
+ $('sA').className=shift==='A'?'on':'';$('sB').className=shift==='B'?'on':'';$('sA').ariaPressed=shift==='A';$('sB').ariaPressed=shift==='B';
+ const[cd,cs]=current();$('now').hidden=cd===date&&cs===shift;
+ $('wxL').textContent=C.weather.name+' 날씨';if(document.activeElement!==$('wx'))$('wx').value=wxText();$('wxH').textContent=st.wx?'직접 적은 날씨입니다. 지우면 자동으로 돌아갑니다.':W0.h;
+ const none=!rows().length,odd=!none&&(shift==='A'?st.cnt!==5:![4,5].includes(st.cnt));
+ $('err').hidden=!(none||odd);$('err').textContent=none?'이 달 근무표가 아직 없습니다. 근무자를 직접 골라 주세요.':`근무표에는 ${shift==='A'?'주간':'야간'} 근무자가 ${st.cnt}명입니다. 명단을 확인해 주세요.`;
+ $('carT').textContent=`${+date.slice(5,7)}/${+date.slice(8)}(${dow(date)}) ${shift==='A'?'주간':'야간'} ${st.n}대`;
+ $('nRow').hidden=shift==='A';document.querySelectorAll('[data-n]').forEach(b=>{b.className=+b.dataset.n===st.n?'on':'';b.ariaPressed=+b.dataset.n===st.n});
+ $('cars').innerHTML=C.cars.map(c=>{const p=st.a[c],off=!p&&st.n===4&&crew().length>=4;
+  return`<div class="car${off?' off':''}"><b>${c}호</b><select data-car="${c}" aria-label="${c}호 근무자" class="${!p&&!off?'need':''}"><option value="">${off||st.n===4?'미운영':'선택'}</option>${names.map(n=>`<option${n===p?' selected':''}>${esc(n)}</option>`).join('')}</select>${p?`<button type="button" data-done="${c}" aria-pressed="${!!st.done[c]}" class="${st.done[c]?'yes':''}">${st.done[c]?'완료 ✓':'확인 전'}</button>`:'<span></span>'}${p&&st.help.includes(c)?'<i>다른 차량 지원 · 실제 차량이 맞는지 확인</i>':''}</div>`}).join('');
+ $('allCar').hidden=crew().every(c=>st.done[c]);$('allCk').hidden=CK.every(c=>st.ck[c[0]]);
+ if(!(document.activeElement?.dataset.t))$('cks').innerHTML=CK.map(([k,l])=>{const v=st.ck[k];return`<div class="ck"><span>${l}</span><button type="button" data-ok="${k}" aria-pressed="${!!v?.ok}" class="${v?.ok?'yes':''}">이상 없음</button><button type="button" data-bad="${k}" aria-pressed="${!!v&&!v.ok}" class="${v&&!v.ok?'bad':''}">이상</button>${v&&!v.ok?`<input data-t="${k}" value="${esc(v.t)}" aria-label="${l} 이상 내용" placeholder="예: 027호 불량, 교체 예정">`:''}</div>`}).join('');
+ $('ldT').textContent=nm+' 주관자';const L=[...new Set((M[date.slice(0,7)]||M[Object.keys(M).sort().pop()]||[]).filter(r=>!/호$/.test(r[0])).map(r=>r[1]))];
+ $('lds').innerHTML=L.map(n=>{const o=st.lead.includes(n);return`<button type="button" data-ld="${esc(n)}" aria-pressed="${o}" class="${o?'on':''}">${esc(n)}</button>`}).join('');
+ $('rlF').hidden=shift==='A';$('relay').innerHTML='<option value="">선택</option>'+crew().map(c=>`<option${st.a[c]===relay()?' selected':''}>${esc(st.a[c])}</option>`).join('');
+ for(const k of['notices','newbies','method'])if(document.activeElement!==$(k))$(k).value=P(k);
+ const f=pref.fmt||'s';document.querySelectorAll('[data-fmt]').forEach(b=>{b.className=b.dataset.fmt===f?'on':'';b.ariaPressed=b.dataset.fmt===f});
+ $('oRow').hidden=f==='s';document.querySelectorAll('[data-msg]').forEach(b=>{b.className=+b.dataset.msg===msg?'on':'';b.ariaPressed=+b.dataset.msg===msg});
+ $('out').textContent=texts()[f==='s'?0:msg];
+ const m=missing();$('left').textContent=m.length?m.join(' · '):'확인 완료, 바로 올리셔도 됩니다';$('left').style.color=m.length?'':'var(--ok)';$('copy').disabled=$('share').disabled=!!m.length;
+}
+
+/* 조작 */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.n){st.n=+d.n;const f=crew();if(st.n===4&&f.length===5){const c=C.nightOffCars[0];st.a[c]='';delete st.done[c]}keep()}
+ else if(d.done){st.done[d.done]=!st.done[d.done];keep()}
+ else if(d.ok){st.ck[d.ok]=st.ck[d.ok]?.ok?undefined:{ok:true};keep()}
+ else if(d.bad){const v=st.ck[d.bad];st.ck[d.bad]=v&&!v.ok?undefined:{ok:false,t:''};keep();document.querySelector(`[data-t="${d.bad}"]`)?.focus()}
+ else if(d.ld){st.lead=st.lead.includes(d.ld)?st.lead.filter(n=>n!==d.ld):[...st.lead,d.ld];keep()}
+ else if(d.fmt){pref.fmt=d.fmt;save('s1-meet-pref',pref);draw()}
+ else if(d.msg){msg=+d.msg;draw()}});
+$('cars').addEventListener('change',e=>{const c=e.target.dataset.car,n=e.target.value;if(!c)return;
+ const from=C.cars.find(k=>k!==c&&n&&st.a[k]===n);
+ if(from){st.a[from]=st.a[c];delete st.done[from]}
+ st.a[c]=n;delete st.done[c];st.help=st.help.filter(k=>k!==c&&k!==from);
+ /* 야간 4대에서 쉬는 차에 새 사람을 넣어 5명이 되면 5대로 */
+ if(shift==='B'&&crew().length===5)st.n=5;
+ if(st.relay&&!crew().some(k=>st.a[k]===st.relay))st.relay=null;keep()});
+$('cks').addEventListener('input',e=>{const k=e.target.dataset.t;if(k){st.ck[k].t=e.target.value;keep()}});
+$('cks').addEventListener('focusout',e=>{if(e.target.dataset.t&&!e.relatedTarget)setTimeout(draw)});
+$('allCar').onclick=()=>{crew().forEach(c=>st.done[c]=true);keep()};
+$('allCk').onclick=()=>{CK.forEach(([k])=>st.ck[k]??={ok:true});keep()};
+$('sA').onclick=()=>{manual=true;openShift(date,'A')};$('sB').onclick=()=>{manual=true;openShift(date,'B')};
+$('date').onchange=e=>{if(e.target.value){manual=true;openShift(e.target.value,shift)}else draw()};
+$('now').onclick=()=>{manual=false;openShift(...current())};
+$('wx').oninput=e=>{st.wx=e.target.value.trim();keep()};$('wx').onblur=()=>draw();
+$('ldX').oninput=e=>{st.leadX=e.target.value;keep()};$('note').oninput=e=>{st.note=e.target.value;keep()};
+$('svc').oninput=e=>{st.svc=Math.max(0,+e.target.value||0);keep()};$('relay').onchange=e=>{st.relay=e.target.value||null;keep()};
+for(const k of['notices','newbies','method'])$(k).oninput=e=>{pref[k]=e.target.value;save('s1-meet-pref',pref);draw()};
+$('reset').onclick=()=>{for(const k of['notices','newbies','method'])delete pref[k];save('s1-meet-pref',pref);draw()};
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1600)};
+async function copy(){const t=$('out').textContent;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return flash($('copy'),'복사 실패')}flash($('copy'),'복사됨')}
+$('copy').onclick=copy;
+$('share').onclick=async()=>{if(!navigator.share)return copy();try{await navigator.share({text:$('out').textContent})}catch(e){if(e.name!=='AbortError')copy()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!C)return;const c=current();if(!manual&&(c[0]!==date||c[1]!==shift))openShift(...c);if(!W?.at||Date.now()-W.at>6e5)getWx()});
+
+(async()=>{
+ document.querySelectorAll('[data-s1]').forEach(i=>i.src=S1LOGO.src);
+ const get=async f=>{const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+ try{[C,M]=await Promise.all([get('meeting.json'),get('duty.json').then(d=>d.months)]);save('s1-meet-data',[C,M])}
+ catch{const o=load('s1-meet-data',null);if(!o){$('err').hidden=false;$('err').textContent='근무표를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.';return}[C,M]=o}
+ try{const old=addDay(kst().slice(0,10),-14);Object.keys(localStorage).forEach(k=>{const m=/^s1-meet-(\d{4}-\d\d-\d\d)-/.exec(k);if(m&&m[1]<old)localStorage.removeItem(k)})}catch{}
+ openShift(...current());getWx();
+})();
+}
+</script></body></html>

@@ -49,6 +49,17 @@ if m_new and rel == "index.html":
         open(vp, "w").write(m_new.group(1) + "\n")
         print("ℹ️ ver.txt를 %s 로 맞췄습니다 — git add ver.txt 필요" % m_new.group(1))
 
+# ①-3 duty.json (조·석회 보고 meeting.html이 읽는 작은 근무표) — index.html의 근무표와 항상 같게 자동으로 맞추고 커밋에도 넣음
+if rel == "index.html":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        from duty_export import export
+        if export(new, root):
+            subprocess.run(["git", "-C", root, "add", "duty.json"])
+            print("ℹ️ duty.json(조·석회 보고 근무표)을 새 근무표로 맞췄습니다")
+    except ValueError as e:
+        errs.append(str(e))
+
 # ② 자료 변경 → NEWS
 if old and "var NEWS" in new:
     changed = [k for k, v in data_keys(new).items() if v != data_keys(old)[k]]
