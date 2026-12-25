@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261224080545">
+<meta name="bsr-ver" content="20261225125252">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -2260,7 +2260,7 @@ try{ var _b=localStorage.getItem("bsr_br"); if(_b && (_b==="북서울" || brDev(
 /* 북서울 전용 기능(영업일보 · 소개영업 앱 · 담당구역 출동차량 조회 · 해피콜 발송 현황)은 다른 지사를 고르면 숨김 — class="bso" */
 document.documentElement.classList.toggle("bso-x", MY!=="북서울");
 
-/* 셀 = 목표,실적,달성률 / 5개 지표를 | 로 구분. 시트의 달성률을 그대로 옮겼습니다.
+/* 셀 = 목표,실적,달성률 / 6개 지표(11월까지 5개)를 | 로 구분. 시트의 달성률을 그대로 옮겼습니다.
    (엑셀에서 100%로 보이지만 미달로 표시된 2곳은 99.5로 넣어 미달 처리) */
 function P(s){return s.split("|").map(function(c){var p=c.split(",").map(Number);return {t:p[0],a:p[1],r:p[2]}})}
 
@@ -2401,7 +2401,7 @@ function mySummary(){
     '<div class="kpgrid">'+mine+'</div>'+
     '<div class="legend"><span><i class="g"></i>100% 이상</span><span><i class="w"></i>80~99%</span><span><i class="b"></i>80% 미만</span><span>오른쪽 숫자는 사업팀 순위</span></div></div>';
 }
-/* 집중개선 가점: 전월 말일 기준 '북서울 지사별 지표' 5개 중 가장 부진한 항목 1개 선정 → 익월 말일에 차량별로 그 항목 100% 이상이면 해당 차량 +2점 (5개 전부 달성 +3점과 별도) */
+/* 집중개선 가점: 전월 말일 기준 '북서울 지사별 지표' 6개(11월까지 5개) 중 가장 부진한 항목 1개 선정 → 익월 말일에 차량별로 그 항목 100% 이상이면 해당 차량 +2점 (지표 전부 달성 +3점과 별도) */
 var FOCUS_PTS = 2, FOCUS_BR = "북서울";
 function worstIdx(v){ var w=-1; v.m.forEach(function(c,i){ if(!isNaN(c.r) && (w<0 || c.r<v.m[w].r)) w=i; }); return w; }
 function p2(n){return (n<10?'0':'')+n}
@@ -4512,7 +4512,7 @@ function viewEvalBranch(){
   return '<div class="sec"><h2>지사 평가 <span>근무자 가점·감점 · 월 20점 기준</span></h2>'+
     '<div class="chips" role="group" aria-label="기간">'+chips+'</div>'+podium+
     '<div class="kpsum"><span>평균 <b class="num">'+(Math.round(avg*10)/10)+'</b>점</span><i></i><span>반영 <b class="num">'+keys.map(function(k){return +k.slice(5)}).join("·")+'</b>월</span><i></i><span>대상 <b class="num">'+list.length+'</b>명</span></div></div>'+
-    '<div class="sec">'+'<details class="crit tcrit"><summary>가·감점 기준 보기 <small>지사 평가 · 월 20점 기준</small></summary><div class="tc-g c1"><div class="tc-gh"><b>근태·기본</b></div><div class="tc-r"><span class="tc-n">지각</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">무단결근</span><b class="tc-p num tc-w neg">−5</b></div><div class="tc-r"><span class="tc-n">복장불량</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">CS 기본 미준수 · 지시 불이행</span><b class="tc-p num tc-w neg">−2</b></div><div class="tc-r"><span class="tc-n">필수 교육 미수료</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">근무준비상태 / QR 미실시</span><b class="tc-p num tc-w neg">−1</b></div></div><div class="tc-g c2"><div class="tc-gh"><b>차량·사고</b></div><div class="tc-r"><span class="tc-n">차량사고 가해 / 피해</span><b class="tc-p num tc-w neg">−5 / −2</b></div><div class="tc-r"><span class="tc-n">자차사고</span><b class="tc-p num tc-w neg">−3</b></div><div class="tc-r"><span class="tc-n">차량관리 부실</span><b class="tc-p num tc-w neg">−2</b></div><div class="tc-r"><span class="tc-n">운전습관 개선상</span><b class="tc-p num tc-w">+1</b></div></div><div class="tc-g c3"><div class="tc-gh"><b>고객·업무</b></div><div class="tc-r"><span class="tc-n">클레임 VOC 원인 제공자</span><b class="tc-p num tc-w neg">−3</b></div><div class="tc-r"><span class="tc-n">수명업무 달성률 미흡</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">긴급출동테스트 80점 미만 / 이상</span><b class="tc-p num tc-w neg">−2 / +2</b></div><div class="tc-r"><span class="tc-n">캠페인 개인목표 달성</span><b class="tc-p num tc-w">+2</b></div></div><div class="tc-g c4"><div class="tc-gh"><b>포상·자격</b></div><div class="tc-r"><span class="tc-n">표창 (대표이사 / 사외 / 사업부)</span><b class="tc-p num tc-w">+5 / +3 / +2</b></div><div class="tc-r"><span class="tc-n">자격증 (사업팀 평가 기준)</span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">서비스 지표 ALL 만점 (5항목)</span><b class="tc-p num tc-w">+3</b></div><div class="tc-r"><span class="tc-n">지사 서비스 지표 전월 부진 1항목 목표(100%) 달성 차량</span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">개인 지표 ALL 만점 (5항목) <small style="color:var(--bad)">26년 11월부터</small></span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">👑 AI 고객 응대 평가 상위 3명 (동점 포함 · 파트장 제외) <small style="color:var(--bad)">26년 12월부터</small></span><b class="tc-p num tc-w">+2</b></div></div><p class="tc-src">차량연동 책임제: 해당자 100%, 같은 차량 팀원 50% 반영 (홀수 반내림)<br>연동 항목: 운전성향(−1) · 테스트 · 차량사고 · 차량관리 · 클레임 · 기본 미준수 · 자격증 · 근무준비상태 / QR 미실시</p></details>'+'<h2>순위 <span>누르면 월별 내역</span></h2><div class="card">'+rows+'</div></div>'+
+    '<div class="sec">'+'<details class="crit tcrit"><summary>가·감점 기준 보기 <small>지사 평가 · 월 20점 기준</small></summary><div class="tc-g c1"><div class="tc-gh"><b>근태·기본</b></div><div class="tc-r"><span class="tc-n">지각</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">무단결근</span><b class="tc-p num tc-w neg">−5</b></div><div class="tc-r"><span class="tc-n">복장불량</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">CS 기본 미준수 · 지시 불이행</span><b class="tc-p num tc-w neg">−2</b></div><div class="tc-r"><span class="tc-n">필수 교육 미수료</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">근무준비상태 / QR 미실시</span><b class="tc-p num tc-w neg">−1</b></div></div><div class="tc-g c2"><div class="tc-gh"><b>차량·사고</b></div><div class="tc-r"><span class="tc-n">차량사고 가해 / 피해</span><b class="tc-p num tc-w neg">−5 / −2</b></div><div class="tc-r"><span class="tc-n">자차사고</span><b class="tc-p num tc-w neg">−3</b></div><div class="tc-r"><span class="tc-n">차량관리 부실</span><b class="tc-p num tc-w neg">−2</b></div><div class="tc-r"><span class="tc-n">운전습관 개선상</span><b class="tc-p num tc-w">+1</b></div></div><div class="tc-g c3"><div class="tc-gh"><b>고객·업무</b></div><div class="tc-r"><span class="tc-n">클레임 VOC 원인 제공자</span><b class="tc-p num tc-w neg">−3</b></div><div class="tc-r"><span class="tc-n">수명업무 달성률 미흡</span><b class="tc-p num tc-w neg">−1</b></div><div class="tc-r"><span class="tc-n">긴급출동테스트 80점 미만 / 이상</span><b class="tc-p num tc-w neg">−2 / +2</b></div><div class="tc-r"><span class="tc-n">캠페인 개인목표 달성</span><b class="tc-p num tc-w">+2</b></div></div><div class="tc-g c4"><div class="tc-gh"><b>포상·자격</b></div><div class="tc-r"><span class="tc-n">표창 (대표이사 / 사외 / 사업부)</span><b class="tc-p num tc-w">+5 / +3 / +2</b></div><div class="tc-r"><span class="tc-n">자격증 (사업팀 평가 기준)</span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">서비스 지표 ALL 만점 (6항목)</span><b class="tc-p num tc-w">+3</b></div><div class="tc-r"><span class="tc-n">지사 서비스 지표 전월 부진 1항목 목표(100%) 달성 차량</span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">개인 지표 ALL 만점 (6항목) <small style="color:var(--bad)">26년 11월부터</small></span><b class="tc-p num tc-w">+2</b></div><div class="tc-r"><span class="tc-n">👑 AI 고객 응대 평가 상위 3명 (동점 포함 · 파트장 제외) <small style="color:var(--bad)">26년 12월부터</small></span><b class="tc-p num tc-w">+2</b></div></div><p class="tc-src">차량연동 책임제: 해당자 100%, 같은 차량 팀원 50% 반영 (홀수 반내림)<br>연동 항목: 운전성향(−1) · 테스트 · 차량사고 · 차량관리 · 클레임 · 기본 미준수 · 자격증 · 근무준비상태 / QR 미실시</p></details>'+'<h2>순위 <span>누르면 월별 내역</span></h2><div class="card">'+rows+'</div></div>'+
     '<div class="sec"><div class="card"><div class="vhead">'+sel.n+' · '+sel.rk+'위<span>'+bHo(sel.n)+' · '+(per==="sum"?H.h+' 누계 ':'')+(Math.round(sel.t*10)/10)+'점</span></div>'+det+'</div>'+
     '</div>';
 }
@@ -5061,6 +5061,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+ {id:"2026-12-25a", date:"12/25", title:"nopush:🛠️ 서비스 지표 6개 기준으로 문구 정리", tabs:["home"], items:["🏆 이달의 MVP 선정 기준 · 지사 평가 가점 기준을 지표 6개로 고쳤어요","🧮 내 점수 계산기에 총출동시간을 넣고 '27 상반기 배점으로 바꿨어요"]},
  {id:"2026-12-24a", date:"12/24", title:"운전성향 12/24 반영", tabs:["drv"], items:["🚗 주의 1명 — 김민석 (평균 5.7건, 12/22 6.1건 대비 0.4건 감소 · 발생건수 91건 유지)","나머지 12명 양호 · 낮은 순 남현준 0.2 · 김지원 1.6 · 김유건 2.1건"]},
  {id:"2026-12-23a", date:"12/23", title:"VOC 현황 12/23 반영 (처리율 96.8% · 30분 접촉 93.7%)", tabs:["cs"], items:["📣 북서울 기준시간 내 처리율 96.8% (전월 96.5%) · 30분 내 접촉률 93.7% (전월 93.4%) · 미처리 22건, 모두 10일 이내","👤 CS 개인별: 기준시간 미준수 최문혁 4 · 이명섭 2 · 김민수 2 · 김유건 2 · 김지원 1 · 김민석 1 / 30분 접촉 미흡 남현준 2 · 권재원 1 · 이재식 1"]},
  {id:"2026-12-22b", date:"12/22", title:"출동료청구 12월 현황 반영", tabs:["alm"], items:["🧾 북서울 요청출동 4건 · 당사사유 2건 · 고객사유 청구대상 2건 중 청구 1건, 미청구 1건","평가 청구율 27.8% · 고객사유 청구율 50% · 사업팀 평가 청구율 45.6% · 미청구 1건 확인 필요"]},
@@ -5796,7 +5797,7 @@ function mvpInfo(){
 }
 document.addEventListener("click", function(e){ if(e.target.closest("[data-mvpi]")) mvpInfo(); });
 /* ===== 🏆 이달의 MVP — 고과 미반영 · 동기부여/인지도 목적 =====
-   개인별 지표 20(달성 1개 4점) + 🎧 AI 응대 평가 20(롤플레잉 평가 최고 점수 × 0.2) + 지사 기여도 25(소개 5 · 인상 3) + 가감점 ±15(지사평가 가감 · 칭찬 +1(최대 3) · 차량 대항전 주간 개선 1위 +2/주(최대 4) · 운전 위험 −3) + 앱 활용 20(공지 확인 8 · 다발보 조치 입력 2/건 최대 6 · 해피콜 제출 6)
+   개인별 지표 20(6개 중 달성 비율 × 20 · 11월까지는 5개) + 🎧 AI 응대 평가 20(롤플레잉 평가 최고 점수 × 0.2) + 지사 기여도 25(소개 5 · 인상 3) + 가감점 ±15(지사평가 가감 · 칭찬 +1(최대 3) · 차량 대항전 주간 개선 1위 +2/주(최대 4) · 운전 위험 −3) + 앱 활용 20(공지 확인 8 · 다발보 조치 입력 2/건 최대 6 · 해피콜 제출 6)
    + 🎧 연습왕 가점(26년 12월부터): AI 응대 「연습」 이달 평균 1·2·3위 +10·7·5 (가감점 ±15 한도와 별도)
    소개·인상 입력: 'mvp|월|이름' (메모 '소개|인상') · 확정 결과: 'mvpwin|월' (메모 '이름|차량|점수|이유,이유|2위:점수,3위:점수') — 조치 입력과 같은 시트 */
 var MX_W = {pk:[0,10,7,5], kpi:4, rp:20, so:5, up:3, cap:25, pr:1, prCap:3, risk:-3, adj:15, noti:8, act:2, actCap:6, hc:6, lg:2, lgCap:4};
@@ -5912,7 +5913,7 @@ function mxInfo(){ openSheet('<div class="xs-h"><b>🏆 이달의 MVP 선정 기
 function mxRule(){
   return '<p class="xs-p" style="background:#fff7e0;border-radius:10px;padding:8px 10px;color:#7a4e00"><b>이달의 MVP는 고과에 반영되지 않습니다.</b> 서로 응원하고 잘한 점을 알리기 위한 제도예요.</p><p class="xs-p"><b>취지</b> — 한 달 동안 지표·지사 기여·고객 응대·앱 활용까지 고르게 잘한 동료를 뽑아 함께 축하하는 제도예요. <b>고과에는 반영되지 않고</b>, 서로 응원하고 잘한 점을 알리기 위한 동기부여·인지도 목적입니다.</p>'+
     '<p class="xs-p">매월 말 기준으로 점수를 계산해 관리자가 확정하면 다음 달 브리핑 맨 위에 게시되고, MVP가 될 때마다 이름 옆에 ⭐가 하나씩 붙어요. 관리자(지사장·서비스팀장·파트장)는 대상에서 빠집니다.</p>'+
-    '<div class="mx-cr"><p><i style="background:#1f6fd8"></i><b>📊 개인별 지표</b><em>20점</em><small>지표 달성 비율 × 20점 (월말 기준 · 11월까지 5개 = 1개당 4점, 12월부터 6개)</small></p>'+
+    '<div class="mx-cr"><p><i style="background:#1f6fd8"></i><b>📊 개인별 지표</b><em>20점</em><small>지표 6개 중 달성 비율 × 20점 (월말 기준 · 1개당 약 3.3점, 6개 모두 달성 시 20점)</small></p>'+
     '<p><i style="background:#db2777"></i><b>🎧 AI 응대 평가</b><em>20점</em><small>롤플레잉 「평가」 한 달 3번 중 가장 좋은 점수 × 0.2 (100점 → 20점, 미응시 0점)</small></p>'+
     '<p><i style="background:#0891b2"></i><b>🎧 연습왕 가점</b><em>+10·7·5</em><small>롤플레잉 「연습」 이달 평균 점수 1위&nbsp;+10&nbsp;· 2위&nbsp;+7&nbsp;· 3위&nbsp;+5 (12월부터)</small></p>'+
     '<p><i style="background:#0e9f6e"></i><b>🤝 지사 기여도</b><em>25점</em><small>소개 1건 5점 · 인상 1건 3점 (최대 25점)</small></p>'+
@@ -6963,17 +6964,20 @@ document.addEventListener("click", function(e){
   else if(e.target.closest("[data-bdgperm]")){ try{ Notification.requestPermission().then(function(){ badgeCheck(); }); }catch(x){} }
 });
 
-/* ===== 🧮 내 점수 계산기 — 사업팀 하반기 배점(CS사원)으로 '올리기 쉬운 항목' 계산 (추정) ===== */
-var CALC_W = [5,7,3,4,null,null];   /* 불필요·발보율·25분·체감 배점 · 일괄은 사업팀 항목 아님 */
+/* ===== 🧮 내 점수 계산기 — 사업팀 배점(CS사원)으로 '올리기 쉬운 항목' 계산 (추정) ===== */
+/* 불필요·발보율·25분·체감·일괄·총출동 배점 — 일괄은 사업팀 항목 아님. 12월부터 '27 상반기 CS평가안(모두 5점 · 총출동시간 가점 5 신설 · 응답률 8점, 40% 미만 0점) */
+function calcNew(){ return (SD.ppl||kstDate(0)) >= "2026-12-01"; }
+function calcW(){ return calcNew() ? [5,5,5,5,null,5] : [5,7,3,4,null,null]; }
+function calcRs(r){ return calcNew() ? (r<40?0:8*Math.min(1,r/100)) : 7*Math.min(1,r/100); }
 function calcFor(who){
   var p = PPL.filter(function(x){return x.name===who})[0]; if(!p) return null;
-  var out = [];
-  p.m.forEach(function(c,i){ var w=CALC_W[i]; if(!w || isNaN(c.r)) return; var now=w*Math.max(0,Math.min(100,c.r))/100;
+  var out = [], W = calcW(), rsMax = calcNew()?8:7;
+  p.m.forEach(function(c,i){ var w=W[i]; if(!w || isNaN(c.r)) return; var now=w*Math.max(0,Math.min(100,c.r))/100;
     if(c.r<100) out.push({k:M[i].name, now:Math.round(now*10)/10, max:w, gain:Math.round((w-now)*10)/10, how:M[i].short+' '+fr(c.r)+' → 100% 달성 시', t:'m'}); });
   var cs = csStat(who), rate = cs.sent? cs.resp/cs.sent*100 : 0;
-  if(cs.sent){ var need=0, now=7*Math.min(1,rate/100*1.0);
+  if(cs.sent){ var need=0, now=calcRs(rate);
     var tgt = Math.min(cs.sent, Math.ceil(cs.sent*0.6)); need = Math.max(0, tgt-cs.resp);
-    if(need>0){ var r2=(cs.resp+need)/cs.sent*100; out.push({k:'고객체감 응답률', now:Math.round(now*10)/10, max:7, gain:Math.round((7*Math.min(1,r2/100)-now)*10)/10, how:'응답 '+need+'건 더 받으면 '+Math.round(rate)+'% → '+Math.round(r2)+'%', t:'r', need:need}); } }
+    if(need>0){ var r2=(cs.resp+need)/cs.sent*100; out.push({k:'고객체감 응답률', now:Math.round(now*10)/10, max:rsMax, gain:Math.round((calcRs(r2)-now)*10)/10, how:'응답 '+need+'건 더 받으면 '+Math.round(rate)+'% → '+Math.round(r2)+'%', t:'r', need:need}); } }
   out.sort(function(a,b){return b.gain-a.gain});
   return {p:p, items:out, rate:rate, cs:cs};
 }
@@ -6985,10 +6989,10 @@ function calcBox(who){
 }
 function calcView(who){
   var c = calcFor(who); if(!c) return;
-  var rows = c.p.m.map(function(m,i){ var w=CALC_W[i]; if(!w) return ''; var now=w*Math.max(0,Math.min(100,m.r))/100;
+  var W = calcW(), rows = c.p.m.map(function(m,i){ var w=W[i]; if(!w) return ''; var now=w*Math.max(0,Math.min(100,m.r))/100;
     return '<div class="clv-r"><span>'+M[i].name+'</span><span class="num">'+fr(m.r)+'</span><b class="num">'+(Math.round(now*10)/10)+' / '+w+'</b></div>'; }).join('');
   openSheet('<div class="xs-h"><b>🧮 '+esc2(who)+'님 점수 계산기</b><button type="button" data-xs="close">✕</button></div>'+
-    '<p class="xs-p">사업팀 하반기 배점(CS사원)으로 계산한 <b>추정치</b>입니다. 실제 점수는 사업팀 평가표가 기준입니다.</p>'+
+    '<p class="xs-p">사업팀 '+(calcNew()?'\'27 상반기':'하반기')+' 배점(CS사원)으로 계산한 <b>추정치</b>입니다. 실제 점수는 사업팀 평가표가 기준입니다.</p>'+
     '<div class="clv"><div class="clv-r clv-h"><span>항목</span><span>달성률</span><span>점수 / 배점</span></div>'+rows+
     '<div class="clv-r"><span>고객체감 응답률</span><span class="num">'+Math.round(c.rate)+'%</span><b class="num">발송 '+c.cs.sent+' · 응답 '+c.cs.resp+'</b></div></div>'+
     '<div class="xs-h" style="margin-top:12px"><b>이렇게 하면 오릅니다</b></div>'+
@@ -7148,7 +7152,7 @@ var HELP = [
  ["지표","불필요출동률","전체 출동 중 불필요한 출동의 비율이에요. 목표보다 낮을수록 좋아요."],
  ["지표","서비스출동 발보율","서비스 출동 기준 발보 비율이에요. 기준보다 낮을수록 좋아요."],
  ["지표","25분 초과율","출동해서 도착까지 25분을 넘긴 건의 비율이에요. 낮을수록 좋아요. 개인별 건수는 발보관리 › 25분초과에서 봐요."],
- ["지표","고객체감 출동시간 · 당사일괄 총시간","출동 시간(분)이에요. 목표보다 짧을수록 좋아요."],
+ ["지표","고객체감 출동시간 · 당사일괄 총시간 · 총출동시간","출동 시간(분)이에요. 총출동시간은 12월부터 추가됐어요. 목표보다 짧을수록 좋아요."],
  ["지표","달성률은 어떻게 계산해요?","시트의 달성률을 그대로 써요. 실적이 목표와 같으면 100%, 목표보다 좋으면 100%를 넘고(최대 200%), 나쁘면 100% 아래예요."],
  ["지표","운전성향 판정","양호 · 주의 · 위험으로 나와요. 사업팀 평가(하반기 CS평가안)에서 주의 −1점, 위험 −2점 감점이에요.",["goto:drv","🚗 운전성향 열기"]],
  ["지표","고객체감(해피콜)","출동 · 방문 뒤 고객에게 문자로 만족도를 물어요. 10점 만점이고, 응답률과 칭찬도 함께 봐요. 내 건은 고객체감 탭이나 부서 첫 화면에서 볼 수 있어요."]
@@ -9645,7 +9649,7 @@ function vbScenes(D){
 }
 function vbFallback(D){
   return {intro:D.branch+' '+D.month+'월 서비스 실적 브리핑을 시작합니다.',
-    rank:'사업팀 '+D.brN+'개 지사 중 종합 '+D.rank+'위, 다섯 개 지표 중 '+D.ok+'개를 달성했습니다.',
+    rank:'사업팀 '+D.brN+'개 지사 중 종합 '+D.rank+'위, '+(NMC===6?'여섯':'다섯')+' 개 지표 중 '+D.ok+'개를 달성했습니다.',
     kpi:'가장 강한 지표는 '+D.best.full+' '+D.best.r+'퍼센트'+(D.ok===NMC?', 모든 지표가 목표를 넘었습니다.':', 보완할 지표는 '+D.worst.full+'입니다.'),
     car:'차량별로는 '+D.cars[0].no+'가 지표 '+D.cars[0].ok+'개를 달성하며 가장 앞섰습니다.',
     cs:'고객체감은 '+D.cs.sent+'건 발송에 '+D.cs.resp+'건 응답, 만족도는 '+D.cs.sat+'점입니다.',
@@ -9756,17 +9760,18 @@ var VB_SC = {
     vbT(cx, String(Math.max(1, Math.round(D.brN - (D.brN - D.rank)*c))), W/2-20, 560, 260, "#fff", 900); vbT(cx, "위", W/2+150, 560, 70, "#fff", 800);
     vbT(cx, "/ "+D.brN+"개 지사", W/2, 640, 34, "rgba(255,255,255,.7)", 600);
     for(var i=0;i<NMC;i++){ var on = i < D.ok && le > 1.2 + i*0.25; vbRR(cx, 140+i*92-(NMC-5)*46, 720, 76, 76, 20, on ? "#22c55e" : "rgba(255,255,255,.14)"); vbT(cx, on?"✓":"", 178+i*92-(NMC-5)*46, 774, 40); }
-    vbT(cx, "지표 달성 "+D.ok+" / 5", W/2, 880, 40, "#fff", 800);
+    vbT(cx, "지표 달성 "+D.ok+" / "+NMC, W/2, 880, 40, "#fff", 800);
     vbT(cx, "TOP3  "+D.top3.join(" · "), W/2, 960, 28, "rgba(255,255,255,.6)", 600); },
-  kpi:function(cx,D,le,W){ vbT(cx, "5대 지표 달성률", W/2, 230, 44, "#fff", 800);
-    D.mets.forEach(function(m,i){ var y = 300+i*140, c = vbEase((le-0.3-i*0.18)/0.9), mx = 160, bw = (W-300)*Math.min(m.r, mx)/mx*c;
+  kpi:function(cx,D,le,W){ vbT(cx, NMC+"대 지표 달성률", W/2, 230, 44, "#fff", 800);
+    var six = D.mets.length>5, st = six?118:140, y0 = six?270:300, ny = six?100:112;
+    D.mets.forEach(function(m,i){ var y = y0+i*st, c = vbEase((le-0.3-i*0.18)/0.9), mx = 160, bw = (W-366)*Math.min(m.r, mx)/mx*c;
       var col = m.r>=100 ? "#22c55e" : m.r>=80 ? "#f59e0b" : "#ef4444";
       vbT(cx, m.n, 60, y+58, 32, "#fff", 800, "left");
-      vbRR(cx, 210, y+20, W-300, 54, 27, "rgba(255,255,255,.1)"); if(bw>8) vbRR(cx, 210, y+20, Math.max(54,bw), 54, 27, col);
+      vbRR(cx, 210, y+20, W-366, 54, 27, "rgba(255,255,255,.1)"); if(bw>8) vbRR(cx, 210, y+20, Math.max(54,bw), 54, 27, col);
       vbT(cx, Math.round(m.r*c)+"%", W-60, y+60, 32, "#fff", 800, "right");
-      if(m===D.best && c>.95) vbT(cx, "👑 최고", 210, y+112, 24, "#fde68a", 800, "left");
-      if(m===D.worst && c>.95 && m!==D.best) vbT(cx, m.r>=100?"🔎 여유 적음":"🎯 보완", 210, y+112, 24, "#fca5a5", 800, "left"); });
-    vbT(cx, "100% = 목표 달성", W/2, 1000, 22, "rgba(255,255,255,.5)", 600); },
+      if(m===D.best && c>.95) vbT(cx, "👑 최고", 210, y+ny, 24, "#fde68a", 800, "left");
+      if(m===D.worst && c>.95 && m!==D.best) vbT(cx, m.r>=100?"🔎 여유 적음":"🎯 보완", 210, y+ny, 24, "#fca5a5", 800, "left"); });
+    vbT(cx, "100% = 목표 달성", W/2, six?1012:1000, 22, "rgba(255,255,255,.5)", 600); },
   car:function(cx,D,le,W){ vbT(cx, "🚓 차량별 TOP", W/2, 260, 48, "#fff", 800);
     var hs = [300, 220, 170], xs = [W/2, W/2-210, W/2+210], ord = [0,1,2];
     ord.forEach(function(k){ var c = D.cars[k]; if(!c) return; var e = vbEase((le-0.3-(2-k)*0.25)/0.8), h = hs[k]*e, x = xs[k];
