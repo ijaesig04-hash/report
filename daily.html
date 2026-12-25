@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261225194800">
+<meta name="daily-ver" content="20261225195500">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261225194800"></script><script src="lib/daily-sheet.js?v=20261225194800"></script><script src="lib/daily-room.js?v=20261225194800"></script><script src="lib/daily-read.js?v=20261225194800"></script><script src="lib/daily-kakao.js?v=20261225194800"></script>
+<script src="lib/daily-logo.js?v=20261225195500"></script><script src="lib/daily-sheet.js?v=20261225195500"></script><script src="lib/daily-room.js?v=20261225195500"></script><script src="lib/daily-read.js?v=20261225195500"></script><script src="lib/daily-kakao.js?v=20261225195500"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -109,13 +109,13 @@ const say=t=>{$('status').textContent=t};
 // 무사고 일수는 서비스 리포트(index.html)의 최근 사고일과 계산식을 그대로 따른다
 let safeBase={car:'2026-07-31',safe:'2025-07-22',ver:''};try{safeBase={...safeBase,...JSON.parse(localStorage.getItem('s1-daily-safe')||'{}')}}catch{}
 const safeDays=(d,c=safeBase)=>[['차량 무사고',c.car],['안전 무사고',c.safe]].filter(x=>x[1]&&d>=x[1]).map(([n,x])=>[n,Math.round((ms(d)-ms(x))/864e5)]);
-async function syncSafe(){try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{14}$/.test(v)||v===safeBase.ver&&safeBase.team)return;
+async function syncSafe(){try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d{14}$/.test(v)||v===safeBase.ver&&safeBase.team&&safeBase.drv)return;
  const t=await (await fetch('./?t='+Date.now())).text(),x=[...t.matchAll(/\["북서울",\s*[\d.]+,\s*\d+,\s*"(\d\d-\d\d-\d\d)",\s*(\d+),\s*"(\d\d-\d\d-\d\d)",\s*(\d+)/g)].map(m=>({car:'20'+m[1],safe:'20'+m[3],at:ms('20'+m[3])+m[4]*864e5})).sort((a,b)=>b.at-a.at)[0];
  if(!x)return;safeBase={car:x.car,safe:x.safe,ver:v,...roster(t)};try{localStorage.setItem('s1-daily-safe',JSON.stringify(safeBase))}catch{}render();if($('ppl').open)drawPpl()}catch{}}
 /* 개인 명단은 이 파일에 적지 않고 리포트의 STAFF(차량별 근무자)에서 읽는다. 인원이 바뀌면 리포트만 고치면 된다. warn은 운전성향 최신 집계에서 '주의'인 사람 */
 function roster(t){const s=/var STAFF = (\[\[.*?\]\]\]);/.exec(t),d=/var DRIVE = [\s\S]*?snaps:\{\s*"(\d{4}-\d\d-\d\d)":(\[\[.*?\]\])/.exec(t),snap=d?JSON.parse(d[2]):[],team={};
  if(s)for(const g of JSON.parse(s[1]))if(/호$/.test(g[0]))for(const n of g[1])team[n]=g[0];
- const ppl=s?JSON.parse(s[1]).filter(g=>/호$/.test(g[0])).flatMap(g=>g[1]):snap.map(x=>x[0]);return {team,ppl:[...new Set(ppl)],warn:snap.filter(x=>x[3]!=='양호').map(x=>x[0]),at:d?d[1]:''}}
+ const ppl=s?JSON.parse(s[1]).filter(g=>/호$/.test(g[0])).flatMap(g=>g[1]):snap.map(x=>x[0]);return {team,ppl:[...new Set(ppl)],warn:snap.filter(x=>x[3]!=='양호').map(x=>x[0]),at:d?d[1]:'',drv:Object.fromEntries(snap.map(x=>[x[0],[x[1],x[2]]]))}}
 const people=s=>s.driveWho.filter(x=>!/호$/.test(x));
 function drawPpl(){const L=safeBase.ppl||[],w=safeBase.warn||[],all=[...new Set([...L,...people(S)])];
  $('pplP').textContent=!L.length?'서비스 리포트에서 명단을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.':w.length?`여러 명 고를 수 있습니다. '리포트 주의'는 ${+safeBase.at.slice(5,7)}월 ${+safeBase.at.slice(8)}일 집계 기준입니다.`:'여러 명 고를 수 있습니다.';
@@ -285,8 +285,11 @@ const inPic=(s,i,f)=>{const L=(s.list||{})[i]||[];return L.length?[{h:L.length==
 const fixN=s=>s.loopFix&&s.loop>=s.loopFix.length?s.loopFix.length:0;
 function loops(s){const row=x=>[x.due&&['완료 시한',`${+x.due.slice(5,7)}/${+x.due.slice(8)}`,x.due<today()],x.b&&['블럭',x.b],x.w&&['사유',x.w]].filter(Boolean),L=s.loop===0?[]:(s.list||{})[1]||[],F=fixN(s)?s.loopFix:[],W=s.loop===0?[]:s.loopWho.filter(c=>!L.some(x=>x.c===c));
  return [{h:F.length&&(L.length||W.length)?'추가된 건':'',items:[...L.map(x=>({t:x.n||'이름을 읽지 못함 (사진 확인)',c:x.c,tag:x.due&&x.due<today()?'시한 지남':'미처리',tone:'late',rows:row(x)})),...W.map(c=>({t:'루핑 미처리',c,tag:'미처리',tone:'late'}))]},{h:F.length&&(L.length||W.length)?'고정 건':'',items:F.map(x=>({t:x.n,c:x.c,tag:'고정',tone:'fix',rows:row(x)}))}]}
+/* 주의군 한 사람의 총 근무일·총 발생·하루 평균(사용자 지시). 넣은 사진에서 읽은 값이 먼저고, 못 읽었으면 서비스 리포트 최신 집계를 날짜와 함께 보여 준다 */
+function drvInfo(s,c){const t=((s.list||{})[0]||{})[c]||'',m=/\((\d+)일 동안 (\d+)건\)/.exec(t),q=(safeBase.drv||{})[c],[n,d]=m?[+m[2],+m[1]]:q||[];if(n==null)return {s:t};
+ return {s:'',rows:[['총 근무일',d+'일'],['총 발생',n+'건'],d&&['하루 평균',(n/d).toFixed(1)+'건'],!m&&['기준',`${+safeBase.at.slice(5,7)}/${+safeBase.at.slice(8)} 서비스 리포트`]].filter(Boolean)}}
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
- return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:[{h:'',items:people(s).map(c=>({t:c,c:(safeBase.team||{})[c],s:((s.list||{})[0]||{})[c]||'',tag:'주의',hot:1}))}],note:s.driveMemo},
+ return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:[{h:'',items:people(s).map(c=>({t:c,c:(safeBase.team||{})[c],...drvInfo(s,c),tag:'주의',hot:1}))}],note:s.driveMemo},
  {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:loops(s),note:s.loopMemo},
  {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:s.work===0?[]:inPic(s,2,x=>({tag:x.k||'',tone:x.k==='신규'?'new':'',cols:[x.tm||'',x.w||''],memo:x.m||''})),note:'',cols:['공사팀','공사 내용'],
   chips:s.work===0?[]:['신규','변추가'].map(k=>[k,((s.list||{})[2]||[]).filter(x=>x.k===k).length]).filter(x=>x[1]).map(([k,n])=>[`${k} ${n}`,k==='신규'?'new':''])},
