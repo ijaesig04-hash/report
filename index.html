@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261225125252">
+<meta name="bsr-ver" content="20261225190736">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1322,7 +1322,9 @@ button.dh-sales.rpb{border:0!important;font-family:inherit;cursor:pointer;margin
 button.dh-sales.rpb b,button.dh-sales.rpb small{color:#fff}
 .dh-sales.dgb{margin-top:10px;background:linear-gradient(120deg,#0d9488 0%,#06b6d4 55%,#22c55e 100%);box-shadow:0 6px 18px rgba(13,148,136,.3)}
 .dh-sales.dgb em{color:#0f766e}
-.dh-sales.rpb,.dh-sales.dgb{position:relative;overflow:visible}
+.dh-sales.qtb{background:linear-gradient(120deg,#0033a0 0%,#2447c8 55%,#3b82f6 100%);box-shadow:0 6px 18px rgba(36,71,200,.28)}
+.dh-sales.qtb em{color:#2447c8}
+.dh-sales.rpb,.dh-sales.dgb,.dh-sales.qtb{position:relative;overflow:visible}
 .dh-sales .nw{text-decoration:none;position:absolute;top:-8px;right:14px;box-shadow:0 2px 6px rgba(0,0,0,.18);font-size:9.5px;font-weight:900;letter-spacing:.3px;color:#7c2d12;background:#fde047;border-radius:999px;padding:1px 7px;line-height:1.6}
 .fr.rpr{overflow:visible}
 .fr.rpr .fr-c b small.rpe{display:block;margin-top:2px;font-size:10px;font-weight:600;letter-spacing:.3px;opacity:.6;line-height:1.2}.fr.rpr .fr-c>i{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-style:normal;opacity:.5;font-size:14px}
@@ -3864,10 +3866,12 @@ var REF_URL = "https://www.appcreator24.com/app4193156-lb0sei";   /* 🤝 소개
 setTimeout(function(){ try{ var b=document.getElementById("vldiag"); if(b) b.hidden=false; }catch(e){} }, 1500);
 function aiRow(){ return '<a class="dh-sales dgb" href="diag.html"><i>📸</i><span><b>AI 현장 진단</b><u class="nw">NEW</u><small>사진 · 글 · 말로 질문 · 매뉴얼로 답</small></span><em>질문 ›</em></a>'; }   /* 11/24: 롤플레잉 카드와 같은 크기 · 청록색 */
 function refLink(){ return '<a class="dh-sales ref bso" href="'+REF_URL+'" target="_blank" rel="noopener"><i>🤝</i><span><b>소개영업 등록·관리</b><small>지사장님 운영 · 앱 받기</small></span><em>받기 ›</em></a>'; }
+var QUOTE_URL = "https://ijaesig04-hash.github.io/renew/";   /* 📄 계약 견적서 대시보드 (별도 앱 · renew 저장소, 사번 로그인) — 설치형 앱이라 감싸지 않고 제 주소로 엶 */
+function quoteRow(){ return '<a class="dh-sales qtb" href="'+QUOTE_URL+'" target="_blank" rel="noopener"><i>📄</i><span><b>견적 대시보드</b><u class="nw">NEW</u><small>재계약 · 견적서 작성 · 카톡으로 보내기</small></span><em>열기 ›</em></a>'; }
 var PROD_URL = "directmall.html#kakao";   /* 에스원 상품 추천 대시보드 */
 function viewSal(){
   var c = function(href,ic,t,sub,attr){ return '<a class="sal-c" href="'+href+'"'+(/^directmall\.html/.test(href)?'':' target="_blank" rel="noopener"')+(attr||'')+'><i>'+ic+'</i><b>'+t+'</b><small>'+sub+'</small></a>'; };
-  return '<div class="sec"><div class="sal-h"><span style="font-size:30px">💼</span><span><b>영업 메뉴</b><small>영업에 필요한 메뉴를 한곳에 모았어요</small></span></div>'+
+  return '<div class="sec"><div class="sal-h"><span style="font-size:30px">💼</span><span><b>영업 메뉴</b><small>영업에 필요한 메뉴를 한곳에 모았어요</small></span></div>'+quoteRow()+
     '<a class="dh-sales bso" href="'+SALES_URL+'" target="_blank" rel="noopener"><i>📈</i><span><b>북서울 영업일보</b><small>지사장님 운영 · 전화번호로 로그인</small></span><em>열기 ›</em></a>'+refLink()+
     '<div class="sal-g">'+c("directmall.html#kakao","💬","카톡으로 상품 홍보","카드 20종 · 버튼 하나로 바로 보내기")+c("directmall.html","✉️","메일로 상품 홍보","메일형 20종 + 카드형 20종")+
     c("https://s1directmall.co.kr/","🛒","에스원 다이렉트몰","상품 · 가격 바로 보기")+'<button type="button" class="sal-c" data-goto="cs"><i>📞</i><b>내 고객체감</b><small>해피콜 발송 · 응답 · 만족도</small></button><button type="button" class="sal-c bso" data-ptopen="1"><i>🗺️</i><b>담당구역 출동차량 조회</b><small>우리 구역에 누가 출동하나</small></button><button type="button" class="sal-c sal-rp bso" data-rpopen="sales"><i>🎧</i><b>AI 영업 상담 연습</b><small>AI 고객과 말로 연습 · 점수 받기</small></button></div>'+
@@ -5061,6 +5065,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+ {id:"2026-12-25b", date:"12/25", title:"nopush:📄 영업 탭에 견적 대시보드 추가", tabs:["sal"], items:["💼 영업 탭 맨 위 「견적 대시보드」를 누르면 바로 열려요","재계약 · 견적서 작성과 카톡 보내기 — 사번으로 로그인해요"]},
  {id:"2026-12-25a", date:"12/25", title:"nopush:🛠️ 서비스 지표 6개 기준으로 문구 정리", tabs:["home"], items:["🏆 이달의 MVP 선정 기준 · 지사 평가 가점 기준을 지표 6개로 고쳤어요","🧮 내 점수 계산기에 총출동시간을 넣고 '27 상반기 배점으로 바꿨어요"]},
  {id:"2026-12-24a", date:"12/24", title:"운전성향 12/24 반영", tabs:["drv"], items:["🚗 주의 1명 — 김민석 (평균 5.7건, 12/22 6.1건 대비 0.4건 감소 · 발생건수 91건 유지)","나머지 12명 양호 · 낮은 순 남현준 0.2 · 김지원 1.6 · 김유건 2.1건"]},
  {id:"2026-12-23a", date:"12/23", title:"VOC 현황 12/23 반영 (처리율 96.8% · 30분 접촉 93.7%)", tabs:["cs"], items:["📣 북서울 기준시간 내 처리율 96.8% (전월 96.5%) · 30분 내 접촉률 93.7% (전월 93.4%) · 미처리 22건, 모두 10일 이내","👤 CS 개인별: 기준시간 미준수 최문혁 4 · 이명섭 2 · 김민수 2 · 김유건 2 · 김지원 1 · 김민석 1 / 30분 접촉 미흡 남현준 2 · 권재원 1 · 이재식 1"]},
