@@ -1,32 +1,24 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
-<meta name="view-ver" content="20261225191000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
-if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash)</script>
+<meta name="view-ver" content="20261225193500"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash);
+/* 화면을 다 읽기 전에 보고부터 부른다. 주소는 lib/daily-room.js의 nowUrl과 같아야 한다 */
+else if(location.hash.length<34){let at='';try{at=localStorage.getItem('s1-view-at')||''}catch{}window.early=fetch('https://bolidmvzzxdrlaiqkxdb.supabase.co/rest/v1/rpc/daily_now?apikey=sb_publishable_U8ldUXTo4fx_EXUFzJyJrw_dV9XINUh'+(at?'&p_since='+encodeURIComponent(at):''),{cache:'no-store'});window.early.at=at||null;window.early.catch(()=>{})}</script>
 <title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고, 눌러서 보기"><meta property="og:description" content="현황판에서 칸을 누르면 첨부사진이 열립니다"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
 <style>
-@font-face{font-family:Pret;font-weight:500;src:url(lib/Pretendard-Medium.subset.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Pret;font-weight:700;src:url(lib/Pretendard-Bold.subset.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#ebeff8;color:#0f1827;font:500 16px/1.5 Pret,system-ui,sans-serif;word-break:keep-all}
 main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width:100%}
 .hot{position:absolute;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hot:active{background:#0033a01c}:focus-visible{outline:3px solid #0033a0;outline-offset:2px}
 #msg{padding:80px 24px;text-align:center}
-#gate{margin:56px 16px 0;padding:26px 20px 20px;border:1px solid #dbe2ef;border-radius:18px;background:radial-gradient(75% 120% at 100% 0,#dbe5f8 0,#fbfcff 100%);box-shadow:0 8px 26px #0033a01a}
-.s1{flex:none;display:block;width:64px;height:auto;border-radius:5px}
-#gate .s1{margin-bottom:14px}#gate small{display:block;margin-bottom:20px;font-size:14px;color:#56617a}#gate h1{margin:0;font-size:22px;line-height:1.3}
-#gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #c5d0e6;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
-#gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0033a0,#1a4fc0);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
 #sos .dv{margin:10px 12px 0}
 .blink{position:absolute;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #d92d20,0 0 0 8px #d92d2040;animation:bl 1.1s ease-in-out infinite}@keyframes bl{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.blink{animation:none}}
-#toApp{display:block;width:calc(100% - 24px);min-height:48px;margin:14px 12px 24px;border:1px solid #c5d0e6;border-radius:12px;background:#fbfcff;color:#0033a0;font:700 15px Pret,system-ui,sans-serif}
-#app{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#app img{border-radius:22px}#app h1{margin:22px 0 6px;font-size:24px}#app p{margin:0 0 26px;color:#56617a}#app button{width:100%;max-width:340px;min-height:54px;border:0;border-radius:12px;background:linear-gradient(100deg,#0033a0,#1a4fc0);color:#fff;font:700 17px Pret,system-ui,sans-serif}#app #stay{margin-top:8px;min-height:48px;background:none;color:#56617a;font-weight:500;font-size:15px;text-decoration:underline}
+#toApp{display:block;margin:14px auto 24px;min-height:44px;padding:0 18px;border:1px solid #c5d0e6;border-radius:22px;background:#fbfcff;color:#0033a0;font:700 14px Pret,system-ui,sans-serif}
 #tip{margin:0;padding:4px 16px 0;text-align:center;font-size:14px;color:#56617a}
 </style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
-<section id="app" hidden><img src="/directmall/daily-view/icon-192.png" alt="" width="96" height="96"><h1>앱에서 열립니다</h1><p>앱이 없으면 설치 화면이 나옵니다.<br>한 번만 설치하면 다음부터 바로 열립니다.</p><button id="appGo">앱으로 열기</button><button id="stay" hidden>앱이 열리지 않으면 여기서 보기</button></section>
-<form id="gate" hidden><img class="s1" data-s1 alt="에스원" width="188" height="123"><h1>일일 업무보고</h1><small>북서울지사 서비스파트</small><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
 <div id="sos" role="alert"></div><div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div><p id="tip" hidden>칸을 누르면 사진과 자세한 내용이 열립니다</p><button id="toApp" hidden></button></main>
-<script src="lib/daily-logo.js?v=20261225191000"></script><script src="lib/daily-sheet.js?v=20261225191000"></script><script src="lib/daily-room.js?v=20261225191000"></script>
+<script src="lib/daily-sheet.js?v=20261225193500"></script><script src="lib/daily-room.js?v=20261225193500"></script>
 <script>
-'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u);
+'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(webp|jpeg|png);base64,/.test(u);
 /* 처리 지연과 미처리는 열어 둔 동안에도 지금 시각으로 다시 따진다. 지난 날짜 보고에는 울리지 않는다 */
 let now=null,sosKey='';
 function sos(){const L=now&&now.d===new Date(Date.now()+9*36e5).toISOString().slice(0,10)?((now.sec||[]).find(c=>c.voc)||{}).voc:null,a=L&&dailyVoc.alarm(L),k=a?a.textContent:'';if(k===sosKey)return;sosKey=k;
@@ -34,9 +26,11 @@ function sos(){const L=now&&now.d===new Date(Date.now()+9*36e5).toISOString().sl
  const same=a&&Array.isArray(now.u)&&now.ut===k;$('sos').replaceChildren(...(a&&!same?[a]:[]));document.querySelectorAll('.blink').forEach(b=>b.remove());if(same)$('pic').append(spot('div','blink',now.u))}
 const spot=(t,c,[l,y,r,b])=>{const e=document.createElement(t),p=n=>Number(n)*100+'%';e.className=c;Object.assign(e.style,{left:p(l),top:p(y),width:p(r-l),height:p(b-y)});return e};
 setInterval(sos,20000);
-const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('tip').hidden=$('toApp').hidden=$('gate').hidden=true;now=null;sos();document.querySelectorAll('.hot').forEach(b=>b.remove())};
+const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('tip').hidden=true;now=null;sos();document.querySelectorAll('.hot').forEach(b=>b.remove())};
+/* 글꼴(540KB)은 현황판을 띄우는 데 필요 없으니 그림이 뜬 뒤에 받는다 */
+let pretOn=false;const pret=()=>{if(pretOn)return;pretOn=true;const go=()=>[['Medium',500],['Bold',700]].forEach(([n,w])=>{const f=new FontFace('Pret',`url(lib/Pretendard-${n}.subset.woff2) format('woff2')`,{weight:String(w),display:'swap'});document.fonts.add(f);f.load().catch(()=>{})});$('img').decode().catch(()=>{}).then(go)};
 function show(v){if(!okImg(v.img)||!Array.isArray(v.sec))throw 0;$('img').src=v.img;document.querySelectorAll('.hot').forEach(b=>b.remove());
- v.sec.forEach((c,i)=>{const b=spot('button','hot',v.hits[i]);b.setAttribute('aria-label',c.n+' 자세히 보기');if(!okImg(c.pic))c.pic=v.pics&&v.pics.has&&v.pics.has[i]?()=>photos(v.pics).then(P=>okImg(P[i])?P[i]:''):'';b.onclick=()=>dailySheet(c);$('pic').append(b)});$('msg').hidden=$('gate').hidden=true;$('img').hidden=$('tip').hidden=false;drawApp();now=v;sosKey='-';sos();if(Array.isArray(v.u)&&v.sec[3]){const b=spot('button','hot',v.u);b.setAttribute('aria-label','긴급 처리 자세히 보기');b.onclick=()=>dailySheet(v.sec[3]);$('pic').append(b)}}
+ v.sec.forEach((c,i)=>{const b=spot('button','hot',v.hits[i]);b.setAttribute('aria-label',c.n+' 자세히 보기');if(!okImg(c.pic))c.pic=v.pics&&v.pics.has&&v.pics.has[i]?()=>photos(v.pics).then(P=>okImg(P[i])?P[i]:''):'';b.onclick=()=>dailySheet(c);$('pic').append(b)});$('msg').hidden=true;$('img').hidden=$('tip').hidden=false;pret();now=v;sosKey='-';sos();if(Array.isArray(v.u)&&v.sec[3]){const b=spot('button','hot',v.u);b.setAttribute('aria-label','긴급 처리 자세히 보기');b.onclick=()=>dailySheet(v.sec[3]);$('pic').append(b)}}
 /* 마지막에 받은 보고와 사진을 잠긴 그대로 폰에 두었다가, 다음에 열 때 기다리지 않고 먼저 보여 준다 */
 const kv=(()=>{let p;const db=()=>p||=new Promise((ok,no)=>{const r=indexedDB.open('s1-view',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),run=async(m,f)=>{const t=(await db()).transaction('kv',m),q=f(t.objectStore('kv'));return new Promise((ok,no)=>{t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
  return {get:k=>run('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>run('readwrite',s=>s.put(v,k)).catch(()=>{}),clear:()=>run('readwrite',s=>s.clear()).catch(()=>{})}})();
@@ -44,33 +38,28 @@ let picP=null,picId='';
 function photos(p){if(picP&&picId===p.id)return picP;picId=p.id;const job=(async()=>{const c=await kv.get('pics');let b=c&&c.id===p.id?c.body:null;if(!b){b=await DailyRoom.rpc('daily_get',{p_id:p.id});if(!b)return [];kv.put('pics',{id:p.id,body:b})}return DailyRoom.open(b,p.key)})();picP=job;job.catch(()=>{if(picP===job)picP=null});return job}
 /* 카톡으로 받은 하루치 링크 (#번호+열쇠) */
 async function one(m){try{const b=await DailyRoom.rpc('daily_get',{p_id:m[1]});if(!b)return msg('보관 기간 7일이 지나 삭제된 보고입니다.');show(await DailyRoom.open(b,m[2]))}catch{msg('보고를 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
-/* 직원용 고정 주소: 비밀번호를 한 번 넣으면 언제나 마지막에 올린 보고를 보여 준다 */
-let room=DailyRoom.load(),since=null,shown='',busy=false;const TIP=$('tip').textContent;
-async function warm(){const c=room&&await kv.get('last');if(!c||c.id!==room.id||Date.now()-new Date(c.at)>7*864e5||shown)return;try{const v=await DailyRoom.open(c.body,room.key);if(shown)return;show(v);since=c.at;shown=v.d;$('tip').textContent='최신 보고인지 확인하는 중입니다';if(v.pics)photos(v.pics).catch(()=>{})}catch{}}
-const gate=t=>{now=null;sos();$('msg').hidden=$('img').hidden=$('tip').hidden=true;drawApp();document.querySelectorAll('.hot').forEach(b=>b.remove());$('gate').hidden=false;$('gErr').textContent=t||''};
-async function pull(first){if(busy||!room)return;busy=true;try{const q=await DailyRoom.rpc('daily_room_get',{p_id:room.id,p_since:since});
-  if(q.s==='wait')return shown?0:gate('비밀번호가 여러 번 틀려 잠시 막혔습니다. 15분 뒤에 다시 해 주세요.');
-  if(q.s==='no'){room=null;since=null;shown='';DailyRoom.save(null);kv.clear();return gate(first==='pw'?'비밀번호가 맞지 않습니다.':'비밀번호가 바뀌었습니다. 새 비밀번호를 넣어 주세요.')}
-  if(first==='pw')DailyRoom.save(room);
-  if(q.s==='empty'){kv.clear();since=null;shown='';return msg('아직 올라온 보고가 없습니다. 올라오면 자동으로 나타납니다.')}
-  if(q.s==='ok'&&!document.querySelector('dialog[open]')){const v=await DailyRoom.open(q.body,room.key);show(v);since=q.at;shown=v.d;kv.put('last',{id:room.id,at:q.at,body:q.body});if(v.pics)photos(v.pics).catch(()=>{})}$('tip').textContent=TIP}
- catch{if(shown)$('tip').textContent='인터넷 연결이 안 되어 지난번에 받은 보고를 보여 드립니다';else first==='pw'?(room=null,gate('인터넷 연결을 확인하고 다시 눌러 주세요.')):msg('보고를 열지 못했습니다. 인터넷 연결을 확인해 주세요. 연결되면 다시 불러옵니다.')}finally{busy=false}}
-$('gate').onsubmit=async e=>{e.preventDefault();const b=$('gate').querySelector('button'),w=$('pw').value;if(!w.trim())return;b.disabled=true;b.textContent='확인 중';$('gErr').textContent='';try{room=await DailyRoom.derive(w);await pull('pw');if(room)$('pw').value=''}finally{b.disabled=false;b.textContent='보고 열기'}};
+/* 직원용 고정 주소: 비밀번호 없이 언제나 마지막에 올린 보고를 보여 준다. 받은 시각(s1-view-at)은 다음에 바뀐 것만 받으려고 둔다 */
+const ROOM=DailyRoom.ROOM,TIP=$('tip').textContent;let since=null,shown='',busy=false,early=window.early,saved=null;
+const mark=t=>{try{t?localStorage.setItem('s1-view-at',t):localStorage.removeItem('s1-view-at')}catch{}};
+async function warm(){const c=await kv.get('last');if(!c||c.id!==ROOM.id||Date.now()-new Date(c.at)>7*864e5||shown)return;try{const v=await DailyRoom.open(c.body,ROOM.key);if(shown)return;show(v);since=c.at;shown=v.d;$('tip').textContent='최신 보고인지 확인하는 중입니다';if(v.pics)photos(v.pics).catch(()=>{})}catch{}}
+async function pull(){if(busy)return;busy=true;try{
+  /* 미리 보낸 요청은 저장해 둔 보고의 시각으로 물은 것이다. 바뀐 게 없다는데 저장본이 없으면 통째로 다시 받는다 */
+  const e=early;early=null;let q=await DailyRoom.now(e?e.at:since,e);if(q.s==='same'){if(!shown)await saved;if(!shown)q=await DailyRoom.now(null)}
+  if(q.s==='empty'){kv.clear();mark();since=null;shown='';if(await DailyRoom.move())q=await DailyRoom.now(null);if(q.s!=='ok')return msg('아직 올라온 보고가 없습니다. 올라오면 자동으로 나타납니다.')}
+  if(q.s==='ok'&&!document.querySelector('dialog[open]')){const v=await DailyRoom.open(q.body,ROOM.key);show(v);since=q.at;shown=v.d;kv.put('last',{id:ROOM.id,at:q.at,body:q.body}).then(()=>mark(q.at));if(v.pics)photos(v.pics).catch(()=>{})}$('tip').textContent=TIP}
+ catch{if(shown)$('tip').textContent='인터넷 연결이 안 되어 지난번에 받은 보고를 보여 드립니다';else msg('보고를 열지 못했습니다. 인터넷 연결을 확인해 주세요. 연결되면 다시 불러옵니다.')}finally{busy=false}}
 /* 앱을 며칠씩 켜 두어도 화면 자체가 최신이 되도록 올라가 있는 view-ver와 비교한다 */
-async function fresh(){try{const q=await fetch('daily-view.html',{cache:'no-store'}),v=q.ok&&/name="view-ver" content="(\d{14})"/.exec(await q.text());if(!v||v[1]===document.querySelector('meta[name="view-ver"]').content||sessionStorage.getItem('s1-view-ver')===v[1]||document.hidden||$('pw').value||document.querySelector('dialog[open]'))return;sessionStorage.setItem('s1-view-ver',v[1]);location.replace('daily-view.html?v='+v[1]+location.hash)}catch{}}
-/* 카톡 카드로 연 화면(#room). 안드로이드는 보고를 보여 주지 않고 카톡 밖(기본 브라우저)으로 넘긴다: 직원용 앱이 있으면 주소창 없이 앱이 열리고, 없으면 설치 화면이 나온다(사용자 지시).
-   카톡 안에서는 앱이 깔렸는지 알 수 없어 늘 넘긴다. 못 넘어가는 폰만 카톡 안에서 볼 수 있게 한다. 아이폰은 카드로 앱을 열 수 없어 그대로 보여 주고 설치 단추만 둔다 */
-const card=self===top&&/KAKAOTALK/i.test(navigator.userAgent)&&location.hash==='#room',toApp=card&&/Android/i.test(navigator.userAgent),ios=card&&/iPhone|iPad|iPod/i.test(navigator.userAgent);
-let left=false;
-const goApp=()=>{left=false;location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(new URL('/directmall/daily-view/?app=1',location.href).href);if(toApp)setTimeout(()=>{if(!left&&!document.hidden)$('stay').hidden=false},2500)};
-function drawApp(){const b=$('toApp');b.hidden=!ios;b.textContent='홈 화면에 앱 설치하기';b.onclick=goApp}
+async function fresh(){try{const q=await fetch('daily-view.html',{cache:'no-store'}),v=q.ok&&/name="view-ver" content="(\d{14})"/.exec(await q.text());if(!v||v[1]===document.querySelector('meta[name="view-ver"]').content||sessionStorage.getItem('s1-view-ver')===v[1]||document.hidden||document.querySelector('dialog[open]'))return;sessionStorage.setItem('s1-view-ver',v[1]);location.replace('daily-view.html?v='+v[1]+location.hash)}catch{}}
+/* 카톡 카드로 연 화면(#room): 어느 폰이든 보고를 바로 보여 주고, 앱 단추는 맨 아래에 작게 둔다(2026-12-25 사용자 지시, 설치부터 시키지 않는다).
+   카톡 안에서는 앱이 깔렸는지 알 수 없다. 안드로이드에서 이 단추를 한 번 누른 폰은 다음 카드부터 주소창 없는 앱으로 넘긴다(앱이 없으면 브라우저에 보고가 뜬다) */
+const card=self===top&&/KAKAOTALK/i.test(navigator.userAgent)&&location.hash==='#room',droid=/Android/i.test(navigator.userAgent),HOP='s1-hop';
+const goApp=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(new URL('/directmall/daily-view/?app=1',location.href).href)};
+if(card){const b=$('toApp');b.hidden=false;b.textContent=droid?'앱으로 보기 · 설치':'홈 화면에 앱 설치하기';b.onclick=()=>{if(droid)try{localStorage.setItem(HOP,'1')}catch{}goApp()};
+ /* 다 열린 뒤에 넘긴다: 여는 도중에 넘기면 돌아왔을 때 화면이 비어 있을 수 있다 */
+ let hop='';try{hop=localStorage.getItem(HOP)}catch{}if(droid&&hop)addEventListener('load',()=>setTimeout(goApp,50))}
 const m=/^#([0-9a-f]{32})([0-9a-f]{32})$/.exec(location.hash);
 if(m)one(m);else if(location.hash.length>1&&location.hash!=='#room')msg('링크가 올바르지 않습니다. 카톡에서 링크를 다시 눌러 주세요.');
-else{const start=()=>{room?(warm(),pull()):gate();document.addEventListener('visibilitychange',()=>document.hidden||(pull(),fresh()));fresh();setInterval(()=>document.hidden||pull(),180000)};
- if(!toApp)start();
- else{$('msg').hidden=true;$('app').hidden=false;$('appGo').onclick=goApp;$('stay').onclick=()=>{$('app').hidden=true;$('msg').hidden=false;start()};document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true});
-  /* 다 열린 뒤에 넘긴다: 여는 도중에 넘기면 돌아왔을 때 화면이 비어 있을 수 있다 */
-  addEventListener('load',()=>setTimeout(goApp,50))}}
+else{saved=warm();pull();document.addEventListener('visibilitychange',()=>document.hidden||(pull(),fresh()));fresh();setInterval(()=>document.hidden||pull(),180000)}
 addEventListener('hashchange',()=>location.reload());
 /* 두 번째부터는 화면 파일을 폰에서 바로 꺼내 연다 (daily-sw.js) */
 if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('daily-sw.js',{scope:'daily-view.html'}).catch(()=>{});
