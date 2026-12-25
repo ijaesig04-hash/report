@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
-<meta name="view-ver" content="20261225195500"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+<meta name="view-ver" content="20261225200500"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash);
 /* 화면을 다 읽기 전에 보고부터 부른다. 주소는 lib/daily-room.js의 nowUrl과 같아야 한다 */
 else if(location.hash.length<34){let at='';try{at=localStorage.getItem('s1-view-at')||''}catch{}window.early=fetch('https://bolidmvzzxdrlaiqkxdb.supabase.co/rest/v1/rpc/daily_now?apikey=sb_publishable_U8ldUXTo4fx_EXUFzJyJrw_dV9XINUh'+(at?'&p_since='+encodeURIComponent(at):''),{cache:'no-store'});window.early.at=at||null;window.early.catch(()=>{})}</script>
@@ -16,7 +16,7 @@ main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width
 #tip{margin:0;padding:4px 16px 0;text-align:center;font-size:14px;color:#56617a}
 </style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
 <div id="sos" role="alert"></div><div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div><p id="tip" hidden>칸을 누르면 사진과 자세한 내용이 열립니다</p><button id="toApp" hidden></button></main>
-<script src="lib/daily-sheet.js?v=20261225195500"></script><script src="lib/daily-room.js?v=20261225195500"></script>
+<script src="lib/daily-sheet.js?v=20261225200500"></script><script src="lib/daily-room.js?v=20261225200500"></script>
 <script>
 'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(webp|jpeg|png);base64,/.test(u);
 /* 처리 지연과 미처리는 열어 둔 동안에도 지금 시각으로 다시 따진다. 지난 날짜 보고에는 울리지 않는다 */

@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261225195500">
+<meta name="daily-ver" content="20261225200500">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -77,7 +77,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <main>
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
 <section><h2>사진 넣기 <span id="picHint">넣으면 건수를 자동으로 읽습니다</span></h2><div class="days" style="margin-top:0"><button id="multiBtn">여러 장 선택</button><button id="reread" hidden>사진 다시 읽기</button></div><div class="photos mt" id="photos"></div><p class="rd" id="rd" role="status" hidden></p><div id="lk"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
-<section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><p class="rd" id="rdDrive" hidden></p><div class="drv" id="drive"><button id="drvOk">전원양호</button><button id="drvPick" aria-haspopup="dialog"><span id="drvT"></span></button></div></section>
+<section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><p class="rd" id="rdDrive" hidden></p><div class="drv" id="drive"><button id="drvOk">전원양호</button><button id="drvPick" aria-haspopup="dialog"><span id="drvT"></span></button></div><p class="hint" id="drvAt" hidden></p></section>
 <section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><p class="hint" id="loopF" hidden></p><p class="rd" id="rdLoop" hidden></p><div class="nums" id="loop"></div><div class="who" id="loopWho"></div><input id="loopMemo" class="mt" placeholder="내용 (선택)" aria-label="루핑 내용"></section>
 <section id="secWork"><h2>금일 공사 <span id="pWork"></span></h2><p class="rd" id="rdWork" hidden></p><div class="nums" id="work"></div></section>
 <section id="secVoc"><h2>호차별 VOC <span id="pVoc"></span></h2><p class="rd" id="rdVoc" hidden></p><div id="sos"></div><div id="voc"></div><div id="vocQ" hidden><p class="hint">차량 없이 처리중 건수만 넣기</p><div class="nums" id="vocN"></div></div><div class="days"><button id="vocAdd">+ VOC 추가</button><button id="vocNone">VOC 없음</button></div></section>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261225195500"></script><script src="lib/daily-sheet.js?v=20261225195500"></script><script src="lib/daily-room.js?v=20261225195500"></script><script src="lib/daily-read.js?v=20261225195500"></script><script src="lib/daily-kakao.js?v=20261225195500"></script>
+<script src="lib/daily-logo.js?v=20261225200500"></script><script src="lib/daily-sheet.js?v=20261225200500"></script><script src="lib/daily-room.js?v=20261225200500"></script><script src="lib/daily-read.js?v=20261225200500"></script><script src="lib/daily-kakao.js?v=20261225200500"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -137,6 +137,7 @@ function text(d,s){const [,m,n]=d.split('-').map(Number),w=dow(d),memo=x=>x.trim
  if(cfg.ack)L.push('','확인 후 회신 바랍니다');return L.join('\n')}
 function render(){$('date').value=date;$('preview').textContent=text(date,S);queueBoard();
  const who=people(S);$('drvOk').classList.toggle('on',S.drive===0);$('drvOk').setAttribute('aria-pressed',S.drive===0);$('drvPick').classList.toggle('on',S.drive>0);$('drvT').textContent=S.drive>0?`${S.drive}명${who.length?'  '+who.join(', '):' (이름을 골라 주세요)'}`:'주의군 선택';
+ const oldN=who.filter(n=>drvInfo(S,n).old);$('drvAt').hidden=!oldN.length;$('drvAt').textContent=oldN.length?`${oldN.join(', ')} 숫자는 ${+safeBase.at.slice(5,7)}/${+safeBase.at.slice(8)} 전산 캡처 값입니다. ${S.photos[0]?'넣은 사진에서는 숫자를 읽지 못했습니다. ':''}오늘 값으로 바꾸려면 ${S.photos[0]?'':'운전성향 사진을 넣거나 '}서비스 리포트에 오늘 캡처를 반영해 주세요.`:'';
  for(const k of ['loop','work'])[...$(k).children].forEach((b,i)=>{const on=i<6?S[k]===i:S[k]>5;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(i===6)b.textContent=S[k]>5?S[k]:'6+'});
  let miss=0;for(const k in SEC){if(SEC[k]()!==null)$(k).classList.remove('miss');miss+=$(k).classList.contains('miss')}if(!miss&&$('status').textContent.startsWith('빨간'))say('');
  $('vocNone').classList.toggle('on',S.vocNone);$('vocQ').hidden=S.vocNone||vocSum(S)>0||reading>0;
@@ -285,9 +286,10 @@ const inPic=(s,i,f)=>{const L=(s.list||{})[i]||[];return L.length?[{h:L.length==
 const fixN=s=>s.loopFix&&s.loop>=s.loopFix.length?s.loopFix.length:0;
 function loops(s){const row=x=>[x.due&&['완료 시한',`${+x.due.slice(5,7)}/${+x.due.slice(8)}`,x.due<today()],x.b&&['블럭',x.b],x.w&&['사유',x.w]].filter(Boolean),L=s.loop===0?[]:(s.list||{})[1]||[],F=fixN(s)?s.loopFix:[],W=s.loop===0?[]:s.loopWho.filter(c=>!L.some(x=>x.c===c));
  return [{h:F.length&&(L.length||W.length)?'추가된 건':'',items:[...L.map(x=>({t:x.n||'이름을 읽지 못함 (사진 확인)',c:x.c,tag:x.due&&x.due<today()?'시한 지남':'미처리',tone:'late',rows:row(x)})),...W.map(c=>({t:'루핑 미처리',c,tag:'미처리',tone:'late'}))]},{h:F.length&&(L.length||W.length)?'고정 건':'',items:F.map(x=>({t:x.n,c:x.c,tag:'고정',tone:'fix',rows:row(x)}))}]}
-/* 주의군 한 사람의 총 근무일·총 발생·하루 평균(사용자 지시). 넣은 사진에서 읽은 값이 먼저고, 못 읽었으면 서비스 리포트 최신 집계를 날짜와 함께 보여 준다 */
+/* 주의군 한 사람의 총 근무일·총 발생·하루 평균(사용자 지시). 넣은 사진에서 읽은 값이 먼저고, 못 읽었으면 서비스 리포트에 반영된 최신 전산 캡처 값을 쓴다. 출처 글자는 넣지 않는다(사용자 지시).
+   보고 날짜보다 예전 캡처면 작성 화면(drvAt)에서만 파트장에게 알린다 */
 function drvInfo(s,c){const t=((s.list||{})[0]||{})[c]||'',m=/\((\d+)일 동안 (\d+)건\)/.exec(t),q=(safeBase.drv||{})[c],[n,d]=m?[+m[2],+m[1]]:q||[];if(n==null)return {s:t};
- return {s:'',rows:[['총 근무일',d+'일'],['총 발생',n+'건'],d&&['하루 평균',(n/d).toFixed(1)+'건'],!m&&['기준',`${+safeBase.at.slice(5,7)}/${+safeBase.at.slice(8)} 서비스 리포트`]].filter(Boolean)}}
+ return {s:'',old:!m&&safeBase.at<date,rows:[['총 근무일',d+'일'],['총 발생',n+'건'],d&&['하루 평균',(n/d).toFixed(1)+'건']].filter(Boolean)}}
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
  return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:[{h:'',items:people(s).map(c=>({t:c,c:(safeBase.team||{})[c],...drvInfo(s,c),tag:'주의',hot:1}))}],note:s.driveMemo},
  {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:loops(s),note:s.loopMemo},
