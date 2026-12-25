@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ebeff8">
-<meta name="view-ver" content="20261224075000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
+<meta name="view-ver" content="20261225090000"><script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&location.hash.length<2&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily-view/'+location.hash)</script>
 <title>북서울지사 일일 업무보고</title><meta property="og:title" content="일일 업무보고, 눌러서 보기"><meta property="og:description" content="현황판에서 칸을 누르면 첨부사진이 열립니다"><meta property="og:image" content="https://ijaesig04-hash.github.io/report/daily-og.png">
 <style>
@@ -15,7 +15,6 @@ main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width
 #gate .s1{margin-bottom:14px}#gate small{display:block;margin-bottom:20px;font-size:14px;color:#56617a}#gate h1{margin:0;font-size:22px;line-height:1.3}
 #gate label{display:block;font-size:14px;margin-bottom:6px}#gate input{width:100%;font:inherit;padding:12px;border:1px solid #c5d0e6;border-radius:10px;background:#fff}#gErr{margin:6px 0;min-height:21px;font-size:14px;color:#c2261b}
 #gate button{width:100%;min-height:50px;border:0;border-radius:11px;background:linear-gradient(100deg,#0033a0,#1a4fc0);color:#fff;font:700 16px Pret,system-ui,sans-serif}#gate button:disabled{opacity:.6}.hint{margin:12px 0 0;font-size:13px;color:#56617a;text-align:center}
-#info{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;line-height:1.4;color:#56617a;background:#fbfcff;border-bottom:1px solid #dbe2ef}#info.old{background:#faf0e6;color:#96480f}#info span{flex:1}#info button{flex:none;min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;font:inherit}
 #sos .dv{margin:10px 12px 0}
 .blink{position:absolute;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #d92d20,0 0 0 8px #d92d2040;animation:bl 1.1s ease-in-out infinite}@keyframes bl{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.blink{animation:none}}
 #toApp{display:block;width:calc(100% - 24px);min-height:48px;margin:14px 12px 24px;border:1px solid #c5d0e6;border-radius:12px;background:#fbfcff;color:#0033a0;font:700 15px Pret,system-ui,sans-serif}
@@ -24,11 +23,10 @@ main{max-width:640px;margin:auto}#pic{position:relative}#img{display:block;width
 </style></head><body><main><div id="msg" role="status">보고를 여는 중입니다.</div>
 <section id="app" hidden><img src="/directmall/daily-view/icon-192.png" alt="" width="96" height="96"><h1>앱에서 열립니다</h1><p>앱이 없으면 설치 화면이 나옵니다.<br>한 번만 설치하면 다음부터 바로 열립니다.</p><button id="appGo">앱으로 열기</button><button id="stay" hidden>앱이 열리지 않으면 여기서 보기</button></section>
 <form id="gate" hidden><img class="s1" data-s1 alt="에스원" width="188" height="123"><h1>일일 업무보고</h1><small>북서울지사 서비스파트</small><label for="pw">직원용 비밀번호</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="none"><p id="gErr" role="alert"></p><button>보고 열기</button><p class="hint">한 번 넣으면 이 휴대폰에서는 다시 묻지 않습니다.</p></form>
-<div id="info" hidden><span id="when"></span><button id="out">비밀번호 지우기</button></div>
 <div id="sos" role="alert"></div><div id="pic"><img id="img" alt="일일 업무보고 대시보드" hidden></div><p id="tip" hidden>칸을 누르면 사진과 자세한 내용이 열립니다</p><button id="toApp" hidden></button></main>
-<script src="lib/daily-logo.js?v=20261224075000"></script><script src="lib/daily-sheet.js?v=20261224075000"></script><script src="lib/daily-room.js?v=20261224075000"></script>
+<script src="lib/daily-logo.js?v=20261225090000"></script><script src="lib/daily-sheet.js?v=20261225090000"></script><script src="lib/daily-room.js?v=20261225090000"></script>
 <script>
-'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u),KO='일월화수목금토';
+'use strict';const $=i=>document.getElementById(i),okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png);base64,/.test(u);
 /* 처리 지연과 미처리는 열어 둔 동안에도 지금 시각으로 다시 따진다. 지난 날짜 보고에는 울리지 않는다 */
 let now=null,sosKey='';
 function sos(){const L=now&&now.d===new Date(Date.now()+9*36e5).toISOString().slice(0,10)?((now.sec||[]).find(c=>c.voc)||{}).voc:null,a=L&&dailyVoc.alarm(L),k=a?a.textContent:'';if(k===sosKey)return;sosKey=k;
@@ -36,25 +34,22 @@ function sos(){const L=now&&now.d===new Date(Date.now()+9*36e5).toISOString().sl
  const same=a&&Array.isArray(now.u)&&now.ut===k;$('sos').replaceChildren(...(a&&!same?[a]:[]));document.querySelectorAll('.blink').forEach(b=>b.remove());if(same)$('pic').append(spot('div','blink',now.u))}
 const spot=(t,c,[l,y,r,b])=>{const e=document.createElement(t),p=n=>Number(n)*100+'%';e.className=c;Object.assign(e.style,{left:p(l),top:p(y),width:p(r-l),height:p(b-y)});return e};
 setInterval(sos,20000);
-const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('tip').hidden=$('toApp').hidden=$('info').hidden=$('gate').hidden=true;now=null;sos();document.querySelectorAll('.hot').forEach(b=>b.remove())};
+const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;$('img').hidden=$('tip').hidden=$('toApp').hidden=$('gate').hidden=true;now=null;sos();document.querySelectorAll('.hot').forEach(b=>b.remove())};
 function show(v){if(!okImg(v.img)||!Array.isArray(v.sec))throw 0;$('img').src=v.img;document.querySelectorAll('.hot').forEach(b=>b.remove());
  v.sec.forEach((c,i)=>{const b=spot('button','hot',v.hits[i]);b.setAttribute('aria-label',c.n+' 자세히 보기');if(!okImg(c.pic))c.pic='';b.onclick=()=>dailySheet(c);$('pic').append(b)});$('msg').hidden=$('gate').hidden=true;$('img').hidden=$('tip').hidden=false;drawApp();now=v;sosKey='-';sos();if(Array.isArray(v.u)&&v.sec[3]){const b=spot('button','hot',v.u);b.setAttribute('aria-label','긴급 처리 자세히 보기');b.onclick=()=>dailySheet(v.sec[3]);$('pic').append(b)}}
 /* 카톡으로 받은 하루치 링크 (#번호+열쇠) */
 async function one(m){try{const b=await DailyRoom.rpc('daily_get',{p_id:m[1]});if(!b)return msg('보관 기간 7일이 지나 삭제된 보고입니다.');show(await DailyRoom.open(b,m[2]))}catch{msg('보고를 열지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
 /* 직원용 고정 주소: 비밀번호를 한 번 넣으면 언제나 마지막에 올린 보고를 보여 준다 */
 let room=DailyRoom.load(),since=null,shown='',busy=false;
-const gate=t=>{now=null;sos();$('msg').hidden=$('img').hidden=$('tip').hidden=$('info').hidden=true;drawApp();document.querySelectorAll('.hot').forEach(b=>b.remove());$('gate').hidden=false;$('gErr').textContent=t||''};
-const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10),day=d=>{const [,m,n]=d.split('-').map(Number);return `${m}월 ${n}일(${KO[new Date(d+'T00:00:00Z').getUTCDay()]})`};
-function info(){if(!shown)return;const old=shown<today();$('when').textContent=(old?`오늘 보고는 아직입니다. ${day(shown)} 보고를 보여 드립니다. `:'')+`${new Date(since).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}에 올림`;$('info').className=old?'old':'';$('info').hidden=false}
+const gate=t=>{now=null;sos();$('msg').hidden=$('img').hidden=$('tip').hidden=true;drawApp();document.querySelectorAll('.hot').forEach(b=>b.remove());$('gate').hidden=false;$('gErr').textContent=t||''};
 async function pull(first){if(busy||!room)return;busy=true;try{const q=await DailyRoom.rpc('daily_room_get',{p_id:room.id,p_since:since});
   if(q.s==='wait')return shown?0:gate('비밀번호가 여러 번 틀려 잠시 막혔습니다. 15분 뒤에 다시 해 주세요.');
   if(q.s==='no'){room=null;since=null;shown='';DailyRoom.save(null);return gate(first==='pw'?'비밀번호가 맞지 않습니다.':'비밀번호가 바뀌었습니다. 새 비밀번호를 넣어 주세요.')}
   if(first==='pw')DailyRoom.save(room);
   if(q.s==='empty'){since=null;shown='';return msg('아직 올라온 보고가 없습니다. 올라오면 자동으로 나타납니다.')}
-  if(q.s==='ok'&&!document.querySelector('dialog[open]')){const v=await DailyRoom.open(q.body,room.key);show(v);since=q.at;shown=v.d}info()}
+  if(q.s==='ok'&&!document.querySelector('dialog[open]')){const v=await DailyRoom.open(q.body,room.key);show(v);since=q.at;shown=v.d}}
  catch{if(!shown)first==='pw'?(room=null,gate('인터넷 연결을 확인하고 다시 눌러 주세요.')):msg('보고를 열지 못했습니다. 인터넷 연결을 확인해 주세요. 연결되면 다시 불러옵니다.')}finally{busy=false}}
 $('gate').onsubmit=async e=>{e.preventDefault();const b=$('gate').querySelector('button'),w=$('pw').value;if(!w.trim())return;b.disabled=true;b.textContent='확인 중';$('gErr').textContent='';try{room=await DailyRoom.derive(w);await pull('pw');if(room)$('pw').value=''}finally{b.disabled=false;b.textContent='보고 열기'}};
-$('out').onclick=()=>{DailyRoom.save(null);room=null;since=null;shown='';gate('이 휴대폰에서 비밀번호를 지웠습니다.')};
 /* 앱을 며칠씩 켜 두어도 화면 자체가 최신이 되도록 올라가 있는 view-ver와 비교한다 */
 async function fresh(){try{const q=await fetch('daily-view.html',{cache:'no-store'}),v=q.ok&&/name="view-ver" content="(\d{14})"/.exec(await q.text());if(!v||v[1]===document.querySelector('meta[name="view-ver"]').content||sessionStorage.getItem('s1-view-ver')===v[1]||document.hidden||$('pw').value||document.querySelector('dialog[open]'))return;sessionStorage.setItem('s1-view-ver',v[1]);location.replace('daily-view.html?v='+v[1]+location.hash)}catch{}}
 /* 카톡 카드로 연 화면(#room). 안드로이드는 보고를 보여 주지 않고 카톡 밖(기본 브라우저)으로 넘긴다: 직원용 앱이 있으면 주소창 없이 앱이 열리고, 없으면 설치 화면이 나온다(사용자 지시).
