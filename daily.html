@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#ebeff8"><meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="daily-ver" content="20261225090000">
+<meta name="daily-ver" content="20261225190000">
 <script>/* 앱 설치는 /report/ 밖의 주소에서만 된다(안쪽은 북서울 Report 앱의 일부로 취급). 브라우저로 열면 설치 화면이 있는 주소로 넘긴다. 껍데기는 directmall 저장소의 daily/ · daily-view/ */
 if(self===top&&location.pathname.startsWith('/report/')&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)location.replace('/directmall/daily/'+location.hash)</script>
 <title>북서울지사 일일 업무보고 V6</title>
@@ -78,7 +78,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <noscript><section>이 화면에서는 기능이 실행되지 않습니다. 파일을 내려받아 크롬이나 삼성 인터넷으로 열어 주세요.</section></noscript>
 <section><h2>사진 넣기 <span id="picHint">넣으면 건수를 자동으로 읽습니다</span></h2><div class="days" style="margin-top:0"><button id="multiBtn">여러 장 선택</button><button id="reread" hidden>사진 다시 읽기</button></div><div class="photos mt" id="photos"></div><p class="rd" id="rd" role="status" hidden></p><div id="lk"></div><input type="file" accept="image/*" multiple id="multi" hidden></section>
 <section id="secDrive"><h2>운전성향 주의군 <span id="pDrive"></span></h2><p class="rd" id="rdDrive" hidden></p><div class="drv" id="drive"><button id="drvOk">전원양호</button><button id="drvPick" aria-haspopup="dialog"><span id="drvT"></span></button></div></section>
-<section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><div class="nums" id="loop"></div><div class="who" id="loopWho"></div><input id="loopMemo" class="mt" placeholder="내용 (선택)" aria-label="루핑 내용"></section>
+<section id="secLoop"><h2>루핑 미처리 <span id="pLoop"></span></h2><p class="hint" id="loopF" hidden></p><p class="rd" id="rdLoop" hidden></p><div class="nums" id="loop"></div><div class="who" id="loopWho"></div><input id="loopMemo" class="mt" placeholder="내용 (선택)" aria-label="루핑 내용"></section>
 <section id="secWork"><h2>금일 공사 <span id="pWork"></span></h2><p class="rd" id="rdWork" hidden></p><div class="nums" id="work"></div></section>
 <section id="secVoc"><h2>호차별 VOC <span id="pVoc"></span></h2><p class="rd" id="rdVoc" hidden></p><div id="sos"></div><div id="voc"></div><div id="vocQ" hidden><p class="hint">차량 없이 처리중 건수만 넣기</p><div class="nums" id="vocN"></div></div><div class="days"><button id="vocAdd">+ VOC 추가</button><button id="vocNone">VOC 없음</button></div></section>
 <section><h2>지시사항 <span>호차를 골라 입력</span></h2><div id="orders"></div><button id="carry" hidden></button><div class="chips" id="presets"></div></section>
@@ -93,7 +93,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}l
 <dialog id="ppl" class="sheet" aria-labelledby="pplH"><h2 id="pplH">주의군 선택</h2><p id="pplP"></p><div id="pplL"></div><button id="pplX" class="go">선택 완료</button></dialog>
 <dialog id="vd" class="sheet" aria-labelledby="vdH"><h2 id="vdH"></h2><p id="vdP" role="alert"></p><label class="f">차량</label><div class="chips" id="vdC"></div><label class="f">처리 상태</label><div class="chips" id="vdS"></div><div id="vdW"><label class="f">다음 처리 일시</label><div class="days"><input type="date" id="vdD" aria-label="다음 처리일"><input type="time" id="vdT" aria-label="다음 처리 시각"></div></div><div class="act" style="margin-top:16px"><button id="vdX"></button><button id="vdOK" class="go" style="margin:0">완료</button></div></dialog>
 <dialog id="set"><h2>설정</h2><p class="hint" id="sSafe"></p><label class="f">호차 목록 (쉼표로 구분)<input id="sCars"></label><div id="sTbm"></div><label class="c"><input type="checkbox" id="sAck">“확인 후 회신 바랍니다” 넣기</label><div class="act" style="margin-top:14px"><button id="sX">취소</button><button id="sOK" class="go">저장</button></div></dialog>
-<script src="lib/daily-logo.js?v=20261225090000"></script><script src="lib/daily-sheet.js?v=20261225090000"></script><script src="lib/daily-room.js?v=20261225090000"></script><script src="lib/daily-read.js?v=20261225090000"></script><script src="lib/daily-kakao.js?v=20261225090000"></script>
+<script src="lib/daily-logo.js?v=20261225190000"></script><script src="lib/daily-sheet.js?v=20261225190000"></script><script src="lib/daily-room.js?v=20261225190000"></script><script src="lib/daily-read.js?v=20261225190000"></script><script src="lib/daily-kakao.js?v=20261225190000"></script>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),KO='일월화수목금토',HAN='日月火水木金土',SLOT=['운전성향','루핑','공사일정','VOC','기타'];
@@ -102,7 +102,7 @@ const DEF={cars:['26호','27호','28호','127호','160호'],ack:false,tbm:['','�
 let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('s1-daily-cfg')||'{}')}}catch{}
 const ms=d=>Date.parse(d+'T00:00:00Z'),dow=d=>new Date(ms(d)).getUTCDay(),add=(d,n)=>new Date(ms(d)+n*864e5).toISOString().slice(0,10);
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
-const blank=()=>({drive:null,driveMemo:'',driveWho:[],loopWho:[],loop:null,loopMemo:'',work:null,workMemo:'',voc:{},vocTodo:{},vocList:null,vocNone:false,orders:[],got:{},rv:0,photos:Array(5).fill(null),list:{}});
+const blank=()=>({drive:null,driveMemo:'',driveWho:[],loopWho:[],loop:null,loopMemo:'',work:null,workMemo:'',voc:{},vocTodo:{},vocList:null,vocNone:false,orders:[],got:{},rv:0,photos:Array(5).fill(null),list:{},loopFix:null});
 let date=today(),S=blank(),db=null,recs=[],rev=0,urls=[],timer=0,oldRec=null,pinned=false;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const say=t=>{$('status').textContent=t};
@@ -162,17 +162,17 @@ function editVoc(v){const L=vocFrom(S),i=L.indexOf(v),n=i<0?{c:'',st:'ing',at:''
  $('vdP').textContent='';$('vd').showModal()}
 /* ===== 사진을 폰 안에서 읽어 건수 채우기 (lib/daily-read.js, ocr/) ===== */
 let reading=0,readQ=Promise.resolve(),readT={};
-const readSay=()=>{$('rd').hidden=!reading;$('rd').textContent=reading?'사진을 읽고 있습니다. 처음 한 번은 준비에 시간이 더 걸립니다.':'';for(const k of ['Drive','Work','Voc']){const e=$('rd'+k),t=readT[k];e.hidden=!t;e.textContent=t?t[0]:'';e.classList.toggle('bad',!!t&&!t[1])}};
+const readSay=()=>{$('rd').hidden=!reading;$('rd').textContent=reading?'사진을 읽고 있습니다. 처음 한 번은 준비에 시간이 더 걸립니다.':'';for(const k of ['Drive','Loop','Work','Voc']){const e=$('rd'+k),t=readT[k];e.hidden=!t;e.textContent=t?t[0]:'';e.classList.toggle('bad',!!t&&!t[1])}};
 /* 사진이 들어오면 그 칸의 옛 숫자부터 비운다. 못 읽으면 빈칸으로 남아 직접 넣기 전에는 보낼 수 없다 (옛 숫자가 새 사진의 건수처럼 나가지 않게).
    S.got[칸]: 없음 아직 안 읽음 · 1 읽음 · 0 못 읽음 */
-const canRead=/^https?:$/.test(location.protocol),empty=i=>i===0?S.drive===null:i===2?S.work===null:i===3?!S.vocNone&&!vocSum(S):true;
-function wipe(i){if(i===0){S.drive=null;S.driveWho=[];S.driveMemo=''}else if(i===2)S.work=null;else if(i===3){S.vocList=null;S.voc={};S.vocTodo={};S.vocNone=false}const k=RD[i];if(k)delete readT[k];delete S.got[i];delete S.list[i]}
-const RD={0:'Drive',2:'Work',3:'Voc'};
+const canRead=/^https?:$/.test(location.protocol),empty=i=>i===0?S.drive===null:i===1?S.loop===null||S.loop===FIX.length:i===2?S.work===null:i===3?!S.vocNone&&!vocSum(S):true;
+function wipe(i){if(i===0){S.drive=null;S.driveWho=[];S.driveMemo=''}else if(i===1){S.loop=FIX.length||null;S.loopWho=[];drawWho()}else if(i===2)S.work=null;else if(i===3){S.vocList=null;S.voc={};S.vocTodo={};S.vocNone=false}const k=RD[i];if(k)delete readT[k];delete S.got[i];delete S.list[i]}
+const RD={0:'Drive',1:'Loop',2:'Work',3:'Voc'};
 /* 손으로 넣은 값은 담아 두었다가, 그 칸에 잘못 넣은 사진이 제 칸으로 옮겨 가면 되돌린다 */
-const hand=i=>S.got[i]===1||!RD[i]?null:i===0?{drive:S.drive,driveWho:S.driveWho,driveMemo:S.driveMemo}:i===2?{work:S.work}:{vocList:S.vocList,voc:S.voc,vocTodo:S.vocTodo,vocNone:S.vocNone};
+const hand=i=>S.got[i]===1||!RD[i]?null:i===0?{drive:S.drive,driveWho:S.driveWho,driveMemo:S.driveMemo}:i===1?{loop:S.loop,loopWho:S.loopWho}:i===2?{work:S.work}:{vocList:S.vocList,voc:S.voc,vocTodo:S.vocTodo,vocNone:S.vocNone};
 function readAll(L,keep){if(!canRead||!L.length)return;S.rv=RV;const B=L.map(([i])=>{const h=keep?hand(i):null;wipe(i);return h&&{i,h}});L.forEach(([,orig,kept],n)=>readPhoto(orig,kept,B[n]));drawVoc();changed()}
 /* 화면을 열 때: 아직 읽지 않은 사진은 버튼을 누르지 않아도 읽고, 예전 방식(+ 버튼)으로 센 VOC 건수는 버린다 */
-const RV=5; /* 읽는 방식이 크게 좋아지면 올린다: 오늘 보고의 사진을 새 방식으로 한 번 더 읽는다 */
+const RV=6; /* 읽는 방식이 크게 좋아지면 올린다: 오늘 보고의 사진을 새 방식으로 한 번 더 읽는다 */
 function catchUp(){if(!canRead||date<today())return;if(S.rv!==RV){S.got={};S.rv=RV}const old=!S.vocList&&vocSum(S)>0;if(old){wipe(3);if(!S.photos[3])readT.Voc=['예전 방식으로 누른 건수라 비웠습니다. VOC 사진을 넣으면 자동으로 채워집니다.',0];readSay();drawVoc();changed()}
  readAll([0,1,2,3].filter(i=>S.photos[i]&&(S.got[i]===undefined||S.got[i]===0&&empty(i)&&i!==1)).map(i=>[i,S.photos[i],S.photos[i]]))}
 function readPhoto(orig,kept,back){const s=S,mine=()=>s===S&&s.photos.includes(kept);reading++;readSay();readQ=readQ.then(async()=>{try{if(!mine())return;await syncSafe().catch(()=>{});const ctx=()=>({cars:cfg.cars,team:safeBase.team||{},slot:s.photos.indexOf(kept)});let o;try{o=await DailyRead.best(orig,ctx)}catch{if(!mine())return;o=await DailyRead.best(kept,ctx)}if(mine())fill(o,kept,back)}
@@ -180,7 +180,11 @@ function readPhoto(orig,kept,back){const s=S,mine=()=>s===S&&s.photos.includes(k
 function fill(o,kept,back){let i=S.photos.indexOf(kept);const r=DailyRead.parse(o,{cars:cfg.cars,team:safeBase.team||{},slot:i}),seen=o.list.filter(b=>b.t).length;
  /* 다른 칸에 넣은 사진은 맞는 칸으로 옮긴다 */
  if(r.type!==null&&r.type!==i){[S.photos[i],S.photos[r.type]]=[S.photos[r.type],S.photos[i]];if(S.photos[i])S.got[i]=0;else delete S.got[i];if(back&&back.i===i&&!S.photos[i]&&empty(i)){Object.assign(S,back.h);drawVoc()}if(RD[i]&&empty(i))readT[RD[i]]=[`여기 넣은 사진은 ${SLOT[r.type]} 사진으로 보여 그 칸으로 옮겼습니다. 이 칸은 사진을 다시 넣거나 직접 골라 주세요.`,0];i=r.type;drawPhotos()}
- S.got[i]=1;S.list[i]=r.type===0?r.avg:r.type===1||r.type===2?r.list:null;
+ S.got[i]=1;S.list[i]=r.type===0?r.avg:r.type===2?r.list:null;
+ /* 루핑: 고정 건은 이미 들어 있으므로 사진에서는 그 밖의 줄만 더한다 */
+ if(i===1){const L=r.type===1&&r.list||[];if(L.length){const left=[...FIX],add=L.filter(x=>{const k=left.findIndex(f=>DailyRead.same(x,f));if(k<0)return true;left.splice(k,1);return false}).map(({id,...x})=>x);S.list[1]=add;S.loop=FIX.length+add.length;S.loopWho=[...new Set(add.map(x=>x.c).filter(Boolean))];drawWho();
+   readT.Loop=[FIX.length?add.length?`사진에서 고정 ${FIX.length}건 외에 ${add.length}건을 더 읽어 넣었습니다. 맞는지 확인해 주세요.`:`고정 ${FIX.length}건 외에 추가된 건은 없습니다.`:`사진에서 ${add.length}건을 읽어 넣었습니다. 맞는지 확인해 주세요.`,!add.length]}
+  else{S.got[1]=0;readT.Loop=[FIX.length?`사진에서 목록을 읽지 못해 고정 ${FIX.length}건만 넣었습니다. 추가된 건이 있으면 전체 건수를 눌러 주세요.`:'사진에서 목록을 읽지 못했습니다. 직접 눌러 주세요.',0]}}
  if(i===2){if(r.work){S.work=r.work;readT.Work=[`사진에서 ${r.work}건을 읽어 넣었습니다.${r.sure?'':' 맞는지 확인해 주세요.'}`,r.sure]}else readT.Work=['사진에서 건수를 읽지 못했습니다. 직접 눌러 주세요.',S.got[2]=0]}
  if(i===3){const L=r.type===3&&r.voc;if(L){setVoc(L);drawVoc();const n=L.filter(v=>!v.c).length,d=L.filter(v=>v.st==='ing'&&!v.at).length,w=[r.more?`${r.more}건은 처리상태가 안 보여 처리중으로 넣었습니다`:'',n?`${n}건은 차량을 확인해 주세요`:'',d?`${d}건은 처리 예정일이 안 보입니다`:''].filter(Boolean);readT.Voc=[`사진에서 ${L.length}건을 읽어 넣었습니다.${w.length?' '+w.join(', ')+'. 줄을 누르면 고칠 수 있습니다.':''}`,!w.length]}else readT.Voc=[`사진에서 VOC를 읽지 못했습니다. 아래에서 처리중 건수를 눌러 주세요. (글자 ${seen}개 읽음)`,S.got[3]=0]}
  if(i===0){if(r.type===0&&r.rows){S.driveWho=r.who;S.drive=r.who.length+r.miss;S.driveMemo='';readT.Drive=[S.drive?`사진에서 주의 ${S.drive}명을 읽어 넣었습니다.${r.miss?` ${r.miss}명은 이름을 확인해 주세요.`:''}`:'사진에서 전원 양호로 읽었습니다.',!r.miss]}else readT.Drive=['사진에서 주의군을 읽지 못했습니다. 직접 골라 주세요.',S.got[0]=0]}
@@ -191,13 +195,17 @@ async function shrink(f,max=3000,ql=.88){try{const b=await createImageBitmap(f,{
 async function put(list){const s=S;say('사진 준비 중');const R=[];reading++;readSay();/* 준비하는 동안에도 옛 건수로 보내지지 않게 */try{for(const [i,f] of list){const b=await shrink(f);if(s!==S)return;s.photos[i]=b;R.push([f,b])}}finally{reading--;readSay()}drawPhotos();changed();say('사진 추가 완료');readAll(R.map(([f,b])=>[s.photos.indexOf(b),f,b]).filter(x=>x[0]>=0&&x[0]<4),true)}
 $('reread').onclick=()=>{if(!reading)readAll([0,1,2,3].filter(i=>S.photos[i]).map(i=>[i,S.photos[i],S.photos[i]]))};
 function drawPhotos(){$('reread').hidden=!S.photos.slice(0,4).some(Boolean)||!/^https?:$/.test(location.protocol);urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('photos').replaceChildren(...SLOT.map((n,i)=>{const f=el('input',{type:'file',accept:'image/*',hidden:true}),b=el('button',{className:'pick',ariaLabel:n+' 사진 선택'}),d=el('div',{className:'slot'},b,f,n);b.onclick=()=>f.click();f.onchange=()=>f.files[0]&&put([[i,f.files[0]]]);
- if(S.photos[i]){const u=URL.createObjectURL(S.photos[i]);urls.push(u);b.append(el('img',{src:u,alt:n}));const x=el('button',{className:'del',textContent:'×',ariaLabel:n+' 사진 삭제'});x.onclick=()=>{S.photos[i]=null;delete S.list[i];drawPhotos();changed()};d.append(x)}else b.textContent='+';return d}))}
+ if(S.photos[i]){const u=URL.createObjectURL(S.photos[i]);urls.push(u);b.append(el('img',{src:u,alt:n}));const x=el('button',{className:'del',textContent:'×',ariaLabel:n+' 사진 삭제'});x.onclick=()=>{S.photos[i]=null;if(i===1&&S.got[1]===1){wipe(1);readSay()}delete S.list[i];drawPhotos();changed()};d.append(x)}else b.textContent='+';return d}))}
 function drawAll(){for(const k of ['loopMemo'])$(k).value=S[k];for(const k in SEC)$(k).classList.remove('miss');drawWho();drawVoc();drawOrders();drawPhotos();render()}
 const tx=(st,mode,fn)=>new Promise((ok,no)=>{if(!db)return no(Error('no db'));const t=db.transaction(st,mode),q=fn(t.objectStore(st));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
 const pack=()=>({v:5,date,data:{...S,voc:{...S.voc},vocTodo:{...S.vocTodo},vocList:S.vocList&&S.vocList.map(v=>({...v})),driveWho:[...S.driveWho],loopWho:[...S.loopWho],got:{...S.got},list:{...S.list},orders:S.orders.map(o=>({...o})),photos:[...S.photos]},report:text(date,S),safe:{car:safeBase.car,safe:safeBase.safe},savedAt:new Date().toISOString()});
 let dirty=0;
 async function flush(){clearTimeout(timer);if(rev===dirty||!db)return;dirty=rev;const p=pack();try{await tx('drafts','readwrite',s=>s.put(p))}catch{say('임시 저장 실패. 저장 공간을 확인하세요.')}}
-async function load(d){await flush();date=d;const r=++rev;dirty=rev;S=blank();carded=false;readT={};readSay();$('sendPics').hidden=true;drawAll();if(!db)return;const x=await tx('drafts','readonly',s=>s.get(d))||await tx('reports','readonly',s=>s.get(d));if(r===rev&&x){S={...blank(),...norm(x)};delete S.oldVoc;drawAll();if(rev===r)catchUp()}}
+async function load(d){await flush();date=d;const r=++rev;dirty=rev;S=blank();carded=false;readT={};readSay();$('loopF').hidden=true;$('sendPics').hidden=true;drawAll();if(!db)return;const x=await tx('drafts','readonly',s=>s.get(d))||await tx('reports','readonly',s=>s.get(d));if(r===rev&&x){S={...blank(),...norm(x)};delete S.oldVoc;drawAll();if(rev===r)catchUp()}if(date===d)applyFix()}
+/* 1년 내내 그대로인 루핑 건(사용자 지시): 매일 누르지 않아도 들어가 있다. 계약처 이름은 공개하면 안 되므로 올리기 열쇠로 잠가 둔 것(FIXC)을 켜진 폰에서만 푼다 */
+const FIXC='CpsWQw6qhpxVAjnf7fbF6TRahXj0EpY8WiMc2v/owXCPb62ZqndvQbqlpNrF16/NUDxAISgtGSOssjwy3uprgLr2rbOnJqTf1+mcwY9O78fGIaNffZm9B/MgaKyENFmMbTKnRXT6aRR6pJ9lM4UIDy+XvIszT4MiUrBh7B5+uerl2ZCq6dQzLll4hvYO46taMYV34/Umvbc6jg8w3iSwvBM+AQqEdAEvbBjGjHR1HIVUfX2ML2B57Agq0Y0VLOCLylfbTvmwRmEO8RvmDlwnFRkd45QTFJHngogCDwbneoDKCpI=';let FIX=[];
+function applyFix(){if(!FIX.length||date<today())return;S.loopFix=FIX;if(S.loop===null&&S.got[1]!==0)S.loop=FIX.length;$('loopF').hidden=false;$('loopF').textContent=`고정 ${FIX.length}건(${FIX.map(f=>f.n).join(', ')})은 매일 자동으로 들어갑니다. 추가된 건이 있을 때만 고정을 포함한 전체 건수를 눌러 주세요.`;render()}
+async function loadFix(){try{const h=DailyRoom.hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('s1-daily-fix:'+writer))));FIX=await DailyRoom.open(FIXC,h);localStorage.setItem('s1-daily-fix',JSON.stringify(FIX))}catch{try{FIX=JSON.parse(localStorage.getItem('s1-daily-fix')||'[]')}catch{}}applyFix()}
 async function list(){recs=(await tx('reports','readonly',s=>s.getAll())).sort((a,b)=>b.date.localeCompare(a.date));const z=x=>x===null?'-':x;
  $('rows').replaceChildren(...recs.slice(0,40).map(r=>{const q=norm(r),b=el('button',{textContent:'보기'});b.onclick=()=>{oldRec=r;$('oldT').textContent=r.date+' 보고';$('oldP').textContent=r.report;$('oldI').src=board(r.date,{...q,safe:r.safe,asOf:r.savedAt}).toDataURL();$('old').showModal()};return el('tr',{},...[`${r.date.slice(5).replace('-','/')} ${KO[dow(r.date)]}`,z(q.drive),z(q.loop),z(q.work),q.vocNone||vocSum(q)?(q.oldVoc?`-/${sum(q.voc)}`:`${sum(q.vocTodo)}/${sum(q.voc)}`):'-'].map(t=>el('td',{textContent:t})),el('td',{},b))}));render()}
 async function prune(){const lim=add(today(),-30);for(const r of recs)if(r.v===5&&r.date<lim&&r.data.photos.some(Boolean)){r.data.photos=Array(5).fill(null);await tx('reports','readwrite',s=>s.put(r))}
@@ -238,12 +246,12 @@ function paint(g,d,s,H){
  const great=(x,yy)=>{g.save();g.beginPath();g.roundRect(M+1,yy+1,tw-2,th-2,[29,0,0,0]);g.clip();g.translate(M,yy);g.scale(2,1);const q=g.createRadialGradient(0,0,0,0,0,th);q.addColorStop(0,'#b4eacb');q.addColorStop(.5,'#d6f4e2b0');q.addColorStop(1,'#d6f4e200');g.fillStyle=q;g.fillRect(0,0,tw/2,th);g.restore();
   const cx=x+38,cy=yy+160+slack/4,b=g.createLinearGradient(cx-38,cy-38,cx+38,cy+38);b.addColorStop(0,'#34b978');b.addColorStop(1,'#147a47');g.fillStyle=b;g.beginPath();for(let k=0;k<=96;k++){const a=k/96*2*Math.PI,R=36+2.6*Math.cos(a*12);g.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a))}g.fill();
   g.strokeStyle='#fff';g.lineWidth=8;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(cx-15,cy+1);g.lineTo(cx-4,cy+12);g.lineTo(cx+16,cy-11);g.stroke();star(cx+46,cy-38,13,'#34b978');star(cx+66,cy-54,8,'#8fd9b1')};
- K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,y0=y+(i>>1)*th,yy=y0+slack/4,two=n==='VOC'&&vocSum(s)>0,v=f(s),best=i===0&&v===0,todo=i===1?v:i===3?C.late+C.todo:0;
+ K.forEach(([n,u,f,zero,bad],i)=>{const x=M+(i%2)*tw+44,xr=M+(i%2+1)*tw-40,y0=y+(i>>1)*th,yy=y0+slack/4,two=n==='VOC'&&vocSum(s)>0,v=f(s),best=i===0&&v===0,todo=i===1?v-fixN(s):i===3?C.late+C.todo:0;
   if(best)great(x,y0);put(n,x,yy+76,34,500,SUB);
   if(v===null)put(s===S&&reading&&i!==1?'읽는 중':'미입력',x,yy+180,44,500,'#8791a6');else if(v===0)put(zero,x+(best?94:0),yy+180,52,700,bad?OK:INK);
   else if(two){const A=[[C.ing,'처리중'],[C.late,'지연'],[C.todo,'미처리']].filter(a=>a[0]),z=A.length>2?64:84;let xx=x-2;for(const [q,l] of A){const red=l!=='처리중';xx+=put(String(q),xx,yy+184,z,800,red?RED:INK)+8;xx+=put(l,xx,yy+184,A.length>2?26:30,red?700:500,red?RED:SUB)+(A.length>2?20:28)}}
-  else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo?RED:INK),yy+184,34,500,SUB);
-  if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo&&i===3)tag(`긴급 ${todo}건`,xr,yy+42,RED,'#fff');else if(todo)tag('조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
+  else put(u,x+8+put(String(v),x-3,yy+184,96,800,todo>0?RED:INK),yy+184,34,500,SUB);
+  if(best)tag('아주 좋아요',xr,yy+42,'#dff5e8',OK,'#b5e3c8');else if(todo&&i===3)tag(`긴급 ${todo}건`,xr,yy+42,RED,'#fff');else if(todo>0)tag(fixN(s)?`추가 ${todo}건`:'조치 필요',xr,yy+42,RED,'#fff');else if(v&&i===1)tag('고정',xr,yy+42,'#eceff5',SUB);else if(v&&i===0)tag('주의',xr,yy+42,'#faf0e6',WARN,'#ecd3ba');
   const last=prev.length?f(prev[prev.length-1]):null;if(v!==null&&last!==null&&v!==last&&!two){const df=v-last;anyCmp=true;put(`${df>0?'▲':'▼'} ${Math.abs(df)}`,xr,yy+182,30,700,!bad?SUB:df>0?WARN:OK,'right')}});
  if(s===S)hits=[0,1,2,3].map(i=>{const x=M+(i%2)*tw,yy=y+(i>>1)*th;return [x/W,yy/H,(x+tw)/W,(yy+th)/H]});
  y+=2*th+24;
@@ -251,7 +259,7 @@ function paint(g,d,s,H){
  const U=dailyVoc.urgent(VL,now);urgBox=null;if(U.length){const h=138+U.length*68;if(s===S)urgBox=[M/W,y/H,(W-M)/W,(y+h)/H];const pw=Math.max(...U.map(u=>wide(u.c,34,800)))+40;box(M,y,W-2*M,h,30,'#fff1ef');g.strokeStyle=RED;g.lineWidth=5;g.beginPath();g.roundRect(M+2.5,y+2.5,W-2*M-5,h-5,28);g.stroke();
   g.save();const gl=g.createRadialGradient(X+34,y+62,6,X+34,y+62,54);gl.addColorStop(0,'#ff6b5e99');gl.addColorStop(1,'#ff6b5e00');g.fillStyle=gl;g.fillRect(X-30,y+8,130,110);g.translate(X,y+26);g.scale(2.8,2.8);g.fillStyle=RED;for(const p of dailyVoc.SIREN)g.fill(new Path2D(p));g.restore();
   put(`긴급 처리 ${C.late+C.todo}건`,X+88,y+76,42,800,RED);put('바로 확인해 주세요',XR,y+74,30,500,SUB,'right');
-  U.forEach((u,i)=>{const yy=y+160+i*68,cw=pw;box(X,yy-38,cw,54,27,'#fff');line(X,yy-38,cw,54,27,'#f3b9b3');put(u.c,X+cw/2,yy+1,34,800,INK,'center');const a=put(`${u.k} ${u.n}건`,X+cw+22,yy+2,38,700,RED);if(u.at.length){let t=u.at.join(', ')+' 예정';if(X+cw+44+a+wide(t,30,500)>XR)t=u.at[0]+` 외 ${u.at.length-1}건`;put(t,X+cw+44+a,yy,30,500,SUB)}});y+=h+24}
+  U.forEach((u,i)=>{const yy=y+160+i*68,cw=pw;const [ha,hz]=dailyVoc.hue(u.c),hg2=g.createLinearGradient(X,yy-38,X+cw,yy+16);hg2.addColorStop(0,ha);hg2.addColorStop(1,hz);box(X,yy-38,cw,54,27,hg2);put(u.c,X+cw/2,yy+1,34,800,'#fff','center');const a=put(`${u.k} ${u.n}건`,X+cw+22,yy+2,38,700,RED);if(u.at.length){let t=u.at.join(', ')+' 예정';if(X+cw+44+a+wide(t,30,500)>XR)t=u.at[0]+` 외 ${u.at.length-1}건`;put(t,X+cw+44+a,yy,30,500,SUB)}});y+=h+24}
  // 전달 사항
  const ord=[...s.orders.filter(o=>o.text.trim())].sort((a,b)=>(b.to==='전체')-(a.to==='전체'));
  if(ord.length){const pw=Math.max(...ord.map(o=>wide(o.to,30,700)))+44,ls=ord.map(o=>wrap(o.text.trim(),40,500,XR-X-pw-24)),h=128+ls.reduce((a,l)=>a+l.length*54+22,0);card(y,h);head('전달 사항',y+76);let yy=y+148;ls.forEach((l,i)=>{const all=ord[i].to==='전체';box(X,yy-39,pw,54,27,all?'#e4ebfa':'#fff');if(!all)line(X,yy-39,pw,54,27,'#c9d3e6');put(ord[i].to,X+pw/2,yy-1,30,700,all?BLUE:INK,'center');l.forEach(q=>{put(q,X+pw+24,yy,40,500,INK);yy+=54});yy+=22});y+=h+24}
@@ -275,10 +283,15 @@ let hits=[],picUrl='';
 /* 칸을 눌렀을 때 보여 줄 내용: 주의군 이름, 호차별 건수와 메모, 그 아래에 원본 사진 (사진은 AI로 보내지 않는다 — 사용자 결정) */
 /* 사진에서 읽어 정리한 목록. 이름을 못 읽은 줄도 한 줄로 남긴다(건수와 어긋나 보이지 않게) */
 const inPic=(s,i,f)=>{const L=(s.list||{})[i]||[];return L.length?[{h:L.length===[,s.loop,s.work][i]?'':`사진에 적힌 ${L.length}건`,items:L.map(x=>({t:x.n||'이름을 읽지 못함 (사진 확인)',...f(x)}))}]:[]};
+/* 루핑: 새로 생긴 건 먼저, 고정 건은 아래. 사진에서 못 읽은 추가 건은 고른 차량만이라도 보여 준다 */
+const fixN=s=>s.loopFix&&s.loop>=s.loopFix.length?s.loopFix.length:0;
+function loops(s){const row=x=>[x.due&&['완료 시한',`${+x.due.slice(5,7)}/${+x.due.slice(8)}`,x.due<today()],x.b&&['블럭',x.b],x.w&&['사유',x.w]].filter(Boolean),L=s.loop===0?[]:(s.list||{})[1]||[],F=fixN(s)?s.loopFix:[],W=s.loop===0?[]:s.loopWho.filter(c=>!L.some(x=>x.c===c));
+ return [{h:F.length&&(L.length||W.length)?'추가된 건':'',items:[...L.map(x=>({t:x.n||'이름을 읽지 못함 (사진 확인)',c:x.c,tag:x.due&&x.due<today()?'시한 지남':'미처리',tone:'late',rows:row(x)})),...W.map(c=>({t:'루핑 미처리',c,tag:'미처리',tone:'late'}))]},{h:F.length&&(L.length||W.length)?'고정 건':'',items:F.map(x=>({t:x.n,c:x.c,tag:'고정',tone:'fix',rows:row(x)}))}]}
 function details(s){const car=(k,n)=>[{h:'',items:s[k].map(c=>({t:c,tag:n,hot:1}))}];
  return [{n:'운전 주의군',count:s.drive===null?'':s.drive?s.drive+'명':'전원 양호',groups:[{h:'',items:people(s).map(c=>({t:c,c:(safeBase.team||{})[c],s:((s.list||{})[0]||{})[c]||'',tag:'주의',hot:1}))}],note:s.driveMemo},
- {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:[...car('loopWho','루핑'),...inPic(s,1,x=>({c:x.c,s:[x.due&&`완료 시한 ${+x.due.slice(5,7)}/${+x.due.slice(8)}`,x.b&&`블럭 ${x.b}`].filter(Boolean).join(' · '),s2:x.w?`지연 사유: ${x.w}`:'',tag:x.due&&x.due<today()?'시한 지남':'',red:1}))],note:s.loopMemo},
- {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:s.work===0?[]:inPic(s,2,x=>({s:x.w||'',s2:[x.tm,x.m].filter(Boolean).join(' · '),tag:x.k||''})),note:''},
+ {n:'루핑 미처리',count:s.loop===null?'':s.loop+'건',groups:loops(s),note:s.loopMemo},
+ {n:'금일 공사',count:s.work===null?'':s.work+'건',groups:s.work===0?[]:inPic(s,2,x=>({tag:x.k||'',tone:x.k==='신규'?'new':'',cols:[x.tm||'',x.w||''],memo:x.m||''})),note:'',cols:['공사팀','공사 내용'],
+  chips:s.work===0?[]:['신규','변추가'].map(k=>[k,((s.list||{})[2]||[]).filter(x=>x.k===k).length]).filter(x=>x[1]).map(([k,n])=>[`${k} ${n}`,k==='신규'?'new':''])},
  {n:'VOC',count:vocSum(s)?dailyVoc.count(vocFrom(s)).t:s.vocNone?'없음':'',groups:[],note:'',voc:vocFrom(s)}]}
 $('board').onclick=e=>{const b=$('board').getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,i=hits.findIndex(h=>x>=h[0]&&y>=h[1]&&x<=h[2]&&y<=h[3]);if(i<0)return;if(picUrl)URL.revokeObjectURL(picUrl);picUrl=S.photos[i]?URL.createObjectURL(S.photos[i]):'';dailySheet({...details(S)[i],pic:picUrl})};
 let bTimer=0,bBlob=null,bRev=-1,bUrl='';
@@ -312,17 +325,22 @@ const kakaoNew=()=>{try{return DailyKakao.on&&!!localStorage.getItem('s1-daily-j
 function resume(){if(kakaoNew())return kakaoCheck();let v;try{v=JSON.parse(localStorage.getItem('s1-daily-next')||'null')}catch{}if(!v)return;if(!writer||v.date!==date||Date.now()-v.at>36e5)return next();if(v.step&&room){upRoom();if(v.step===3&&DailyKakao.on)sendOne();else if(v.step===2){carded=true;sendImage()}else sendCard()}else if(v.link){link=v.link;askLink()}else if(room)prepRoom();else prepLink(true)}
 $('stX').onclick=()=>$('step').close();$('step').onclose=()=>{stBusy++;next()};
 const dataUrl=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
-async function content(){await fonts;const s=S,d=date,img=board(d,s).toDataURL('image/jpeg',.92),h=hits.map(x=>[...x]),u=urgBox,a=u&&dailyVoc.alarm(vocFrom(s)),ut=a?a.textContent:'',sec=details(s);for(let i=0;i<4;i++)if(s.photos[i])sec[i].pic=await dataUrl(await shrink(s.photos[i],1800,.8));return {v:2,d,img,hits:h,sec,u,ut}}
-async function makeLink(){const rnd=()=>DailyRoom.hex(crypto.getRandomValues(new Uint8Array(16))),id=rnd(),key=rnd();await DailyRoom.rpc('daily_put',{p_code:writer,p_id:id,p_body:await DailyRoom.seal(await content(),key)});return VIEW+'#'+id+key}
+async function content(split){await fonts;const s=S,d=date,img=board(d,s).toDataURL('image/jpeg',.92),h=hits.map(x=>[...x]),u=urgBox,a=u&&dailyVoc.alarm(vocFrom(s)),ut=a?a.textContent:'',sec=details(s);const c={v:2,d,img,hits:h,sec,u,ut},P=s.photos.slice(0,4);if(!P.some(Boolean))return c;
+ /* 직원 화면이 빨리 뜨게 사진은 따로 올리고 본문에는 찾는 번호와 열쇠만 넣는다. 따로 올리지 못하면 예전처럼 한 덩어리로 */
+ const make=()=>Promise.all(P.map(async p=>p?dataUrl(await shrink(p,2200,.8)):''));
+ if(split)try{if(!picUp||picUp.at<Date.now()-6*36e5||picUp.P.some((p,i)=>p!==P[i])){const [id,key]=rnd2();await DailyRoom.rpc('daily_put',{p_code:writer,p_id:id,p_body:await DailyRoom.seal(await make(),key)});picUp={P,id,key,at:Date.now()}}c.pics={id:picUp.id,key:picUp.key,has:P.map(Boolean)};return c}catch{}
+ (await make()).forEach((u,i)=>{if(u)sec[i].pic=u});return c}
+let picUp=null;const rnd2=()=>[0,0].map(()=>DailyRoom.hex(crypto.getRandomValues(new Uint8Array(16))));
+async function makeLink(){const [id,key]=rnd2();await DailyRoom.rpc('daily_put',{p_code:writer,p_id:id,p_body:await DailyRoom.seal(await content(),key)});return VIEW+'#'+id+key}
 /* 직원용 고정 주소: 보낼 때마다 같은 주소의 내용을 새것으로 바꾼다 */
 const putRoom=async(r,c)=>DailyRoom.rpc('daily_room_put',{p_code:writer,p_id:r.id,p_body:c?await DailyRoom.seal(c,r.key):''});
 /* 다른 폰에서 비밀번호를 바꾼 뒤 이 폰이 옛 번호로 올리면 직원들이 모두 튕긴다. 올리기 전에 아직 쓰는 번호인지 본다 */
 let lastAt=null;const putNow=async c=>{const q=await DailyRoom.rpc('daily_room_get',{p_id:room.id,p_since:lastAt});if(q.s==='no')throw Error('room changed');lastAt=await putRoom(room,c)};
 async function prepRoom(){const n=++stBusy;next({date,link:''});stepUI('직원 화면에 올리는 중','사진과 건수를 올리고 있습니다. 잠시만 기다려 주세요.','올리는 중',null);
- try{await putNow(await content());if(n!==stBusy)return;next();$('step').close();say('직원 화면을 새 내용으로 바꿨습니다.')}catch(e){if(n===stBusy)upFail(e,prepRoom)}}
+ try{await putNow(await content(true));if(n!==stBusy)return;next();$('step').close();say('직원 화면을 새 내용으로 바꿨습니다.')}catch(e){if(n===stBusy)upFail(e,prepRoom)}}
 /* 카톡 사진은 눌러도 안 열린다. 누르는 카드를 먼저, 현황판 이미지를 다음에 보낸다: 이미지를 먼저 보내면 카톡으로 넘어간 채 카드를 빠뜨린다(실제로 두 번 빠짐) */
 let upP=null;
-function upRoom(){upP=(async()=>putNow(await content()))();upP.catch(()=>{})}
+function upRoom(){upP=(async()=>putNow(await content(true)))();upP.catch(()=>{})}
 /* 카카오 공식 공유가 켜져 있으면: 누르면 열리는 현황판 한 장 */
 async function sendOne(){const n=++stBusy,d=date;next({date,step:3});stepUI('보낼 준비 중','사진과 현황판을 올리고 있습니다. 잠시만 기다려 주세요.','준비 중',null);
  try{if(!upP)upRoom();await upP}catch(e){upP=null;if(n===stBusy)upFail(e,sendOne);return}
@@ -336,7 +354,7 @@ function sendCard(){next({date,step:1});stepUI('같은 방에 두 번 보냅니�
 function sendImage(){next({date,step:2});queueBoard();stepUI('이제 현황판 이미지를 보내 주세요','방금 카드를 보낸 같은 방을 고르면 됩니다.','② 현황판 이미지 보내기',()=>shareBoard())}
 async function shareBoard(){let b;try{b=bBlob||await makeBoard()}catch{return void($('stP').textContent='이미지를 만들지 못했습니다. 다시 눌러 주세요.')}const name=`일일보고_${date}.png`,res=await shareFiles([new File([b],name,{type:'image/png'})]);if(res==='cancel')return;if(res==='no')download(b,name);
  const both=carded;next({date,link:''});stepUI('마무리하는 중','사진을 직원 화면에 올리고 있습니다.','올리는 중',null);try{if(!upP)upRoom();await upP;next();$('step').close();say((res==='ok'?both?'카드와 이미지를 모두 보냈습니다.':'이미지만 보냈습니다. 누르는 카드는 가지 않았습니다.':'바로 공유가 안 돼 이미지를 저장했습니다. 카톡에서 사진으로 올려 주세요.')+' 직원 화면도 바뀌었습니다.')}catch(e){upFail(e,prepRoom)}}
-async function setRoom(i,b){if(DailyRoom.weak(i.value))return say('비밀번호는 글자와 숫자를 섞어 8자 이상으로 정해 주세요.');b.disabled=true;b.textContent='저장 중';try{const r=await DailyRoom.derive(i.value),sent=recs.some(x=>x.date===date)&&Object.values(SEC).every(f=>f()!==null);await putRoom(r,sent?await content():null);room=r;const ok=DailyRoom.save(r);drawLk();queueBoard();say((sent?'비밀번호를 정하고 이 날짜 보고를 올렸습니다.':'비밀번호를 정했습니다. 다음에 보내는 보고부터 직원 화면에 나옵니다.')+(ok?'':' 이 브라우저에는 저장되지 않아 다시 열면 또 정해야 합니다.'))}
+async function setRoom(i,b){if(DailyRoom.weak(i.value))return say('비밀번호는 글자와 숫자를 섞어 8자 이상으로 정해 주세요.');b.disabled=true;b.textContent='저장 중';try{const r=await DailyRoom.derive(i.value),sent=recs.some(x=>x.date===date)&&Object.values(SEC).every(f=>f()!==null);await putRoom(r,sent?await content(true):null);room=r;const ok=DailyRoom.save(r);drawLk();queueBoard();say((sent?'비밀번호를 정하고 이 날짜 보고를 올렸습니다.':'비밀번호를 정했습니다. 다음에 보내는 보고부터 직원 화면에 나옵니다.')+(ok?'':' 이 브라우저에는 저장되지 않아 다시 열면 또 정해야 합니다.'))}
  catch(e){b.disabled=false;b.textContent='정하기';say(/upload 4/.test(e&&e.message)?'보관함이 받지 않았습니다. 파트장용 시작 링크를 다시 한 번 눌러 주세요.':'비밀번호를 저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}}
 /* 다른 폰에서도 작성: 이 폰의 설정(올리기 열쇠, 카카오 키, 직원 화면)을 링크 하나에 담아 보낸다. 받은 폰에서 한 번 누르면 켜진다(붙여넣기 없음).
    값은 # 뒤에만 있어 서버로 가지 않는다. 받는 쪽은 directmall/daily/index.html의 #s= */
@@ -383,7 +401,7 @@ async function fresh(){try{if(busy())return;const q=await fetch(SITE+'daily.html
 document.addEventListener('visibilitychange',fresh);fresh();
 $('drvOk').onclick=()=>{S.drive=S.drive===0?null:0;S.driveWho=[];S.driveMemo='';changed()};
 $('drvPick').onclick=()=>{drawPpl();$('ppl').showModal();if(!(safeBase.ppl||[]).length)syncSafe()};$('pplX').onclick=()=>$('ppl').close();$('ppl').onclick=e=>{if(e.target===$('ppl'))$('ppl').close()};
-drawLk();drawAll();syncSafe();
+drawLk();drawAll();syncSafe();loadFix();
 const rq=indexedDB.open('s1-daily-v3',1);rq.onupgradeneeded=()=>{for(const s of ['reports','drafts'])rq.result.createObjectStore(s,{keyPath:'date'})};
 rq.onerror=()=>say('이 브라우저에서는 보관이 안 됩니다. 문구 작성과 공유는 됩니다.');
 rq.onsuccess=async()=>{db=rq.result;try{await list();if(rev===dirty)await load(date);else flush();resume();await prune()}catch{say('지난 보고를 불러오지 못했습니다.')}};
