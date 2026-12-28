@@ -1,0 +1,56 @@
+name: 영업 및 AI세코미 메뉴 정리
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sales-menu-layout.yml']
+permissions:
+  contents: write
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 메뉴 레이아웃 변경
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import datetime, re
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          def replace(a,b):
+              global s
+              assert s.count(a)==1, a[:70]
+              s=s.replace(a,b,1)
+          a=s.index('function viewSal(){')
+          z=s.index('\nfunction prodLink()',a)
+          old=s[a:z]
+          group=old.index("    '<div class=\"sal-g\">'")
+          area=old.index('+b("🗺️","담당구역 출동차량 조회"',group)
+          promo=old[group:area]
+          promo=promo.replace("'<div class=\"sal-g\">'","'<div class=\"sal-g\"><details class=\"sal-promo\"><summary class=\"dh-sales ref\"><i>🛍️</i><span><b>상품 홍보 · 다이렉트몰</b><small>카톡 홍보 · 메일 홍보 · 상품/가격 조회</small></span><em>선택 ▾</em></summary><div class=\"sal-g\" style=\"padding:10px 0 0 12px\">'",1)
+          promo,n=re.subn(r'\+b\("📞","내 고객체감",[^\n]+$',"",promo)
+          assert n==1
+          new=old[:group]+promo+"+'</div></details>'"+old[area:]
+          assert '내 고객체감' not in new
+          assert all(x in new for x in ['directmall.html#kakao','c("directmall.html",','https://s1directmall.co.kr/','data-ptopen','data-rpopen'])
+          replace(old,new)
+          a="  return '<div class=\"sec aiv\">'+h+"
+          b="  if(MY===\"북서울\") h += '<button type=\"button\" class=\"aiv-c it bso\" data-ptopen=\"1\"><span class=\"aiv-ic\">🗺️</span><span class=\"aiv-t\"><b>담당구역 출동차량 조회</b><small>우리 구역에 누가 출동하나</small><span class=\"aiv-tg\"><em>구역 조회</em></span></span><i class=\"aiv-go\">›</i></button>';\n"
+          replace(a,b+a)
+          a='.sal-g{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}'
+          replace(a,a+'\n.sal-promo{min-width:0;margin:0}.sal-promo>summary{list-style:none;cursor:pointer;margin:0}.sal-promo>summary::-webkit-details-marker{display:none}.sal-promo>summary em{white-space:nowrap}.sal-promo[open]>summary em{background:#e0f2fe}')
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'(<meta name="bsr-ver" content=")\d{14}(">)',lambda m:m[1]+ver+m[2],s)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          PY
+      - name: 기존 검수 실행
+        run: python3 tools/verify.py
+      - name: 검수된 변경 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "영업 홍보 메뉴 통합 및 AI세코미 구역 조회"
+          git push origin HEAD:main
