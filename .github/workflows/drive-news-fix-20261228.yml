@@ -1,0 +1,42 @@
+name: 운전성향 새 소식 연결 검수
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/drive-news-fix-20261228.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,datetime
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          a='title:"운전성향 · 순찰방문 갱신", tabs:["drive","rep"]'
+          b='title:"운전성향 · 순찰방문 갱신", tabs:["drv","rep"]'
+          assert s.count(a)==1
+          s=s.replace(a,b,1)
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'<meta name="bsr-ver" content="\d{14}">','<meta name="bsr-ver" content="'+ver+'">',s)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          PY
+      - run: python3 tools/verify.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git rm .github/workflows/drive-news-fix-20261228.yml
+          git commit -m "운전성향 새 소식 탭 연결 교정"
+          git push origin HEAD:main
+      - name: Pages 갱신 요청
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
+        continue-on-error: true
