@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261228182811">
+<meta name="bsr-ver" content="20261228204211">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -938,7 +938,16 @@ html.dept-x [data-vl="open"]{display:none!important}
 html:not(.prod-on) .dh-prod{display:none!important}
 .sal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#0f2a6b,#1b4fd6);margin-bottom:12px}
 .sal-h b{font-size:18px;display:block}.sal-h small{font-size:12px;opacity:.85}
-.sal-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sal-g{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+.sal-g>.sal-row{margin:0;border:0;font-family:inherit;cursor:pointer;text-align:left;min-width:0}
+.sal-g>.sal-row b,.sal-g>.sal-row small{color:#fff;overflow-wrap:anywhere}
+.sal-g>.sal-row em{white-space:nowrap}
+.sal-g>.sal-kakao{background:linear-gradient(120deg,#85540a,#a66a08);box-shadow:0 6px 18px rgba(133,84,10,.22)}.sal-g>.sal-kakao em{color:#85540a}
+.sal-g>.sal-mail{background:linear-gradient(120deg,#1e40af,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.23)}.sal-g>.sal-mail em{color:#1e40af}
+.sal-g>.sal-mall{background:linear-gradient(120deg,#9f1239,#be185d);box-shadow:0 6px 18px rgba(190,24,93,.23)}.sal-g>.sal-mall em{color:#9f1239}
+.sal-g>.sal-cs{background:linear-gradient(120deg,#166534,#047857);box-shadow:0 6px 18px rgba(4,120,87,.23)}.sal-g>.sal-cs em{color:#166534}
+.sal-g>.sal-area{background:linear-gradient(120deg,#334155,#475569);box-shadow:0 6px 18px rgba(51,65,85,.23)}.sal-g>.sal-area em{color:#334155}
+.sal-g>.sal-practice{background:linear-gradient(120deg,#5b21b6,#7c3aed);box-shadow:0 6px 18px rgba(91,33,182,.23)}.sal-g>.sal-practice em{color:#5b21b6}
 .sal-c{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#14213d;background:#fff;border:1px solid #dfe6f3;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(20,33,61,.06);text-align:left;font:inherit;cursor:pointer}
 .sal-c i{font-style:normal;font-size:24px}.sal-c b{font-size:14.5px}.sal-c small{font-size:11.5px;color:#5b6880;line-height:1.4}
 .sal-c:active{transform:scale(.98)}
@@ -3934,11 +3943,13 @@ var QUOTE_URL = "https://ijaesig04-hash.github.io/renew/";   /* 📄 계약 견�
 function quoteRow(){ return '<a class="dh-sales qtb" href="'+QUOTE_URL+'" target="_blank" rel="noopener"><i>📄</i><span><b>견적 대시보드</b><u class="nw">NEW</u><small>재계약 · 견적서 작성 · 카톡으로 보내기</small></span><em>열기 ›</em></a>'; }
 var PROD_URL = "directmall.html#kakao";   /* 에스원 상품 추천 대시보드 */
 function viewSal(){
-  var c = function(href,ic,t,sub,attr){ return '<a class="sal-c" href="'+href+'"'+(/^directmall\.html/.test(href)?'':' target="_blank" rel="noopener"')+(attr||'')+'><i>'+ic+'</i><b>'+t+'</b><small>'+sub+'</small></a>'; };
+  var body=function(ic,t,sub){return '<i>'+ic+'</i><span><b>'+t+'</b><small>'+sub+'</small></span><em>열기 ›</em>';};
+  var c=function(href,ic,t,sub,cl){return '<a class="dh-sales sal-row '+cl+'" href="'+href+'"'+(/^directmall\.html/.test(href)?'':' target="_blank" rel="noopener"')+'>'+body(ic,t,sub)+'</a>';};
+  var b=function(ic,t,sub,cl,attr){return '<button type="button" class="dh-sales sal-row '+cl+'" '+attr+'>'+body(ic,t,sub)+'</button>';};
   return '<div class="sec"><div class="sal-h"><span style="font-size:30px">💼</span><span><b>영업 메뉴</b><small>영업에 필요한 메뉴를 한곳에 모았어요</small></span></div>'+quoteRow()+
     '<a class="dh-sales bso" href="'+SALES_URL+'" target="_blank" rel="noopener"><i>📈</i><span><b>북서울 영업일보</b><small>지사장님 운영 · 전화번호로 로그인</small></span><em>열기 ›</em></a>'+refLink()+
-    '<div class="sal-g">'+c("directmall.html#kakao","💬","카톡으로 상품 홍보","카드 20종 · 버튼 하나로 바로 보내기")+c("directmall.html","✉️","메일로 상품 홍보","메일형 20종 + 카드형 20종")+
-    c("https://s1directmall.co.kr/","🛒","에스원 다이렉트몰","상품 · 가격 바로 보기")+'<button type="button" class="sal-c" data-goto="cs"><i>📞</i><b>내 고객체감</b><small>해피콜 발송 · 응답 · 만족도</small></button><button type="button" class="sal-c bso" data-ptopen="1"><i>🗺️</i><b>담당구역 출동차량 조회</b><small>우리 구역에 누가 출동하나</small></button><button type="button" class="sal-c sal-rp bso" data-rpopen="sales"><i>🎧</i><b>AI 영업 상담 연습</b><small>AI 고객과 말로 연습 · 점수 받기</small></button></div>'+
+    '<div class="sal-g">'+c("directmall.html#kakao","💬","카톡으로 상품 홍보","카드 20종 · 버튼 하나로 바로 보내기","sal-kakao")+c("directmall.html","✉️","메일로 상품 홍보","메일형 20종 + 카드형 20종","sal-mail")+
+    c("https://s1directmall.co.kr/","🛒","에스원 다이렉트몰","상품 · 가격 바로 보기","sal-mall")+b("📞","내 고객체감","해피콜 발송 · 응답 · 만족도","sal-cs",'data-goto="cs"')+b("🗺️","담당구역 출동차량 조회","우리 구역에 누가 출동하나","sal-area bso",'data-ptopen="1"')+b("🎧","AI 영업 상담 연습","AI 고객과 말로 연습 · 점수 받기","sal-practice bso",'data-rpopen="sales"')+'</div>'+
     '<div class="sal-tip"><span style="font-size:22px">🎁</span><span>고객이 다이렉트몰에서 구매할 때 담당자 <b>사원번호</b>를 입력하면 <b>10% 추가 할인</b>이 돼요</span></div></div>';
 }
 function prodLink(){ return '<a class="dh-prod" href="'+PROD_URL+'"><i>🛡️</i><span>에스원 상품 추천 <small style="font-weight:600;color:#8a5a66;font-size:11px">카톡 · 메일 홍보</small></span><em>열기 ›</em></a>'; }   /* 지사 영업일보 (지사장님 운영 · 로그인 필요) */
