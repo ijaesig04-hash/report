@@ -1,0 +1,75 @@
+name: 고객체감 개인 응답 정정
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cs-response-correction-20261229.yml']
+permissions:
+  contents: write
+jobs:
+  correction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 응답 건별 및 집계 정정
+        run: |
+          python3 - <<'PY'
+          import re,json,datetime,copy
+          from pathlib import Path
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          m=re.search(r'var CSR\s*=\s*(\[[^\n]+\]);',s)
+          assert m
+          rows=json.loads(m[1])
+          before=copy.deepcopy(rows)
+          target=[r for r in rows if r[0]=='고혁진' and r[2]=='12-15' and r[4]=='영상방문']
+          assert len(target)==1 and target[0][3]=='' and target[0][5] is None
+          prior=[r for r in rows if r[0]=='고혁진' and r[2]=='12-02' and r[4]=='요청출동']
+          assert len(prior)==1 and prior[0][3]=='12-04' and prior[0][5]==10
+          t=target[0]
+          t[3],t[5],t[6]='12-21',10,'칭찬'
+          assert sum(a!=b for a,b in zip(before,rows))==1
+          assert all(a==b for a,b in zip(before,rows) if a[0]!='고혁진')
+          dec=[r for r in rows if r[0]=='고혁진' and r[2].startswith('12-')]
+          assert len(dec)==2 and all(r[5]==10 for r in dec)
+          s=s[:m.start(1)]+json.dumps(rows,ensure_ascii=False)+s[m.end(1):]
+          a=s.index('var CSD = {')
+          z=s.index('/* 건별 상세',a)
+          chunk=s[a:z]
+          m=re.search(r'(?m)^\s*"2026-12-28":(\{"period"[^\n]+?\}),?$',chunk)
+          assert m
+          snap=json.loads(m[1])
+          def ag(rr):
+              scores=[r[5] for r in rr if r[5] is not None]
+              return [len(rr),len(scores),round(sum(scores)/len(scores),2) if scores else None]
+          assert snap['sent']==len(rows) and snap['resp']==177
+          totals=ag(rows)
+          assert totals[:2]==[504,178]
+          snap['sent'],snap['resp'],snap['sat']=totals
+          snap['ten']=sum(r[5]==10 for r in rows)
+          snap['low']=sum(r[5] is not None and r[5]<=6 for r in rows)
+          for key,col,kind in [('job',1,'서비스'),('route',4,'영상방문')]:
+              for i,r in enumerate(snap[key]):
+                  if r[0]==kind: snap[key][i]=[kind]+ag([x for x in rows if x[col]==kind])
+          for r in snap['p']:
+              if r[0]=='고혁진':
+                  assert r[:4]==['고혁진','서비스',11,8]
+                  r[3]=9
+          assert snap['ten']==173
+          chunk=chunk[:m.start(1)]+json.dumps(snap,ensure_ascii=False)+chunk[m.end(1):]
+          s=s[:a]+chunk+s[z:]
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'(<meta name="bsr-ver" content=")\d{14}(">)',lambda m:m[1]+ver+m[2],s)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          print('12월 개인 2/2, 분기 9/11, 전체 178/504, 다른 직원 건별 유지')
+          PY
+      - name: 기존 검수 실행
+        run: python3 tools/verify.py
+      - name: 검수된 변경 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "고혁진 12월 고객체감 응답 정정 및 집계 갱신"
+          git push origin HEAD:main
