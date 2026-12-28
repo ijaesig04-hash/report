@@ -42,7 +42,7 @@ jobs:
           before=re.search(r'<meta name="bsr-ver" content="\d{14}">',s).group()
           ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
           replace(before,'<meta name="bsr-ver" content="'+ver+'">')
-          assert json.loads(re.search(r'(?m)^ "2026-12-28":(\{[^\n]+\}),$',s).group(1))==new
+          assert json.loads(s.split('var VOCD = {\n "2026-12-28":',1)[1].split(',\n',1)[0])==new
           p.write_text(s,encoding='utf-8')
           Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
           print('16개 지사 합계, 24명 개인별, 기존 처리율/접촉률 보존 검산 통과')
