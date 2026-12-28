@@ -26,7 +26,7 @@
 | `tools/verify.py` | 반영 검사 — bsr-ver 갱신·NEWS 새 소식·근무표 원본 사진 교체·스크립트 문법·스타일 괄호 확인 |
 | `.claude/settings.json` | 플러그인(frontend-design · claude-code-setup), 자주 쓰는 명령 미리 허용, 자동 검사 장치(훅) 설정 |
 | `.claude/hooks/` | 자동 검사 장치: 커밋 직전 `verify.py` 실행(실패 시 커밋 막음) · 1.5MB 넘는 파일 통째 읽기 막기 |
-| `sw.js` | 빠른 열기·오프라인용 서비스워커. **새 html 페이지를 추가하면 navigate 허용 목록 정규식에 추가해야 함** |
+| `sw.js` | 빠른 열기·오프라인용 서비스워커. **새 html 페이지를 추가하면 navigate 허용 목록 정규식에 추가해야 함**. 목록에 넣어도 예전 sw.js가 남은 폰은 첫 번째에 리포트 첫 화면으로 돌아가므로, 밖에서 새 페이지로 보낼 때는 주소에 `?t=`를 붙인다(옛 것도 통과시킴) |
 | `manifest.json`, `icon-*.png` | 앱 설치 정보·아이콘 |
 | `404.html`, `report-1023x.html` | 옛 주소 → 최신 화면으로 이동 |
 | `.github/workflows/daily-check.yml` + `.github/scripts/check.py` | 매일 07:30(KST) 사이트 접속·자료 기준일·월말/근무표 점검 후 필요하면 `[점검]` 이슈 생성 |
