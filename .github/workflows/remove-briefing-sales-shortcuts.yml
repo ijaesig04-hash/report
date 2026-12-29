@@ -1,0 +1,46 @@
+name: 브리핑 영업 바로가기 두 개 삭제
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/remove-briefing-sales-shortcuts.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 브리핑 바로가기만 삭제
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, datetime
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          pattern=r'(?ms)^function rpProdRow\(\)\{\n.*?^\}'
+          m=list(re.finditer(pattern,s))
+          assert len(m)==1
+          old=m[0].group()
+          assert all(x in old for x in ['fr-sl','fr-pd','영업일보','다이렉트몰','aibHtml()'])
+          assert s.count('rpProdRow()')==3
+          assert '북서울 영업일보' in s and '상품 홍보 · 다이렉트몰' in s
+          s=s[:m[0].start()]+'function rpProdRow(){ return aibHtml(); }'+s[m[0].end():]
+          assert '북서울 영업일보' in s and '상품 홍보 · 다이렉트몰' in s
+          assert s.count('rpProdRow()')==3
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'(<meta name="bsr-ver" content=")\d{14}(">)',lambda m:m[1]+ver+m[2],s)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          print('Removed two briefing shortcuts; kept balance card, sales tab and AI links')
+          PY
+      - name: 기존 검수
+        run: python3 tools/verify.py
+      - name: 검수 후 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "브리핑 영업일보 및 다이렉트몰 바로가기 삭제"
+          git push origin HEAD:main
