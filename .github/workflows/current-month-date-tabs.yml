@@ -1,0 +1,47 @@
+name: 상단 기준일 해당 월만 표시
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/current-month-date-tabs.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 기준일 선택 메뉴 수정
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, datetime
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          old='DATES.map(function(x){return \'<button type="button" data-date="\''
+          new='DATES.filter(function(x){return x.d.slice(0,7)===DATES[0].d.slice(0,7)}).map(function(x){return \'<button type="button" data-date="\''
+          assert s.count(old)==1 and s.count(new)==0, 'Unexpected date selector structure'
+          before=s[s.index('var DATES = ['):s.index('DATES.sort(',s.index('var DATES = ['))]
+          s=s.replace(old,new,1)
+          assert before==s[s.index('var DATES = ['):s.index('DATES.sort(',s.index('var DATES = ['))]
+          dates=re.findall(r'\{d:"(\d{4}-\d{2}-\d{2})"',before)
+          assert dates
+          latest=max(dates)
+          visible=sorted([d for d in dates if d[:7]==latest[:7]],reverse=True)
+          assert visible and all(d[:7]==latest[:7] for d in visible)
+          print('Visible:',visible,'History preserved:',len(dates))
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'(<meta name="bsr-ver" content=")\d{14}(">)',lambda m:m[1]+ver+m[2],s)
+          assert n==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          PY
+      - name: 기존 검수
+        run: python3 tools/verify.py
+      - name: 검수 후 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "상단 기준일 최신 자료 월만 표시하고 이전 월 이력 보존"
+          git push origin HEAD:main
