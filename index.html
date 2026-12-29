@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261229075836">
+<meta name="bsr-ver" content="20261229213432">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -9130,6 +9130,7 @@ function ncEvent(cat, title, body){
   return cat;
 }
 var EDU = {
+ "approach-261229": {"cat":"업무공지","ic":"🚨","sub":"긴급출동 시 안전교육 · 12/29","btn":"안전교육 자료 열어보기","tag":"🚨 긴급출동 접근","tg":"서비스","title":"[필독] 긴급출동 접근 매뉴얼 — 접근 방법과 주의사항",html:function(){return "<div class=\"ed-hero\"><b>안전 우선</b><span>긴급출동 시 직원 신변과 고객처의 안전을 최우선으로 확보해 주세요.</span></div><section><h4>교육 안내</h4><p class=\"mc-p\">2026.12.29 · 서울 CS지원그룹</p><ul class=\"ed-cs\"><li><b>접근 방법</b><span>현장 상황을 확인하고 사내 공식 매뉴얼에 따라 접근합니다.</span></li><li><b>안전 주의사항</b><span>주변 위험 요소를 확인하고 안전수칙을 준수합니다.</span></li></ul><p class=\"note\">세부 접근 절차와 원본 도해는 사내 공식 교육자료를 확인해 주세요. 이 자료는 교육 안내용 요약입니다.</p></section>";}},
  "wed-261101": {cat:"경조사", ic:"💐", sub:"예식 안내 · 웨딩 사진 · 오시는 길 · 주차 안내", btn:"결혼 소식 열어보기", tag:"💐 결혼 소식", title:"이명섭 프로 결혼 (11/1 일 12:30 · 라비니움)", html:function(){
   var dd=Math.round((new Date(2026,10,1)-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);
   var dl=dd>0?'D-'+dd:dd===0?'D-DAY':'축하해요';
