@@ -1,0 +1,41 @@
+name: 긴급출동 접근 교육 첨부자료 등록
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/notice-approach-20261229.yml']
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 첨부 선택 목록 등록
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, datetime, json
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          anchor='var EDU = {\n'
+          entry=json.loads("\" \\\"approach-261229\\\": {\\\"cat\\\":\\\"업무공지\\\",\\\"ic\\\":\\\"🚨\\\",\\\"sub\\\":\\\"긴급출동 시 안전교육 · 12/29\\\",\\\"btn\\\":\\\"안전교육 자료 열어보기\\\",\\\"tag\\\":\\\"🚨 긴급출동 접근\\\",\\\"tg\\\":\\\"서비스\\\",\\\"title\\\":\\\"[필독] 긴급출동 접근 매뉴얼 — 접근 방법과 주의사항\\\",html:function(){return \\\"<div class=\\\\\\\"ed-hero\\\\\\\"><b>안전 우선</b><span>긴급출동 시 직원 신변과 고객처의 안전을 최우선으로 확보해 주세요.</span></div><section><h4>교육 안내</h4><p class=\\\\\\\"mc-p\\\\\\\">2026.12.29 · 서울 CS지원그룹</p><ul class=\\\\\\\"ed-cs\\\\\\\"><li><b>접근 방법</b><span>현장 상황을 확인하고 사내 공식 매뉴얼에 따라 접근합니다.</span></li><li><b>안전 주의사항</b><span>주변 위험 요소를 확인하고 안전수칙을 준수합니다.</span></li></ul><p class=\\\\\\\"note\\\\\\\">세부 접근 절차와 원본 도해는 사내 공식 교육자료를 확인해 주세요. 이 자료는 교육 안내용 요약입니다.</p></section>\\\";}},\\n\"")
+          assert s.count(anchor)==1 and '"approach-261229"' not in s, 'Unexpected source or already registered'
+          assert 'Object.keys(EDU).map(function(k)' in s
+          s=s.replace(anchor,anchor+entry,1)
+          ver=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y%m%d%H%M%S')
+          s,n=re.subn(r'(<meta name="bsr-ver" content=")\d{14}(">)',lambda m:m[1]+ver+m[2],s)
+          assert n==1 and s.count('"approach-261229"')==1
+          p.write_text(s,encoding='utf-8')
+          Path('ver.txt').write_text(ver+'\n',encoding='utf-8')
+          print('Notice attachment registered; original materials not published')
+          PY
+      - name: 기존 검수
+        run: python3 tools/verify.py
+      - name: 검수 후 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ver.txt
+          git commit -m "긴급출동 접근 교육 공지 첨부자료 추가"
+          git push origin HEAD:main
