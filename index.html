@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261229215210">
+<meta name="bsr-ver" content="20261229222032">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -6659,11 +6659,7 @@ function funRow(){
     '<button type="button" class="fr-c fr-q'+(q?' done':'')+'" data-qzopen="1"><span class="fr-i">🧠</span><b>🧠 안전 퀴즈</b><small>'+(q?'이번 주 완료 '+q.sc+'/3'+(q.sc===3?' 🎉':''):'이번 주 3문제')+'</small><i>›</i></button></div>';
 }
 /* AI 고객 응대 롤플레잉 작은 카드 — 이름·부서와 상관없이 모두에게 보임 (funRow와 별개) */
-function rpProdRow(){
-  /* 11/24: 작은 칸은 영업일보, AI 고객 응대 롤플레잉은 그 아래 큰 카드(.dh-sales.rpb)로 자리 바꿈 */
-  return '<div class="fr rpr"><a class="fr-c fr-sl bso" href="'+SALES_URL+'" target="_blank" rel="noopener"><span class="rpi">📈</span><b>북서울<br>영업일보<small class="rpe">전화번호 로그인</small></b><i>›</i></a>'+
-    '<a class="fr-c fr-pd" href="'+PROD_URL+'"><span class="rpi">🛡️</span><b>에스원<br>다이렉트몰<small class="rpe">Mail · KakaoTalk</small></b><i>›</i></a></div>'+aibHtml();
-}
+function rpProdRow(){ return aibHtml(); }
 /* 💳 AI 응대 충전 잔액(추정) — 이재식 파트장만 보임 · 2천 원 미만 경고 · 소진 시 빨간 알림. 파트장(이재식)은 눌러서 실제 잔액으로 맞춤 */
 var AIB = null, AIB_AT = 0;
 try{ var _ab = JSON.parse(sessionStorage.getItem("bsr_aib")||"null"); if(_ab){ AIB = _ab.d; } }catch(e){}
