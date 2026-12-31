@@ -732,7 +732,7 @@ function diag(d) {
     const kb = kbLoad();
     if (kb) {
       kbOn = true;
-      memo = kb.c.filter(function (x) { return x.k === 'memo'; }).map(function (x) { return x.x; }).join('\n').slice(0, 12000);
+      memo = kb.c.filter(function (x) { return x.k === 'memo'; }).map(function (x) { return x.x; }).join('\n').slice(0, 14000);
       const terms = [];
       (plan.kw || []).forEach(function (t) { terms.push({ t: t, w: 1 }); });
       if (plan.dev) terms.push({ t: plan.dev, w: 1.3 });
