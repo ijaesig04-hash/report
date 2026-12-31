@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261231211158">
+<meta name="bsr-ver" content="20261231212340">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -1206,7 +1206,7 @@ html:not(.prod-on) .dh-prod{display:none!important}
 .tc-tot{display:grid;grid-template-columns:1fr 44px;column-gap:8px;padding:8px 12px;border-radius:12px;background:#0f2a5c;color:#fff;align-items:center}.tc-tot b:nth-child(2){text-align:right;font-size:16px}.tc-tot small{grid-column:1/3;font-size:11px;opacity:.8}
 .tc-ul{margin:0;padding:8px 12px 8px 26px;font-size:12px;line-height:1.6;color:#334155}
 .tc-dl{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 4px;padding:10px;border:1.5px dashed #94a3b8;border-radius:12px;font-weight:800;font-size:13.5px;color:#1e3a8a;text-decoration:none;background:#f8fafc}.tc-dl small{font-weight:600;color:#64748b;font-size:11.5px}.tc-new{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#ea6a0c;border-radius:6px;padding:1px 5px;margin-left:3px;vertical-align:1px}
-.tc-src{font-size:11px;color:#94a3b8;margin:6px 2px 0}
+.tc-new.tc-cg{background:#4f46e5}.tc-r .tc-n{word-break:keep-all;min-width:0}.tc-m,.tc-ul li{word-break:keep-all}.tc-src{font-size:11px;color:#94a3b8;margin:6px 2px 0}
 .teg{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tei{align-items:center}.tei small{flex:1;min-width:0}.tei b{min-width:28px;text-align:right}
 .bmd-g.g3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}.bmd-g.g3>span{min-width:0;text-align:center}
 .tel{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 8px}.tel span{white-space:nowrap}
@@ -3837,8 +3837,8 @@ function bonusBox(p,pts,tail){
 var FC = null;
 function fcRate(a,t){ if(!(t>0)) return a>0?0:200; return Math.min(200, Math.round((2 - a/t)*1000)/10); }
 function fcDef(p,k){ return k>=3 ? p.m[k].t : 0; }
-/* '27 상반기 CS평가안 (CS사원) 출동 항목 배점 — 5개 모두 5점 (서비스전담은 체감 3·금융사 2) · 점수 = 달성률(0~100%) × 배점 */
-var FC_PT = [5,5,5,5,5,5];
+/* '27 상반기 CS평가안 (CS사원) 출동 항목 배점 — 모두 5점, 발보율은 12/31 수정본에서 삭제되어 0 (서비스전담은 체감 3·금융사 2) · 점수 = 달성률(0~100%) × 배점 */
+var FC_PT = [5,0,5,5,5,5];
 function fcPt(r,k){ return Math.round(Math.max(0,Math.min(100,r))/100*FC_PT[k]*10)/10; }
 function fcInit(keepName){
   var d = SD.ppl || kstDate(0), y=+d.slice(0,4), m=+d.slice(5,7), ld = new Date(y,m,0).getDate(), day=+d.slice(8,10);
@@ -3876,7 +3876,7 @@ function fcOut(){
   else msg = (rEnd>=100?'✅ ':'👉 ')+'월말 100% 조건: 남은 '+R+'일 '+M[FC.k].short+' <b>'+(Math.floor(need*10)/10)+unit+' 이하</b>';
   var p0 = fcPt(c.r,FC.k), p1 = fcPt(rEnd,FC.k);
   return '<div class="fc-res'+(rEnd>=100?' ok':' ng')+'"><small>월말('+T+'일) 예상</small><b class="num">'+Math.round(rEnd)+'%</b><span>실적 '+aEnd+unit+' · 지금보다 '+(up>=0?'▲':'▼')+Math.abs(up)+'%p</span></div>'+
-    '<div class="fc-pt"><span>사업팀 점수 <small>달성률 × 배점</small></span><b class="num">'+p0+'</b><i>→</i><b class="num '+(p1>=FC_PT[FC.k]?'ok':'')+'">'+p1+'</b><em>/ '+FC_PT[FC.k]+'점</em></div>'+
+    (!FC_PT[FC.k] ? '<div class="fc-pt"><span>사업팀 점수 <small>\'27 상반기 평가에서 제외된 항목</small></span><b class="num">없음</b></div>' : '<div class="fc-pt"><span>사업팀 점수 <small>달성률 × 배점</small></span><b class="num">'+p0+'</b><i>→</i><b class="num '+(p1>=FC_PT[FC.k]?'ok':'')+'">'+p1+'</b><em>/ '+FC_PT[FC.k]+'점</em></div>')+
     '<div class="fc-tl">'+tl+'</div>'+(hit&&c.r<100?'<p class="fc-r">📅 <b>'+(+FC.d.slice(5,7))+'/'+hit+'</b>부터 100% 넘어요</p>':'')+'<p class="fc-r">'+msg+'</p>';
 }
 document.addEventListener("click", function(e){
@@ -4772,7 +4772,24 @@ function rankList(arr){ var rk=0,last=null; arr.forEach(function(x,i){ if(x.t!==
 function evalMonthChips(keys, per, attr, half){ return '<div class="chips" role="group" aria-label="기간">'+[["sum",half+" 누계"]].concat(keys.map(function(k){return [k,+k.slice(5)+"월"]})).map(function(l){ return '<button type="button" class="chip" '+attr+'="'+l[0]+'" aria-pressed="'+(per===l[0])+'">'+l[1]+'</button>'; }).join("")+'</div>'; }
 /* 사업팀 평가 항목 배점 ('26 하반기 CS평가안) — 달마다 다르면 TEVAL[월].max 로 덮어씀 */
 var TE_MAX = {"불필요출동률":5,"서비스출동 발보율":7,"25분 초과율":3,"고객체감 출동시간":4,"금융사 출동시간":7,"출동료 청구":2,"고객체감":20,"응답률":7,"클레임":10,"VOC 30분내 접촉률":5,"24시간 초과":0,"기한내 처리율":5,"잠재불만 VOC":2,"차량사고":15,"안전사고":10,"가감점":-1};
-function teMax(k, nm){ var m = TEVAL[k] && TEVAL[k].max && TEVAL[k].max[nm]; return m!=null ? m : TE_MAX[nm]; }
+/* '27 상반기(12월~) 배점 — 12/31 수정본: 발보율 삭제, 처리율·접촉률 7.5점 */
+var TE_MAX27 = {"불필요출동률":5,"25분 초과율":5,"고객체감 출동시간":5,"금융사 출동시간":5,"출동료 청구":5,"고객체감":20,"응답률":8,"클레임":10,"VOC 30분내 접촉률":7.5,"24시간 초과":0,"기한내 처리율":7.5,"잠재불만 VOC":2,"차량사고":15,"안전사고":10,"가감점":-1};
+function teMax(k, nm){ var m = TEVAL[k] && TEVAL[k].max && TEVAL[k].max[nm]; return m!=null ? m : (k>="2026-12" ? TE_MAX27 : TE_MAX)[nm]; }
+/* 📘 사업팀 '27 상반기 CS평가안 — 2026-12-31 받은 수정본(12/10 확정본 대비 변경). 기준이 또 바뀌면 이 표만 고치면 됨
+   [색, 묶음, 합계, [[항목, 배점(+가점 −감점), 설명, new 신설 | chg 이번에 바뀜]]] */
+var TC27 = {chg:["발보율 평가 제외 — 출동 합계 20점", "VOC 25점 — 처리율·접촉률 각 7.5점으로 상향", "25분 초과율 — 심야(00~07시) 발생 건 제외", "운영효율 가점 4개 신설 — 시행 공지 때부터"],
+ cs:[["c1", "출동", "20점", [["불필요 출동률", "5", "차량별 목표 · 달성률 × 배점 · SPC 오조작(객장) 제외"], ["긴급출동 25분 초과율", "5", "<b>심야시간(00:00~06:59) 발생 건 제외</b> · 이 시간대 관제 미통보 출발 지연은 기본 미준수 감점", "chg"], ["고객체감 출동시간", "5/3", "서비스전담 3점"], ["금융사 출동시간", "5/2", "금융사 일괄관리(국민·하나·우리·효성) · 대상이 없으면 시간지표 평균 · 서비스전담 2점"], ["총출동 시간", "+5", "가점 · 달성률 × 배점", "new"]]], ["c2", "리텐션", "가점", [["출동료 청구", "+5", "청구율 50%↑ 1 · 60%↑ 2 · 70%↑ 3 · 80%↑ 4 · 90%↑ 5 · 청구율 = 청구건수 ÷ (대상건수 × 90%)"]]], ["c3", "고객체감 서비스", "55점", [["고객체감 만족도", "20", "20 − (100 − 만족도) × 0.5 · <b>97점 미만 0점</b>"], ["고객체감 응답률", "8", "<b>100% 이상 만점 · 40% 미만 0점</b> · 40~100% 비례 · 목표 50%"], ["VOC 기준시간 내 처리율", "7.5", "목표 96.5% · <b>98.5%↑ 7.5 / 96.5%↑ 4.5 / 95.5%↑ 1.5 / 미만 0</b> · 구간 사이도 차등 · 차량 평가 · 장기미처리 건당 −1", "chg"], ["VOC 30분 내 접촉률", "7.5", "목표 97% · <b>99%↑ 7.5 / 97%↑ 4.5 / 96%↑ 1.5 / 미만 0</b> · 구간 사이도 차등 · 24시간 초과 건당 −1", "chg"], ["클레임 VOC", "10", "ZERO · 허위입력·불문경고·태도불량 −10 / 조치미흡·기타 −5"], ["잠재불만 VOC", "2", "관리자 기준과 동일 (접수 170건 이상, 전년 대비 개선율)"], ["VOC 처리건 (서비스전담)", "5", "근무일 기준 일평균 8건 · 최종처리자 완료 건"]]], ["c4", "사건사고", "25점", [["차량사고", "15", "ZERO · 가해 건당 −15 · 중대/단독사고·허위 2배"], ["안전사고", "10", "ZERO · 건당 −10 · 절대작업금지 위반·허위·미보고 2배 · 중상재해 추가 감점: 3일 초과 −5 / 28일 초과 −15 / 80일 초과 −50"]]], ["c6", "운영효율 (전략과제)", "가점", [["열쇠 반납율", "+5", "목표 100% · 전기정 설치 일반 고객 중 열쇠 인수 계약처 · 방문 후 반납 불가 건도 반납 처리", "new"], ["모두 App 설치율", "+5", "목표 100% · 신규 일반 고객 대상 (그로스·휴엔 제외) · 2월 적용 예상", "new"], ["3G 통신 교체율", "+2", "목표 100% · SKT 3G망 교체 대상(아트→링크) · 4월 적용 예상", "new"], ["SIP → DDNS 전환율", "+2", "목표 100% · 전환 대상 대비 전환 건수", "new"]]], ["c5", "가·감점", "CS사원", [["고객체감 올만족", "+10", "응답률 80% & 전부 매우만족 · 건수 기준 없음"], ["긴급출동 테스트 100점", "+3", ""], ["해약대응 BP 사례", "+2", ""], ["자격증 Master / Expert / Beginner", "+10 / +7 / +5", "경력·사업부 지원 자격증만"], ["신입사원 추천 / 멘토", "+10 / +5", "추천은 사번 부여 시 · 멘토는 2차 평가 후"], ["고감도 고객감상", "+4", "프로다음상·친절투키상 +2"], ["사외시상 / 우리의 자랑", "+3 / +2", "건당"], ["역량제고 (테마업무)", "+20", "최대 · 테마별 실적"], ["기본 미준수 · 사회문제화", "−10", "건당 · 한도 없음 — 열쇠분실, 임의루핑, 보고누락·지연, 허위보고, 지표조작, 장비 분실, 장치 무력화 등"], ["RISK VOC (출동내용 확인)", "−10", "건당 · 영상기기 ID·비밀번호 문의 VOC는 기본 미준수와 동일 적용"], ["고객처 위로금 지급", "−5", "건당 · 담당 관리자 포함"], ["고객체감 불만 / 오입력", "−5 / −1", "건당"], ["절대 작업금지 위반", "−5", "건당 · 한도 없음 (안전운영팀 현장점검)"], ["공사 안전항목 불일치", "−1", "건당 · 최대 −5"], ["차량-이륜차 허위등록", "−3", "월 2회차부터 건당"], ["대처 미흡 / QR 미점검", "−2 / −1", "건당"], ["운전성향 주의 / 위험", "−1 / −2", "사업팀 관리기준 · <b>시스템 관리기준은 −3 / −4</b>"]]]],
+ mg:[["c1", "출동", "20점", [["불필요 출동률", "5", "지사별 목표 · 달성률 × 배점"], ["긴급출동 25분 초과율", "5", "<b>심야시간(00:00~06:59) 발생 건 제외</b>", "chg"], ["고객체감 출동시간", "5", ""], ["금융사 출동시간", "5", "대상이 없으면 시간지표 평균"], ["총출동 시간", "+5", "가점", "new"]]], ["c2", "리텐션", "팀장 15점", [["유지감소 (팀장)", "5", "지사 목표 대비 5% 개선 목표"], ["재계약 (팀장)", "10", "목표 70% · 연장기간 가중치 1년 미만 0 / 1~3년 미만 1 / 3년 이상 1.5"], ["관리가능해약 (팀장)", "+5", "달성률 평가", "new"], ["출동료 청구", "+5", "청구율 50%↑ 1점부터 90%↑ 5점까지"], ["역량제고 (테마)", "+20", "테마별 실적"], ["CM 업무량 (팀장)", "+4", "가동률 2 · 일평균 10건 2"]]], ["c3", "고객체감 서비스", "45 / 55점", [["고객체감 만족도", "15/20", "97점 미만 0점 · 97~100점 비례 · 파트장은 차량점수 + 지사점수"], ["고객체감 응답률", "5/8", "<b>70% 이상 만점 · 40% 미만 0점</b> · 40~70% 비례 · 목표 50%"], ["VOC 기준시간 내 처리율", "7.5", "목표 96.5% · <b>98.5%↑ 7.5 / 96.5%↑ 4.5 / 95.5%↑ 1.5 / 미만 0</b> · 장기미처리 최대 −3 · 개인 초과 건당 −1", "chg"], ["VOC 30분 내 접촉률", "7.5", "목표 97% · <b>99%↑ 7.5 / 97%↑ 4.5 / 96%↑ 1.5 / 미만 0</b> · 24시간 초과 최대 −2 · 개인 발생 건당 −1", "chg"], ["클레임 VOC", "10", "ZERO · 유지건 대비 발생률 × 5,000 감점 · 허위입력·불문경고·태도불량 2배"], ["잠재불만 VOC", "+2/2", "전년 대비 개선율 50~100% 구간별 (팀장은 가점, 파트장은 기본)"]]], ["c4", "사건사고", "20 / 25점", [["차량사고", "10/15", "운영차량 대비 사고율 × 10 감점 · 단독·중대·허위 2배, 피해 0.5배 · 파트장은 담당차량 −10, 본인 −15"], ["안전사고", "10", "인력 대비 발생률 · 중대·안전기준 미준수·지연·허위보고 2배"], ["수시위험성평가", "감점", "3일 이상 휴업 발생 시 5일 내 EHS 미등록 −10 (휴일 포함)"]]], ["c6", "운영효율 (전략과제)", "가점", [["열쇠 반납율", "+5", "목표 100% · 전기정 설치 일반 고객 중 열쇠 인수 계약처 · 방문 후 반납 불가 건도 반납 처리", "new"], ["모두 App 설치율", "+5", "목표 100% · 신규 일반 고객 대상 (그로스·휴엔 제외) · 2월 적용 예상", "new"], ["3G 통신 교체율", "+2", "목표 100% · SKT 3G망 교체 대상(아트→링크) · 4월 적용 예상", "new"], ["SIP → DDNS 전환율", "+2", "목표 100% · 전환 대상 대비 전환 건수", "new"]]], ["c5", "가·감점", "관리자", [["지사 운전성향 양호율", "+3", "100% 3점 · 92~100% 비례 · 92% 미만 0점"], ["사업부·사업팀 점검", "10", "기본점수 · 평균 98점↑ 10점 ~ 80점 0점 비례"], ["신입사원 추천", "+7", ""], ["해약대응 BP 사례", "+2", ""], ["자격증", "가점", "(총 취득건수 × 10) ÷ 평균 CS 인력"], ["RISK VOC", "−5.3~−16.9", "건당 · 지사 포스트 규모별 차등 (매월 변경)"], ["지사 자체점검 미실시", "−2", "항목별 · 최대 −10 · 월 1회"], ["고객처 위로금 지급", "−5", "건당 · 담당 관리자"], ["절대 작업금지 위반", "−3", "건당 · 담당 관리자"], ["차량-이륜차 허위등록", "−2", "월 2회차부터 건당 · 담당 관리자"], ["경비업법 불량 (팀장)", "−0.5", "항목 건당 · 최대 −10"], ["고객체감 불만", "감점", "불만 건 × 150(팀장)·50(파트장) ÷ 관리인원"], ["QR 미점검", "−0.3 / −0.1", "건당 · 담당파트장 / 서비스팀장"]]]]};
+function teCrit(){
+  var grp = function(g){ return '<div class="tc-g '+g[0]+'"><div class="tc-gh"><b>'+g[1]+'</b><span>'+g[2]+'</span></div>'+g[3].map(function(r){
+    return '<div class="tc-r"><span class="tc-n">'+r[0]+(r[3]?' <i class="tc-new'+(r[3]==="chg"?' tc-cg':'')+'">'+(r[3]==="chg"?'변경':'신설')+'</i>':'')+'</span><b class="tc-p num tc-w'+(/^−|감점/.test(r[1])?' neg':'')+'">'+r[1]+'</b>'+(r[2]?'<p class="tc-m">'+r[2]+'</p>':'')+'</div>'; }).join('')+'</div>'; };
+  var box = function(t, sub, L, tot){ return '<details class="crit tcrit"><summary>'+t+' <small>'+sub+'</small></summary>'+
+    '<div class="tc-g c5"><div class="tc-gh"><b>12/10 확정본에서 바뀐 점</b></div><ul class="tc-ul">'+TC27.chg.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+
+    L.slice(0,4).map(grp).join('')+'<div class="tc-tot"><b>총점</b><b class="num">100</b><small>'+tot+'</small></div>'+L.slice(4).map(grp).join('')+
+    '<p class="tc-src">출처: \'27년 상반기 CS평가(안) 12/31 수정본 · 회사·사업부·사업팀 정책에 따라 바뀔 수 있어요 · 지사 평가는 별도</p></details>'; };
+  return box('사업팀 상반기 평가 기준 보기', '\'27 상반기 CS평가안 · CS사원', TC27.cs, '가·감점, 누계 항목 제외 · 서비스전담은 출동 15점')+
+    box('팀장 · 파트장 평가 기준 보기', '\'27 상반기 CS평가안 · CS 관리자', TC27.mg, '가·감점 제외 · 배점이 둘이면 팀장 / 파트장');
+}
 function viewEvalTeam2(mode){
   var H = evalHalf(), keys = Object.keys(TEVAL).sort().filter(function(k){ return inHalf(k,H) && (mode!=="total" || BEVAL[k]); }), /* 종합은 지사평가가 들어온 달만 */ per = state.tm && (state.tm==="sum"||TEVAL[state.tm]) ? state.tm : (mode==="total" ? "sum" : keys[keys.length-1]);
   var allK = Object.keys(TEVAL).sort().filter(function(k){ return inHalf(k,H); }), bK = Object.keys(BEVAL).sort().filter(function(k){ return inHalf(k,H); }), lastK = allK[allK.length-1];
@@ -4811,7 +4828,7 @@ function viewEvalTeam2(mode){
   var title = mode==="total" ? '종합 평가 <span>사업팀 80% + 지사 20점</span>' : '사업팀 평가 <span>사업팀 월별 점수표 · 익월 수령</span>';
   return '<div class="sec"><h2>'+title+'</h2>'+evalMonthChips(keys, per, 'data-tm', H.h)+podium+
     '<div class="kpsum"><span>평균 <b class="num">'+(Math.round(avg*10)/10)+'</b>점</span><i></i><span>반영 <b class="num">'+(mode==="total"&&per==="sum"?'사업팀 '+allK.map(function(k){return +k.slice(5)}).join("·")+' · 지사 '+bK.map(function(k){return +k.slice(5)}).join("·"):keys.map(function(k){return +k.slice(5)}).join("·"))+'</b>월</span><i></i><span>대상 <b class="num">'+list.length+'</b>명</span></div></div>'+
-    '<div class="sec">'+(mode==="team"?'<details class="crit tcrit"><summary>사업팀 상반기 평가 기준 보기 <small>\'27 상반기 CS평가안 · CS사원</small></summary><p class="tc-s">평가 방향 — 고객서비스 품질 제고 · 평가 변별력 강화 · 고객 리텐션 활동 강화로 고객가치 제고</p><div class="tc-g c1"><div class="tc-gh"><b>출동</b><span>25점</span></div><div class="tc-r"><span class="tc-n">불필요 출동률</span><b class="tc-p num">5</b><p class="tc-m">차량별 목표 · 달성률 × 배점</p></div><div class="tc-r"><span class="tc-n">서비스출동 발보율</span><b class="tc-p num">5</b><p class="tc-m">SPC 오조작(객장) 제외</p></div><div class="tc-r"><span class="tc-n">긴급출동 25분 초과율</span><b class="tc-p num">5</b><p class="tc-m">차량별 목표 · 달성률 × 배점</p></div><div class="tc-r"><span class="tc-n">고객체감 출동시간</span><b class="tc-p num">5/3</b><p class="tc-m">서비스전담 3점</p></div><div class="tc-r"><span class="tc-n">금융사 출동시간</span><b class="tc-p num">5/2</b><p class="tc-m">금융사 일괄관리(국민·하나·우리·효성) · 대상 없으면 시간지표 평균 · 서비스전담 2점</p></div><div class="tc-r"><span class="tc-n">총출동 시간 <i class="tc-new">신설</i></span><b class="tc-p num">+5</b><p class="tc-m">가점 · 달성률 × 항목별 배점</p></div></div><div class="tc-g c2"><div class="tc-gh"><b>리텐션</b><span>가점</span></div><div class="tc-r"><span class="tc-n">출동료 청구</span><b class="tc-p num">+5</b><p class="tc-m">청구율 50%↑ 1 · 60%↑ 2 · 70%↑ 3 · 80%↑ 4 · 90%↑ 5 · 청구율 = 청구건수 ÷ (대상건수 × 90%)</p></div></div><div class="tc-g c3"><div class="tc-gh"><b>고객체감 서비스</b><span>50점</span></div><div class="tc-r"><span class="tc-n">고객체감 만족도</span><b class="tc-p num">20</b><p class="tc-m">20 − (100 − 만족도) × 0.5 · <b>97점 미만 0점</b></p></div><div class="tc-r"><span class="tc-n">고객체감 응답률</span><b class="tc-p num">8</b><p class="tc-m"><b>100% 이상 만점 · 40% 미만 0점</b> · 40~100% 비례</p></div><div class="tc-r"><span class="tc-n">VOC</span><b class="tc-p num">20</b><p class="tc-m">목표 96% · 클레임 ZERO · 장기미처리·24시간 초과 건당 −1 · 클레임 허위입력·불문경고·태도불량 −10 / 조치미흡·기타 −5</p></div><div class="tc-r"><span class="tc-n">잠재불만 VOC</span><b class="tc-p num">2</b><p class="tc-m">ZERO · 관리자 기준과 동일</p></div><div class="tc-r"><span class="tc-n">VOC 처리건 (서비스전담)</span><b class="tc-p num">5</b><p class="tc-m">근무일 기준 일평균 8건 · 최종처리자 완료건</p></div></div><div class="tc-g c4"><div class="tc-gh"><b>사건사고</b><span>25점</span></div><div class="tc-r"><span class="tc-n">차량사고</span><b class="tc-p num">15</b><p class="tc-m">ZERO · 가해 건당 −15 · 중대/단독사고·허위 2배</p></div><div class="tc-r"><span class="tc-n">안전사고</span><b class="tc-p num">10</b><p class="tc-m">ZERO</p></div></div><div class="tc-tot"><b>총점</b><b class="num">100</b><small>가·감점, 누계 항목 제외 · 서비스전담은 출동 20점</small></div><div class="tc-g c5"><div class="tc-gh"><b>\'26 하반기 대비 바뀐 점</b></div><ul class="tc-ul"><li>출동 5개 지표 모두 5점으로 통일 (합계 25) · 총출동 시간 가점 5 신설</li><li>고객체감 만족도 97점 미만 0점 · 응답률 100% 이상 만점 / 40% 미만 0점</li><li>가점 기준 변경 — 「응답률 80% & 전부 매우만족 +10」 폐지</li><li>긴급출동 테스트 100점 시 가점 +3 (CS사원) · 해약대응 BP 사례 가점 +2 (신설)</li><li>RISK VOC 건당 감점 CS사원 −20 → −10 · 영상기기 ID·비밀번호 문의 VOC, 기본 미준수 동일 적용</li><li>자격증 점수 상향 — Master 10 · Expert 7 · Beginner 5 (경력·사업부 지원 자격증만)</li><li>운전성향 지사별 양호율 가점 +3 (팀장·파트장) · 사업팀 점검 기본점수 10점 차등</li></ul></div><p class="tc-src">출처: 서울CS지원그룹 \'27년 상반기 CS평가(안) · 지사 평가는 별도 (지사 평가 탭 기준)</p></details>':'')+'<h2>순위 <span>누르면 월별 항목 점수</span></h2><div class="card">'+rows+'</div></div>'+
+    '<div class="sec">'+(mode==="team"?teCrit():'')+'<h2>순위 <span>누르면 월별 항목 점수</span></h2><div class="card">'+rows+'</div></div>'+
     '<div class="sec"><div class="card"><div class="vhead">'+sel.n+' · '+sel.rk+'위<span>'+bHo(sel.n)+' · '+(per==="sum"?H.h+' 누계 ':'')+sel.t+'점</span></div>'+det+'</div>'+
     (mode==="total"?'<p class="note">종합 평가 = 사업팀 총점 × 80% + 지사 평가 점수(월 20점 기준). 하반기 누계는 사업팀 누계표와 같이 사업팀 월평균 × 80% + 지사 월평균으로 계산합니다(각각 받은 달 기준). 월별 칩은 지사평가까지 들어온 달만 보입니다.</p>':'<p class="note">항목 배점은 달마다 다를 수 있습니다 (예: 6월 고객체감 25점·올만족 가점 포함, 클레임 5점) · 7월은 사업팀 확정 후 반영.</p>')+'</div>';
 }
@@ -5179,6 +5196,7 @@ function viewDrive(){
 /*NEWS_START*/
 /* 업데이트 소식 — 맨 위가 최신. tabs: 바뀐 탭(빨간 점 표시) */
 var NEWS = [
+ {id:"2026-12-31b", date:"12/31", title:"'27 상반기 사업팀 평가 기준 변경", tabs:["eval"], items:["📋 발보율 평가 제외(출동 20점) · VOC 20 → 25점 · 25분 초과율은 심야(00~07시) 제외","➕ 운영효율 가점 신설 — 열쇠 반납 5 · 모두 App 5 · 3G 교체 2 · DDNS 전환 2 (월별 평가 → 사업팀 평가)"]},
  {id:"2026-12-31a", date:"12/31", title:"고객체감 12/31 반영 (발송 529, 응답 187)", tabs:["cs"], items:["📞 새 발송 21건 · 새 응답 4건 모두 10점 칭찬 — 이재식 3 · 최문혁 1","😊 「빠르게 조치해줘서 감사합니다」 등 칭찬 의견 4건 · 12월 발송 165건 · 응답 65건 · 만족도 10점"]},
  {id:"2026-12-30c", date:"12/30", title:"고객체감 12/30 반영 (발송 508, 응답 183)", tabs:["cs"], items:["📞 새 응답 5건 모두 10점 — 김태건 · 이명섭 · 김민석 · 유영민 · 박수안","😊 「친절하세요」(김민석) · 「매우 열심히 움직였어요」(유영민) 칭찬 · 12월 응답 61건 모두 10점"]},
  {id:"2026-12-30b", date:"12/30", title:"순찰방문 12/28까지 반영", tabs:["rep"], items:["🚶 12월 순찰 411회 (12/26 대비 17회 증가) · 안내 문자 832건 (동일 계약처 월 1회)","신규 문자 59건 · 전송 실패 3건 · 고혁진 32회로 월 목표 30회 달성"]},
@@ -6757,7 +6775,7 @@ var QZ = [
  ["사고가 나면 가장 먼저 할 일은?",["현장을 떠나 출동부터 마친다","정차 → 피해자 확인 → 관제·사업팀 보고","사진만 찍고 나중에 보고"],1,"즉시 정차하고 피해자를 확인한 뒤 바로 보고해요."],
  ["운전 중 내비·휴대폰 확인은 언제?",["신호 대기 중 잠깐","정차한 뒤에","직진 구간에서"],1,"전방주시 태만이 사고 원인 1순위예요."],
  ["긴급출동 중에도 꼭 지킬 것은?",["신호·속도 준수","빠른 도착이 최우선","중앙선 넘어 추월"],0,"사고가 나면 출동 자체를 못 해요."],
- ["사업팀 평가에서 운전성향 '위험' 판정은?",["가점","감점 (주의 −1 · 위험 −2)","영향 없음"],1,"하반기 CS평가안 기준 감점 항목이에요."],
+ ["사업팀 평가에서 운전성향 '위험' 판정은?",["가점","감점 (주의 −1 · 위험 −2)","영향 없음"],1,"'27 상반기 CS평가안 감점 항목이에요. 시스템 관리기준은 주의 −3 · 위험 −4점이에요."],
  ["사업팀 평가에서 차량사고(가해) 1건은?",["−5점","−15점","감점 없음"],1,"차량사고 ZERO 목표 · 가해 건당 −15점이에요."],
  ["열쇠 분실·보고 누락 같은 기본 미준수는?",["−10점","−1점","주의만 받는다"],0,"기본 미준수는 건당 −10점이에요."],
  ["고객체감 응답률을 올리는 가장 쉬운 방법은?",["응답 안내 문자를 한 번 더 드리기","고객에게 전화로 점수 부탁","기다린다"],0,"안내 문자 한 번이 응답률을 올려요. 점수 부탁은 안 돼요."],
@@ -7090,9 +7108,9 @@ document.addEventListener("click", function(e){
 });
 
 /* ===== 🧮 내 점수 계산기 — 사업팀 배점(CS사원)으로 '올리기 쉬운 항목' 계산 (추정) ===== */
-/* 불필요·발보율·25분·체감·일괄·총출동 배점 — 일괄은 사업팀 항목 아님. 12월부터 '27 상반기 CS평가안(모두 5점 · 총출동시간 가점 5 신설 · 응답률 8점, 40% 미만 0점) */
+/* 불필요·발보율·25분·체감·일괄·총출동 배점 — 일괄은 사업팀 항목 아님. 12월부터 '27 상반기 CS평가안(12/31 수정본: 발보율 삭제 · 모두 5점 · 총출동시간 가점 5 신설 · 응답률 8점, 40% 미만 0점) */
 function calcNew(){ return (SD.ppl||kstDate(0)) >= "2026-12-01"; }
-function calcW(){ return calcNew() ? [5,5,5,5,null,5] : [5,7,3,4,null,null]; }
+function calcW(){ return calcNew() ? [5,null,5,5,null,5] : [5,7,3,4,null,null]; }
 function calcRs(r){ return calcNew() ? (r<40?0:8*Math.min(1,r/100)) : 7*Math.min(1,r/100); }
 function calcFor(who){
   var p = PPL.filter(function(x){return x.name===who})[0]; if(!p) return null;
@@ -7275,11 +7293,11 @@ var HELP = [
  ["현장","다발보 조치 입력","발보관리 탭 › 다발보에서 해당 고객처의 ✍️ 조치 입력을 누르고 한 일을 짧게 적어요 (예: 열선감지기 교체, 키맨 취급설명 완료). 관리자에게 바로 알림이 가요.",["goto:alm","🔁 발보관리 열기"]],
  ["현장","고객처 이력 한 번에 보기","이름표 메뉴 → 🔍 고객처 한눈에 보기 → 고객처 이름 일부 입력. 다발보 · 해피콜 · 칭찬 · 조치 내용이 함께 나와요.",["find","🔍 고객처 찾기"]],
  ["지표","불필요출동률","전체 출동 중 불필요한 출동의 비율이에요. 목표보다 낮을수록 좋아요."],
- ["지표","서비스출동 발보율","서비스 출동 기준 발보 비율이에요. 기준보다 낮을수록 좋아요."],
+ ["지표","서비스출동 발보율","서비스 출동 기준 발보 비율이에요. 기준보다 낮을수록 좋아요. '27 상반기 사업팀 평가에서는 빠졌어요."],
  ["지표","25분 초과율","출동해서 도착까지 25분을 넘긴 건의 비율이에요. 낮을수록 좋아요. 개인별 건수는 발보관리 › 25분초과에서 봐요."],
  ["지표","고객체감 출동시간 · 당사일괄 총시간 · 총출동시간","출동 시간(분)이에요. 총출동시간은 12월부터 추가됐어요. 목표보다 짧을수록 좋아요."],
  ["지표","달성률은 어떻게 계산해요?","시트의 달성률을 그대로 써요. 실적이 목표와 같으면 100%, 목표보다 좋으면 100%를 넘고(최대 200%), 나쁘면 100% 아래예요."],
- ["지표","운전성향 판정","양호 · 주의 · 위험으로 나와요. 사업팀 평가(하반기 CS평가안)에서 주의 −1점, 위험 −2점 감점이에요.",["goto:drv","🚗 운전성향 열기"]],
+ ["지표","운전성향 판정","양호 · 주의 · 위험으로 나와요. '27 상반기 사업팀 평가에서 주의 −1점, 위험 −2점 감점이에요 (시스템 관리기준은 −3점 · −4점).",["goto:drv","🚗 운전성향 열기"]],
  ["지표","고객체감(해피콜)","출동 · 방문 뒤 고객에게 문자로 만족도를 물어요. 10점 만점이고, 응답률과 칭찬도 함께 봐요. 내 건은 고객체감 탭이나 부서 첫 화면에서 볼 수 있어요."]
 ];
 function actLast(prefix){ var o={}; (typeof ACTS!=="undefined"?ACTS:[]).concat(typeof ACTS_PEND!=="undefined"?ACTS_PEND:[]).forEach(function(r){ if(String(r[1]).indexOf(prefix)!==0) return; if(!o[r[1]] || r[0]>=o[r[1]][0]) o[r[1]]=r; }); return o; }
