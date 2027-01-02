@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* 🔐 이재식(개발자) 이름은 비밀번호 확인 전엔 쓰지 못함 — 직접 입력(띄어쓰기 · 님 등 포함)도 같음. 확인 전이면 이름을 비우고 비밀번호 화면을 띄움 */try{var _m=localStorage.getItem("bsr_me")||"";if(/이\s*재\s*식/.test(_m)&&localStorage.getItem("bsr_dev")!=="64a6a0b6670bdd2a88250eeb9927cdccefa41b82fef81ebca7f0309db3723f2d"){localStorage.removeItem("bsr_me");localStorage.setItem("bsr_devwait","1");}}catch(e){}</script>
 <script>/* 카톡 안 브라우저로 열면 크롬(외부 브라우저)으로 넘김 — 카톡 내장 창은 큰 화면을 못 여는 경우가 있음 */try{if(/KAKAOTALK/i.test(navigator.userAgent)&&!/[?&]inapp=1/.test(location.search))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(location.origin+location.pathname);}catch(e){}</script>
-<meta name="bsr-ver" content="20261231212340">
+<meta name="bsr-ver" content="20270102203119">
 <title>북서울 서비스 Report</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
@@ -8242,7 +8242,7 @@ function brData(cb){ var b=MY; if(BRD[b] && (BRD[b].d || BRD[b].busy || Date.now
   return BRD[b]; }
 function bdPc(a,b){ return b?Math.round(a/b*100):0; }
 function bdWhen(t){ var d=new Date(t+9*3600000); return (d.getUTCMonth()+1)+'/'+d.getUTCDate(); }
-function brNo(nm){ return '<div class="card brw"><div class="brw-i" aria-hidden="true">📥</div><b>'+esc2(MY)+'지사 · '+nm+'</b><p>아직 올라온 '+nm+' 자료가 없어요.<br>지사 담당자(서비스 팀장·파트장)가 <span style="white-space:nowrap">「📥 지사 자료 올리기」</span>에서 회사 엑셀을 올리면 여기에 나와요.</p></div>'; }
+function brNo(nm){ return '<div class="card brw"><div class="brw-i" aria-hidden="true">📥</div><b>'+esc2(MY)+'지사 · '+nm+'</b><p>아직 올라온 '+nm+' 자료가 없어요.<br>지사 담당자(서비스 팀장·파트장)가 <span style="white-space:nowrap">「📥 지사 자료 올리기」</span>에서 캡처 사진이나 엑셀을 올리면 여기에 나와요.</p></div>'; }
 function brCs(){ var r=brData(), x=r.d&&r.d.cs;
   if(r.busy) return '<div class="sec"><div class="card brw"><p>불러오는 중…</p></div></div>';
   if(!x) return '<div class="sec"><h2>고객체감 <span>'+esc2(MY)+'지사</span></h2>'+brNo("고객체감")+'</div>';
@@ -9039,7 +9039,7 @@ function aiConnect(ctx, done){ var inp=document.getElementById("aic-k-"+ctx), go
       .catch(function(){ alert("연결하지 못했어요. 키를 끝까지 복사했는지 확인해 주세요."); }); };
   if(inp && inp.value.trim()){ go(inp.value); return; }
   try{ navigator.clipboard.readText().then(function(t){ if(inp) inp.value=t; go(t); }, function(){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); }); }catch(e){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); } }
-function aiConnView(){ openSheet('<div class="xs-h"><b>🔌 AI 연결 (무료)</b><button type="button" data-xs="close">✕</button></div><p class="nw-h" style="margin:0 2px 8px">연결해 두면 📥 지사 자료(캡처 · 엑셀 읽기)와 ✏️ 공지 올리기(사진 → 사례집)를 AI가 알아서 정리해요.</p>'+aiConnHtml("mn")); }
+function aiConnView(){ openSheet('<div class="xs-h"><b>🔌 AI 연결 (무료)</b><button type="button" data-xs="close">✕</button></div><p class="nw-h" style="margin:0 2px 8px">연결해 두면 ✏️ 공지 올리기에서 사진을 AI가 사례집으로 정리해요. 📥 지사 자료 올리기는 연결 없이 돼요.</p>'+aiConnHtml("mn")); }
 document.addEventListener("click", function(e){ var b=e.target.closest("[data-aicon]"); if(b){ var c=b.dataset.aicon; if(c==="nw") bnKeepText(); aiConnect(c, function(){ if(c==="nw"){ if(NW_ATT&&NW_ATT.files.length) bnMakeDoc(); else notiWrite(); } else aiConnView(); }); return; }
   var o=e.target.closest("[data-aicoff]"); if(o){ if(!confirm("이 폰에서 AI 연결을 끊을까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} if(o.dataset.aicoff==="nw") notiWrite(); else aiConnView(); } });
 function bnImg(f, max, q){ return new Promise(function(ok,no){ var u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ var k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",q).split(",")[1]); }; im.onerror=function(){ no(new Error("사진을 열 수 없어요")); }; im.src=u; }); }

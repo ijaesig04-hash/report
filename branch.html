@@ -62,12 +62,17 @@ td{padding:7px 4px;text-align:right;border-bottom:1px solid #eef1f6;white-space:
 .rlc summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:15px}.rlc summary::-webkit-details-marker{display:none}.rlc summary small{color:var(--mute);font-size:12.5px;font-weight:600}
 .rlc textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.6;font-family:inherit;resize:vertical}
 #extin{width:100%;box-sizing:border-box;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5;font-family:inherit}
+.aitb input.low{background:#fef9c3;border-color:#facc15}.warn.lo{background:#fefce8;border-color:#fde047;color:#854d0e}
+.ksel{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--mute);margin:0 0 8px;white-space:nowrap}.ksel select{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:7px 8px;font-size:13.5px;background:#fff;color:var(--ink);font-weight:700}
+.opic{display:flex;gap:6px;overflow-x:auto}.opic img{height:130px;max-width:100%;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#f7f9fd;flex:none}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(8,14,32,.95)}.zoom>div{position:absolute;inset:0;overflow:auto;display:flex}.zoom img{margin:auto;width:100%;height:auto}.zoom.x2 img{width:280%;margin:60px 0}.zoom button{position:fixed;z-index:1;right:14px;top:max(14px,env(safe-area-inset-top));width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0f2350;font-size:18px;font-weight:800}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(15,35,80,.94);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9;max-width:90%}
 </style>
 </head>
 <body>
 <div class="top"><button class="back" type="button" onclick="history.length>1?history.back():location.href='./'" aria-label="뒤로">‹</button><b>🏢 지사 현황</b><small>지사 자료</small></div>
 <main id="main"></main>
+<script src="lib/branch-read.js?v=1"></script>
 <script>
 var API = "https://script.google.com/macros/s/AKfycby7Ggvk7-rHHPYtIia_19uj33TbfJUDefRic63OBz0ifkd7hoOSs1HQ06gkQmNRlTcG/exec";
 function $(i){ return document.getElementById(i); }
@@ -97,7 +102,7 @@ function draw(){
     '<div class="seg" id="seg">'+[["up","📥 자료 올리기"],["view","📊 지사 현황"],["cmp","🏆 지사 비교"]].map(function(x){ return '<button type="button" data-t="'+x[0]+'" aria-pressed="'+(S.tab===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div><div id="body"></div>';
   $("main").innerHTML=h; body();
 }
-function body(){ var el=$("body"); if(S.tab==="up") el.innerHTML=upHtml(); else if(S.tab==="view") el.innerHTML=viewHtml(); else if(S.tab==="pw") el.innerHTML=myPwCard()+keyCard(); else el.innerHTML=cmpHtml(); }
+function body(){ var el=$("body"); if(S.tab==="up") el.innerHTML=upHtml(); else if(S.tab==="view") el.innerHTML=viewHtml(); else if(S.tab==="pw") el.innerHTML=myPwCard(); else el.innerHTML=cmpHtml(); }
 document.addEventListener("change",function(e){
   if(e.target.id==="br"){ var v=e.target.value; if(v==="+"){ v=(prompt("지사 이름 (예: 서서울)")||"").replace(/\s/g,"").replace(/지사$/,""); if(!v){ draw(); return; } var X=brX(); if(BRL.indexOf(v)<0 && X.indexOf(v)<0){ X.push(v); ls("bsr_bd_extra",JSON.stringify(X)); } toast(v+"지사를 추가했어요"); } S.br=v; ls("bsr_bd_br",v); draw(); }
   if(e.target.id==="file") readFile(e.target.files[0]);
@@ -105,27 +110,26 @@ document.addEventListener("change",function(e){
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-t]"); if(t){ S.tab=t.dataset.t; draw(); if(S.tab==="cmp" && !S.all) load(); if(S.tab==="view") one(); return; }
   if(e.target.closest("#pick")){ $("file").click(); return; }
+  if(e.target.closest("#backls")){ if(!AIP) AIP={busy:0,items:[],errs:[]}; AIP.items.unshift(S.from); S.from=null; S.pv=null; draw(); return; }
   if(e.target.closest("#save")) save();
   if(e.target.closest("#pinok")){ var v=$("pinin").value.trim(); if(v){ ls("bsr_pin",v); load(); } }
 });
 
 /* ───── 📥 엑셀 읽기 (SheetJS) ───── */
 function upHtml(){
-  var h=aiCard();
-  if(S.pv) h+=pvHtml(S.pv); else if(!AIP) h+=canCard();
+  var h=(S.pv?pvHtml(S.pv):"")+aiCard();
+  if(!S.pv&&!AIP) h+=canCard();
   return h;
 }
 var XL=null;
 function needXL(){ return XL?Promise.resolve(XL):new Promise(function(ok,no){ var s=document.createElement("script"); s.src="lib/xlsx.full.min.js"; s.onload=function(){ XL=window.XLSX; ok(XL); }; s.onerror=no; document.head.appendChild(s); }); }
 function readFile(f){
-  if(!f) return; S.pv={busy:1,name:f.name}; body(); $("body").insertAdjacentHTML("beforeend",'<div class="card"><div class="empty">읽는 중…</div></div>');
+  if(!f) return; S.from=null; S.pv={busy:1,name:f.name}; body(); $("body").insertAdjacentHTML("beforeend",'<div class="card"><div class="empty">읽는 중…</div></div>');
   needXL().then(function(X){ return f.arrayBuffer().then(function(buf){ return X.read(buf,{type:"array",cellDates:true}); }); }).then(function(wb){
     var res=null;
     wb.SheetNames.some(function(n){ var rows=XL.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:""}); res=multi(rows); return !!res; });
     if(res&&res.err){ S.pv={err:res.err,name:f.name}; draw(); return; }
-    if(!res){ var txt=wb.SheetNames.map(function(n){ return "### 시트: "+n+"\n"+XL.utils.sheet_to_csv(wb.Sheets[n],{blankrows:false}).split("\n").filter(function(l){ return l.replace(/,/g,"").trim(); }).join("\n"); }).join("\n\n").slice(0,90000);
-      S.pv=null; if(!gkey()){ S.pv={err:"이 엑셀은 AI가 읽어야 하는 자료예요. 먼저 🔌 구글 AI를 연결해 주세요.",name:f.name}; S.gkEdit=true; draw(); return; }
-      aiJob(f.name, Promise.resolve({text:txt})); draw(); return; }
+    if(!res){ S.pv=null; sheetJob(f.name, wb); return; }
     else { res.name=f.name; if(MGR && res.branch && res.branch!==S.br && !res.others){ S.pv={err:"이 엑셀은 「"+res.branch+"지사」 자료예요. "+S.br+"지사 자료만 올릴 수 있어요.",name:f.name}; draw(); return; } if(!res.branch||MGR) res.branch=S.br; S.pv=res; S.br=res.branch; if(!MGR) ls("bsr_bd_br",S.br); }
     draw();
   }).catch(function(err){ S.pv={err:"파일을 열지 못했어요 ("+String(err&&err.message||err).slice(0,60)+"). 회사 보안(DRM)이 걸린 파일이면 열 수 없어요.",name:f.name}; draw(); });
@@ -204,7 +208,7 @@ function pvHtml(p){
   if(p.others&&p.others.length){
     h+='<div class="oth"><b>🏢 함께 들어 있는 다른 지사 '+p.others.length+'곳</b><p>'+(MGR?esc(p.branch)+'지사 자료만 우리 지사 화면에 반영되고, 다른 지사 자료는 <b>지사 비교</b>에만 참고로 들어가요.':'모든 지사 자료가 각 지사 화면과 지사 비교에 함께 저장돼요.')+'</p>'+
       '<table><tr><th>지사</th>'+(p.kind==="cs"?'<th>발송</th><th>응답률</th><th>만족도</th>':'<th>고객처</th><th>건수</th><th>조치율</th>')+'</tr>'+p.others.map(function(o){ var d=o.data; return '<tr><td>'+esc(o.branch)+'</td>'+(p.kind==="cs"?'<td>'+d.sent+'</td><td>'+pc(d.resp,d.sent)+'%</td><td>'+(d.sat==null?'-':d.sat)+'</td>':'<td>'+d.places+'</td><td>'+d.alarms+'</td><td>'+pc(d.done,d.places)+'%</td>')+'</tr>'; }).join('')+'</table></div>'; }
-  h+='<button type="button" class="go" id="save">✅ '+(p.others&&p.others.length&&!MGR?'지사 '+(p.others.length+1)+'곳 ':esc(p.branch)+'지사 ')+(p.kind==="cs"?"고객체감":"다발보")+'로 저장</button>'+(auth(p.branch)?'':'<p class="note">저장할 때 '+(MGR?'지사 비밀번호':'관리자 PIN 또는 지사 비밀번호')+'가 필요해요</p>')+'</div>';
+  h+='<button type="button" class="go" id="save">✅ '+(p.others&&p.others.length&&!MGR?'지사 '+(p.others.length+1)+'곳 ':esc(p.branch)+'지사 ')+(p.kind==="cs"?"고객체감":"다발보")+'로 저장</button>'+(auth(p.branch)?'':'<p class="note">저장할 때 '+(MGR?'지사 비밀번호':'관리자 PIN 또는 지사 비밀번호')+'가 필요해요</p>')+(S.from?'<button type="button" class="aidel" id="backls">← 목록 다시 고치기</button>':'')+'</div>';
   return h;
 }
 function save(){
@@ -212,7 +216,7 @@ function save(){
   var b=$("save"); b.disabled=true; b.textContent="저장 중…";
   var items=[{branch:p.branch,kind:p.kind,period:p.period,data:p.data}].concat((p.others||[]).map(function(o){ return MGR?{branch:o.branch,kind:p.kind,period:o.period,data:summ(p.kind,o.data),ref:1}:{branch:o.branch,kind:p.kind,period:o.period,data:o.data}; }));
   fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pn,name:ME,branch:p.branch,kind:p.kind,period:p.period,data:p.data,items:items})}).then(function(r){return r.json()}).then(function(j){
-    if(j&&j.ok){ if(pn!==pin()) ls("bsr_brpw_"+p.branch,pn); toast("저장했어요 — 리포트 고객체감 · 발보관리 탭에도 바로 나와요"); S.pv=null; S.all=null; delete S.one[p.branch]; S.tab="view"; draw(); one(); }
+    if(j&&j.ok){ if(pn!==pin()) ls("bsr_brpw_"+p.branch,pn); toast("저장했어요 — 리포트 고객체감 · 발보관리 탭에도 바로 나와요"); S.pv=null; S.from=null; S.all=null; delete S.one[p.branch]; S.tab="view"; draw(); one(); }
     else { b.disabled=false; b.textContent="다시 저장"; toast(j&&j.err==="pin"?"비밀번호(PIN)가 맞지 않아요":"저장하지 못했어요 ("+((j&&j.err)||"오류")+")"); }
   }).catch(function(){ b.disabled=false; b.textContent="다시 저장"; toast("인터넷 연결을 확인해 주세요"); });
 }
@@ -279,8 +283,8 @@ function pwCard(){ return '<div class="card"><h2>🔑 지사 비밀번호 바꾸
 document.addEventListener("click",function(e){ if(!e.target.closest("#bpwok")) return; var w=$("bpw").value.trim(); if(!w) return;
   fetch(API,{method:"POST",body:JSON.stringify({act:"brpw",pin:pin(),branch:S.br,pw:w})}).then(function(r){return r.json()}).then(function(j){ toast(j&&j.ok?S.br+"지사 비밀번호를 바꿨어요":"바꾸지 못했어요 ("+((j&&j.err)||"오류")+")"); if(j&&j.ok) $("bpw").value=""; }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); });
 });
-/* ───── 📸 캡처 사진 → AI 읽기 (12/10 시범) ─────
-   지사 담당자 본인의 구글 AI 열쇠(Gemini API 키)로 휴대폰에서 바로 구글에 보냄 — 열쇠는 이 폰에만 저장, 사용료는 열쇠 주인 계정에서만 나감.
+/* ───── 📸 캡처 사진 · 엑셀 읽기 — AI 없이 폰 안에서 (2027-01-02 사용자 지시) ─────
+   lib/branch-read.js 가 ocr/ 글자 읽기로 표를 만든다. 사진은 밖으로 나가지 않고 연결 · 결제 · 열쇠가 필요 없다.
    읽은 표는 「이렇게 읽었어요」 확인 화면에서 고친 뒤 지사 자료로 저장 (종류: voc_p 처리율 · voc_c 30분 접촉 · voc_l 장기미처리 · voc_m 개인별) */
 var VK = {
  p:{t:"⏱️ VOC 기준시간 내 처리율", cols:["지사","기기관련","안전상품","소프트웨어","기기품질 계","서비스 출동","서비스 계","준수","미준수","전체","처리율","전월","1일초과 건","1일초과율","5일초과 건","5일초과율","미완료"]},
@@ -297,7 +301,9 @@ var VK = {
  duty:{t:"🗓️ 근무표", m:1, txt:99, cols:["구분","이름"].concat(DAYS31())},
  tev:{t:"🏆 사업팀 평가", m:1, txt:1, cols:["이름","순위","총점","불필요출동률","발보율","25분초과율","고객체감 출동시간","금융사 출동시간","출동료 청구","고객체감","응답률","클레임","VOC 30분 접촉","24시간 초과","기한내 처리율","잠재불만 VOC","차량사고","안전사고","가감점"]},
  bev:{t:"🏅 지사 평가", m:1, txt:2, cols:["이름","차량","가감점","위험예지","판넬·스티커","운전성향","지사 점수"]},
- csp:{t:"📞 고객체감 개인별", txt:2, cols:["이름","직무","발송","응답","만족도"]}
+ csp:{t:"📞 고객체감 개인별", txt:2, cols:["이름","직무","발송","응답","만족도"]},
+ cs:{t:"📞 고객체감 발송 목록", txt:99, list:1, cols:["사원명","직무","발송일","답변일","접수경로","종합만족도","서비스제공처","종합의견"]},
+ alm:{t:"🔁 다발보 목록", txt:99, list:1, cols:["담당차량","계약번호","계약처명","발생일자","루프번호","종료처리","조치일자"]}
 };
 function DAYS31(){ var o=[]; for(var i=1;i<=31;i++) o.push(i+"일"); return o; }
 var DCODE=["A","B","AJ","D","G","/","I","J","K","P",""];   /* 근무표 코드 — A 주간 · B 야간 · AJ 조석회 · D 휴무 · G 교육출장 · / 휴가 · J 경조 · K 공가 · P 예비군 (뒤에 * 붙은 칸도 허용) */
@@ -308,50 +314,7 @@ function MX6(){ var o=[]; ["불필요출동률","발보율","25분초과율","�
 function isTxt(k,i){ if(k==="drv"&&i===3) return true; if(k==="bev"&&i===5) return true; var t=VK[k].txt; return t===undefined ? (i===0 || (k==="m"&&i===1)) : i<t; }
 var VBR = ["강남광역","강북광역","서초","제주","서강","구로","강서","영등포","남양주","송파","서울동부","강동","성북","동서울","서서울","북서울","계"];
 var AIP = null;   /* {busy:n, items:[{kind,month,period,rows,file}], errs:[]} */
-function gkey(){ return ls("bsr_gkey"); }
-var AI_PROMPT = [
- "이 이미지는 에스원 서울사업팀 업무 자료(엑셀·시스템 화면)를 캡처한 것이다. 안에 있는 표가 아래 종류 중 무엇인지 판단하고, 숫자를 화면 그대로 정확히 옮겨 JSON 하나로만 답하라.",
- "공통 규칙: '-'·빈칸은 0. 퍼센트는 % 없이 숫자만(예: 97.9, -23). 쉼표는 빼고 숫자로. 추측 금지 — 안 보이는 칸은 null. 한 이미지에 표가 여러 개면 items에 여러 개 넣는다.",
- "kind 종류와 rows 각 줄 모양:",
- " p = 「VOC 기준시간 內 처리율」 지사별 표: [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 서비스 출동%, 서비스 계%, 총 준수, 미 준수, 전체건, 처리율%, 전월%, 1일초과 초과건, 1일초과 초과율%, 5일이상초과 초과건, 5일이상초과 초과율%, 미완료]",
- " c = 「VOC 30분 內 접촉률」 지사별 표: [지사, 기기관련%, 안전상품%, 소프트웨어%, 기기품질 계%, 영업 관리%, 영업 판매%, 영업 계%, 서비스 공사%, 서비스 출동%, 서비스 계%, 30분 內 건수, 전체건수, 처리율%, 전월 比%, 전월%]",
- " l = 「지사별 미처리 VOC 현황」: [지사, 10일이내, 10일이상, 30일이상, 50일이상, 100일이상, 계]",
- " m = 「개인별 VOC 현황」(부서명 칸은 뺌): [성명, 직계, 기준시간 준수, 기준시간 전체, 1일초과 건수, 5일초과 건수, 30분 내 접촉 준수, 30분 내 접촉 전체, 24시간초과 건수, 장기미처리 10일이내, 10일이상, 30일이상, 50일이상, 100일이상]. 직계 'CS(직)'→'CS', '기술(직)'→'기술', '영업(직)'→'영업', 'CS(간)'은 그대로. 모든 칸이 '-'인 사람은 뺀다.",
- " veh = 서비스 지표 「차량별」 표(차량 번호별 줄). 지표 6개 순서: 불필요출동률, 서비스출동 발보율, 25분 초과율, 고객체감 출동시간, 당사일괄 총시간, 총출동시간. 각 지표마다 목표·실적·달성률 3칸. 줄 = [차량번호(예: \"26\"), 담당 파트장(없으면 \"\"), 불필요 목표, 불필요 실적, 불필요 달성률, 발보율 목표, 실적, 달성률, 25분 목표, 실적, 달성률, 체감 목표, 실적, 달성률, 일괄 목표, 실적, 달성률, 총출동 목표, 실적, 달성률]. 화면에 없는 지표는 세 칸 모두 null.",
- " ppl = 서비스 지표 「개인별」 표(사람별 줄): [이름, 차량번호, 25분 목표, 실적, 달성률, 체감 목표, 실적, 달성률, 일괄 목표, 실적, 달성률, 총출동 목표, 실적, 달성률].",
- " tm = 출동시간 개인별 표(총출동시간 · 고객체감시간 · 당사일괄시간 중 하나). sub = \"total\"(총출동시간) | \"cs\"(고객체감시간) | \"batch\"(당사일괄시간). 줄 = [이름, 차량번호(없으면 \"\"), 출동 건수, 출동소요시간 합(분), 15분초과 건수, 20분이상 건수]. 합계 줄은 뺀다.",
- " ov = 「25분 초과」 개인별 표: [이름, 차량번호(없으면 \"\"), 25분초과 건수, 전체 건수, 출동소요시간 합(분), 15분초과, 20분이상]. 합계 줄은 뺀다.",
- " drv = 「운전성향 분석표」: [이름, 총발생 건수, 근무일수, 판정(양호/주의/위험 — 화면 글자 그대로)].",
- " list = 건별 원본 목록(고객체감 발송 목록 또는 다발보 발생 목록처럼 한 줄이 한 건인 표). head = 화면 첫 줄 칸 이름들 그대로(예: 사원명, 직무, 발송일, 답변일, 접수경로, 종합만족도 / 계약처명, 발생일자, 종료처리 …), rows = 각 줄을 head 순서대로 글자 그대로. 날짜는 YYYY-MM-DD.",
- " duty = 월 「근무표」(근무 계획표 · 사람별 줄, 날짜별 칸). 줄 = [구분(차량 번호 예: \"26호\" 또는 \"CS파트장\" 등 맨 앞 칸), 이름, 1일 코드, 2일 코드, … 마지막 날 코드]. 코드는 칸 글자 그대로(A, B, AJ, D, G, /, J, K, P, 별표 * 포함). 빈칸은 \"\". 사번 칸 · 아래쪽 인원 합계 줄은 뺀다. month = \"YYYY-MM\". 그리고 masks = 이미지에서 사번(직원 번호) 칸 전체 · 전화번호가 보이는 영역의 사각형 목록 [[ymin,xmin,ymax,xmax], …] (0~1000 비율 좌표, 원본 사진을 공개할 때 흰색으로 가릴 곳). 없으면 [].",
- " tev = 「사업팀 평가」(CS 월별 평가 · 사람별 항목 점수) 표: [이름, 사업팀 순위, 사업팀 총점, 불필요출동률, 서비스출동 발보율, 25분 초과율, 고객체감 출동시간, 금융사 출동시간, 출동료 청구, 고객체감(만족도), 응답률, 클레임, VOC 30분내 접촉률, 24시간 초과, 기한내 처리율, 잠재불만 VOC, 차량사고, 안전사고, 가감점] — 각 항목은 '점수' 칸 값(달성률이 아니라 배점 점수). 없는 항목은 null. month = 평가 대상 월 \"YYYY-MM\".",
- " bev = 「지사 평가」(근무자 가점/감점 · 지사 점수) 표: [이름, 차량번호, 가감점 합, 위험예지 건수, 스티커/판넬 건수, 운전성향(양호/주의/위험), 지사 점수(총점)]. month = \"YYYY-MM\".",
- " csp = 「고객체감(만족도) 개인별 집계」 표(사람별 발송·응답 건수): [이름, 직무(서비스/영업/기술), 발송 건수, 응답 건수, 만족도 평균(없으면 null)]. 합계 줄과 공사 직무는 뺀다.",
- " none = 위 어느 것도 아님.",
- "p · c · l 표는 맨 아래 합계 줄도 지사 이름을 \"계\"로 넣는다. 지사 이름은 화면 글자 그대로.",
- "각 item: {\"kind\":..., \"sub\":(tm만), \"month\":제목의 월 숫자 또는 \"\", \"period\":화면의 조회 기간 그대로 또는 \"\", \"date\":기준일이 보이면 YYYY-MM-DD 또는 \"\", \"head\":(list만), \"rows\":[[...]]}",
- "답 형식: {\"items\":[ ... ]}"
-].join("\n");
 function aiImg(f){ return new Promise(function(ok,no){ var u=URL.createObjectURL(f), im=new Image(); im.onload=function(){ var m=2000, w=im.width, h=im.height, k=Math.min(1,m/Math.max(w,h)); var c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k); var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",0.9).split(",")[1]); }; im.onerror=function(){ no(new Error("사진을 열 수 없어요")); }; im.src=u; }); }
-var GM_L=null;
-function aiModels(k){ if(GM_L) return Promise.resolve(GM_L);
-  return fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(k)).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw aiErr(r.status,j); return j; }); }).then(function(j){
-    var L=(j.models||[]).filter(function(m){ return (m.supportedGenerationMethods||[]).indexOf("generateContent")>=0 && /flash/.test(m.name) && !/image|tts|audio|live|embed|robot|computer/.test(m.name); }).map(function(m){ return m.name.replace("models/",""); });
-    L.sort(function(a,b){ var la=/lite/.test(a)?1:0, lb=/lite/.test(b)?1:0; return la-lb || (a<b?1:-1); });   /* 정확도 위해 일반 flash 먼저, 그다음 lite */
-    GM_L=L; return L; }); }
-function aiErr(st,j){ var m=(j&&j.error&&j.error.message)||""; if(st===400&&/API key/i.test(m)) return new Error("AI 열쇠가 맞지 않아요. 열쇠를 다시 복사해 넣어 주세요.");
-  if(st===403) return new Error("AI 열쇠 권한이 없어요. 구글 AI Studio에서 새 열쇠를 만들어 주세요."); if(st===429) return new Error("쓸 수 있는 양을 넘었어요. 결제 등록을 하거나 잠시 뒤 다시 해 주세요."); return new Error("AI 오류 ("+st+") "+m.slice(0,80)); }
-function aiRead(b64){ var k=gkey(), parts=(b64&&b64.text)?[{text:"아래는 엑셀 파일을 시트별 CSV로 바꾼 내용이다. 이미지 대신 이 내용을 같은 규칙으로 읽어라.\n"+b64.text}]
-    : (b64&&b64.imgs)?[{text:"아래 "+b64.imgs.length+"장은 표 하나를 위에서부터 차례로 나눠 찍은 캡처다. 하나의 표로 이어서 읽고, 두 장에 겹쳐 찍힌 줄은 한 번만 넣어라. masks는 첫 장 기준으로만."}].concat(b64.imgs.map(function(x){ return {inline_data:{mime_type:"image/jpeg",data:x}}; }))
-    : [{inline_data:{mime_type:"image/jpeg",data:b64}}];
-  var rl=brRules(); if(rl) parts.unshift({text:"이 지사의 고정 규칙(지사 관리자 메모) — 읽은 결과에 반드시 그대로 적용하라 (사람 빼기 · 차량 변경 · 값 바꾸기 등):\n"+rl}); if(!k) return Promise.reject(new Error("AI 열쇠가 없어요"));
-  return aiModels(k).then(function(L){ L=L.length?L:["gemini-3.5-flash"]; var i=0, last=null;
-    var go=function(){ if(i>=L.length||i>=5) return Promise.reject(last||new Error("읽지 못했어요")); var m=L[i++];
-      return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:[{text:AI_PROMPT}].concat(parts)}],generationConfig:{temperature:0,responseMimeType:"application/json",maxOutputTokens:16384}})})
-       .then(function(r){ return r.json().then(function(j){ if(!r.ok){ last=aiErr(r.status,j); if(r.status===400&&/API key/i.test((j.error&&j.error.message)||"")) throw last; return go(); }
-         var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||""}).join(""); t=t.replace(/^```(json)?|```$/g,"").trim();
-         try{ return JSON.parse(t); }catch(e){ last=new Error("AI 답을 읽지 못했어요"); return go(); } }); }); };
-    return go(); }); }
 function nnum(v){ if(v==null||v==="") return 0; if(typeof v==="number") return v; var s=String(v).replace(/[,%\s]/g,""); if(s==="-"||s==="") return 0; var n=parseFloat(s); return isNaN(n)?0:n; }
 function bfix(n){ n=String(n||"").replace(/\s/g,"").replace(/[()]/g,""); if(VBR.indexOf(n)>=0) return n; if(/^(합계|計|총계|전체)$/.test(n)) return "계";
   var best="", sc=0; VBR.forEach(function(b){ var c=0; for(var i=0;i<b.length;i++) if(n.indexOf(b[i])>=0) c++; var v=c/Math.max(b.length,n.length); if(v>sc){ sc=v; best=b; } }); return sc>=0.5?best:n; }
@@ -387,7 +350,7 @@ function aiCheck(it){ var R=it.rows, k=it.kind, bad={}, b=function(r,c){ bad[r+"
     if(k==="csp"){ if(r[3]>r[2]) b(i,3); if(r[4]!=null&&r[4]>10) b(i,4); } });
   if(T){ var cs = k==="p"?[7,8,9,12,16] : k==="c"?[11,12] : k==="l"?[1,2,3,4,5,6] : []; cs.forEach(function(c){ if(Math.abs(sum(c)-T[c])>0) b(ti,c); }); }
   var miss = (k==="p"||k==="c"||k==="l") ? VBR.filter(function(x){ return x!=="계" && !R.some(function(r){return r[0]===x}); }) : [];
-  it.bad=bad; it.miss=miss; return it; }
+  it.bad=bad; it.miss=miss; it.low=it.low||{}; return it; }
 /* 건별 목록 캡처(고객체감 · 다발보) → 엑셀과 같은 읽기(공사팀 빼기 · 고객처 가리기 그대로) */
 /* 🗂️ 근무표 원본 사진 — AI가 찾은 사번 · 전화번호 칸을 흰색으로 가리고 크기를 줄여 보관 */
 function dimgMask(b64, masks){ return new Promise(function(ok){ var im=new Image(); im.onload=function(){ var k=Math.min(1,1500/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k);
@@ -398,74 +361,110 @@ function cspData(rows){ var S0=0,R0=0,ws=0,wn=0,J={}; rows.forEach(function(r){ 
 function aiList(it,name){ var rows=[it.head].concat(it.rows.map(function(r){ return it.head.map(function(_,i){ var v=r[i]; var d=ymd(v); return /일|일자|날짜/.test(it.head[i])&&d?d:(v==null?"":v); }); }));
   var res=multi(rows); if(!res) return name+" — 고객체감 · 다발보 목록 칸(사원명·발송일 / 계약처명·종료처리)을 찾지 못했어요"; if(res.err) return name+" — "+res.err;
   res.name=name+" (캡처)"; res.branch=S.br; delete res.others; S.pv=res; return ""; }
-function aiFiles(fs){ if(!gkey()){ S.pendFiles=fs; S.gkEdit=true; body(); toast("먼저 🔌 구글 AI를 연결해 주세요 — 연결하면 고른 사진을 바로 읽어요"); setTimeout(function(){ var k=$("gk"); if(k) k.scrollIntoView({block:"center"}); },50); return; } fs=Array.prototype.slice.call(fs||[]).slice(0,8); if(!fs.length) return;
-  var imgs=fs.filter(function(f){ return /^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name); });
-  if(imgs.length>1 && confirm(imgs.length+"장이 표 하나를 나눠 찍은 캡처인가요?\n\n확인 = 하나의 표로 이어서 읽기\n취소 = 한 장씩 따로 읽기")){
-    aiJob(imgs.map(function(f){return f.name}).join(" + "), Promise.all(imgs.map(aiImg)).then(function(a){ return {imgs:a}; })); return; }
-  fs.forEach(function(f){ aiJob(f.name, aiImg(f)); }); }
-/* 📝 지사 고정 규칙 — 관리자가 적어 둔 예외 지시를 AI가 읽을 때마다 함께 적용 (서버에 지사별 저장) */
+function aiFiles(fs){ fs=Array.prototype.slice.call(fs||[]).slice(0,8); if(!fs.length) return;
+  if(!AIP||!AIP.busy) AIP={busy:0, items:(AIP&&AIP.items)||[], errs:[]}; AIP.busy+=fs.length; AIP.sum=(AIP.now?AIP.sum:0)+fs.length; AIP.now=AIP.now||1; body();
+  var batch=Date.now(), ctx={};   /* 한꺼번에 고른 사진끼리는 나눠 찍은 같은 표를 하나로 잇는다 */
+  ocrQ=ocrQ.then(names).then(function(nm){ ctx.names=nm; return fs.reduce(function(p,f){ return p.then(function(){ return ocrOne(f,ctx,batch); }); },Promise.resolve()); }).then(function(){ if(!AIP.busy) AIP.now=0; }); }
+var ocrQ=Promise.resolve(), NMC={};
+/* 지사 명단 — 이름을 바꾸는 데는 쓰지 않고, 비슷한데 다른 이름을 노랗게 표시하는 데만 씀 */
+function names(){ var b=S.br; if(NMC[b]) return NMC[b]; return fetch(API+"?action=roster&br="+encodeURIComponent(b),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){ var L=(String(j&&j.text||"").match(/[가-힣]{2,4}/g)||[]).filter(function(n){ return n.length>2 && !/관리자|영업|기술|서비스|파트장|팀장|지사/.test(n); }); return NMC[b]=L.length>=4?L:[]; }).catch(function(){ return []; }); }
+function ocrOne(f,ctx,batch){
+  return BranchRead.photo(f,ctx).then(function(r){   /* 아래쪽만 찍혀 칸 이름이 없는 장은 앞 장과 같은 표로 본다 */
+      if(r.kind&&r.rows.length){ ctx.last=r; return r; } var l=ctx.last; return l&&l.kind!=="duty" ? BranchRead.photo(f,{kind:l.kind, sub:l.sub, names:ctx.names, head:ctx.head, ocr:r.ocr}).then(function(q){ return q.rows.length?q:r; }) : r;
+    }).then(function(r){ addItem(r,f.name,{file:f, ocr:r.ocr, names:ctx.names, batch:batch}); })
+    .catch(function(e){ var m=String(e&&e.message||e); AIP.errs.push(f.name+" — "+(/model|fetch|network|load/i.test(m)?"글자 읽는 자료를 받지 못했어요. 인터넷 연결을 확인하고 다시 올려 주세요":/timeout/.test(m)?"읽는 데 너무 오래 걸려 멈췄어요. 표 부분만 잘라서 다시 올려 주세요":"사진을 읽지 못했어요 ("+m.slice(0,60)+")")); })
+    .then(function(){ AIP.busy--; AIP.now++; if(S.tab==="up") body(); }); }
+/* 엑셀 — 시트마다 같은 해석기로 */
+function sheetJob(name, wb){ if(!AIP) AIP={busy:0,items:[],errs:[]}; var n=0;
+  names().then(function(nm){ return wb.SheetNames.slice(0,12).reduce(function(p,k){ return p.then(function(){ return BranchRead.sheet(wb.Sheets[k],XL,{names:nm}).then(function(r){ if(r.kind&&r.rows.length){ n++; addItem(r, wb.SheetNames.length>1?name+" · "+k:name, {names:nm, batch:name+k}); } }); }); },Promise.resolve()); })
+   .catch(function(){}).then(function(){ if(!n) AIP.errs.push(name+" — 아는 표를 찾지 못했어요. 표 화면을 캡처해서 올려 주세요"); draw(); }); }
+/* 해석 결과 → 확인 화면 줄. low = 흐리게 읽힌 칸(노란색) */
+function toItem(r){ var k=r.kind==="tm"?"tm_"+(r.sub||"total"):r.kind, V=VK[k]; if(!V) return null;
+  var ym=ymon(r.month)||"", it={kind:k, month:V.m?ym:(ym?String(+ym.slice(5)):""), period:r.period||"", d:V.d?(r.date||ymd(r.period)||tday()):"", rows:[], low:{}, lack:r.lack||0, masks:r.masks||[], skip:r.skip||0, other:r.brs&&r.brs.length===1&&S.br.indexOf(r.brs[0])!==0?r.brs[0]:"", diff:r.diff||null, nohead:r.nohead};
+  if(k==="duty"){ it.month=ymon(r.month)||tday().slice(0,7); it.nd=new Date(+it.month.slice(0,4),+it.month.slice(5),0).getDate(); }
+  r.rows.forEach(function(q,i){ if(/^(tm_.*|ov|csp)$/.test(k)&&/^(합계|계|소계|전체)$/.test(q[0])) return; if((k==="csp"||k==="cs")&&/공사/.test(q[1]+(k==="cs"?q[4]:""))) return;
+    if(k==="m"&&q.slice(2).every(function(v){return !v})) return;
+    var j=it.rows.length; it.rows.push(q.map(function(v,c){ return v==null&&!isTxt(k,c)&&!/^(veh|ppl|csp)$/.test(k)?0:v==null&&isTxt(k,c)?"":v; })); if(q.cut) it.rows[j].cut=1; q.forEach(function(_,c){ if(r.low[i+","+c]) it.low[j+","+c]=1; }); });
+  applyRules(it); return it; }
+function addItem(r,name,src){ var it=r.kind?toItem(r):null;
+  if(!it||!it.rows.length){ if(src.file) AIP.items.push({kind:"", file:name, src:src, rows:[], bad:{}, low:{}, want:r.kind, nohead:r.nohead}); else if(r.kind) AIP.errs.push(name+" — 표에서 읽을 줄을 찾지 못했어요"); return; }
+  it.file=name; it.src=src; it.pics=src.file?[src.file]:[];
+  it.skip=it.skip||0; var same=AIP.items.filter(function(x){ return x.kind===it.kind&&x.src&&x.src.batch===src.batch&&it.kind!=="duty"&&(!x.month||!it.month||x.month===it.month); })[0];
+  if(same) joinItem(same,it); else AIP.items.push(aiCheck(it));
+  if(it.kind==="duty"&&src.file){ it.keepImg=true; aiImg(src.file).then(function(b){ return dimgMask(b,it.masks); }).then(function(u){ it.imgM=u; if(S.tab==="up") body(); }); } }
+/* 나눠 찍은 표 잇기 — 겹쳐 찍힌 줄은 한 번만, 같은 이름은 빈칸만 채움 */
+function joinItem(a,b){ var L=VK[a.kind].list, key=function(r){ return L?r.slice(0,L&&a.kind==="alm"?6:7).join("|"):r[0]; }, off=0;
+  [a,b].forEach(function(x){ for(var i=x.rows.length-1;i>=0;i--) if(x.rows[i].cut&&x.rows.length>1) dropRow(x,i); });   /* 끝에 걸려 잘린 줄은 다른 장의 온전한 줄을 쓴다 */
+  if(L){ var A=a.rows.map(key), B=b.rows.map(key); for(var n=Math.min(A.length,B.length);n>0;n--){ if(A.slice(-n).join("\n")===B.slice(0,n).join("\n")){ off=n; break; } } }
+  b.rows.forEach(function(r,i){ if(i<off) return; var at=L?-1:a.rows.findIndex(function(q){ return key(q)===key(r); });
+    if(at<0){ at=a.rows.length; a.rows.push(r); r.forEach(function(_,c){ if(b.low[i+","+c]) a.low[at+","+c]=1; }); return; }
+    var nl=function(x,i){ return x.rows[i].filter(function(v,c){ return v==null||x.low[i+","+c]; }).length; };
+    if(nl(b,i)<nl(a,at)){ a.rows[at]=r; r.forEach(function(_,c){ if(b.low[i+","+c]) a.low[at+","+c]=1; else delete a.low[at+","+c]; }); return; }   /* 반쯤 잘린 줄보다 온전한 줄 */
+    r.forEach(function(v,c){ var o=a.rows[at][c]; if((o==null||o===""||o===0)&&v!=null&&v!==""&&v!==0){ a.rows[at][c]=v; if(b.low[i+","+c]) a.low[at+","+c]=1; else delete a.low[at+","+c]; } }); });
+  if(!L){ var t=a.rows.findIndex(function(r){ return r[0]==="계"; }); if(t>=0&&t<a.rows.length-1){ var lw={}, ord=a.rows.map(function(_,i){return i}).filter(function(i){return i!==t}).concat(t); ord.forEach(function(o,i){ a.rows[0]&&a.rows[o].forEach(function(_,c){ if(a.low[o+","+c]) lw[i+","+c]=1; }); }); a.rows=ord.map(function(o){return a.rows[o]}); a.low=lw; } }
+  a.month=a.month||b.month; a.period=a.period||b.period; a.pics=(a.pics||[]).concat(b.pics||[]); a.file=a.file.replace(/ 외 \d+장$/,"")+" 외 "+(a.pics.length-1)+"장"; a.skip=(a.skip||0)+(b.skip||0); aiCheck(a); }
+/* 표 종류를 잘못 알아봤을 때 — 읽어 둔 글자로 종류만 바꿔 다시 맞춤 */
+function reKind(ix,k){ var it=AIP.items[ix], sc=it.src; if(!sc||!sc.file||!k) return; var tm=/^tm_(.*)$/.exec(k); AIP.busy++; body();
+  BranchRead.photo(sc.file,{kind:tm?"tm":k, sub:tm?tm[1]:"", names:sc.names, ocr:sc.ocr}).then(function(r){ var n=toItem(r); if(!n||!n.rows.length){ toast("이 종류로는 읽을 줄을 찾지 못했어요"); return; } n.file=it.file; n.src=sc; n.pics=[sc.file]; AIP.items[ix]=aiCheck(n);
+    if(k==="duty"){ n.keepImg=true; aiImg(sc.file).then(function(b){ return dimgMask(b,n.masks); }).then(function(u){ n.imgM=u; body(); }); } }).catch(function(){ toast("다시 읽지 못했어요"); }).then(function(){ AIP.busy--; body(); }); }
+/* 고정 규칙 — 「이름 … 빼기」 · 「이름 … 160호」 두 가지를 자동 적용 */
+function applyRules(it){ var ci=it.kind==="ppl"||/^tm_|^ov$|^bev$/.test(it.kind)?1:-1, ni=it.kind==="duty"?1:0; if(/^(p|c|l|veh|alm)$/.test(it.kind)) return;
+  brRules().split("\n").forEach(function(l){ var c=(l.match(/(\d{2,3})\s*호/)||[])[1]; for(var i=it.rows.length-1;i>=0;i--){ var n=String(it.rows[i][ni]); if(n.length<2||l.indexOf(n)<0) continue; if(/빼|제외|삭제/.test(l)) dropRow(it,i); else if(c){ if(ci>0) it.rows[i][ci]=c; else if(it.kind==="duty") it.rows[i][0]=c+"호"; } } }); }
+function dropRow(it,ri){ it.rows.splice(ri,1); var o={}; Object.keys(it.low||{}).forEach(function(k){ var a=k.split(",").map(Number); if(a[0]!==ri) o[(a[0]>ri?a[0]-1:a[0])+","+a[1]]=1; }); it.low=o; }
+/* 📝 지사 고정 규칙 — 관리자가 적어 둔 사람 빼기 · 차량 변경을 읽을 때마다 적용 (applyRules, 서버에 지사별 저장) */
 function brRules(){ var o=S.one[S.br], r=o&&o.d&&o.d.rules; return (r&&r.data&&r.data.text)||""; }
 function rulesCard(){ var o=S.one[S.br]; if(!o){ one(); } var t=brRules();
   return '<details class="card rlc"'+(S.rlOpen?' open':'')+'><summary><b>📝 우리 지사 고정 규칙</b><small>'+(t?t.split("\n").filter(Boolean).length+'줄 적용 중':'예외 지시 적어 두기')+'</small></summary>'+
-    '<p class="note" style="margin:6px 0">여기 적어 둔 내용은 AI가 자료를 읽을 때마다 <b>그대로 적용</b>해요. 한 줄에 하나씩 적어 주세요.</p>'+
-    '<textarea id="rltx" rows="5" maxlength="1500" placeholder="예)\n홍길동은 12/1 부서 이동 — 서비스 자료에서 빼기\n김철수는 160호로 변경\n미달 색으로 칠해진 100%는 99.5로 넣기">'+esc(t)+'</textarea>'+
+    '<p class="note" style="margin:6px 0">자료를 읽을 때마다 자동으로 적용해요. 한 줄에 한 사람씩, <b>「이름 … 빼기」</b>나 <b>「이름 … ○○호」</b>로 적어 주세요.</p>'+
+    '<textarea id="rltx" rows="5" maxlength="1500" placeholder="예)\n홍길동은 부서 이동 — 빼기\n김철수는 160호로 변경">'+esc(t)+'</textarea>'+
     '<button type="button" class="go" id="rlsave" style="margin-top:8px">💾 규칙 저장</button></details>'; }
-/* 사진 · 엑셀 한 건을 AI로 읽어 확인 화면에 넣기 (src = 사진 base64 또는 {text:엑셀 CSV}) */
-function aiJob(fname, src){ if(!AIP||!AIP.busy) AIP={busy:0, items:(AIP&&AIP.items)||[], errs:[]}; AIP.busy++; if(S.tab==="up") body(); var f={name:fname};
-  var img0=null; src.then(function(x){ if(typeof x==="string") img0=x; return aiRead(x); }).then(function(o){ var L=Array.isArray(o)?o:(o&&o.items)?o.items:[o], n=0;
-      L.forEach(function(x){ var it=aiNorm(x); if(!it) return; if(it.kind==="list"){ var e=aiList(it,f.name); if(e) AIP.errs.push(e); else n++; return; } if(!it.rows.length) return; it.file=f.name; AIP.items.push(aiCheck(it)); n++;
-        if(it.kind==="duty" && img0){ it.keepImg=true; dimgMask(img0, it.masks).then(function(u){ it.imgM=u; if(S.tab==="up") body(); }); } });
-      if(!n) AIP.errs.push(f.name+" — 아는 표를 찾지 못했어요 (아래 「읽을 수 있는 자료」 확인)"); })
-    .catch(function(e){ AIP.errs.push(f.name+" — "+(e.message||e)); }).then(function(){ AIP.busy--; if(S.tab==="up") body(); }); }
-function keyCard(){ var k=gkey();
-  if(k) return '<div class="card" id="keycard"><h2>🔌 구글 AI 연결 <small>연결됨 · '+esc(k.slice(0,4))+'••••</small></h2><p class="note" style="margin:0 0 8px">이 폰에만 저장돼요. 사용료가 생겨도 연결한 사람 계정 기준이에요.</p><button type="button" class="aidel" id="gkdel">연결 끊기</button></div>';
-  return '<div class="card" id="keycard"><h2>🔌 구글 AI 연결 <small>무료 · 처음 한 번</small></h2>'+
-   '<ol class="aist"><li><b>① 구글 AI 열기</b>를 눌러 폰의 구글 계정으로 로그인해요</li><li>파란 <b>「API 키 만들기 (Create API key)」</b>를 누르고, 만들어진 키를 <b>복사</b>해요</li><li>돌아와서 <b>② 붙여넣고 연결</b>을 누르면 끝이에요</li></ol>'+
-   '<a class="go" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#1f4fd8;border:1.5px solid #1f4fd8" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">① 구글 AI 열기 ↗</a>'+
-   '<input id="gk" type="password" autocomplete="off" placeholder="복사한 키가 자동으로 들어가요 (AIza…)" style="width:100%;box-sizing:border-box;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px">'+
-   '<button type="button" class="go" id="gkok">② 붙여넣고 연결</button>'+
-   '<p class="note">결제 등록 안 해도 무료로 돼요 (하루 무료 사용량 안에서). 무료일 때는 올린 자료가 구글 AI 개선에 쓰일 수 있어서, 회사 자료가 걱정되면 결제 등록을 권해요.</p></div>'; }
 function CANL(){ return [["📣","VOC","처리율 · 30분 접촉률 · 미처리 · 개인별"],["🚗","서비스 지표","차량별 · 개인별 (지표 6개)"],["🚨","발보관리","총출동 · 고객체감 · 당사일괄 시간 · 25분 초과"],["🛞","운전성향","운전성향 분석표"],["📞","고객체감","개인별 집계 · 발송 목록"],["🔁","다발보","발생 목록"],["🗓️","근무표","월 근무 계획표"],["🏆","사업팀 평가","월별 개인 항목 점수"],["🏅","지사 평가","가감점 · 지사 점수"]]; }
-function aiCard(){ var k=gkey();
+function aiCard(){
   var h='<div class="card"><h2>📥 자료 올리기</h2>'+
     '<button type="button" class="drop" id="aipick"><i>📸</i>캡처 사진 · 엑셀 고르기<small>여러 장을 한 번에 골라도 돼요 (최대 8장)<br>잘려 찍힌 표는 이어서 하나로 읽어요</small></button><input type="file" id="aifile" accept="image/*,.xlsx,.xls,.csv" multiple hidden>'+
-    (k?'<p class="note" style="margin:8px 0 0">저장 전에 읽은 숫자를 꼭 확인해 주세요 · <button type="button" class="aikey" id="gkedit">🔌 AI 연결 관리</button></p>':'<div class="warn">🔌 캡처 사진을 읽으려면 먼저 <b>구글 AI를 연결</b>해 주세요 — 무료 · 1분이면 돼요 (엑셀 중 고객체감 · 다발보는 연결 없이도 돼요)</div>')+
-    '</div>';
-  if(!k || S.gkEdit) h+=keyCard();
+    '<div class="okm">✅ AI 연결 없이 바로 돼요 — 사진은 이 폰 안에서만 읽고 밖으로 보내지 않아요</div>'+
+    '<p class="note">처음 한 번만 글자 읽는 자료(약 33MB)를 받아요.</p></div>';
   if(AIP) h+=aiPv();
   return h+rulesCard(); }
+function kindSel(ix,k){ return '<label class="ksel">표 종류 <select data-aikind="'+ix+'">'+(k?'':'<option value="">골라 주세요</option>')+Object.keys(VK).map(function(x){ return '<option value="'+x+'"'+(x===k?' selected':'')+'>'+VK[x].t+'</option>'; }).join('')+'</select></label>'; }
+var PURL=new Map(); function purl(f){ if(!PURL.has(f)) PURL.set(f,URL.createObjectURL(f)); return PURL.get(f); }
+function picsHtml(it){ var P=it.pics&&it.pics.length?it.pics:it.src&&it.src.file?[it.src.file]:[]; return P.length?'<div class="opic">'+P.map(function(f){ return '<img src="'+purl(f)+'" data-zoom alt="올린 캡처 원본">'; }).join('')+'</div><p class="note" style="margin:4px 0 8px">원본을 누르면 크게 보여요</p>':''; }
 function canCard(){ return '<div class="card"><h2>📋 읽을 수 있는 자료</h2><div class="can">'+CANL().map(function(c){ return '<div><i>'+c[0]+'</i><b>'+c[1]+'</b><span>'+c[2]+'</span></div>'; }).join('')+'</div>'+
   '<p class="note">• 공사팀(직무 공사 · 공사품질)은 자동으로 빼요 · 고객처 이름은 일부 가려서 저장해요<br>• <b>지사별 · 관리지표</b>는 사업팀 전체 자료라 따로 올리지 않아도 돼요<br>• 캡처 · 엑셀 모두 돼요 — 엑셀이 회사 보안(DRM)으로 잠겨 있으면 캡처로 올려 주세요</p></div>'; }
 function aiPv(){ var h='';
-  if(AIP.busy>0) h+='<div class="card"><div class="empty">🔎 AI가 사진을 읽는 중… ('+AIP.busy+'장 남음 · 한 장에 10~40초)</div></div>';
+  if(AIP.busy>0) h+='<div class="card"><div class="empty">🔎 사진을 읽는 중… ('+AIP.busy+'장 남음)<br><small>한 장에 10초~1분쯤 걸려요. 화면을 켜 두세요.</small></div></div>';
   AIP.errs.forEach(function(e){ h+='<div class="card"><div class="warn" style="margin:0">⚠️ '+esc(e)+'</div></div>'; });
-  AIP.items.forEach(function(it,ix){ var V=VK[it.kind], nb=Object.keys(it.bad).length;
-    h+='<div class="card aipv"><h2>'+V.t+' <small>'+esc(it.file)+'</small></h2><p class="note" style="margin:0 0 6px">이렇게 읽었어요 — 원본과 다르면 칸을 눌러 고쳐 주세요</p>'+
+  AIP.items.forEach(function(it,ix){
+    if(!it.kind){ h+='<div class="card aipv"><h2>❓ 어떤 표인지 골라 주세요 <small>'+esc(it.file)+'</small></h2>'+picsHtml(it)+kindSel(ix,"")+'<p class="note">'+(it.nohead?'다발보 목록은 칸 이름 줄이 보이는 첫 장과 함께 올려 주세요.':'고르면 그 표에 맞춰 다시 읽어요. 그래도 안 되면 표의 칸 이름까지 보이게 캡처해 주세요.')+'</p><button type="button" class="aidel" data-aidrop="'+ix+'">빼기</button></div>'; return; }
+    var V=VK[it.kind], nb=Object.keys(it.bad).length, nl=Object.keys(it.low).filter(function(k){ return !it.bad[k]; }).length;
+    h+='<div class="card aipv"><h2>'+V.t+' <small>'+esc(it.file)+'</small></h2><p class="note" style="margin:0 0 6px">이렇게 읽었어요 — 원본과 다르면 칸을 눌러 고쳐 주세요</p>'+(it.kind==="duty"&&it.imgM?'':picsHtml(it))+(it.src&&it.src.file&&it.pics.length<2?kindSel(ix,it.kind):'')+
       '<div class="aimeta">'+(V.m?'<label>월 <input class="dd" data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" placeholder="2026-12"></label>':V.d?'<label>기준일 <input class="dd" data-aim="'+ix+'" data-f="d" value="'+esc(it.d)+'" placeholder="2026-12-09"></label>':'<label>월 <input data-aim="'+ix+'" data-f="month" value="'+esc(it.month)+'" inputmode="numeric" maxlength="2"></label>')+'<label>기간 <input data-aim="'+ix+'" data-f="period" value="'+esc(it.period)+'" placeholder="예) 12.01 ~ 12.08"></label></div>'+
-      (it.kind==="duty"&&it.imgM?'<label class="dimg-k"><input type="checkbox" data-aikeep="'+ix+'"'+(it.keepImg?' checked':'')+'> 🗂️ 원본 사진도 함께 보관 <small>(리포트 근무표 「원본」 버튼)</small></label><img class="dimg-pv" src="'+it.imgM+'" alt="가림 처리한 원본 사진"><p class="note" style="margin:4px 0 0">'+(it.masks&&it.masks.length?'사번 · 전화번호 칸 '+it.masks.length+'곳을 흰색으로 가렸어요.':'가릴 칸을 찾지 못했어요.')+' 사번이 보이면 체크를 끄고, 가린 사진으로 다시 올려 주세요.</p>':it.kind==="duty"&&it.keepImg?'<p class="note">🗂️ 원본 사진 준비 중…</p>':'')+
-      (nb?'<div class="warn">⚠️ 숫자가 서로 안 맞는 칸 '+nb+'곳 (빨간 칸) — 캡처와 비교해 고쳐 주세요</div>':'<div class="okm">✅ 합계 · 비율 맞춰 봤어요 — 이상 없음</div>')+
+      (it.kind==="duty"&&it.imgM?'<label class="dimg-k"><input type="checkbox" data-aikeep="'+ix+'"'+(it.keepImg?' checked':'')+'> 🗂️ 원본 사진도 함께 보관 <small>(리포트 근무표 「원본」 버튼)</small></label><img class="dimg-pv" src="'+it.imgM+'" data-zoom alt="가림 처리한 원본 사진"><p class="note" style="margin:4px 0 0">'+(it.masks&&it.masks.length?'사번 · 전화번호 칸 '+it.masks.length+'곳을 흰색으로 가렸어요.':'가릴 칸을 찾지 못했어요.')+' 사번이 보이면 체크를 끄고, 가린 사진으로 다시 올려 주세요.</p>':it.kind==="duty"&&it.keepImg?'<p class="note">🗂️ 원본 사진 준비 중…</p>':'')+
+      (nb?'<div class="warn">⚠️ 숫자가 서로 안 맞는 칸 '+nb+'곳 (빨간 칸) — 캡처와 비교해 고쳐 주세요</div>':'')+
+      (nl?'<div class="warn lo">🔍 흐리게 읽힌 칸 '+nl+'곳 (노란 칸) — 원본과 한 번 비교해 주세요</div>':'')+
+      (it.diff&&it.diff.length?'<div class="warn">아래 인원수와 다른 날: '+it.diff.slice(0,8).map(function(x){ return x[0]+'일 '+(x[1]==="A"?'주간':'야간')+' '+x[2]+'명(읽은 표 '+x[3]+'명)'; }).join(', ')+'</div>':'')+
+      (it.other?'<div class="warn">🏢 이 캡처는 「'+esc(it.other)+'지사」 자료로 보여요. '+esc(S.br)+'지사 자료가 맞는지 확인해 주세요</div>':'')+
+      (it.skip?'<div class="warn">읽지 못하고 지나간 줄이 '+it.skip+'개 있어요 — 그 부분을 크게 다시 캡처해 올려 주세요</div>':'')+
+      (it.lack?'<div class="warn">캡처에서 찾지 못한 칸이 '+it.lack+'개 있어요 — 비어 있거나 0으로 나온 칸을 확인해 주세요</div>':'')+
+      (!nb&&!nl&&!it.lack&&!it.skip&&!(it.diff&&it.diff.length)?'<div class="okm">✅ 흐린 칸 없이 읽었어요 — 저장 전에 원본과 한 번 비교해 주세요</div>':'')+
       (it.miss&&it.miss.length?'<div class="warn">빠진 지사: '+it.miss.map(esc).join(', ')+' — 캡처가 잘렸는지 확인해 주세요</div>':'')+
       '<div class="aitw"><table class="aitb"><tr>'+V.cols.slice(0, it.kind==="duty"?2+(it.nd||31):V.cols.length).map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'<th></th></tr>'+
-      it.rows.map(function(r,ri){ return '<tr'+(r[0]==="계"?' class="tot"':'')+'>'+r.map(function(v,ci){ return '<td><input data-ai="'+ix+','+ri+','+ci+'" class="'+(it.bad[ri+","+ci]?'bad':'')+'" value="'+esc(v==null?'':v)+'"'+(isTxt(it.kind,ci)?'':' inputmode="decimal"')+'></td>'; }).join('')+'<td><button type="button" class="aidr" data-aidr="'+ix+','+ri+'" aria-label="줄 빼기">✕</button></td></tr>'; }).join('')+'</table></div>'+
-      '<div class="aibtn"><button type="button" class="go" data-aisave="'+ix+'">💾 '+esc(S.br)+'지사 자료로 저장</button><button type="button" class="aidel" data-aidrop="'+ix+'">빼기</button></div></div>'; });
+      it.rows.map(function(r,ri){ return '<tr'+(r[0]==="계"?' class="tot"':'')+'>'+r.map(function(v,ci){ return '<td><input data-ai="'+ix+','+ri+','+ci+'" class="'+(it.bad[ri+","+ci]?'bad':it.low[ri+","+ci]?'low':'')+'" value="'+esc(v==null?'':v)+'"'+(isTxt(it.kind,ci)?'':' inputmode="decimal"')+'></td>'; }).join('')+'<td><button type="button" class="aidr" data-aidr="'+ix+','+ri+'" aria-label="줄 빼기">✕</button></td></tr>'; }).join('')+'</table></div>'+
+      '<div class="aibtn"><button type="button" class="go" data-aisave="'+ix+'">'+(V.list?'✅ 확인했어요 — 집계 보기':'💾 '+esc(S.br)+'지사 자료로 저장')+'</button><button type="button" class="aidel" data-aidrop="'+ix+'">빼기</button></div></div>'; });
   return h; }
 document.addEventListener("click",function(e){ var t;
   if(e.target.closest("#aipick")){ $("aifile").click(); return; }
-  if(e.target.closest("#gkedit")){ S.gkEdit=!S.gkEdit; body(); return; }
-  if(e.target.closest("#gkok")){ var go=function(v){ v=String(v||"").trim().replace(/\s/g,""); var m=v.match(/AIza[0-9A-Za-z_\-]{20,}/); if(m) v=m[0]; if(v.length<20){ toast("키를 찾지 못했어요 — 구글 AI 화면에서 키를 복사한 뒤 다시 눌러 주세요"); return; } GM_L=null;
-      fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=5&key="+encodeURIComponent(v)).then(function(r){ if(!r.ok) throw 0; ls("bsr_gkey",v); S.gkEdit=false; toast("✅ 구글 AI를 연결했어요"); var pf=S.pendFiles; S.pendFiles=null; body(); if(pf) aiFiles(pf); }).catch(function(){ toast("연결하지 못했어요 — 키를 끝까지 복사했는지 확인해 주세요"); }); };
-    var iv=($("gk").value||"").trim(); if(iv){ go(iv); return; }
-    try{ navigator.clipboard.readText().then(go, function(){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); }); }catch(_){ var t=prompt("복사한 키를 길게 눌러 붙여넣어 주세요"); if(t) go(t); } return; }
-  if(e.target.closest("#gkdel")){ if(!confirm("이 폰에서 AI 연결을 끊을까요?")) return; try{ localStorage.removeItem("bsr_gkey"); }catch(_){} GM_L=null; body(); return; }
+  if((t=e.target.closest("[data-zoom]"))){ var z=document.createElement("div"); z.className="zoom"; z.innerHTML='<button type="button" aria-label="닫기">✕</button><div><img alt="원본 크게 보기"></div>'; z.querySelector("img").src=t.src; z.addEventListener("click",function(q){ if(q.target.tagName==="IMG") z.classList.toggle("x2"); else z.remove(); }); document.body.appendChild(z); return; }
   if(e.target.closest(".rlc summary")){ S.rlOpen=!e.target.closest(".rlc").open; return; }
   if(e.target.closest("#rlsave")){ var tx=($("rltx").value||"").trim(), pw2=auth(S.br); if(!pw2){ toast("지사 비밀번호가 필요해요"); return; } var bt=$("rlsave"); bt.disabled=true; bt.textContent="저장 중…";
     fetch(API,{method:"POST",body:JSON.stringify({act:"bdput",pin:pw2,branch:S.br,kind:"rules",period:"",data:{text:tx},name:ME})}).then(function(r){return r.json()}).then(function(j){
       if(j&&j.ok){ var o=S.one[S.br]=S.one[S.br]||{d:{}}; o.d=o.d||{}; o.d.rules={t:Date.now(),data:{text:tx}}; S.rlOpen=true; toast("규칙을 저장했어요 ✅ 다음 읽기부터 적용돼요"); body(); }
       else { toast("저장하지 못했어요"); bt.disabled=false; bt.textContent="💾 규칙 저장"; } }).catch(function(){ toast("인터넷 연결을 확인해 주세요"); bt.disabled=false; bt.textContent="💾 규칙 저장"; }); return; }
   if((t=e.target.closest("[data-aikeep]"))){ AIP.items[+t.dataset.aikeep].keepImg=t.checked; return; }
-  if((t=e.target.closest("[data-aidr]"))){ var a=t.dataset.aidr.split(",").map(Number), it=AIP.items[a[0]]; it.rows.splice(a[1],1); aiCheck(it); body(); return; }
+  if((t=e.target.closest("[data-aidr]"))){ var a=t.dataset.aidr.split(",").map(Number), it=AIP.items[a[0]]; dropRow(it,a[1]); aiCheck(it); body(); return; }
   if((t=e.target.closest("[data-aidrop]"))){ AIP.items.splice(+t.dataset.aidrop,1); if(!AIP.items.length&&!AIP.errs.length&&!AIP.busy) AIP=null; body(); return; }
   if((t=e.target.closest("[data-aisave]"))){ var it=AIP.items[+t.dataset.aisave], pw=auth(S.br); if(!pw){ toast("지사 비밀번호(또는 관리자 PIN)가 필요해요"); return; }
+    if(it.kind==="cs"||it.kind==="alm"){ var HR=[VK[it.kind].cols].concat(it.rows), res=it.kind==="cs"?parseCS(HR):parseALM(HR); if(!res){ toast("저장할 줄이 없어요 — 날짜와 이름 칸을 확인해 주세요"); return; } res.name=it.file; res.branch=S.br; S.pv=res; S.from=it; AIP.items.splice(AIP.items.indexOf(it),1); if(!AIP.items.length&&!AIP.busy) AIP=null; draw(); window.scrollTo(0,0); return; }
     if(Object.keys(it.bad).length && !confirm("빨간 칸이 남아 있어요. 그래도 저장할까요?")) return;
     if(VK[it.kind].d && !/^\d{4}-\d{2}-\d{2}$/.test(it.d)){ toast("기준일을 2026-12-09 모양으로 넣어 주세요"); return; }
     if(VK[it.kind].m && !/^\d{4}-\d{2}$/.test(it.month)){ toast("월을 2026-12 모양으로 넣어 주세요"); return; }
@@ -482,8 +481,9 @@ document.addEventListener("change",function(e){ if(e.target.id==="aifile"){ var 
   if(xl.length) readFile(xl[0]); if(xl.length>1) toast("엑셀은 한 번에 한 개씩 읽어요 — 나머지는 다시 올려 주세요"); if(im.length) aiFiles(im); e.target.value=""; } });
 document.addEventListener("input",function(e){ var t=e.target, d;
   if((d=t.dataset.ai)){ var a=d.split(",").map(Number), it=AIP.items[a[0]]; it.rows[a[1]][a[2]] = isTxt(it.kind,a[2]) ? t.value : (t.value===""&&(it.kind==="veh"||it.kind==="ppl")?null:nnum(t.value));
-    var was=t.classList.contains("bad"); aiCheck(it); if(was && !it.bad[a[1]+","+a[2]]) t.classList.remove("bad"); }
-  if((d=t.dataset.aim)){ AIP.items[+d][t.dataset.f]=t.value; } });
+    delete it.low[a[1]+","+a[2]]; t.classList.remove("low"); var was=t.classList.contains("bad"); aiCheck(it); if(was && !it.bad[a[1]+","+a[2]]) t.classList.remove("bad"); }
+  if((d=t.dataset.aim)){ var im=AIP.items[+d]; im[t.dataset.f]=t.value; if(im.kind==="duty"&&t.dataset.f==="month"&&/^\d{4}-\d{2}$/.test(t.value)){ im.nd=new Date(+t.value.slice(0,4),+t.value.slice(5),0).getDate(); im.rows=im.rows.map(function(r){ r=r.slice(0,2+im.nd); while(r.length<2+im.nd) r.push(""); return r; }); aiCheck(im); body(); } } });
+document.addEventListener("change",function(e){ var t=e.target; if(t.dataset&&t.dataset.aikind!==undefined) reKind(+t.dataset.aikind,t.value); });
 /* 처음 그리기는 모든 함수·표 정의가 끝난 뒤에 */
 if(OK){ draw(); load(); one(); }
 </script>
